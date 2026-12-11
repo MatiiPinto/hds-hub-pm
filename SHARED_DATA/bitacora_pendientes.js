@@ -1,7 +1,7 @@
 // SHARED_DATA/bitacora_pendientes.js — versión publicada en el HUB-PM (saneada por deploy_web_pm.py)
 window.BITACORA = {
  "version": "2026-10-05 · Bitácora y huddle de Puesta en Marcha",
- "generado": "2026-11-18",
+ "generado": "2026-12-11",
  "proposito": "Reunir en un solo lugar los pendientes que hoy viven dispersos en correos, ORD, cartas CS-IF, actas de mesas de trabajo y sesiones de trabajo.",
  "ambitos": [
   "Comunicaciones",
@@ -1661,14 +1661,18 @@ window.BITACORA = {
    "contraparte": "Allyson Davis (OPR); Servicio de Cirugía (fcatan, castudillo, fchelech, yvergara, secretarías de Cirugía)",
    "servicio": "Cirugía",
    "prioridad": "Media",
-   "estado": "Esperando terceros",
+   "estado": "Cerrado",
    "compromiso": "Servicio de Cirugía: primer avance el 2026-09-17 y entrega final el 2026-09-22 (planilla más formulario). El rol de Matías es seguimiento y carga en 37.ProteccionRadiologica; el correo no le asigna tarea explícita.",
    "creado": "2026-09-18",
-   "actualizado": "2026-09-18",
+   "actualizado": "2026-11-27",
    "notas": [
     {
      "fecha": "2026-09-18",
      "texto": "Registrado en la bitácora desde la revisión del correo del 11 al 18-09-2026."
+    },
+    {
+     "fecha": "2026-11-27",
+     "texto": "Cirugía quedó incluida en el gran cotejo de la OPR al 26-11 (43 expuestos, 7 con autorización vigente) y tiene contrato CChEN propio (2096) desde nov-2026. El levantamiento se da por cerrado; lo que falta sigue en P436-P440."
     }
    ],
    "responsable": "Matías Pinto"
@@ -1821,7 +1825,7 @@ window.BITACORA = {
   },
   {
    "id": "P079",
-   "titulo": "CCHEN: 142 dosímetros sin devolver en 4 contratos del hospital (eran 181)",
+   "titulo": "CChEN: dosímetros sin devolver · ~15 del último recambio (plazo enero) y deuda 2021-2024 en revisión (el listado del 07-09 decía 142)",
    "detalle": "El 2026-09-07 CCHEN (Camila Vera) informó a la OPR que, de 5 contratos de dosimetría, 4 tienen dosímetros sin devolver: 1853 Dental 2, 1855 Rayos 8, Traumatología 41 (el correo dice 18536; el adjunto es 1856) y 1858 Pabellón 130. El 1857 Cirugía Vascular está al día. Allyson Davis respondió que recién asume, que no recibió dosímetros ni antecedentes, y que el tema se verá con un grupo de trabajo del hospital y en una reunión con CCHEN. Reenvió todo a Matías el 2026-09-14 y 2026-09-15 con los Excel por contrato.",
    "ambito": "Aut. Sanitaria",
    "origen_tipo": "Correo",
@@ -1833,7 +1837,7 @@ window.BITACORA = {
    "estado": "En curso",
    "compromiso": "Regularizar la devolución de los 181 dosímetros cruzando los Excel de CCHEN con la matriz de 37.ProteccionRadiologica. Lo coordina la OPR con el grupo de trabajo del hospital; falta la reunión con CCHEN. Sin fecha.",
    "creado": "2026-09-18",
-   "actualizado": "2026-10-01",
+   "actualizado": "2026-11-27",
    "notas": [
     {
      "fecha": "2026-09-18",
@@ -1842,6 +1846,10 @@ window.BITACORA = {
     {
      "fecha": "2026-10-01",
      "texto": "Con los informes CCHEN del 16-09 (reenviados por la OPR), 39 dosímetros del listado del 07-09 ya tienen lectura del mismo período: se dieron por devueltos. Quedan 142: 129 de Pabellón, 7 de Traumatología, 4 de Rayos y 2 de Dental. Detalle en la pestaña 🎟 Dosímetros de la plataforma 37."
+    },
+    {
+     "fecha": "2026-11-27",
+     "texto": "27-11 (OPR): del último recambio quedan cerca de 15 dosímetros sin devolver y la CChEN dio plazo hasta enero; la deuda mayor (2021-2024) es anterior a la OPR y la está revisando la CChEN. El instructivo de uso y cuidado del dosímetro quedó formalizado con el Memo N° 184/26. Hojas de control vigentes: 295 dosímetros activos en 8 contratos (se suman 2096 Cirugía, 2097 Urología y 2098 Radiología Intervencional)."
     }
    ],
    "responsable": "Matías Pinto"
@@ -2353,7 +2361,7 @@ window.BITACORA = {
    "detalle": "La norma de Atención Cerrada exige mesa quirúrgica propia en cada quirófano de cirugía mayor (requisito 206). El proyecto asigna 18 mesas Trumpf PST 300 (14 universales + 4 de traumatología) para 24 quirófanos. Los 6 sin mesa son los de Oftalmología (C.2.28.10.3 · H0096, H0168 a H0172), que traen Camilla Quirúrgica Oftalmológica Stryker 5051. Pabellón pidió trasladar 5 mesas del hospital actual (planilla SDM del 29-09), todavía sin presentar al SSMO. Hay que definir una salida: que la SEREMI acepte la camilla oftalmológica como mesa del quirófano, trasladar mesas o comprar 6.",
    "ambito": "Aut. Sanitaria",
    "origen_tipo": "Instrucción de Matías",
-   "origen_ref": "",
+   "origen_ref": "ORD SSMO folio 5040029-218 (16-11-2026) · correo SEREMI RM 02-11-2026",
    "origen_fecha": "2026-10-01",
    "contraparte": "Dr. José Manuel Rubio (Bloque Quirúrgico) · Catherine Sepúlveda (AS) · Felipe Rojas (SSMO)",
    "servicio": "PABELLON CENTRAL",
@@ -2361,11 +2369,15 @@ window.BITACORA = {
    "estado": "Abierto",
    "compromiso": "",
    "creado": "2026-10-01",
-   "actualizado": "2026-10-01",
+   "actualizado": "2026-11-24",
    "notas": [
     {
      "fecha": "2026-10-01",
      "texto": "Registrado como pendiente crítico. Cotejo contra la pauta en la pestaña 🏥 Pabellón (Seguimiento EMMC del 30-09)."
+    },
+    {
+     "fecha": "2026-11-24",
+     "texto": "La SEREMI RM se pronunció en contra (correo del 02-11-2026 a Cristian Ortega, Calidad SSMO): no procede reemplazar la mesa quirúrgica por la camilla quirúrgica oftalmológica en pabellones de cirugía mayor, porque la mesa debe servir para distintos procedimientos y no para uno solo. El SSMO lo formalizó al Director con el ORD folio 5040029-218 del 16-11-2026, para que el hospital gestione la salida. Con esto se descarta la opción «que la SEREMI acepte la camilla». Sigue en P401. Documentos en 1.EMMC/Camilla Quirurgica Oftalmologica/3. PINS/VIII. Autorización/."
     }
    ],
    "responsable": "Matías Pinto"
@@ -2457,11 +2469,15 @@ window.BITACORA = {
    "estado": "Abierto",
    "compromiso": "",
    "creado": "2026-10-01",
-   "actualizado": "2026-10-01",
+   "actualizado": "2026-11-27",
    "notas": [
     {
      "fecha": "2026-10-01",
      "texto": "Registrado como pendiente crítico para la apertura del nuevo hospital."
+    },
+    {
+     "fecha": "2026-11-27",
+     "texto": "Gran cotejo de la OPR al 26-11: Pabellón tiene 154 expuestos, 126 con curso, 142 con dosímetro y 6 con autorización de desempeño vigente (5 cumplen los tres requisitos). Traumatología 6 de 30, Cirugía 7 de 43 y Urología 0 de 17."
     }
    ],
    "responsable": "Matías Pinto"
@@ -2957,8 +2973,8 @@ window.BITACORA = {
   },
   {
    "id": "P126",
-   "titulo": "Integración RIS-PACS ↔ TrakCare: casos de uso sin cerrar frenan el desarrollo",
-   "detalle": "InterSystems envió los 15 casos de uso de la integración RIS-PACS del HSG revisados en reunión y advierte que, mientras no estén cerrados y validados por todas las partes, no se puede avanzar con el desarrollo; pide las definiciones pendientes para la próxima sesión. Resultado de la revisión: CU1, CU2 y CU3 (creación de paciente ambulatorio y de urgencia/hospitalizado, actualización de datos demográficos) se eliminan como flujos independientes y se agrupan en el evento «Llegó»; CU4 y CU5 (fusión y desfusión de registro) se mantienen; CU6 (solicitud por indicaciones) se mantiene, pero podría cambiar según la nueva definición; CU11 (suspensión desde RIS) se elimina; CU10: el cambio de «Llegó» a «Agendado» cancela en el RIS y genera un ID nuevo. Sin comentarios: CU7, CU9, CU12, CU14 y CU15. DEFINICIONES PENDIENTES: CU8 (pacientes externos: incorporar el diagnóstico externo o usar la lista de espera creada administrativamente) y CU13 (si se requiere el envío de alta o egreso, dado el comportamiento de alta administrativa y alta clínica).",
+   "titulo": "Integración RIS-PACS ↔ TrakCare: el HDS debe confirmar el CU02 y el código de orden para que ISC emita la v5 del DTFI",
+   "detalle": "DTFI TrakCare–RIS-PACS (ECM) v4.0 de InterSystems (26-11-2026), aún sin firmar (sección 9 en blanco). 30-11: la UTD (C. Hinojosa) validó todas las respuestas de ISC salvo la observación N.º 11. El DTFI se contradice sobre el código de la prestación: las págs. 26, 41 y 73 hablan de un ID externo (ORC.4.1), mientras que el punto 8.2 dice que viaja solo el ítem de orden del catálogo. La UTD pidió confirmar el 8.2 (sin código externo). Sigue pendiente que el Proyecto Reposición HDS-INGER/ECM diga si Centricity homologa códigos y glosas. 07-12 (ISC, S. Torres): las preguntas y respuestas de la orden viajan por la lista de espera de procedimientos diagnósticos solo si la indicación nace en un episodio ambulatorio («A»). Desde Urgencia u Hospitalización se crea una orden nueva sin vínculo, e ISC propone dejarlo como regla de alcance. Eso resuelve el CU02, pero no el CU03 (angiografía, lista de espera quirúrgica): pidió una mejora a Producto, pendiente de factibilidad, que se suma al JIRA TC-531326. ISC da por definido enviar «solo código de orden». Lo que falta: (1) el HDS confirma la modificación del CU02, con Imagenología definiendo cómo recoge las respuestas de los pacientes de Urgencia y Hospitalización; (2) confirmar por escrito el código de orden y que la v5 elimine el ORC.4.1; (3) respuesta de ECM sobre la homologación; (4) decidir si se firma la v5 antes de las pruebas. Resumen: 13.INFRAESTRUCTURA Y SISTEMAS/RIS-PACS/2026-12-07 · Respuesta ISC … resumen.md. Relacionado: P433.",
    "ambito": "TI",
    "origen_tipo": "Correo",
    "origen_ref": "Revisión casos de uso - RIS PAC - HSG (Julia Ordenes, InterSystems, 06-10-2026)",
@@ -2966,10 +2982,10 @@ window.BITACORA = {
    "contraparte": "InterSystems (Julia Ordenes, PM) · SSMO (Betzabeth Urrutia) · HDS (C. Cornejo) · CSSO · AIF",
    "servicio": "IMAGENOLOGIA",
    "prioridad": "Alta",
-   "estado": "Esperando terceros",
+   "estado": "En curso",
    "compromiso": "Entregar las definiciones de CU8 y CU13 y validar el set de casos de uso antes de la próxima sesión (fecha no consta en el correo).",
-   "plazo": "",
-   "responsable": "SSMO / HDS (C. Cornejo) · seguimiento Matías Pinto",
+   "plazo": "2026-12-11",
+   "responsable": "UTD HDS (C. Hinojosa) · Imagenología · seguimiento Matías Pinto",
    "creado": "2026-10-06",
    "actualizado": "2026-10-06",
    "frente": "Puesta en Marcha",
@@ -4289,7 +4305,7 @@ window.BITACORA = {
    "id": "P180",
    "ambito": "Aut. Sanitaria",
    "prioridad": "Alta",
-   "estado": "Abierto",
+   "estado": "En curso",
    "responsable": "Catherine Sepúlveda · Javiera Flores",
    "contraparte": "Jefes de unidades clínicas",
    "servicio": "",
@@ -4300,8 +4316,8 @@ window.BITACORA = {
    "creado": "2026-10-27",
    "actualizado": "2026-10-27",
    "titulo": "Cartera de prestaciones dividida por unidad clínica, para que cada jefe la valide y complete",
-   "detalle": "Lista para la consulta a los jefes de aquí a la próxima semana. La envía Catherine.",
-   "plazo": "2026-11-06"
+   "detalle": "Lista para la consulta a los jefes de aquí a la próxima semana. La envía Catherine. AVANCE 24-11-2026 (reunión martes PM [00:30:35]–[00:34:00]): esta semana se envían todas las carteras a los servicios clínicos y de apoyo, con códigos DEIS asociados, para sacar la producción de una sola base. La cartera con resolución trae prestaciones sin codificar o separadas que van en una misma glosa. Anatomía Patológica y Urgencia ya validaron, con y sin convenios. Tope de validación de los jefes: 05-12, porque después hay que sacar la resolución del Servicio. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "plazo": "2026-12-05"
   },
   {
    "id": "P181",
@@ -4333,9 +4349,15 @@ window.BITACORA = {
    "origen_fecha": "2026-10-27",
    "compromiso": "",
    "creado": "2026-10-27",
-   "actualizado": "2026-10-27",
+   "actualizado": "2026-11-27",
    "titulo": "Certificación de protección radiológica ante la SEREMI: quién la paga lo decide la Dirección",
-   "detalle": "Allison Davis, como Oficial de Protección Radiológica, se hace cargo de todo el proceso. Se manda a Fernando Lacalle cuánto cuesta (cuántos son médicos y cuántos no) para que la Dirección decida si lo paga. Se planteó que, si el funcionario está full time en el hospital, lo pague el hospital: TM de Rayos y de Pabellón lo están pagando ellos mismos. PM sólo coordina; resuelven los subdirectores y el director."
+   "detalle": "Allison Davis, como Oficial de Protección Radiológica, se hace cargo de todo el proceso. Se manda a Fernando Lacalle cuánto cuesta (cuántos son médicos y cuántos no) para que la Dirección decida si lo paga. Se planteó que, si el funcionario está full time en el hospital, lo pague el hospital: TM de Rayos y de Pabellón lo están pagando ellos mismos. PM sólo coordina; resuelven los subdirectores y el director.",
+   "notas": [
+    {
+     "fecha": "2026-11-27",
+     "texto": "Reunión de Autorización Sanitaria 24-11: sigue sin acuerdo y la decisión queda en la Dirección. La autorización de desempeño es un trámite personal con Clave Única, de cerca de $29.000 la primera vez (por confirmar) y se renueva cada 3 años. Al 26-11 hay 229 expuestos sin autorización."
+    }
+   ]
   },
   {
    "id": "P183",
@@ -4945,7 +4967,14 @@ window.BITACORA = {
    "titulo": "Protección radiológica · certificación SEREMI del personal: costo y quién paga",
    "detalle": "Reunión PM 27-10-2026 [00:17:02]–[00:19:31]: falta decidir si el hospital paga la inscripción y certificación de protección radiológica ante la SEREMI. Hoy la pagan los propios funcionarios (p. ej., TENS de pabellón y técnicos de rayos con 44 h). Se propuso que la pague el hospital si el funcionario trabaja jornada completa ahí. Allison (OPR, depende del Dr. Hott [sic?]) se hace cargo del proceso y enviará los costos a Fernando Lacalle; decide el director. Queda también la consulta al director sobre si se incluye OSDOM [sic?] en la autorización sanitaria. Relacionado con la 37.ProteccionRadiologica. Minuta: Minutas/minutas/2026-10-27_reuni-on-equipo-pm-27-10.md",
    "responsable": "Allison Davis (OPR)",
-   "ambito": "Aut. Sanitaria"
+   "ambito": "Aut. Sanitaria",
+   "notas": [
+    {
+     "fecha": "2026-11-27",
+     "texto": "Reunión de Autorización Sanitaria 24-11: sigue sin acuerdo y la decisión queda en la Dirección. La autorización de desempeño es un trámite personal con Clave Única, de cerca de $29.000 la primera vez (por confirmar) y se renueva cada 3 años. Al 26-11 hay 229 expuestos sin autorización."
+    }
+   ],
+   "actualizado": "2026-11-27"
   },
   {
    "id": "P228",
@@ -6759,13 +6788,13 @@ window.BITACORA = {
   },
   {
    "id": "P369",
-   "estado": "Abierto",
+   "estado": "En curso",
    "prioridad": "Media",
    "origen": "matii01",
    "creado": "2026-11-17",
    "titulo": "TDR de Javiera Flores · adendum para que apoye a Cati en Autorización Sanitaria",
-   "detalle": "Reunión PM 09-11-2026 [00:24:40]–[00:25:19]: Javiera Flores se paga por producto y lo que entrega está asociado a las temáticas de su TDR. Si va a apoyar a Cati en AS, hay que agregarle esa tarea a los términos, sin cambiar los que tiene. Queda por revisar si apoya todo el proceso de AS o sigue en Eficiencia Hospitalaria. Sin plazo acordado. Minuta (con atraso, 17-11): Minutas/minutas/2026-11-09_lunes-negro.md",
-   "responsable": "No consta",
+   "detalle": "Reunión PM 09-11-2026 [00:24:40]–[00:25:19]: Javiera Flores se paga por producto y lo que entrega está asociado a las temáticas de su TDR. Si va a apoyar a Cati en AS, hay que agregarle esa tarea a los términos, sin cambiar los que tiene. Queda por revisar si apoya todo el proceso de AS o sigue en Eficiencia Hospitalaria. Sin plazo acordado. Minuta (con atraso, 17-11): Minutas/minutas/2026-11-09_lunes-negro.md · AVANCE 30-11-2026 [00:00:02]–[00:02:07]: sigue sin definirse. Se planteó que trabaja con una integrante de la unidad, pero sus entregables responden a las funciones fijadas con Francisco [sic?], y no está claro ante quién rinde ni si pasa a AS. Se acordó una conversación aparte de 15 minutos con María Elena. Minuta: Minutas/minutas/2026-11-30_seguimos-transcribiendo.md",
+   "responsable": "María Elena Sepúlveda",
    "ambito": "Puesta en Marcha"
   },
   {
@@ -6853,7 +6882,7 @@ window.BITACORA = {
    "origen": "matii01",
    "creado": "2026-11-17",
    "titulo": "Climatización · riesgo de sobrecarga térmica al ocupar el NHDS (experiencia del Geriátrico: salas a 27 °C)",
-   "detalle": "Consejo Técnico 12-11-2026 [00:04:17]–[00:06:22]: en el Geriátrico la temperatura de las salas subió de 24 a 27 °C [sic?], de 1 a 2,5 grados cada año. Según el expositor, la climatización de un edificio de este tamaño tarda de 6 meses a un año en estabilizarse, y la entrada de unas 3.000 personas en 2 a 3 semanas puede superar su capacidad. Hay que medirlo en el comisionamiento y exigirlo a la CSSO por la IF. Relacionado: la propuesta de comisionamiento separada del piloto (Fernando Lacalle · Marisol Salvatierra) y los ORD SSMO 1838/1877 sobre climatización. Sin plazo acordado. Minuta (con atraso, 17-11): Minutas/minutas/2026-11-12_ct-psp.md",
+   "detalle": "Consejo Técnico 12-11-2026 [00:04:17]–[00:06:22]: en el Geriátrico la temperatura de las salas subió de 24 a 27 °C [sic?], de 1 a 2,5 grados cada año. Según el expositor, la climatización de un edificio de este tamaño tarda de 6 meses a un año en estabilizarse, y la entrada de unas 3.000 personas en 2 a 3 semanas puede superar su capacidad. Hay que medirlo en el comisionamiento y exigirlo a la CSSO por la IF. Relacionado: P143 (comisionamiento) y los ORD 1838/1877. AVANCE 24-11-2026 (reunión martes PM [00:25:47]–[00:29:40]): en el botiquín de farmacia de Pabellón, durante las capacitaciones de Pyxis, la temperatura nunca bajó de 25 °C. Los termostatos de pabellón marcan alto y la climatización aún no se equilibra; Operaciones responde que «no hay inyección de aire». Se consultó por correo a las arquitectas del Servicio y no hay respuesta. Hay registradores de temperatura y humedad disponibles. Un termostato local sobresale del muro y podría dañarse con el aseo: simular un ticket. Minutas: 2026-11-12_ct-psp.md y 2026-11-24_martes-pm-plan-piloto.md",
    "responsable": "No consta",
    "ambito": "Puesta en Marcha"
   },
@@ -6864,7 +6893,7 @@ window.BITACORA = {
    "origen": "matii01",
    "creado": "2026-11-17",
    "titulo": "Concesionaria · sistema de alimentación operativo (compromiso al 15-11)",
-   "detalle": "Consejo Técnico 12-11-2026 [00:09:03]–[00:09:44]: el sistema de alimentación es un compromiso de la Sociedad Concesionaria «al 15 de este mes». Hoy la información no está disponible antes de las 10:00 [sic?], y la SEREMI lo evaluará. ⏰ PLAZO VENCIDO el 15-11, dos días antes de levantar esta minuta (17-11): confirmar con la IF si se cumplió. Relacionado: P155 (observaciones PAPS de Alimentación). Minuta: Minutas/minutas/2026-11-12_ct-psp.md",
+   "detalle": "Consejo Técnico 12-11-2026 [00:09:03]–[00:09:44]: el sistema de alimentación es un compromiso de la Sociedad Concesionaria «al 15 de este mes». La información no estaba disponible antes de las 10:00 [sic?], y la SEREMI lo evaluará. Plazo vencido el 15-11. Relacionado: P155. AVANCE 24-11-2026 (reunión martes PM [00:23:44]–[00:24:33]): alimentación es el servicio con más dificultades del piloto. El viernes y el lunes los pacientes no estaban cargados en el sistema. Hoy se prueba por primera vez con los 60 pacientes (15 ambulatorios y 45 hospitalizados). El INGER cerró su piloto con 0 % de cumplimiento en alimentación. Minutas: 2026-11-12_ct-psp.md y 2026-11-24_martes-pm-plan-piloto.md",
    "plazo": "2026-11-15",
    "responsable": "Sociedad Concesionaria",
    "ambito": "Puesta en Marcha"
@@ -7122,6 +7151,1414 @@ window.BITACORA = {
    "contraparte": "Gemco / Sociedad Concesionaria / Inspección Fiscal",
    "servicio": "Central de Esterilización; Odontología",
    "notas": []
+  },
+  {
+   "id": "P401",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen_tipo": "ORD SSMO",
+   "origen_ref": "ORD SSMO folio 5040029-218 (16-11-2026) · MAT: EMMC – Información de camillas quirúrgicas para pabellones de Oftalmología · incluye correo SEREMI RM del 02-11-2026",
+   "origen_fecha": "2026-11-16",
+   "creado": "2026-11-24",
+   "actualizado": "2026-11-24",
+   "titulo": "AS · la SEREMI no acepta la camilla oftalmológica como mesa: definir mesas quirúrgicas para los 6 pabellones de Oftalmología",
+   "detalle": "Continúa P102. El proyecto equipa los 6 pabellones de Oftalmología (C.2.28.10.3 · H0096, H0168 a H0172) con una Camilla Quirúrgica Oftalmológica Stryker 5051 [110021] y un Microscopio Quirúrgico Oftalmológico [40043] cada uno, este último anclado a la losa porque la especificación pide columna de techo. No contempla mesas quirúrgicas. La SEREMI RM respondió el 02-11-2026 que no procede reemplazar la mesa por la camilla en pabellones de cirugía mayor, y el SSMO lo formalizó el 16-11-2026 para que el hospital gestione la solución. Sin mesa, esos 6 pabellones no pasan la autorización sanitaria (Atención Cerrada, req. 206). Opciones a decidir: (1) comprar 6 mesas compatibles con la posición fija del microscopio; (2) trasladar mesas del hospital actual (la planilla SDM del 29-09 trae 5, aún sin presentar al SSMO, y cubren 5 de 6); (3) reconsultar a la SEREMI si los pabellones se declaran de uso exclusivo oftalmológico, ya que su respuesta se refiere a pabellones indiferenciados. Ojo: la EETT 110021 dice cantidad 5, pero el oficio y el PINS cuentan 6.",
+   "responsable": "Matías Pinto",
+   "ambito": "Aut. Sanitaria",
+   "contraparte": "Dirección HDS · Coordinación Técnica (M.E. Sepúlveda) · Dr. José Manuel Rubio (Bloque Quirúrgico) · Catherine Sepúlveda (AS) · SSMO (Cristian Ortega, Calidad)",
+   "servicio": "PABELLON CENTRAL; OFTALMOLOGIA",
+   "compromiso": "",
+   "notas": [
+    {
+     "fecha": "2026-11-24",
+     "texto": "Registrado desde el ORD SSMO folio 5040029-218 y su anexo (correo SEREMI). Documentos guardados en 1.EMMC/Camilla Quirurgica Oftalmologica/3. PINS/VIII. Autorización/."
+    }
+   ]
+  },
+  {
+   "id": "P402",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-20",
+   "titulo": "Cabida 4.º piso · oficinas de Cirugía: acuerdo Vascular–Hepatobiliar y revisión con el nuevo subdirector médico",
+   "detalle": "Cabida extraordinaria 20-11-2026 [00:04:13]–[00:13:15]: Cirugía Vascular objetó que se reasignara, sin consultar a los jefes de servicio, la oficina que tenía definida (unos 26 m² en L frente a 31 m²; la oficina «del medio» es vidriada y poco funcional). María Elena aclaró que la distribución es una propuesta, no una decisión: los jefes (Dr. Catán [sic?], Dr. Salas [sic?], Dr. Uribe [sic?] por Hepatobiliar) deben acordarla entre ellos, y después se revisa con el nuevo subdirector médico, Christian Grene [sic?]. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-20_cabida-extraordinaria.md",
+   "responsable": "Jefes de servicio de Cirugía · María Elena Sepúlveda",
+   "frente": "Cabida",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P403",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-20",
+   "titulo": "Cabida 4.º piso · secretarías sin ubicación, oficinas vidriadas sin privacidad, lockers y mobiliario faltante",
+   "detalle": "Cabida extraordinaria 20-11-2026: (1) las secretarías no tienen puesto definido, y las que fueron al recorrido «me andan buscando dónde quedan»; se buscará una del jefe y otra de atención de pacientes [00:01:33]–[00:02:13]. (2) Las oficinas son de vidrio transparente, sin privacidad: hay que empavonar o cubrir [00:10:21]–[00:10:30]. (3) Lockers o casilleros para becados y médicos, sin decidir si van en oficinas o pasillos [00:09:17]–[00:09:33] y [00:20:27]. (4) Faltan sillón y mobiliario en las oficinas [00:37:06]–[00:37:19]. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-20_cabida-extraordinaria.md",
+   "responsable": "María Elena Sepúlveda (cabida)",
+   "frente": "Cabida",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P404",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-20",
+   "titulo": "Simulación clínico-logística con Cirugía después del congreso: recorrido completo, tabla simulada y apertura de cajas",
+   "detalle": "Cabida extraordinaria 20-11-2026 [00:18:14]–[00:22:16] y [00:40:37]–[00:41:15]: terminado el plan piloto, María Elena, Matías y el Dr. Díaz [sic?] recorren con cada jefe de Cirugía y sus equipos el NHDS: desde el estacionamiento y los ascensores, las consultas (que entre una camilla) y las salas de procedimiento (cistoscopía, urodinamia, yeso sin filtros), hasta una tabla quirúrgica simulada con apertura de las cajas de instrumental. Las observaciones quedan registradas para la AS. «Si es una mañana entera, es la mañana entera». No esta semana, porque los cirujanos van a su congreso (inferido: desde el 30-11). Relacionado: P219 (simulación paso 1). Minuta: Minutas/minutas/2026-11-20_cabida-extraordinaria.md",
+   "responsable": "María Elena Sepúlveda · Matías Pinto · Dr. Díaz [sic?]",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P405",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-20",
+   "titulo": "AS · registro de los médicos en la Superintendencia de Salud: revisar el listado (134) y los que no tienen especialidad registrada",
+   "detalle": "Cabida extraordinaria 20-11-2026 [00:26:20]–[00:26:49] y [00:44:33]–[00:46:45]: para la autorización sanitaria, todos los médicos contratados deben estar registrados en la Superintendencia de Salud. El listado recibido el 19-11 trae 134 médicos; los que figuran sin especialidad son, en general, becados que terminaron la beca y aún no rinden el examen. Cada jefe de servicio debe revisar que estén todos y con su especialidad, y avisar si falta alguien. El listado contiene nombres: no circula fuera del equipo. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-20_cabida-extraordinaria.md",
+   "responsable": "Jefes de servicio · Cati (AS)",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P406",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-20",
+   "titulo": "Instrumental NHDS · brechas en cajas (trasplante hepático sin pinza vascular, nombres que no calzan) y pinza laparoscópica de 10 mm y 90° rechazada",
+   "detalle": "Cabida extraordinaria 20-11-2026 [00:41:03]–[00:41:45] y [00:43:57]–[00:44:32]: en varias cajas del instrumental nuevo los nombres del detalle no corresponden a lo que traen, y la caja de trasplante hepático «no tiene ni siquiera una pinza vascular». Habrá que llevar instrumental del hospital actual y comprar piezas, y después levantar la brecha caja por caja. Además, el proveedor volvió a enviar mal la pinza laparoscópica de 10 mm y 90° acordada hace unas 10 semanas, y se rechazó otra vez. Relacionado: P021–P025 (instrumental en uso). Sin plazo acordado. Minuta: Minutas/minutas/2026-11-20_cabida-extraordinaria.md",
+   "responsable": "Matías Pinto",
+   "ambito": "Instrumental"
+  },
+  {
+   "id": "P407",
+   "estado": "Abierto",
+   "prioridad": "Baja",
+   "origen": "matii01",
+   "creado": "2026-11-20",
+   "titulo": "Cirugía · proyecto de preoptimización y prealta: revisarlo con el jefe a la vuelta del congreso",
+   "detalle": "Cabida extraordinaria 20-11-2026 [00:47:57]–[00:49:00]: se planteó un proyecto de preoptimización y prealta de pacientes quirúrgicos. María Elena pidió revisarlo a la vuelta: cómo va a funcionar y de dónde sale el personal (si es externo o no). Se mencionó también el interés en más pabellón funcionando hasta las 19:00. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-20_cabida-extraordinaria.md",
+   "responsable": "María Elena Sepúlveda · jefe de Cirugía",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P408",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Plan piloto · conteo de SIC (HDS 160–180 frente a 250 de la IF) y cruce de nominados, cambios, asistentes y almuerzos",
+   "detalle": "Reunión martes PM 24-11-2026 [00:00:47]–[00:02:35]: el HDS contó unos 160–180 tickets SIC y la IF reportó 220 y después 250. Hay que preguntar a la IF el miércoles 25-11 si incluyen los que hace el equipo de la AIF, que según Pilar [sic?] está generando SIC cuando debería estar en terreno apoyando. Además, cruzar a los ~200 nominados con los cambios, quiénes fueron y quiénes almorzaron; la IF y la Concesionaria tienen el registro con nombre y hora. Si se repiten almuerzos de personas ajenas al piloto, se informarán los nombres. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "plazo": "2026-11-25",
+   "responsable": "Mei [sic?] · equipo plan piloto",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P409",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Plan piloto · estado por servicio concesionado (funciona / no funciona), informe técnico para la IF y reunión tripartita",
+   "detalle": "Reunión martes PM 24-11-2026 [00:11:02]–[00:14:01] y [00:21:41]–[00:25:09]: el piloto debía probar los servicios concesionados y subsanar durante su desarrollo, y eso no ha ocurrido. El HDS hace un informe técnico de lo observado y la IF da la decisión final. María Elena pide una tabla por servicio (11 a 14), con funciona o no funciona y lo más crítico, para el cierre. A la Concesionaria se le da solo feedback verbal, no el informe, para que no lo «neutralice». Se pedirá una reunión tripartita con el Ministerio, Francisca [sic?] y la IF para abordar los incumplimientos. Hay dudas sobre seguir las tres semanas («se empieza a repetir lo mismo»). Relacionado: P339. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "María Elena Sepúlveda · equipo plan piloto",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P410",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Plan piloto · aseo: no conformidades (servilletas, mascarilla como paño, tickets cerrados con el lugar sucio) y criterio HDS frente al INGER",
+   "detalle": "Reunión martes PM 24-11-2026 [00:11:37]–[00:16:32]: el aseo es lo que más falla. Llegan con servilletas o una mascarilla como paño, sin el discurso del juego de roles («llegué con un paño húmedo y desinfectante»). La supervisora observa y no interviene, y se cierran tickets con el lugar igual de sucio. Juan Carlos [sic?], de la Concesionaria, acusó que el HDS «está cambiando el aseo» que aprobó el INGER. María Elena: el HDS mide con su PAPS y su IAAS, no con lo del INGER. El 24-11 se reúnen las IAAS del INGER y del HDS. El personal de aseo debe ser capacitado por el hospital, por la alta rotación. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "Equipo plan piloto · IAAS HDS",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P411",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Plan piloto · seguridad (dotación y ubicación de guardias, se omite el resto al pedirla) y barrera de estacionamiento sin señal",
+   "detalle": "Reunión martes PM 24-11-2026 [00:04:13]–[00:04:33] y [00:24:36]–[00:25:38]: cuando se pide seguridad, «se omite todo el resto», y no se sabe con cuántos guardias se contará ni en qué puntos; es clave para los accesos de Urgencia. La barrera del estacionamiento no funciona por falta de señal: los vehículos inscritos quedaron afuera dos veces. Pedir a la IF la dotación y los puntos de guardia, y registrar la barrera como no conformidad. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "No consta",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P412",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Responder a la IF: las pruebas de ambulancia se harán cualquier día entre las 10:00 y las 15:00, sin aviso previo",
+   "detalle": "Reunión martes PM 24-11-2026 [00:03:43]–[00:04:12]: al correo de Paz Fuentes se responderá que el HDS irá con la ambulancia todos los días, entre las 10:00 y las 15:00 que dura el piloto, sin avisar la hora: «la ambulancia llega, no avisa»; si se avisa, no se prueba el servicio. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P413",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Anatomía Patológica y Laboratorio CORE · sin extracción de gases ni de formalina (también los box de toma de muestras); reconstruir los documentos de diseño",
+   "detalle": "Reunión martes PM 24-11-2026 [00:07:08]–[00:08:03] y [00:18:21]–[00:21:05]: en Anatomía Patológica la extracción de gases y la instalación de los equipos «es un temazo»: no se ve extracción para derrames de formalina, y los box de toma de muestras tampoco la tienen. En el diseño se había acordado una extracción a los pocos minutos, y ese documento está extraviado: se reconstruirá. También hay problemas en el Laboratorio CORE (ver P363). María Elena escucha a la Dra. Román [sic?] y a Alexis [sic?]; llamó al Dr. Felipe Alcalde y pidió a Francisca [sic?] personal de apoyo (Carolina Rivera, Aravena [sic?]), además de Manuel Navarro. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "María Elena Sepúlveda · Dr. Felipe Alcalde [sic?]",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P414",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "ORD de traslados y comodatos a la Inspección Fiscal (incluye las 6 mesas quirúrgicas)",
+   "detalle": "Reunión martes PM 24-11-2026 [00:36:11]–[00:36:44]: hay que sacar un ordinario con todos los traslados y comodatos para la Inspección Fiscal. Se espera el último ajuste de Mariana [sic?]. Se confirmó que incluye las 6 mesas quirúrgicas. Relacionado: P170 y el pendiente de solicitudes de traslado directo a la IF con copia al Servicio de Salud. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "Mariana Bravo [sic?] · Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P415",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "UEH · escuchar al Dr. Mix sobre el traslado de Urgencia antes de su salida de 3 meses, con el subdirector médico",
+   "detalle": "Reunión martes PM 24-11-2026 [00:34:10]–[00:35:47]: el Dr. Mix [sic?] se va por unos 3 meses. Antes, todo el equipo lo escucha sobre cómo ve el traslado de la UEH, junto con el subdirector médico Cristian Genez [sic?]; se habló de inicios de diciembre. Si él no está, participa quien lo subroga. Después se retoman las reuniones por servicio con los subdirectores. Sin plazo confirmado. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P416",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Cabida NHDS · rehacerla con Matías («pendiente total»)",
+   "detalle": "Reunión martes PM 24-11-2026 [00:39:45]–[00:39:52]: María Elena envía a Matías la cabida para rehacerla junto con el plan de lo pendiente. Va ligado a la urgencia de responder a la SSRA del MINSAL (correo del 24-11). Relacionado: P195. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_martes-pm-plan-piloto.md",
+   "responsable": "Matías Pinto · María Elena Sepúlveda",
+   "frente": "Cabida",
+   "ambito": "Dotación"
+  },
+  {
+   "id": "P417",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · bajar a cada subdirección las tareas de la autorización sanitaria y ordenar las observaciones de la SEREMI",
+   "detalle": "Reunión AS 24-11-2026 [01:23:02]–[01:23:28]: tras la presentación a los directivos, María Elena pidió que Cati baje a cada subdirección o director las tareas de AS que le corresponden, y que ordene las observaciones de la SEREMI. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "Catherine Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P418",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · pedir a la SEREMI el documento oficial con las observaciones de la visita (el acta no basta para que la CSSO corrija)",
+   "detalle": "Reunión AS 24-11-2026 [01:08:18]–[01:08:51] y [01:23:42]: el fiscalizador ofreció un documento oficial de la visita, porque el acta no lo es y, sin documento, la Concesionaria no corrige. Cati confirmó que lo pedirá. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "Catherine Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P419",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · canalizar a la IF, desde la coordinación técnica, las ~500–520 observaciones de infraestructura conocidas",
+   "detalle": "Reunión AS 24-11-2026 [01:06:45]–[01:07:05]: María Elena pidió reenviar todas las observaciones de infraestructura conocidas a la coordinación técnica para canalizarlas a la Inspección Fiscal, que es el camino desde la PSP. Cati lleva unas 500–520 [sic?]. La solicitud de AS no se sube sin que el hospital la revise antes. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "María Elena Sepúlveda · Catherine Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P420",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · lavamanos de la UPC no permiten el lavado de manos correcto; la SEREMI los rechazará si no se cambian",
+   "detalle": "Reunión AS 24-11-2026 [00:51:55]–[00:54:24]: la SEREMI explicó que los lavamanos de la UPC no permiten una técnica correcta de lavado de manos y que, si no se cambian, serán rechazados; no hay fuente de agua alternativa. Para la Concesionaria, la observación hecha en la visita de cortesía no bastó. Canalizar vía IF. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "María Elena Sepúlveda (vía IF)",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P421",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · pabellones de cirugía menor fuera de norma (segunda observación); mitigación de polvo ahora y no con el edificio en uso",
+   "detalle": "Reunión AS 24-11-2026 [01:08:09], [01:16:48] y [01:19:13]–[01:19:38]: los pabellones de cirugía menor no cumplen la norma técnica básica y ya van dos observaciones. Probablemente no pasen la autorización de instalación (maxilofacial y dermatología), y conviene hacer la mitigación de polvo ahora y no con el edificio en uso. Canalizar vía IF. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "María Elena Sepúlveda (vía IF)",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P422",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · Pabellón: ascensores que llegan al área restringida, cielo no liso por luminarias y unidades restringidas sin control de acceso",
+   "detalle": "Reunión AS 24-11-2026 [00:57:01]–[00:58:25] y [01:08:53]–[01:09:31]: un núcleo de ascensores llega al medio del área restringida de Pabellón; la SEREMI sugiere dejarlos solo para urgencia y helipuerto (inferido). El cielo no es liso por las luminarias y las unidades restringidas no tienen control de acceso. Relacionado: P373 (control de acceso en unidades críticas). Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "María Elena Sepúlveda · jefatura de Pabellón",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P423",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · cortinas que pierden sus propiedades al primer lavado, estaciones de enfermería demasiado altas y privacidad en todas las áreas",
+   "detalle": "Reunión AS 24-11-2026 [00:49:04]–[00:49:31], [00:55:07]–[00:55:33] y [01:07:21]: según una evaluación técnica [sic?], las cortinas de tela pierden sus propiedades al primer lavado (ver el ORD 1879 de IAAS por cortinas, P158). Las estaciones de enfermería son tan altas que, sentados, no se ve a los pacientes, y en intermedio no hay cámaras. La privacidad debe garantizarse en todas las áreas. Canalizar vía IF. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "María Elena Sepúlveda (vía IF)",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P424",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · salas de procedimiento (~170) y de toma de muestra de Atención Ambulatoria: mal armadas, sin terminar y sin el lavamanos que pide la norma",
+   "detalle": "Reunión AS 24-11-2026 [01:01:13]–[01:04:55]: de unas 170 salas de procedimiento, algunas están mal armadas (área sucia sin sellar, mueble invertido, sin rotular). Las salas de toma de muestra están sin terminar, sin el lavamanos que pide la norma y sin cubículos individuales. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "Catherine Sepúlveda · SDGC · jefaturas",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P425",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · Psiquiatría: observaciones de prevención de autoagresión (cordones de llamado en baños, ángulos, patios fáciles de saltar)",
+   "detalle": "Reunión AS 24-11-2026 [01:09:52]–[01:10:26]: Psiquiatría tiene muchas observaciones de prevención de autoagresión: cordón de llamado en los baños, ángulos y patios fáciles de saltar. No consta el responsable. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "No consta",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P426",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Hospitalización domiciliaria · ubicación para su AS (botiquín y REAS): consultar a la IF si cambiarla de edificio es modificación de contrato",
+   "detalle": "Reunión AS 24-11-2026 [00:20:19]–[00:23:09]: para su autorización sanitaria, Hospitalización Domiciliaria necesita botiquín y REAS, y dejarla en el hospital es complejo. Se propuso ubicarla en el otro edificio y preguntar a la IF si eso es una modificación de contrato, que podría tomar unos dos años. Responsable inferido: María Elena. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "No consta (inferido: María Elena Sepúlveda)",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P427",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · limpieza de la climatización: el protocolo de la Concesionaria dice «vamos a realizar» sin detalle; pedir especificaciones",
+   "detalle": "Reunión AS 24-11-2026 [00:27:31]–[00:27:48]: el protocolo de limpieza de la climatización de la Concesionaria dice «vamos a realizar» sin detalle, y la AS exige demostrarlo. Hay que pedir las especificaciones. Relacionado: P061 y P377. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "Catherine Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P428",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "AS · jefaturas preparadas para la visita de la SEREMI: cada unidad la presenta su jefe, con el subdirector médico y la SDGC",
+   "detalle": "Reunión AS 24-11-2026 [00:44:39]–[00:46:07] y [01:26:47]: en la visita, cada unidad la presenta su jefatura, con el subdirector médico y la SDGC. Los fiscalizadores pidieron tener a mano a quien conoce las instalaciones (por ejemplo, oxígeno). La preparación va con la simulación clínico-logística por servicio, después del piloto, usando la ficha técnica por unidad. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_autorizacion-sanitaria-cathy.md",
+   "responsable": "Subdirector médico · SDGC · jefaturas",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P429",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Ficha de situación · formato único para canalizar las observaciones de jefaturas y subdirectores a la coordinación técnica, con seguimiento hacia la IF",
+   "detalle": "Anexo de la reunión AS 24-11-2026 [00:00:12]–[00:02:35]: todas las observaciones de las jefaturas y de los subdirectores sobre el NHDS deben llegar por un solo canal, la coordinación técnica, con un formato único («ficha de situación»). Así tienen una salida con control y seguimiento hacia la IF y no llegan dispares. Quien pide debe poder preguntar «cuál es la respuesta» a la coordinación técnica. Complementa el pendiente de canalizar a la IF las ~500–520 observaciones de la SEREMI. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_anexo-de-reunion-ficha-de-situaci-on.md",
+   "responsable": "Coordinación técnica (inferido: María Elena Sepúlveda · equipo PM)",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P430",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Subdirección Médica · definir cómo se organiza para canalizar sus solicitudes (equipos técnicos o jefes de servicio)",
+   "detalle": "Anexo de la reunión AS 24-11-2026 [00:02:38]–[00:03:12]: la Subdirección Médica «es muy grande en despliegue, en personas y en equipos». Debe decidir cómo se organiza, por equipos técnicos o por jefes de servicio, para que todos accedan, vean sus flujos y hagan llegar sus solicitudes por el canal único de la coordinación técnica. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_anexo-de-reunion-ficha-de-situaci-on.md",
+   "responsable": "Subdirector médico",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P431",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Pabellón de angiografía · consolidar en una sola solicitud las observaciones de radiología intervencional (Dr. Ramírez) y de Cirugía Vascular",
+   "detalle": "Anexo de la reunión AS 24-11-2026 [00:03:13]–[00:03:46]: el Dr. Ramírez (radiología intervencional) envió tres páginas de hallazgos sobre el lugar, y al día siguiente llegó lo de los vasculares por lo mismo. María Elena: no son dos solicitudes, «son las mismas o se complementan», y van en una sola por la coordinación técnica. Relacionado: P390 (carta de Vascular) y P391 (informe técnico y ORD a la IF en borrador). Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_anexo-de-reunion-ficha-de-situaci-on.md",
+   "responsable": "Coordinación técnica · Matías Pinto (inferido)",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P432",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-24",
+   "titulo": "Evaluación por unidad funcional (modelo Hemodinamia): salas, temperatura, plataforma, camas, m² y flujos, con médico, enfermería e ingeniería",
+   "detalle": "Anexo de la reunión AS 24-11-2026 [00:04:34]–[00:06:23]: hasta ahora solo hubo visitas informales, y cada clínico mira lo que sabe; nadie evalúa la función de la unidad completa. Se propuso evaluar cada unidad funcional como se hizo con Hemodinamia: salas, temperatura, plataforma, camas, espacios y m², y flujos de llegada y salida de pacientes. Lo hacen juntos el médico, enfermería y un ingeniero. Se sumó a Manuel Navarro, ingeniero biomédico con la historia del proyecto. El trabajo con Andrés, Manuel, Francisco y Dani [sic?] se coordina en la coordinación técnica. Relacionado: simulación clínico-logística y fichas técnicas por unidad. Sin plazo acordado. Minuta: Minutas/minutas/2026-11-24_anexo-de-reunion-ficha-de-situaci-on.md",
+   "responsable": "Coordinación técnica · Manuel Navarro",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P433",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "Correo",
+   "creado": "2026-11-26",
+   "titulo": "TrakCare ↔ RIS-PACS · InterSystems debe aclarar el estado de los ítems ante una cita «No atendido» o «Cancelado»",
+   "detalle": "Validación funcional de la Unidad de Transformación Digital (Camila Hinojosa, 25-11-2026), en el hilo «Revisión casos de uso - RIS PAC - HSG»: al cambiar a «No atendido» o «Cancelado» una cita con más de una prestación, TrakCare deja un ítem en «Solicitado» y los demás en «Agendado». El DTFI TrakCare–RIS-PACS v3.0 (InterSystems, 23-11-2026, aún sin firmar) dice que todos deben volver a «Solicitado». Se pidió a ISC (Sara Torres, Julia Ordenes) confirmar si es la lógica definida o si requiere ajuste. Impacto: exámenes que quedan «Agendados» sin cita no se reagendan y la producción por prestación queda mal contada. Documentos: 13.INFRAESTRUCTURA Y SISTEMAS/RIS-PACS/ (PDF de la prueba y DTFI v3.0 con sus resúmenes). Relacionado: P126. · 26-11 (16:54): InterSystems responde que no pudo replicar el comportamiento: probó un flujo similar, con cada prestación agendada por separado, y cada orden volvió a «Solicitado». A la prueba de la UTD le faltan las pantallas del agendamiento. Lo considera un comportamiento de TrakCare y no de la integración, y propone una reunión aparte el lunes 30-11 a las 10:00 o 14:00. El mismo día envió el DTFI v4: el CU7 suma pantallas de «Llegó» → «No atendido» con motivo, y «No atendido» deja la cita tomada en la agenda; la regla de fondo no cambia y la v4 sigue sin firmar (sección 9 en blanco). Siguiente paso: la UTD confirma la reunión y lleva el flujo completo con pantallas (agendamiento de una cita con varias prestaciones y cambio a «No atendido» o «Cancelado»), y pide que el DTFI deje escrito cómo se reagendan los ítems que quedan en «Agendado».",
+   "responsable": "UTD HDS (Camila Hinojosa) confirma la reunión y lleva el flujo con pantallas · InterSystems (Sara Torres · Julia Ordenes) · seguimiento Matías Pinto",
+   "ambito": "TI",
+   "plazo": "2026-11-30",
+   "actualizado": "2026-11-26"
+  },
+  {
+   "id": "P434",
+   "estado": "En curso",
+   "prioridad": "Media",
+   "origen": "Correo",
+   "creado": "2026-11-26",
+   "plazo": "2026-12-03",
+   "ambito": "TI",
+   "titulo": "Tótems · TrakCare–Ingelan: queda abierta 1 de 14 observaciones (llamado a box) y el DTFI sigue sin firmar",
+   "detalle": "DTFI TrakCare–Tótems Ingelan v1.1 (InterSystems, 24-11-2026, sin firmar). Tras la 3.ª ronda del HDS (26-11): 11 de 14 observaciones cerradas. Siguen abiertas: (1) filtros: el HDS acepta que Laboratorio se filtre por local de agendamiento (falta acordar los locales), pero rechaza la regla 7 que excluye las citas de lista de espera de Imagenología; basta el filtro por local receptor; (2) transferencia de cita = 2 mensajes (transferencia + agendamiento): ISC lo confirmó, pero no está escrito en el DTFI; (3) llamado a box: el HDS acepta el menú «Llamar paciente a box» en vez del check «Paso a box», con condiciones: un solo clic, aclarar el flujo y el punto de integración, y habilitar la función, que hoy no está disponible en el proyecto. Cerrada: cuadratura de agendas tras una caída mediante un endpoint de consulta por fechas, por implementar con Ingelan. Cruces a probar con P433: el check-in deja la cita en «Llegó», que dispara la orden al RIS, y el tótem transmite «No Atendida». Documentos: 13.INFRAESTRUCTURA Y SISTEMAS/TÓTEMS/. Avance al 24-11: subproyecto en 45 %, término planificado el 30-10 (vencido). Relacionado: P065. · 26-11 (tarde): ISC respondió y revisó el DTFI. El PDF sigue diciendo V1.1 y no tiene firmas. Filtros: «solo quedará el filtro por local», así que se eliminó la regla que excluía la lista de espera de Imagenología (falta acordar los locales de Laboratorio). Transferencia: se agregó la regla de 2 mensajes. Llamado a box: ISC aclara que el médico solo selecciona la opción y aparece un aviso que se cierra solo; no responde el scroll ni la fecha de habilitación del menú en el proyecto. Quedan 13 de 14 cerradas. Siguiente: el HDS (UTD) valida el llamado a box en las pruebas y pide habilitar el menú. Firma del DTFI pendiente de decisión.",
+   "responsable": "UTD HDS (validar el llamado a box en las pruebas, acordar los locales de Laboratorio) · InterSystems (habilitar el menú y firmar) · Ingelan · seguimiento Matías Pinto",
+   "actualizado": "2026-11-26"
+  },
+  {
+   "id": "P435",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "Correo",
+   "creado": "2026-11-26",
+   "plazo": "2026-12-03",
+   "ambito": "TI",
+   "titulo": "Alimentación TrakCare → SIC · escala IDDSI de alimento y de líquido en un solo campo: validación clínica del HDS antes del paso a producción",
+   "detalle": "Hilo «[HSG] Definición de campos de alimentación en TrakCare» (SSMO, InterSystems, HDS, INGER, 19 mensajes hasta el 25-11-2026). La indicación de régimen viaja a la SIC de la Sociedad Concesionaria (API de Exponess) en dos campos de texto: consistencia y condiciones de alimentación. El 10-11 el HDS eligió las «preguntas asociadas a la orden», con la escala IDDSI (ticket ISC S625083). Está en UAT desde el 23-11, en el ítem «Régimen blando». El HDS lo validó el 25-11 y falta el INGER para pasar a producción. RIESGO CLÍNICO: los niveles IDDSI de alimentos y de líquidos van en un mismo campo; el nivel 3 puede ser «licuada» o «moderadamente espeso», y el 4 «puré» o «extremadamente espeso». En pacientes con disfagia hay riesgo de aspiración. El SSMO exige un oficio para cualquier cambio. El INGER pide que el HDS lo revise con Nutrición y Fonoaudiología. Falta definir las opciones de «asistencia de alimentación» del HDS. Documentos: 13.INFRAESTRUCTURA Y SISTEMAS/TRAKCARE · ALIMENTACIÓN/. Relacionado: P378 (sistema de alimentación de la Concesionaria).",
+   "responsable": "HDS (F. Tamayo · Nutrición y Fonoaudiología) · SSMO (Betzabeth Urrutia) · seguimiento Matías Pinto"
+  },
+  {
+   "ambito": "Aut. Sanitaria",
+   "origen_tipo": "Correo",
+   "origen_ref": "Hilo Gmail 1a21329aebaba1f7 · «Protección radiológica · temas tratados en la reunión de Autorización Sanitaria (24-11-2026)» + respuesta de la OPR 27-11",
+   "origen_fecha": "2026-11-27",
+   "servicio": "",
+   "compromiso": "",
+   "creado": "2026-11-27",
+   "actualizado": "2026-11-27",
+   "estado": "Abierto",
+   "id": "P436",
+   "titulo": "Próximo curso de protección radiológica: pedirlo a la SEREMI entre el 30-11 y el 11-12 para hacerlo la 1.ª o 2.ª semana de enero",
+   "detalle": "La OPR sugiere la primera o segunda semana de enero de 2027, antes de las vacaciones. La gestión con proveedores y convenios es de la Unidad de Capacitación. La SEREMI exige solicitar el curso con 35 días de anticipación (para el 04 al 15-01, entre el 30-11 y el 11-12) y los clínicos piden 2 semanas de aviso para reprogramar cirugías. Prioridad: Cirugía Vascular, Traumatología y Urología. Al 26-11 hay 47 expuestos sin curso. En la reunión del 24-11 también se planteó comprar el curso al Instituto de Protección Radiológica de Chile.",
+   "contraparte": "Unidad de Capacitación · Allyson Davis (OPR) · jefaturas de Cirugía Vascular, Traumatología y Urología",
+   "prioridad": "Alta",
+   "plazo": "2026-12-11"
+  },
+  {
+   "ambito": "Aut. Sanitaria",
+   "origen_tipo": "Correo",
+   "origen_ref": "Hilo Gmail 1a21329aebaba1f7 · «Protección radiológica · temas tratados en la reunión de Autorización Sanitaria (24-11-2026)» + respuesta de la OPR 27-11",
+   "origen_fecha": "2026-11-27",
+   "servicio": "",
+   "compromiso": "",
+   "creado": "2026-11-27",
+   "actualizado": "2026-11-27",
+   "estado": "En curso",
+   "id": "P437",
+   "titulo": "Enviar a directores y subdirectores la nómina oficial de expuestos por servicio (gran cotejo 26-11)",
+   "detalle": "Nómina de la OPR al 26-11-2026: 310 expuestos, 263 con curso (85 %), 277 con dosímetro (89 %) y 72 con autorización de desempeño vigente (23 %); 71 cumplen los tres requisitos. Está en las carpetas «Certificados PR – Servicios HDS» (por unidad) e «INFORMACIÓN ACTUALIZADA» de la OPR, y cargada en la 37.ProteccionRadiologica. Puesta en Marcha apoya con los cruces contra la dotación y las planillas por servicio.",
+   "contraparte": "Allyson Davis (OPR) · directores y subdirectores",
+   "prioridad": "Alta",
+   "notas": [
+    {
+     "fecha": "2026-11-27",
+     "texto": "Borrador listo para Director y subdirectores (cc OPR y C. Sepúlveda): resumen por servicio y enlace a la carpeta de cada servicio de la OPR. Falta el visto bueno de la OPR antes de enviar. Nómina sin RUT en Desktop/ClaudeCode/ProteccionRadiologica."
+    }
+   ]
+  },
+  {
+   "ambito": "Aut. Sanitaria",
+   "origen_tipo": "Correo",
+   "origen_ref": "Hilo Gmail 1a21329aebaba1f7 · «Protección radiológica · temas tratados en la reunión de Autorización Sanitaria (24-11-2026)» + respuesta de la OPR 27-11",
+   "origen_fecha": "2026-11-27",
+   "servicio": "",
+   "compromiso": "",
+   "creado": "2026-11-27",
+   "actualizado": "2026-11-27",
+   "estado": "Abierto",
+   "id": "P438",
+   "titulo": "Dosímetros: procedimiento de devolución al egreso con RR.HH. y un solo referente técnico del contrato",
+   "detalle": "El contrato es de 300 dosímetros y quien se va sin devolverlo genera una multa. Propuesta de la reunión del 24-11, que la OPR respalda: el servicio avisa a tiempo el egreso para reasignar el dosímetro dentro de las 2 semanas que da la CChEN (siempre a personal del mismo servicio y contrato). El instructivo de uso y cuidado ya está formalizado (Memo N° 184/26).",
+   "contraparte": "Allyson Davis (OPR) · RR.HH. · jefaturas",
+   "prioridad": "Media"
+  },
+  {
+   "ambito": "Aut. Sanitaria",
+   "origen_tipo": "Correo",
+   "origen_ref": "Hilo Gmail 1a21329aebaba1f7 · «Protección radiológica · temas tratados en la reunión de Autorización Sanitaria (24-11-2026)» + respuesta de la OPR 27-11",
+   "origen_fecha": "2026-11-27",
+   "servicio": "",
+   "compromiso": "",
+   "creado": "2026-11-27",
+   "actualizado": "2026-11-27",
+   "estado": "Abierto",
+   "id": "P439",
+   "titulo": "Charla de la OPR a las jefaturas: coordinar la fecha (no la última semana de diciembre)",
+   "detalle": "En la reunión del 24-11 se recomendó difundir la charla de protección radiológica a las jefaturas. La OPR está disponible cualquier día salvo la última semana de diciembre. Puesta en Marcha coordina la fecha con las jefaturas.",
+   "contraparte": "Allyson Davis (OPR) · jefaturas",
+   "prioridad": "Media"
+  },
+  {
+   "ambito": "Aut. Sanitaria",
+   "origen_tipo": "Correo",
+   "origen_ref": "Hilo Gmail 1a21329aebaba1f7 · «Protección radiológica · temas tratados en la reunión de Autorización Sanitaria (24-11-2026)» + respuesta de la OPR 27-11",
+   "origen_fecha": "2026-11-27",
+   "servicio": "",
+   "compromiso": "",
+   "creado": "2026-11-27",
+   "actualizado": "2026-11-27",
+   "estado": "Abierto",
+   "id": "P440",
+   "titulo": "Definir con cada jefatura quién está realmente expuesto (la OPR sugiere, la jefatura ratifica)",
+   "detalle": "Pedido de la reunión del 24-11, sobre todo para Pabellón. El gran cotejo del 26-11 trae 329 personas, 310 en los indicadores y 19 fuera de ellos. Prioridad en Cirugía Vascular, Traumatología y Urología para presentar Pabellón e Imagenología a la Autorización Sanitaria.",
+   "contraparte": "Allyson Davis (OPR) · jefaturas de servicio",
+   "prioridad": "Media"
+  },
+  {
+   "id": "P441",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Plan piloto · informe de cierre con el estado real de los 14 servicios concesionados",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:00:16]–[00:00:57]: María Elena pide un informe del plan piloto que deje claro, para cada uno de los 14 servicios concesionados, qué se probó, qué no funcionó y por qué, y qué debe entregar cada servicio. Desde la PSP corre el plazo contractual y el pago de servicios empezaría a mediados de diciembre. Base: la tabla de estado del 24-11 (Minutas/piloto/2026-11-24_estado_servicios_concesionados.md, 13 servicios, columnas IF por llenar). Relacionado con P141 y P154. Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "responsable": "Matías Pinto (inferido)",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P442",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Equipamiento médico · reporte diario a María Elena",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:06:20]–[00:06:29]: María Elena pide que todos los días se le informe cómo va equipamiento médico, sin que tenga que preguntarlo. Prioridad de la marcha blanca: prueba de equipamiento médico (no «revisión»). Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "responsable": "Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P443",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Referentes clínicos · SDM, SDADT y SDGC nombran referente y subrogante",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:11:37]–[00:12:54]: los dueños del proyecto son el subdirector médico, el de apoyo diagnóstico-terapéutico y la de gestión del cuidado; si no pueden, sus subrogantes. María Elena lo pide hoy en la reunión del equipo directivo, porque aún no se han hecho cargo. Cristian Greiner [sic?] llega el 01-12. Relacionado con P305. Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "plazo": "2026-11-30",
+   "responsable": "María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P444",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Mapa de actores «quién con quién»: MINSAL APP, SSMO e IF de explotación",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:04:23]–[00:05:17]: María Elena pide a Rodrigo y Loreto un mapa de relaciones entre el MINSAL (Depto. de Asociación Público-Privada y jefatura de inversiones), el SSMO y la Inspección Fiscal. El proyecto pasó de construcción a explotación; el viernes le presentaron a Carla Sierra [sic?] como jefa de la unidad de explotación del MOP. María Elena se relaciona con el Director y la Inspectora Fiscal; no quiere comunicaciones paralelas. Pendiente asociado: presentar el proyecto a la unidad de explotación. Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "responsable": "Rodrigo · Loreto",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P445",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "MINSAL APP · averiguar qué visto bueno exige (negó la mesa de angiografía y el software del resonador)",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:03:20]–[00:04:13]: el Depto. de Asociación Público-Privada del MINSAL negó dos solicitudes del HDS (mesa de angiografía y software del resonador) y está en reorganización. María Elena averiguará qué visto bueno pide y quién lo da. Relacionado con el angiógrafo 80023 (P390, P391). Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "responsable": "María Elena Sepúlveda",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P446",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Pago de servicios concesionados tras el plan piloto (~10–15-12): explicar cuotas y efectos",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:13:08]–[00:15:41]: la PSP llegó el 11-11 (fechada el 10-11) y corre el plazo. Pasado el plan piloto, alrededor del 10–15 de diciembre (un mes después de la PSP), el hospital empieza a pagar los servicios concesionados: ~60 % como si estuviera funcionando, en dos cuotas que deben pagarse dentro del año, con presupuesto extraordinario. Fernando Lacalle lo explicará al equipo. Desde ese momento se pueden exigir los servicios pagados. Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "plazo": "2026-12-11",
+   "responsable": "Fernando Lacalle",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P447",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "SIC · capacitar a unas 500 personas para que el hospital no se detenga",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:18:38]–[00:19:02]: se necesitan al menos ~500 personas que sepan usar bien el SIC [sic?, la transcripción dice «en sí»]. La tarea quedó asignada en la reunión, pero no se oye a quién. Sumar a los líderes del cambio que han participado espontáneamente. Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "responsable": "No consta",
+   "ambito": "Capacitación"
+  },
+  {
+   "id": "P448",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Unidad · flujo de requerimientos vía Loreto, funciones de Cati y puestos de trabajo",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:08:45]–[00:10:12] y [00:22:01]–[00:27:27]: Loreto lidera la oficina y todo requerimiento interno pasa por ella, lo directo con copia a María Elena. Quien necesite comprar un servicio prepara el requerimiento, lo aprueba con María Elena y lo pasa a Loreto; Loreto y Cati Arellano [sic?] elaboran los términos de referencia y los formularios. Falta: (1) escribir las funciones y prioridades de Cati, como se hizo antes para Paz; (2) aclarar quién hace las actas de conformidad y los pagos; (3) habilitar los puestos de Cati y Manuel Navarro, que no tienen computador; no se compran equipos por el traslado y cada uno avisa lo que le falta. Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "responsable": "María Elena Sepúlveda · Loreto",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P449",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Autorización Sanitaria · armar la programación conjunta",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:06:33]–[00:06:52]: María Elena conversó con una referente [sic?, la transcripción dice «la NICEF»] y hay que armar juntas la programación de AS. Existe una propuesta de programación que se revisará. La AS es una de las tres prioridades de la marcha blanca. Según la experiencia del Depto. APP en otros hospitales, el traslado ocurre ~1 mes después de obtener la AS; no hay traslado sin autorización de la SEREMI. Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "responsable": "María Elena Sepúlveda · equipo AS",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P450",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Apoyo de enfermería a la unidad · confirmar el término del memorando de asignación de funciones (2 meses)",
+   "detalle": "Reunión del 30-11-2026 [00:01:36]–[00:01:52]: el apoyo de enfermeras pedido por asignación de funciones a Soledad Carvajal [sic?] se formalizó en un memorando de dos meses, y no está claro cuándo termina. Hay que confirmar la fecha y decidir si se renueva. Minuta: Minutas/minutas/2026-11-30_seguimos-transcribiendo.md",
+   "responsable": "No consta (inferido: María Elena Sepúlveda)",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P451",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "SCL · enviar hoy a las enfermeras el cuadro de box por Atención Ambulatoria / Hospitalizados",
+   "detalle": "Estrategia SCL 30-11-2026 [00:31:25]–[00:31:44]: María Elena pide a Matías enviar hoy a las enfermeras que se suman a la simulación clínico-logística el cuadro de box por Atención Ambulatoria y Atención de Hospitalizados (cabida, hecho por Carolina [sic?]). Es la referencia base: «ese cuadro es la ley de la república». Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "plazo": "2026-11-30",
+   "responsable": "Matías Pinto",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P452",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "SCL · resolución de asignación de funciones de las enfermeras (22 h desde el 01-12)",
+   "detalle": "Estrategia SCL 30-11-2026 [00:16:50]–[00:17:18] y [00:40:52]–[00:42:28]: las enfermeras Soledad Carvajal [sic?], Angie / María Ángel [sic?] y otra (Elite [sic?]) se suman a la simulación clínico-logística con una resolución de asignación de funciones por 22 h, desde el 01-12, conversada con Lorena [sic?] y sus jefaturas. Loreto la tramita hoy. Falta acordar cómo se distribuyen las horas con sus servicios. Relacionado con P450 (memorando de 2 meses del apoyo de enfermería). Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "plazo": "2026-11-30",
+   "responsable": "Loreto Pérez · María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P453",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "SCL · paquete UPC (UCI, UTI, UHI, UIH) con el Dr. Castillo: recintos, equipos, manuales, dotación y pautas AS",
+   "detalle": "Estrategia SCL 30-11-2026 [00:19:30]–[00:28:38]: la simulación clínico-logística parte por la UPC, según el organigrama vigente (Res. 1674: Departamento de Pacientes Críticos). Matías mostró lo disponible: equipos comprados por la concesión con foto, ficha técnica y manual; recintos con m², mobiliario, equipamiento e instalaciones; personal ubicado; y pautas de AS precargadas, que Cati debe validar, con registro desde el teléfono a Drive. Falta: confirmar la contraparte clínica (Dr. Castillo [sic?]; cambia el subdirector médico el 01-12), decidir si la UPC va agrupada o por jefatura, y armar el paquete. Relacionado con P219, P432 y P043. Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "responsable": "Matías Pinto · enfermeras SCL",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P454",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "EMMC · ~100 faltantes según la IF y Felipe Rojas (p. ej., ~200 manguitos): cerrar el cuadro y definir equipo, accesorio e insumo",
+   "detalle": "Estrategia SCL 30-11-2026 [00:13:19]–[00:15:36]: falta el cuadro de equipamiento que cumple y no cumple, y terminar la prueba de equipos. Según la IF, con confirmación de Felipe Rojas, faltaban unos 100 elementos; por ejemplo, unos 200 manguitos de presión de las tallas que no son estándar. Hubo confusión sobre qué es equipo, accesorio o insumo: los insumos son del hospital, pero los accesorios del equipo (como el manguito) los debe la concesión. María Elena: «si tengo que tener 800 manguitos, tengo que tener 800». Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "responsable": "Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P455",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Servicios concesionados · plano de áreas críticas y semicríticas, y referente por servicio",
+   "detalle": "Estrategia SCL 30-11-2026 [00:11:13]–[00:12:49]: el plan piloto cierra en una semana con muchas no conformidades (aseo, alimentación, guardias). María Elena exige un referente del hospital por cada servicio concesionado, que conozca lo que el servicio ofrece. Además, se hará un documento con plano que defina qué recinto es área crítica o semicrítica (UPC, pabellones…), porque los servicios reaccionan distinto según el área, y se difundirá a todo el equipo. Rodrigo Hermosilla coordina los servicios concesionados. Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "responsable": "María Elena Sepúlveda · Rodrigo Hermosilla",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P456",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "SCL · propuesta de recorrida completa del edificio",
+   "detalle": "Estrategia SCL 30-11-2026 [00:30:56]–[00:31:23]: antes de la simulación, el equipo hará una recorrida de todos los rincones del edificio para ver qué falta, según la propuesta de cómo visitarlo que hará Cati. Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "responsable": "Cati",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P457",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Producción · capacidad con las horas contratadas frente a las consultas disponibles del NHDS",
+   "detalle": "Estrategia SCL 30-11-2026 [00:33:12]–[00:36:07]: el NHDS tiene unas 170 consultas de distintos tipos (con o sin examen físico, salas de procedimiento, con o sin baño, con sillón). Con el financiamiento por producción, hay que saber cuánto se compromete a producir con las horas contratadas hoy (médicos y no médicos, y sus programaciones). Carolina [sic?] le envía el cuadro de box a Marilú [sic?], que hace el cálculo. Relacionado con el registro y la codificación de prestaciones, que están al debe, sobre todo en atención ambulatoria. Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "responsable": "Marilú [sic?] · Carolina [sic?]",
+   "ambito": "Cartera de Servicios"
+  },
+  {
+   "id": "P458",
+   "estado": "Esperando terceros",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Cartera · producción 2024–2026 por servicio (pedida a Tania, sin respuesta)",
+   "detalle": "Estrategia SCL 30-11-2026 [00:28:41]–[00:29:27]: para justificar la cartera y lo que se pida, se solicitó a Tania [sic?] la producción 2024, 2025 y 2026 por servicio; todavía no llega. También se intentó conseguir la de hace 10 años. Interesa la producción actual: «si voy a pedir algo, tengo que justificarlo». Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "responsable": "Matías Pinto (seguimiento, inferido)",
+   "ambito": "Cartera de Servicios"
+  },
+  {
+   "id": "P459",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-11-30",
+   "titulo": "Sistemas informáticos · concentrar el registro en TrakCare",
+   "detalle": "Estrategia SCL 30-11-2026 [00:36:16]–[00:37:43]: hay demasiados sistemas en paralelo (SEIS, TrakCare, Asclepio, CIS, RIS-PACS, LIS y otros) y el registro no muestra lo que se hace. María Elena pide terminar con eso: TrakCare como sistema clínico, con SEIS como ERP integrado, viendo las modificaciones necesarias a TrakCare. Lo plantea a Ileni [sic?] (planificación). Relacionado con la consulta de Ivana Milio por la firma electrónica. Minuta: Minutas/minutas/2026-11-30_estrategia-scl.md",
+   "responsable": "Ileni [sic?] · planificación",
+   "ambito": "TI"
+  },
+  {
+   "id": "P460",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Validar ADR-024 (grafo de Lilith centrado en la prestación) contra el marco de la cartera",
+   "detalle": "Lilith dejó propuesto el ADR-024 en el vault de Conciencia (02_Arquitectura/ADR): la prestación es la raíz, el recinto es el puente físico y las personas van solo por rol. Pide que la sesión eje (🟥 Trabajo Eficiente) o Matías lo valide. Brechas sin fuente: mantención NHDS (CMMS), apoyos de laboratorio/sangre/farmacia por prestación, y GES/GRD por prestación.",
+   "plazo": "2026-12-08",
+   "responsable": "Matías Pinto",
+   "frente": "Conciencia / Lilith"
+  },
+  {
+   "id": "P461",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Plan piloto · informe interno servicio por servicio para hoy y reunión con la IF el 02-12 a las 12:00",
+   "detalle": "Reunión diaria 01-12-2026 [00:12:49]–[00:13:52] y [00:16:00]–[00:16:13]: el informe del piloto se hace servicio por servicio (aseo, alimentación, guardias, ropería…): cuántos casos se exigieron, conformes y no conformes. Debe incluir las limitaciones: horario de 10:00 a 14:00, que en la práctica partía a las 11:00 por brechas de la concesión; escaleras cerradas; un solo ascensor; accesos restringidos; ningún flujo ni el plan de emergencia pudo probarse. También el cierre de los SIC: el equipo cerró el 43 % y el 57 % se cerró automáticamente como conforme, aunque eran no conformidades. Nunca llegó la confirmación de la IF del total ejecutado. El informe es interno (inspectora sanitaria y Dirección); el piloto lo aprueba la IF. Debe estar hoy, para la reunión con la IF del miércoles 02-12, que María Elena adelantó a las 12:00. Relacionado con la propuesta del 30-11 sobre el informe de cierre de los 14 servicios. Minuta: Minutas/minutas/2026-12-01_reuni-on-01-12-2026-08-27.md",
+   "plazo": "2026-12-02",
+   "responsable": "Equipo del piloto (Meli [sic?], Javi) · María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P462",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Plan piloto · verificación sin aviso de las subsanaciones (01–02-12) y posible prórroga hasta el 04-12",
+   "detalle": "Reunión diaria 01-12-2026 [00:04:20]–[00:29:33]: la IF (María Pilar [sic?]) había dicho el 16-11 que no habría acceso en la tercera semana, y el viernes 27-11 avisó que sí; por eso el equipo no fue el lunes 30-11. Tras llamar a la IF, María Elena acordó ir hoy y mañana con un grupo chico de referentes (petit comité, hasta unas 20 personas), sin avisar piso ni hora y en cualquier torre, a verificar si se subsanaron aseo, alimentación, seguridad y ropería, y a medir tiempos de respuesta. Los servicios funcionan cuando se avisa piso y hora, no cuando se piden en cualquier lugar. Se evalúa pedir una prórroga hasta el viernes 04-12, como hizo el INGER; María Elena lo consulta con Fernando. Riesgo: cumplir el piloto es requisito para la APS. Minuta: Minutas/minutas/2026-12-01_reuni-on-01-12-2026-08-27.md",
+   "plazo": "2026-12-04",
+   "responsable": "María Elena Sepúlveda · equipo del piloto",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P463",
+   "estado": "En curso",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Planificación estratégica 2026-2030 · alinear el compromiso de traslado con Soledad Vargas",
+   "detalle": "Reunión diaria 01-12-2026 [00:00:00]–[00:03:07]: la planificación estratégica 2026-2030 incluye un compromiso sobre el traslado. Al revisarla, Soledad Vargas [sic?] (que encarga a Ileni [sic?] la revisión de los procesos) vio que Francisco había preparado una propuesta completa, que cubre desde la matriz de riesgos hasta el financiamiento. María Elena se reúne hoy a las 10:00 con Soledad Vargas para aclarar el punto exacto y si hay que presentar algo. Criterio: no salirse de lo ya comprometido con el MINSAL (riesgos medidos, calidad, seguridad y continuidad); la propuesta de Francisco va para otro fin. Fernando preguntó si estaba revisado. Minuta: Minutas/minutas/2026-12-01_reuni-on-01-12-2026-08-27.md",
+   "plazo": "2026-12-01",
+   "responsable": "María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P464",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Acta de entrega de los documentos del SSMO y confirmar si se envió el proyecto del laboratorio",
+   "detalle": "Reunión diaria 01-12-2026 [00:38:24]–[00:39:72]: con la salida del SSMO, la coordinación técnica pasa a María Elena, que se hace cargo desde que la recibió. Pidió a Gabriela Viñatelo [sic?] un acta de entrega y la revisará con Vanessa Duque [sic?], para saber qué documentos se enviaron y dónde están. Según se dijo, Paz Fuentes indicó que el proyecto del laboratorio no habría sido enviado; hay que confirmarlo. Los documentos de la unidad se entregan a Loreto, que les hace seguimiento con la secretaria. Minuta: Minutas/minutas/2026-12-01_reuni-on-01-12-2026-08-27.md",
+   "responsable": "María Elena Sepúlveda · Gabriela Viñatelo [sic?] · Vanessa Duque [sic?]",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P465",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Servicios concesionados · definiciones operativas por recinto (p. ej., ropa limpia) y revisión de sus flujos, uno por uno",
+   "detalle": "Reunión diaria 01-12-2026 [00:31:23]–[00:33:58]: más allá del alcance contractual, hay definiciones operativas que se deben hacer entrando al edificio, servicio por servicio. Por ejemplo, en ropería: qué tipo de ropa necesita cada recinto y si cabe en los recintos de ropa limpia. Vanessa [sic?] las hace por coordinación, no por SIC, y revisa uno por uno los flujos de operación de los servicios concesionados, en paralelo con los flujos clínicos de la simulación clínico-logística. Se integra a la ficha clínico-técnica por unidad. Desde la APS del 15-12 el hospital empieza a pagar los servicios y puede exigirlos. Minuta: Minutas/minutas/2026-12-01_reuni-on-01-12-2026-08-27.md",
+   "responsable": "Vanessa [sic?]",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P466",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Cabida SDGC · cerrar los faltantes por unidad con los referentes y exportar el listado",
+   "detalle": "Reunión del 01-12-2026 [00:10:14]–[00:22:24]: revisión, unidad por unidad, de la cabida de la Subdirección de Gestión del Cuidado. Faltan por ubicar: Pabellón 17; UPC ~20 (9 %), a cerrar con Cristian Fernández y Sole [sic?]; Urgencia ~20 %, con un enredo por resolver con Lucy [sic?]; Hematológico 3; Crítico 3 (mal rotulados); cuidados médicos y quirúrgicos hospitalizados 2 + 2. En atención ambulatoria: cuidados médicos 4 de 21, cuidados quirúrgicos 3, quimioterapia 3, alivio del dolor 2 de 13, cardiología 1, infectología 1, otorrino 1 y neurología 3. Además, psiquiatría 2, diálisis 2 y gestión del cuidado 2. Matías exporta el listado de faltantes por subdirección y unidad para cerrarlo con María Elena; después sigue la Subdirección Médica. Minuta: Minutas/minutas/2026-12-01_reunion-sorpresa.md",
+   "responsable": "Matías Pinto · equipo de cabida",
+   "ambito": "Dotación"
+  },
+  {
+   "id": "P467",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-01",
+   "titulo": "Cabida · reemplazos contados como cargo nuevo: vincularlos con el cargo reemplazado",
+   "detalle": "Reunión del 01-12-2026 [00:01:42]–[00:02:09] y [00:13:48]–[00:16:02]: la fuente de dotación no informa los reemplazos, así que algunas personas que reemplazan a otra aparecen como un segundo cargo y quedan «faltando» en la cabida. Criterio: el reemplazo se asigna al mismo cargo y lugar que la persona reemplazada. Hay casos por confirmar en cuidados quirúrgicos (lo confirma Sole [sic?]) y en otorrino. Se le pedirá a Mari [sic?] que revise los reemplazos y se propone concatenar el reemplazo con su cargo en la carga. Minuta: Minutas/minutas/2026-12-01_reunion-sorpresa.md",
+   "responsable": "Equipo de cabida · Mari [sic?]",
+   "ambito": "Dotación"
+  },
+  {
+   "id": "P468",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "UMT · AS: mobiliario y TI del proyecto que no está en terreno (reclamar a la SC vía IF)",
+   "detalle": "Evaluación de mobiliario clínico y no clínico de criticidad para la AS de la UMT NHDS, firmada por la Dra. Katiuska Núñez Rosales y TM Paola Asenjo Álvarez (01-12-2026). Las faltas que están en el proyecto (PINS/MNC) se reclaman a la Sociedad Concesionaria vía Inspección Fiscal. 49.1.7 Reuniones: notebook. 49.3.4 Calidad: estación de trabajo, silla ergonómica, PC y estantería. 49.3.3 Inmunohematología: 2 taburetes y mesones (el proyecto trae 3 «mobiliario de laboratorio»). 49.3.1 Despacho: el PC y la impresora del proyecto, si no están instalados. Archivo: 17.Autorización Sanitaria/Observaciones de servicios/UMT 01-12-2026.",
+   "responsable": "Matías Pinto",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P469",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "UMT · AS: requerimientos que no están en el proyecto (compra o adicional)",
+   "detalle": "De la evaluación AS de la UMT del 01-12-2026 (Dra. Núñez Rosales y TM Asenjo Álvarez), estos ítems no figuran en el PINS/MNC del recinto. Definir compra HDS o adicional. 49.3.1 Despacho: 6 mesones lavables (no están en los planos), mesón para centrífuga, mueble con puertas para insumos diarios, 2.º PC; enchufes escasos: piden 6 blancos y 3 rojos. 49.3.2 Conservación: mesón isla lavable, superficie para registros, 2 mesas para agitadores de plaquetas, silla alta. 49.3.3 Inmunohematología: mesón isla, superficie para registros, 2 mesones para centrífugas, 3 enchufes para PC y 3 blancos. 49.4.2: 5 carros de acero inoxidable de doble piso, a la medida de los coolers de transfusión. 49.1.6 TM Coordinador: impresora. 49.3.6 Aféresis: PC. 49.5.6 REAS: contenedor rojo sin calavera. Recepción de muestras: 2 cajoneras móviles. Telecomunicaciones: 9 citófonos (secretaría, reuniones, coordinación, jefatura, calidad, aféresis, 2 en recepción y despacho).",
+   "responsable": "Matías Pinto",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P470",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "UMT · AS: observaciones de infraestructura e IAAS (baños, aféresis, sensores, llaves)",
+   "detalle": "De la evaluación AS de la UMT del 01-12-2026 (Dra. Núñez Rosales y TM Asenjo Álvarez). Son obra o terminaciones; van a la SC vía Inspección Fiscal. Baños 49.2.4 y 49.2.5 no operativos. Aféresis: separar el lavamanos limpio del sucio, despegado de la base, y llave del mueble bajo el lavamanos (pauta IAAS). Cambiar los dispensadores recargables por otros de bolsa sellada (IAAS). Embellecedores de los sensores de humo pendientes en toda la UMT. Perforación redonda de uso desconocido en el techo de recepción de muestras. Llaves: vitrina del diario mural (falta entregarla), cajonera móvil sin llave y escritorio de coordinación cuya llave no cierra.",
+   "responsable": "Matías Pinto",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P471",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Reubicar el ecógrafo Doppler Tiroides GE LOGIQ P9 (80026) de Alivio del Dolor (A0533) al Poli Medicina (A0152) · R004",
+   "detalle": "La planilla oficial Seguimiento y Control EMMC asigna el Ecotomógrafo Doppler Tiroides GE LOGIQ P9 (80026, serie LP9402116) a la sala de procedimientos del Policlínico de Medicina (A.03.2.5, BIM A0152). Sus especificaciones son para los procedimientos de tiroides de Endocrinología, y la capacitación se hizo con Endocrino el 12-11-2025. El PINS (Anexo Ib) lo dejó en el recinto de Cuidados Paliativos (A.23.2.7/8/9), así que la SC lo instaló en el A0533, de Alivio del Dolor, donde lo vio el Dr. Vera. Como cambia de servicio, el PAPS exige notificar al IF, que instruye a la SC (P-OP-001 y P-OP-002) y actualiza el SIC. Antes de pedirlo, confirmar con Endocrino el uso de ambos equipos, porque la A0152 ya tiene un ecotomógrafo multipropósito (80007). Registrado como R004 en la pestaña «🔁 Reubicaciones EMMC · SIC». Alivio del Dolor no tiene ecógrafo por proyecto: el Dr. Vera gestiona con Mariana Bravo un equipo del HDS actual.",
+   "responsable": "Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P472",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Plan piloto · brechas del SIC por corregir (sesiones abiertas, bloqueos, parametrización, cierre automático, tiempos PAPS)",
+   "detalle": "Reunión PM con el Director (s) 02-12-2026 [00:00:00]–[00:05:58] y [00:20:03]–[00:20:32]. Brechas del SIC detectadas en el piloto:\n(1) Sesiones que quedan abiertas y permiten certificar a nombre de otro; se propone cierre automático de sesión (ya conversado con Jesús [sic?]).\n(2) Solicitudes bloqueadas: una solicitud bloqueaba a todo el hospital; el 34 % de lo pedido a seguridad y el 29 % de ropería no se pudo generar.\n(3) Ropería no permitía solicitudes no programadas; se corrigió a los 2 días, cuando ya había terminado la semana de atención ambulatoria.\n(4) El SIC permite pedir ropa y REAS a recintos donde no corresponde, como directo a la cama en vez de a la sala de ropa limpia o sucia: hay que parametrizarlo.\n(5) Listas desplegables confusas; recién en la 2.ª semana se aclaró que basta con los campos con asterisco, y unas 150 personas de atención ambulatoria se quedaron con la duda. La capacitación en el SIC debe reforzarse.\n(6) La concesión cierra su parte en forma automática y la conformidad del hospital se da por buena a las 24 h.\n(7) Los tiempos se reprograman al pasar de respuesta a ejecución y nunca vencen; deben regir los plazos contractuales de los PAPS.\nSe exigen vía IF. Minuta: Minutas/minutas/2026-12-02_reu-pm-con-director-fld.md",
+   "responsable": "Marisol Salvatierra [sic?] · Rodrigo Hermosilla",
+   "ambito": "TI"
+  },
+  {
+   "id": "P473",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Plan piloto · brechas operativas de los servicios concesionados y del edificio",
+   "detalle": "Reunión PM con el Director (s) 02-12-2026 [00:06:00]–[00:16:53]. Se ejecutaron unos 2.700 casos, cuando lo planificado eran 300 por semana; la mayoría fueron de mantención de mobiliario, infraestructura y equipamiento. Brechas:\n- Las empresas no conocen sus PAPS (p. ej., aseo no sabía que retira cortinas ni tiene escalera) y no se coordinan entre servicios (infraestructura con aseo).\n- Varios llamados se cerraron sin acudir: una alarma de DEA se dio por resuelta a distancia y seguridad no cubrió un intento de robo.\n- El personal no se ubica: los BIM no son correlativos por piso y las etiquetas eran para el montaje; la CSSO pondrá etiquetas estandarizadas.\n- Contenedores sin desplegar y dispensadores incompatibles.\n- No se usó EPP frente a citotóxicos ni en aislamiento.\n- Escaleras cerradas, ascensores del oriente bloqueados, montacargas sin probar y correo neumático sin funcionar.\n- Alimentación no probada: pacientes y regímenes sin cargar, raciones incompletas, temperatura y pacientes equivocados.\n- Estacionamiento sin empresa operadora, barrera dañada y sin señalética; no se probó el ingreso de ambulancias.\nSí funcionan infraestructura, mobiliario y equipamiento. Informe detallado en elaboración; el seguimiento lo lleva el frente de servicios concesionados (Marisol con los referentes). Minuta: Minutas/minutas/2026-12-02_reu-pm-con-director-fld.md",
+   "responsable": "Marisol Salvatierra [sic?] · referentes de servicios concesionados",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P474",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "EMMC · 48 tipos de equipos de 11 proveedores por probar: reunión con la CSSO y Felipe Rojas y carta Gantt con fechas reales",
+   "detalle": "Reunión PM con el Director (s) 02-12-2026 [00:25:05]–[00:28:57]: quedan 48 tipos de equipos de 11 proveedores por probar con la CSSO (con Felipe Rojas). No está zanjado. Se pidió una reunión la próxima semana; Matías ya envió su disponibilidad. Según se dijo, el gerente de equipamiento médico de la CSSO conoce las fechas de los proveedores: se pide una carta Gantt con fechas reales, porque no será la próxima semana. Criterio (María Elena): no ir a probar lo que no está listo; la CSSO debe asegurar que esté completo (p. ej., un monitor sin brazalete no pasa). Los equipos son necesarios para la Autorización Sanitaria. Cuidar el lenguaje: hay que decir «identificados con lo que les falta», no «no está zanjado». Minuta: Minutas/minutas/2026-12-02_reu-pm-con-director-fld.md",
+   "responsable": "María Elena Sepúlveda · Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P475",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "ORD a la Concesionaria, vía IF: qué hará con las observaciones de las visitas de cortesía de la SEREMI, con cronograma",
+   "detalle": "Reunión PM con el Director (s) 02-12-2026 [00:40:44]–[00:43:07]: el Director (s) hará un ordinario para que la Concesionaria informe qué hará con las observaciones de las dos visitas de cortesía de la SEREMI (julio; informe de agosto), con un cronograma, no solo el qué. Hubo una reunión MINSAL–MOP–SSMO–Concesionaria, citada por la IF, con actas, donde se revisó cada punto; no está claro qué se resolvió. En la atención ambulatoria, lo más problemático son los pabellones de cirugía menor: se puede priorizar. La Subsecretaría de Redes Asistenciales visita el NHDS el 03-12 (motivo por confirmar). Minuta: Minutas/minutas/2026-12-02_reu-pm-con-director-fld.md",
+   "responsable": "Fernando Lacalle (Director (s)) · María Elena Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P476",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Re-levantar oficialmente todas las comunicaciones pendientes con la IF, centralizadas en la unidad y con cronograma",
+   "detalle": "Reunión PM con el Director (s) 02-12-2026 [00:35:33]–[00:40:19]: es probable que mucho de lo conversado antes no se haya enviado nunca formalmente; el SSMO evitaba pedir lo que pudiera atrasar la concesión. Instrucción de María Elena: asumir que nada se envió y volver a levantar oficialmente todas las comunicaciones necesarias, centralizadas desde la Unidad de Coordinación Técnica, con un formato común. Cada una debe dejar claro qué se pide y pedir cronograma, para hacer el seguimiento en las reuniones de explotación. Cada área es responsable de las suyas; el ejemplo dado son las dos cartas sobre radiación ionizante en Pabellón, que hay que centralizar. Minuta: Minutas/minutas/2026-12-02_reu-pm-con-director-fld.md",
+   "responsable": "Referentes de la Unidad de Coordinación Técnica · Loreto (seguimiento)",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P477",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "ORD del Director con las fichas de Anatomía Patológica y Diálisis, y revisión del informe de la Dra. Román",
+   "detalle": "Reunión PM con el Director (s) 02-12-2026 [00:33:47]–[00:35:24]: la jefa de Anatomía Patológica (Dra. Alejandra Román) y la de Diálisis (Patricia Herrera [sic?]) hicieron su ficha de lo que requieren; se envía como ORD del Director desde ya, porque toma tiempo. María Elena envió a Matías y a Mariana el informe de la Dra. Román para revisarlo: hay muchos equipos y falta extracción de aire. Al laboratorio ya se le dio carácter de urgencia por el tema del piso. Relacionado con P413. Minuta: Minutas/minutas/2026-12-02_reu-pm-con-director-fld.md",
+   "responsable": "María Elena Sepúlveda · Matías Pinto · Mariana",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P478",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Definir quién resuelve la protección radiológica de los Arco C y el equipo de ablación cardíaca de angiografía",
+   "detalle": "Reunión PM con el Director (s) 02-12-2026 [00:29:00]–[00:30:17] y [00:45:50]–[00:46:56]: (1) Las EETT de los 8 Arco C no incluyeron los elementos de protección radiológica (delantales plomados), que la AS exige. (2) En angiografía, la cartera incluye la ablación por radiofrecuencia: están el polígrafo de electrofisiología y el ecógrafo intravascular, pero el equipo «de ablación» comprado es de medicina física, no cardíaco; la Concesionaria compró lo que decían las EETT. No se definió quién lo resuelve. Criterio de María Elena: la AS es el mínimo y se cumple; la cartera es otro camino. Si el pabellón cumple, se autoriza; lo que no se podrá hacer es esa prestación. Se aborda con los jefes de servicio en la ficha clínico-técnica. Insumo: compras de protección radiológica 2015-2026. Minuta: Minutas/minutas/2026-12-02_reu-pm-con-director-fld.md",
+   "responsable": "María Elena Sepúlveda · Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P479",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Fichas por servicio · alojarlas en los servidores del hospital (Cintia) y revisar las pautas de AS antes de subirlas",
+   "detalle": "Sigue la reunión PM 02-12-2026 [00:00:20]–[00:01:17]: las fichas resumen por servicio están en el equipo de Matías y en Google Workspace (solo personal del hospital, cifrado). María Elena pide que Cintia habilite espacio en los servidores del hospital para que los equipos accedan después del lanzamiento. Antes de subirlas se revisan las pautas de Autorización Sanitaria que Cati ya le pasó a Matías. María Elena se compromete a la reunión con los jefes la próxima semana. Minuta: Minutas/minutas/2026-12-02_sigue-la-reu.md",
+   "responsable": "Matías Pinto · Cintia",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P480",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Capacitar al personal en los sistemas de infraestructura: megafonía, correo neumático y climatización (presiones)",
+   "detalle": "Sigue la reunión PM 02-12-2026 [00:01:20]–[00:02:21]: el personal debe capacitarse en los sistemas de infraestructura (megafonía, correo neumático, climatización), sobre todo en las áreas con presión positiva o negativa. Los servicios no las manejan: hay un control centralizado en una sola sala. Las capacitaciones de equipos médicos están programadas, pero estas no. Se coordina con la concesión. Minuta: Minutas/minutas/2026-12-02_sigue-la-reu.md",
+   "responsable": "No consta (inferido: coordinación técnica con la CSSO)",
+   "ambito": "Capacitación"
+  },
+  {
+   "id": "P481",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Fijar con la IF un día al mes para el comité de explotación",
+   "detalle": "Sigue la reunión PM 02-12-2026 [00:02:28]–[00:02:39]: se pide fijar con la Inspección Fiscal un día al mes para empezar a hacer los comités de explotación. Es complementario a la reunión semanal con el MINSAL (APP) de los viernes a las 09:00. Minuta: Minutas/minutas/2026-12-02_sigue-la-reu.md",
+   "responsable": "María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P482",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Capacitaciones EMMC · administradores de Pyxis (03-12) y PET/CT (04-12, AM y PM): convocar a Abastecimiento y Logística",
+   "detalle": "Sigue la reunión PM 02-12-2026 [00:02:47]–[00:03:50]: mañana 03-12 es la capacitación de perfiles administradores de Pyxis. El proveedor sugirió sumar a Abastecimiento, Logística y las jefaturas para entender el flujo; se envió el listado a Lorena y nadie respondió, así que Matías lo gestiona hoy. El viernes 04-12 es la capacitación del PET/CT, en jornada AM y PM, abierta a quien quiera. El cronograma semanal de capacitaciones existe y se comparte. Problema: la concesión coordina poco (no se sabe quién de la CSSO asiste) y la IF y el SSMO ya no asisten. Minuta: Minutas/minutas/2026-12-02_sigue-la-reu.md",
+   "plazo": "2026-12-04",
+   "responsable": "Matías Pinto",
+   "ambito": "Capacitación"
+  },
+  {
+   "id": "P483",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "AS · protección radiológica: listado del personal sin certificado a los subdirectores y a la OPR",
+   "detalle": "Sigue la reunión PM 02-12-2026 [00:06:58]–[00:08:21]: la Autorización Sanitaria de radiación ionizante pide los certificados del personal expuesto (cursos y autorizaciones de desempeño). Hay un listado de quienes no tienen certificado: no médicos de Gestión del Cuidado y de Pabellones. Se envía a los subdirectores responsables (Lorena Encina, Cristian Greiner y Andrés Villarroel, por operaciones), con copia a María Elena para exigirlo en el equipo directivo, y también a la OPR. Si hace falta, se arma una reunión. Relacionado con el memo 184/26 y el trabajo con la OPR. Minuta: Minutas/minutas/2026-12-02_sigue-la-reu.md",
+   "responsable": "Catherine Sepúlveda (inferido) · subdirectores",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P484",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "AS · solicitar vía IF la documentación de los servicios concesionados que exige la autorización (Farmacia, Droguería, vectores)",
+   "detalle": "Sigue la reunión PM 02-12-2026 [00:08:22]–[00:09:35]: para la AS de Farmacia preguntaron por el contrato de la concesionaria de control de vectores. Esa información se pide a la Concesionaria vía IF, desde la Unidad de Coordinación Técnica. Hay que pedir desde ya toda la documentación de los servicios concesionados que exija la AS (Farmacia, Droguería y otros), para no repetir lo del INGER, donde la SEREMI observó documentación faltante. Minuta: Minutas/minutas/2026-12-02_sigue-la-reu.md",
+   "responsable": "María Elena Sepúlveda · Catherine Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P485",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Recintos fuera del hospital (unidad de memoria de Neurología, PACTO, hospital de día): definir si se quedan y resolver accesos y AS",
+   "detalle": "Sigue la reunión PM 02-12-2026 [00:04:25]–[00:06:43]: Neurología (unidad de memoria, Dra. Slachevsky [sic?]) funciona en un edificio de la U. de Chile y quiere quedarse. El problema es que ya no tiene acceso adecuado para pacientes: se cortó el circuito por atrás y no hay rampa. Habría un tercer recinto fuera del hospital, junto con PACTO [sic?] y el hospital de día, todos con el mismo problema de fondo; si se quedan afuera, hay que resolverles accesos y Autorización Sanitaria. María Elena y el Dr. Díaz [sic?] reciben al equipo de Neurología para escucharlo. Minuta: Minutas/minutas/2026-12-02_sigue-la-reu.md",
+   "responsable": "María Elena Sepúlveda · Dr. Díaz [sic?]",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P486",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-02",
+   "titulo": "Farmacia · Reenvasadora Grifols Blispack (90069): falta el PC con el software de gestión",
+   "detalle": "Dan Hebel Silva (Encargado de Hospitalizados, Farmacia) escribió el 16-11-2026, con copia a Ivana Milio y a Felipe. En la capacitación de Grifols de ese día notó que falta el computador del software de la reenvasadora, que maneja informes, etiquetas y configuraciones. Pregunta si el PC lo pone la empresa o si se conecta el que ya está en la sala de reenvasado, que hoy no está conectado a la máquina por red. El correo sigue sin respuesta. En el proyecto, la Sala Reenvasado DU (K.3.54.3.2, HDS P-1, BIM H0061) tiene la Reenvasadora Grifols Blispack II (90069, serie 906104-2), la Desblisteadora MTS DB500 y un PC de ofimática Lenovo ThinkCentre M90A (60008, serie SMZ022DYW), que no es el del equipo. La EETT de la reenvasadora pide «Software de gestión en español» y que «el software debe estar incorporado en el PC»: el PC con su software es parte del equipo y corresponde a Grifols proveerlo o configurarlo. Acciones: (1) plantearlo a la CSSO por el conducto, como faltante de partes y piezas del 90069; (2) responder a Dan con la gestión.",
+   "responsable": "Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P487",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "AS · reunión inicial con jefes, subrogantes, enfermeras y equipos (14 o 15-12)",
+   "detalle": "Reunión AS 04-12-2026 [00:14:46]–[00:15:12] y [00:26:35]–[00:29:23]: antes del comité de avanzada, María Elena hace una «bajada» a todos los jefes de servicio, sus subrogantes, enfermeras y equipos: qué es la Autorización Sanitaria y cómo se va a planificar, con la planificación de Naifer [sic?]. Fernando Lacalle cuenta el estado general. Fecha: martes 15-12 (o lunes 14, por confirmar). Contexto: el 15-12 es la APS del HDS y el traslado del INGER, y el 16-12 viene el Subsecretario a ver el plan de traslado. Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "plazo": "2026-12-15",
+   "responsable": "María Elena Sepúlveda · Fernando Lacalle",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P488",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "AS · comité de avanzada: recorrida de áreas generales del 16 al 18-12 (accesos, circulación, espera, ropa, residuos, evacuación)",
+   "detalle": "Reunión AS 04-12-2026 [00:11:30]–[00:14:26] y [00:20:22]–[00:22:14]: el comité de avanzada del equipo de AS recorre el 16, 17 y 18-12 (podría extenderse a 4 días) las áreas generales, aplicando la pauta de la norma técnica básica. Alcance: accesos y estacionamiento, circulación vertical de pacientes, áreas de acceso restringido, salas de espera y baños de Atención Ambulatoria y de Hospitalizados, circuito de ropa, circuito de residuos y vías de evacuación. Participan Naifer [sic?], Mai, Claudia Hernández y Leonardo Jara; acompañan, sin liderar, Francisco Carlos [sic?] y Vanessa Barriga (IAAS). La idea es tener el panorama general del edificio antes de ir con los equipos de cada servicio. Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "plazo": "2026-12-18",
+   "responsable": "Equipo AS (Naifer [sic?], Mai) · Catherine Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P489",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "AS · visitas por servicio del 28-12 al 18-01 (Atención Ambulatoria primero) e informe propio de observaciones a la Concesionaria",
+   "detalle": "Reunión AS 04-12-2026 [00:15:45]–[00:16:08], [00:22:43]–[00:26:35] y [00:37:27]–[00:40:44]. Ajuste tras la visita del Subsecretario: revisar todo antes de pedir la visita a la SEREMI (él habló de presentar en febrero).\n- Las visitas por servicio parten el lunes 28-12 (se adelantan una semana; antes era el 04-01), por Atención Ambulatoria, de lo más crítico a lo menos crítico. Lo que requiere obras va primero, como los pabellones de cirugía menor.\n- Cada jefe va con su equipo y la ficha clínico-técnica: recintos, equipos, pautas de AS, cartera y producción 2024-2026. Es el kick-off de la simulación.\n- Cierre el 18-01; consolidado e informe el 25-01, que se envía a la Concesionaria vía IF sin esperar a la SEREMI. Después, visita de cortesía de la SEREMI.\n- Ya se enviaron el piso del laboratorio, la extracción de Anatomía Patológica y la planta de agua de Diálisis.\nSe descartó autorizar servicio por servicio (43 servicios); se evalúa dividir en Atención Ambulatoria, apoyo y hospitalizados. Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "plazo": "2027-01-25",
+   "responsable": "María Elena Sepúlveda · Catherine Sepúlveda · jefes de servicio",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P490",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "AS · registro de qué pautas se enviaron a cada jefe de servicio y en qué fecha",
+   "detalle": "Reunión AS 04-12-2026 [00:17:04]–[00:19:37] y [00:52:21]–[00:52:40]: María Elena necesita saber qué pautas de AS se mandaron a cada jefe y cuándo, para poder decir «se enviaron con fecha tal y se hicieron las reuniones con Cati», porque da la impresión de que no se les entregó nada. Según se dijo, a los jefes se les entregó un Excel con equipamiento, pautas de AS y las actas de las reuniones de enero, más los correos. Pidió que Naifer [sic?] le pase las pautas. Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "responsable": "Naifer [sic?] · Catherine Sepúlveda",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P491",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "AS · carta Gantt de planificación y de ejecución (% de avance automático)",
+   "detalle": "Reunión AS 04-12-2026 [00:00:00]–[00:01:07]: se pide una carta Gantt para la AS con dos hojas: (1) planificación, el cronograma clásico de tareas por día; (2) ejecución, donde el % de avance de cada tarea se va llenando y se calcula automáticamente. María Elena quiere ver en una sola planilla cómo avanza cada línea. Se lo pidieron a Matías (inferido). Insumo: la planificación de Naifer [sic?] y el cronograma de Catherine en la app 50 (Fase 1 del 16 al 21-12, resto del 4 al 25-01). Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "responsable": "Matías Pinto (inferido)",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P492",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "Hallazgos de terreno · PET/CT y SPECT sin visión al paciente, lavapelo de EEG, Otorrino, Odontología y rampa del estacionamiento",
+   "detalle": "Reunión AS 04-12-2026 [00:33:21]–[00:35:17] y [00:47:20]–[00:51:03]:\n(1) En la capacitación del PET/CT, los tecnólogos notaron que la sala de comando no tiene ventana ni cámaras hacia el paciente; el SPECT parece igual, y ambas salas de comando están rotuladas «SPECT».\n(2) El lavapelo de electroencefalografía es un lavamanos en el pasillo, sin ducha; según se dijo, la Concesionaria cambiará la sala.\n(3) En Otorrino hay salas donde no entran las camillas.\n(4) Odontología necesita cajas plásticas porque no tiene área sucia (compra).\n(5) La losa de la rampa del estacionamiento está saltada, con tablas, y el piso de una sala de Medicina Nuclear está discontinuo.\nSe incluyen en el informe propio de observaciones a la Concesionaria vía IF. Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "responsable": "Matías Pinto · equipo AS",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P493",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "AS · organigrama por subdirecciones y unidades, indicando Atención Ambulatoria / Hospitalizados",
+   "detalle": "Reunión AS 04-12-2026 [00:17:59]–[00:19:05]: María Elena pide el organigrama del hospital por subdirecciones y unidades, indicando qué tiene cada una en Atención Ambulatoria, Hospitalizados y Urgencia, como se hizo en la cabida. Así cada jefe sabe qué debe presentar con su equipo el día de la SEREMI. La AS se presenta como hospital general único. Lo arma Mari [sic?]. Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "responsable": "Mari [sic?]",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P494",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "SCL · plan de reconocimiento y familiarización de todos los funcionarios con el edificio",
+   "detalle": "Reunión AS 04-12-2026 [00:36:27]–[00:37:14] y [00:55:24]–[00:56:37]: falta entrenar a los equipos para que conozcan el edificio antes de la simulación clínico-logística; por ejemplo, cómo se lleva a un fallecido de Odontología a Anatomía Patológica. Se propone un plan de reconocimiento y familiarización de todos los funcionarios. Los jefes pueden ir las veces que quieran, siempre mirando cómo van a funcionar. Tampoco consta que los flujos del paciente (agendamiento → atención → cirugía → hospitalización) se hayan conversado entre servicios. Minuta: Minutas/minutas/2026-12-04_autorizacion-sanitaria.md",
+   "responsable": "María Ángel [sic?] · equipo SCL",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P495",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "SCL · propuesta de plan de simulaciones alineada con la AS (casos y flujos), antes de la reunión con jefes",
+   "detalle": "Planificación SCL 04-12-2026 [00:07:31]–[00:15:15] y [00:33:09]–[00:33:38]: el equipo SCL (María Ángel [sic?], Sole Carvajal [sic?], Angie [sic?]) arma la propuesta de cómo simular, siguiendo el mismo orden de la AS: áreas generales → Atención Ambulatoria → apoyo → hospitalizados. La simulación parte de la primera visita del jefe, con su pauta de AS y la ficha clínico-técnica; el jefe recibe «la llave» de su servicio. Casos propuestos: código azul en Odontología y traslado a Urgencia; paciente que entra por Urgencia y se opera; colación especial. Hay que involucrar a médicos, enfermeras y TENS. Idea: dejar los flujos más frecuentes impresos en la pared, sobre el plano. Se muestra a María Elena la semana anterior a la reunión con jefes; en esa reunión, Cati presenta la AS y el equipo SCL las simulaciones. Minuta: Minutas/minutas/2026-12-04_planificacion-scl.md",
+   "plazo": "2026-12-11",
+   "responsable": "Equipo SCL (María Ángel, Sole Carvajal, Angie) [sic?]",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P496",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "NHDS tras la APS (15-12) · pedir uso anticipado: alimentación del personal, estacionamientos y accesos directos",
+   "detalle": "Planificación SCL 04-12-2026 [00:17:12]–[00:18:49] y [00:42:53]–[00:43:30]: con la APS del 15-12, la Concesionaria debe operar los servicios como si el hospital funcionara. María Elena propone, como en el INGER, empezar a usar el NHDS: alimentación del personal, que ya se empieza a pagar; estacionamientos; y los dos accesos directos (frente a la capilla y el lateral), para que el traspaso sea habitual. Se lo planteó a Paz Fuentes en la reunión de cierre del piloto. La Unidad de Coordinación Técnica se traslada a trabajar al NHDS desde el 15-12 y hará allá sus reuniones. Minuta: Minutas/minutas/2026-12-04_planificacion-scl.md",
+   "responsable": "María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P497",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "Dotación NHDS · pool centralizado de auxiliares (traslados, sillas, camillas) y TENS de MedStation (los pide Farmacia)",
+   "detalle": "Planificación SCL 04-12-2026 [00:19:40]–[00:29:30] y [00:39:20]–[00:39:43]:\n(1) Rescatar la propuesta de la SDGC de mantener un auxiliar por piso y crear un pool centralizado (sillas de ruedas, camillas, traslados), para que no haya que esperar a que el auxiliar del piso se desocupe. El MINSAL la había rechazado por duplicar recursos. El aseo concurrente con paciente es responsabilidad del hospital, porque la concesión no toca lo conectado al paciente. No aplicaría en la UPC.\n(2) La DIGEDEP (Mónica [sic?]) no autorizó TENS de 4.º turno para las máquinas de medicamentos (MedStation) en MQ; según se dijo, esa dotación la debe pedir Farmacia.\nSe presenta con datos de eficiencia en la reunión del jueves (14:30–16:00), con Lore y Sol. Minuta: Minutas/minutas/2026-12-04_planificacion-scl.md",
+   "plazo": "2026-12-10",
+   "responsable": "Lorena [Encina, sic?] (SDGC) · Sole Carvajal [sic?]",
+   "ambito": "Dotación"
+  },
+  {
+   "id": "P498",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "Orientadores y DIAU/OIRS · modelo de distribución en el NHDS (unas 200 personas)",
+   "detalle": "Planificación SCL 04-12-2026 [00:35:48]–[00:37:22]: los orientadores tienen que estar distribuidos en todo el hospital; por ejemplo, al menos 2 en MQ, uno en cada esquina, y al menos uno en Pabellón. Daniela [sic?] había trabajado un modelo con unos 100 orientadores, y Natalia [sic?] lo tiene armado. La DIAU/OIRS, unas 200 personas, no cabe junta y tendrá que dividirse según su función. Se ve en la reunión del jueves de 15:00 a 16:30 (inferido: 10-12). Insumo para la cabida y para el plan de reconocimiento del edificio, que deben liderar los orientadores y la DIAU, porque son quienes guiarán a la gente. Minuta: Minutas/minutas/2026-12-04_planificacion-scl.md",
+   "plazo": "2026-12-10",
+   "responsable": "Daniela / Natalia [sic?] · María Elena Sepúlveda",
+   "ambito": "Dotación"
+  },
+  {
+   "id": "P499",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-04",
+   "titulo": "Hospitalización Domiciliaria y hospital de día · definir dónde quedan en el NHDS",
+   "detalle": "Planificación SCL 04-12-2026 [00:33:40]–[00:35:04]: quedan pendientes (1) la Hospitalización Domiciliaria, que hay que llevar al NHDS porque dejarla en el HDS actual es un riesgo (no habrá botiquín, REAS ni apoyo); (2) el hospital de día, sin definición de si funcionará; y (3) la unidad de memoria (Dra. Slachevsky [sic?]). El programa PACTO no es del HDS. En la cabida del Atlas, la Hospitalización Domiciliaria tiene 22 de 23 personas sin ubicar. Relacionado con la propuesta del 02-12 sobre recintos fuera del hospital. Minuta: Minutas/minutas/2026-12-04_planificacion-scl.md",
+   "responsable": "María Elena Sepúlveda · Lorena [Encina, sic?]",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P500",
+   "estado": "Cerrado",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-07",
+   "titulo": "Lilith · aprobar las 20 respuestas de la batería L1 (modelo-005)",
+   "detalle": "La batería L1 de Lilith (pipeline/bateria_l1.py en el vault Conciencia Hospitalaria) pasa 20/20 contra un gold calculado por SQL independiente. Falta el criterio 2: que Matías revise las 20 respuestas en «10_Conocimiento_Interno/Bateria L1 Lilith.md» y marque aprobada=true (o corrija) en pipeline/bateria_l1_respuestas.json. Se puede hacer junto con la revisión de la ficha 1802028 (modelo-003). Desbloquea modelo-006 y motor-002.",
+   "plazo": "2026-12-14",
+   "responsable": "Matías Pinto",
+   "frente": "Conciencia Hospitalaria · Lilith"
+  },
+  {
+   "id": "P501",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "Revisar y aprobar DPIA-007 (runtime clínico de Lilith, eventos TrakCare)",
+   "detalle": "Borrador en el vault Conciencia Hospitalaria. Requiere aprobación de Matías y la Dirección, designar DPO y confirmar base de licitud y roles responsable/encargado con ISC y la concesionaria. Sin esto no se pide acceso a eventos (gob-002).",
+   "plazo": "2026-12-18",
+   "responsable": "Matías Pinto",
+   "frente": "Lilith"
+  },
+  {
+   "id": "P502",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "EMMC · jornada de cierre de la recepción del 15 al 18-12 (martes a viernes) y programa de la CSSO para el 10-12",
+   "detalle": "Reunión EMMC – avance de la recepción, 09-12-2026 [00:15:51]–[00:22:02] y [00:31:40]–[00:31:47]. Hay unas 1.500 a 1.600 unidades pendientes.\n- Jornada de cierre de martes a viernes de la próxima semana (15 al 18-12), sin lunes, porque los lunes siempre hay dificultades: unos 150 equipos por día, 70 % AM (09:00–13:00) y 30 % PM.\n- Se ordena por piso y edificio, para no volver varias veces al mismo recinto, y pabellón se pondera aparte porque toma más tiempo.\n- Volumen: unas 585 revisiones estrictas, más 200 a 300 que solo requieren firma, más unas 250 aceptadas por el CETAR.\n- Los accesorios de las mesas quirúrgicas se revisan en pabellón, separando el kit de traumatología del general.\n- La revisión en bodega de los accesorios va un día aparte, el viernes, después de confirmar la entrega de Alquimed.\nLa CSSO envía la propuesta de programa el 10-12. Relacionado con la propuesta del 02-12 sobre los 48 tipos de equipos de 11 proveedores. Minuta: Minutas/minutas/2026-12-09_reunion-emmmc-avance-recepcion.md",
+   "plazo": "2026-12-18",
+   "responsable": "Matías Pinto · CSSO",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P503",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "EMMC · proveedores incumplidores: listado con fecha comprometida (CSSO, 10-12) y carta al gerente general",
+   "detalle": "Reunión EMMC – avance de la recepción, 09-12-2026 [00:22:36]–[00:25:30] y [00:46:43]–[00:47:00]: María Elena pide saber qué proveedores tienen lo que falta y cuál es su compromiso de fecha por escrito, porque dan fechas semana a semana y no cumplen. Al que no cumpla se le envía una carta al gerente general; con Alquimed ya funcionó antes. Alquimed ha entregado cerca del 40 % de carros, basureros y topes, y sigue entregando por partes. Contactos mencionados: Benjamín Kaufman [sic?] (representante) y Marcelo Faisenberg [sic?] (gerente general). La CSSO envía el listado de proveedores pendientes junto con el programa, el 10-12. Minuta: Minutas/minutas/2026-12-09_reunion-emmmc-avance-recepcion.md",
+   "plazo": "2026-12-10",
+   "responsable": "María Elena Sepúlveda · Matías Pinto · CSSO",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P504",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "EMMC · actas con los acuerdos del CETAR (camillas con portasueros doble, monitores con troncal compartido, mesas): firma el 21-12",
+   "detalle": "Reunión EMMC – avance de la recepción, 09-12-2026 [00:02:40]–[00:03:12], [00:07:04]–[00:07:45], [00:19:58]–[00:20:25], [00:22:09]–[00:22:35] y [00:32:27]–[00:32:52]. Acuerdos del CETAR que permiten firmar sin nueva revisión:\n(1) camillas: se acepta el portasueros doble en lugar del segundo portasueros que pedía la EETT;\n(2) monitores: se acepta un troncal compartido para 3 y 5 derivaciones (unos 250 equipos);\n(3) mesas: el proveedor cambiará todas las piezas en febrero de 2027.\nLa CSSO envía las actas con estos acuerdos, para que queden respaldados, y se firman el 21-12, el mismo día de la revisión en bodega. Minuta: Minutas/minutas/2026-12-09_reunion-emmmc-avance-recepcion.md",
+   "plazo": "2026-12-21",
+   "responsable": "CSSO · Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P505",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "EMMC · conciliar los números de la recepción y usar una sola acta por recinto (acceso al repositorio de originales)",
+   "detalle": "Reunión EMMC – avance de la recepción, 09-12-2026 [00:42:58]–[00:46:16]: los números de la recepción no cuadran entre el programa de la CSSO, que lee las actas, y el registro del HDS. Causa: se reimprimieron actas escaneadas y se crearon actas nuevas en visitas posteriores, por lo que las observaciones quedaron distintas entre versiones y las fotos perdieron calidad. Acuerdo: una sola acta por recinto, siempre la misma, sin reimprimir. Las originales están en el repositorio de la CSSO; Cristian Romero [sic?] y Cristina [sic?] tienen acceso, y el HDS pidió acceso. Matías compartirá su detalle para conciliar la cifra. Minuta: Minutas/minutas/2026-12-09_reunion-emmmc-avance-recepcion.md",
+   "responsable": "Matías Pinto · CSSO",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P506",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "EMMC · pruebas clínicas que pidan los médicos: listado de equipos y una semana de anticipación",
+   "detalle": "Reunión EMMC – avance de la recepción, 09-12-2026 [00:35:02]–[00:36:20]: para las pruebas que quieran hacer los médicos de cada sector, Matías reúne el listado de equipos que les interesa probar y se lo envía a la CSSO. La CSSO indica qué puede hacer ella y qué requiere al especialista del proveedor. Se pide al menos una semana de anticipación, porque el especialista del proveedor no llega con dos días. Se coordina con las visitas por servicio de la AS y la simulación clínico-logística. Minuta: Minutas/minutas/2026-12-09_reunion-emmmc-avance-recepcion.md",
+   "responsable": "Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P507",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "Anatomía Patológica · conexión de equipos de Grupo Bios e instalaciones y extracciones, con programación aparte",
+   "detalle": "Reunión EMMC – avance de la recepción, 09-12-2026 [00:32:52]–[00:34:56]: tras la visita con la jefatura de Anatomía Patológica quedaron consultas sobre equipos que aún no están conectados. Newpath ya conectó su equipo. Grupo Bios tiene programación y se está ejecutando. Las extracciones están consideradas para todos los equipos; uno solo la tiene como recomendación del proveedor y no como obligación. Se hace una programación aparte, porque son instalaciones más que revisiones; una vez verificadas, se programa la visita de firma. Relacionado con P413 (extracción en Anatomía Patológica) y con el informe de la Dra. Román. Minuta: Minutas/minutas/2026-12-09_reunion-emmmc-avance-recepcion.md",
+   "responsable": "CSSO · Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P508",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-09",
+   "titulo": "Medicina Nuclear · calibración con fuente radiactiva y línea de campo: definir restricciones de circulación",
+   "detalle": "Reunión EMMC – avance de la recepción, 09-12-2026 [00:36:20]–[00:39:02]: para calibrar los equipos de Medicina Nuclear con fuente radiactiva, el HDS ya envió a la IF la documentación pedida (castillo plomado, datos del equipo); la SEREMI está habilitada para dar los permisos y no se sabe cuánto demorará (relacionado con P078). Además, falta definir la línea de campo, que en algunos puntos queda fuera de la sala, y las restricciones de circulación hacia esa zona. Se acordó una visita a las 09:00 para verla y decidir. Minuta: Minutas/minutas/2026-12-09_reunion-emmmc-avance-recepcion.md",
+   "responsable": "María Elena Sepúlveda · CSSO · Matías Pinto",
+   "ambito": "Aut. Sanitaria"
+  },
+  {
+   "id": "P509",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-10",
+   "titulo": "Atención Ambulatoria NHDS · enviar cuadro de recintos y planos, y revisar la cabida piso por piso",
+   "detalle": "Reunión extra 10-12-2026 [00:09:41]–[00:13:26], [00:32:49]–[00:33:21] y [00:41:42]–[00:42:06]: Matías mostró la capacidad de la Atención Ambulatoria. Hay 142 consultas (98 con camilla, 5 con sillón clínico en Alivio del Dolor y 8 con baño) y 109 salas de procedimiento, genéricas o específicas según su equipamiento; psiquiatría ambulatoria queda físicamente en el edificio de hospitalizados. Se envían a cada participante el cuadro y los planos, con los recintos y quién está sentado hoy. La próxima semana se revisa piso por piso (pisos −1 a 3) con DIAU, gestión de la demanda y SDGC, en el auditorio de Otorrino. Advertencias: la cabida se armó con las agendas y no considera prestaciones no agendables; algunas «consultas» son salas de preparación sin toma de agua. María Elena no sentará a más personas hasta definir el modelo de atención al usuario. Minuta: Minutas/minutas/2026-12-10_extra.md",
+   "plazo": "2026-12-18",
+   "responsable": "Matías Pinto · María Elena Sepúlveda",
+   "ambito": "Dotación"
+  },
+  {
+   "id": "P510",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-10",
+   "titulo": "Modelo de atención al usuario NHDS · definir información, orientación, admisión, contactabilidad e información al alta",
+   "detalle": "Reunión extra 10-12-2026 [00:15:03]–[00:19:15], [00:33:21]–[00:39:00] y [00:41:42]–[00:43:30]. Antes de la cabida hay que definir qué es información, orientación, admisión o recepción, contactabilidad e información al alta, y en cada caso qué información se entrega, quién la entrega y cómo.\nSituación actual:\n- La información está dispersa: el círculo de secretarias, de unas 70 personas, informa a familiares; hay orientadores y admisión.\n- Los horarios de información a familiares no están definidos.\n- No hay atención telefónica ni contactabilidad institucional desde que terminó la pandemia.\n- No hay acuerdo sobre si el orientador va de pie en la sala de espera o con puesto de trabajo.\n- El prequirúrgico no atenderá pacientes ambulatorios; la información clínica corresponde al médico y la enfermera, y la contactabilidad debe ser institucional.\nRevisar la experiencia del INT (Tórax). Para la AS se pide el protocolo de información al paciente. Minuta: Minutas/minutas/2026-12-10_extra.md",
+   "responsable": "DIAU · Karina [sic?] · María Elena Sepúlveda",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P511",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-10",
+   "titulo": "Reclamos · charlas a los servicios para un lenguaje común con el paciente (órdenes, agendamiento, resultados)",
+   "detalle": "Reunión extra 10-12-2026 [00:00:00]–[00:01:35] y [00:04:20]–[00:04:40]: el análisis de reclamos mostró que gran parte viene de la desinformación que dan los propios equipos. Ejemplos: «venga mañana a buscar», órdenes que nunca pasan por la ventanilla, pacientes que no saben cómo se agendan los exámenes ni cómo ver los resultados, o que esperan ser atendidos en el plazo escrito en la orden. El segundo motivo es el trato, dirigido sobre todo al personal de seguridad, porque los pacientes les preguntan a ellos. Se propone hacer charlas breves y material simple a los servicios para que todos manejen el mismo lenguaje, aprovechando el traslado. Minuta: Minutas/minutas/2026-12-10_extra.md",
+   "responsable": "DIAU / OIRS",
+   "ambito": "Capacitación"
+  },
+  {
+   "id": "P512",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-10",
+   "titulo": "Registro de prestaciones que no son de agenda («registrar es financiar»): profesionales no médicos y teleconsulta",
+   "detalle": "Reunión extra 10-12-2026 [00:05:41]–[00:07:52]: la orientación técnica reconoce prestaciones que no son de producción agendada (consultas de seguimiento, emisión de recetas, gestión de casos, orientación al paciente), pero sin registro no hay datos. Muchas actividades de profesionales no médicos no tienen ítem de registro, y las prestaciones telemáticas no se reconocen para la ley 18.834 [sic?]. Se trabaja en declarar las consultas como teleconsulta para que cuenten como producción institucional. En la atención ambulatoria no se paga por registro sino por la prestación codificada, así que registro y codificación son condición para cobrar. Relacionado con el marco de cartera de prestaciones. Minuta: Minutas/minutas/2026-12-10_extra.md",
+   "responsable": "Gestión de la demanda · SDGC",
+   "ambito": "Cartera de Servicios"
+  },
+  {
+   "id": "P513",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Presentación a jefes de servicio 14-12 · consolidar láminas, fichas de 3 unidades, cuadro de recintos, sectores y video",
+   "detalle": "Minuta 11-12 (revisión ppt jefes de servicio). Matías ordena láminas e hipervínculos con el formato de presentaciones anteriores; enlace a la carta Gantt de la AS; video del plan piloto; ficha de 3 unidades de ejemplo (Oftalmología, Alivio del Dolor, Imagenología) con recintos, equipos, pautas AS, cartera, producción, traslados, comodatos y criticidad de servicios concesionados; cuadro de recintos AA y hospitalizados por piso (enviar a todos); plano de sectores A–M y P1-P2 (lo envía enfermería SDGC). Corregir láminas de capacitaciones (separar equipamiento) y de metodología AS (jefes de servicio como líderes). Presentación: lunes 14-12, 10:30, auditorio Lucas Sierra.",
+   "plazo": "2026-12-14",
+   "responsable": "Matías Pinto · María Elena Sepúlveda",
+   "frente": "Puesta en marcha"
+  },
+  {
+   "id": "P514",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "AS · listado de documentos requeridos: subido / pendiente / responsable",
+   "detalle": "Minuta 11-12. El subdirector médico insiste en lo documental: protocolos y documentos actualizados, fechados y con el funcionamiento en el NHDS; la carga tomaría ~1,5 meses [sic?] y no están listos. Pedido de María Elena: listado de todos los documentos que se deben subir, con su estado y el responsable de cada uno. Responsable no consta en la reunión (inferido: coordinación técnica / Catherine Sepúlveda).",
+   "plazo": "2026-12-18",
+   "responsable": "Coordinación técnica (por confirmar)",
+   "frente": "Autorización Sanitaria"
+  },
+  {
+   "id": "P515",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Carta Gantt de puesta en marcha de los servicios, paralela a la AS",
+   "detalle": "Minuta 11-12. María Elena pide una carta Gantt de los servicios paralela a la de la Autorización Sanitaria: cada servicio entra en marcha a medida que aprueba su revisión de AS. Dirigido a «ustedes» (inferido: SDGC). Sin plazo acordado.",
+   "responsable": "SDGC (por confirmar)",
+   "frente": "Puesta en marcha"
+  },
+  {
+   "id": "P516",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Modelo médico de hospitalizados (pisos 3 y 4) · definir con el subdirector médico",
+   "detalle": "Minuta 11-12. Camas médico-quirúrgicas «indiferenciadas pero sectorizadas»; propuesta: 3.º más quirúrgico (cerca del pabellón) y 4.º más médico. Sin acuerdo sobre anunciarlo el 14-12 hasta conversarlo con el subdirector médico. Abiertos: residencia (hospitalistas o equipos a cargo), médico por sector de enfermería, policlínicos de especialidades quirúrgicas sin jefatura médica. Camas ~120 Medicina / ~180 quirúrgicas [sic?].",
+   "responsable": "María Elena Sepúlveda",
+   "frente": "Modelo de atención"
+  },
+  {
+   "id": "P517",
+   "estado": "En curso",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Traslado EMMC · planilla priorizada (261, 35 mayores) y listado de lo que no se traslada, por servicio",
+   "detalle": "Minuta 11-12 (revisión equipos a trasladar). De ~697 [sic?] pedidos quedan 261 (35 equipo mayor; incluye ~40 aprobados en 2018); la diferencia queda en reserva, no se elimina. Prioridad: AS → cartera sin equipo / infraestructura faltante → brecha de producción justificada → «gustos» en reserva. Falta el listado de los que NO van, por servicio y subdirección, con motivo (cruce ya hecho por Matías), para informar a cada jefatura sin sorpresas y verificar en terreno. Lo sin respaldo de cartera va con texto rojo.",
+   "plazo": "2026-12-14",
+   "responsable": "Matías Pinto · equipo de traslados",
+   "frente": "Traslados"
+  },
+  {
+   "id": "P518",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Traslado · justificaciones por verificar: Holter Nefrología, servidor ecocardio, ventiladores de transporte UEH",
+   "detalle": "Minuta 11-12. (1) Holter de Nefrología: consultar a Javiera (cartera) si tiene respaldo; en rojo hasta justificar. (2) Computador y servidor de ecocardiografía de Cardiología: software para informar, debe conectarse a RIS-PACS, serían de la U. de Chile [sic?]; consultar a Cintia [sic?]. (3) Ventiladores de transporte de la UEH: el hospital tiene ~15; verificar necesidad real.",
+   "responsable": "Equipo de traslados (por confirmar)",
+   "frente": "Traslados"
+  },
+  {
+   "id": "P519",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Pabellones de CMA · mesa quirúrgica o sillón para Oftalmología (revisión en terreno)",
+   "detalle": "Minuta 11-12. Según el Dr. José Luis Sangüesa [sic?], los pacientes de Oftalmología no se operan en mesa quirúrgica; los pabellones de CMA son de uso dual (torre y microscopio) y para la AS la mesa debe estar. Revisar en terreno con Nayfer [sic?] y Catherine. Recordatorio: no se modifica la tipología de recintos (proyecto modificado 2023); Dermatología pasa de 2 pabellones de cirugía menor a 1.",
+   "responsable": "María Elena Sepúlveda · Pabellón",
+   "frente": "Autorización Sanitaria"
+  },
+  {
+   "id": "P520",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Pabellón · responsable de equipos y control diario firmado",
+   "detalle": "Minuta 11-12. Equipos de Pabellón mal cuidados y sin responsable; se planteó un ingeniero responsable (o médico/enfermera) con registro de préstamo y devolución. El formato de control diario (hecho por Eduardo [sic?]) existe, pero la enfermera no quiso firmar. María Elena: «lo vamos a hacer». Sin plazo acordado.",
+   "responsable": "María Elena Sepúlveda · Pabellón",
+   "frente": "EMMC"
+  },
+  {
+   "id": "P521",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-11",
+   "titulo": "Ventiladores · redistribución por SIC al llegar al NHDS",
+   "detalle": "Minuta 11-12. Distribución confusa: 24 invasivos y ~56 no invasivos [sic?] sin criterio claro por unidad (la AS pide un volumétrico por unidad de UCI); la UCI pide trasladar 5 Hamilton [sic?]. Al llegar, mover con SIC según criterio por unidad; bodegas de equipos con registro fotográfico.",
+   "responsable": "UPC · Matías Pinto",
+   "frente": "EMMC"
   }
  ],
  "criticos": [
@@ -7154,7 +8591,25 @@ window.BITACORA = {
   "P377",
   "P388",
   "P390",
-  "P391"
+  "P391",
+  "P401",
+  "P409",
+  "P413",
+  "P419",
+  "P420",
+  "P421",
+  "P441",
+  "P454",
+  "P461",
+  "P462",
+  "P472",
+  "P473",
+  "P474",
+  "P489",
+  "P502",
+  "P513",
+  "P514",
+  "P517"
  ],
  "frentes": {
   "pabellon": [
@@ -7165,7 +8620,8 @@ window.BITACORA = {
    "P106",
    "P107",
    "P108",
-   "P109"
+   "P109",
+   "P401"
   ],
   "proceso_quirurgico": [
    "P102",
@@ -7180,10 +8636,13 @@ window.BITACORA = {
    "P131",
    "P132",
    "P133",
-   "P134"
+   "P134",
+   "P401"
   ],
   "autorizacion_sanitaria": [
-   "P135"
+   "P135",
+   "P102",
+   "P401"
   ]
  },
  "equipo": [

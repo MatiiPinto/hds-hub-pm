@@ -70,21 +70,51 @@ window.ORG_EXTRA = {
     notas: ['Lo oficial va de director a director: entra y sale por la Coordinación Técnica del SSMO (Francisca Cid) y la de Puesta en Marcha (María Elena Sepúlveda). Lo operativo sigue en el uno a uno (p. ej., con Felipe Rojas), siempre con copia a la coordinación técnica.', 'PM facilita y coordina; las decisiones las toman los subdirectores y el Director.']
   },
 
+  // 01-12-2026: conducto post-PSP (el SSMO sale) + referente del hospital por servicio (mini organigrama de referentes del 30-11,
+  // ~/Desktop/ClaudeCode/OrgConcesiones). Titular (ref) y subrogante (sub) confirmados por Matías el 01-12-2026.
+  // e: ok = confirmado · pc = por confirmar · no = sin referente nombrado. Sin RUT.
   concesionado: {
     titulo: 'Hospital concesionado · relación contractual',
-    sub: 'Conducto formal y servicios de la Sociedad Concesionaria (PAPS aprobados 2026) · HDS + INGER',
+    sub: 'Conducto formal, quién conduce los servicios en el hospital y el referente de cada uno de los 14 servicios de la Sociedad Concesionaria (PAPS aprobados 2026)',
+    corte: 'referentes titular y subrogante confirmados por Matías Pinto el 01-12-2026',
     conducto: [
-      { t: 'HDS · Puesta en Marcha', s: 'requerimientos del hospital', c: 'azul' },
-      { t: 'SSMO · Coordinación Técnica', s: 'F. Rojas · F. Cid · K. González', c: 'azul' },
-      { t: 'MOP · Inspección Fiscal', s: 'Paz Fuentes', c: 'lila' },
+      { t: 'HDS · Dirección', s: 'firma los ORD · Director (S)', p: 'Ing. Fernando Lacalle', c: 'azul' },
+      { t: 'HDS · Unidad de Coordinación Técnica Proyecto HDS', s: 'Jefa e Inspectora Sanitaria', p: 'QF María Elena Sepúlveda', c: 'azul' },
+      { t: 'MOP · Inspección Fiscal', s: 'Inspectora Fiscal', p: 'Paz Fuentes', c: 'lila' },
       { t: 'AIF · Asesoría a la Inspección Fiscal', s: 'C&D Ingeniería', c: 'lila' },
       { t: 'Sociedad Concesionaria (CSSO)', s: 'Consorcio de Salud Santiago Oriente', c: 'durazno' }
     ],
-    nota: 'Las materias formales van por ORD: HDS → SSMO → Inspección Fiscal → AIF → CSSO. Las consultas técnicas a la CSSO van con copia a la AIF y al SSMO.',
+    nota: 'Desde la PSP (10-11-2026) el hospital se relaciona directo con la Inspección Fiscal: las materias formales van por ORD del Director, HDS → Inspección Fiscal → AIF → CSSO. El SSMO (Coordinación Técnica, F. Cid) ya no media en el conducto. Las consultas técnicas a la CSSO van con copia a la AIF.',
+    coordinacion: [
+      { t: 'Coordinador de Servicios Concesionados', s: 'Unidad de Coordinación Técnica Proyecto HDS', p: 'Ing. Rodrigo Hermosilla', c: 'azul' },
+      { t: 'Plan piloto de los servicios', s: 'prueba en el edificio con la Concesionaria', p: 'EU Meylin Canales con Marisol Salvatierra', c: 'verde', punt: true }
+    ],
+    ramas: [
+      { t: 'Servicios de apoyo (soft)', s: 'coordina el Depto. de Operaciones (SDA)', p: 'Jefa: Marisol Salvatierra', c: 'verde' },
+      { t: 'Servicios básicos e infraestructura (hard)', s: 'Unidad de Mantención · Depto. de Informática · Unidad de Equipos Médicos (SDA)', p: 'Cristian Romero · Cynthia Soto · Mariana Bravo', c: 'azul' }
+    ],
     categorias: [
-      { t: 'Servicios básicos no clínicos de apoyo', c: 'verde', s: [['01', 'Aseo y Limpieza General'], ['02', 'Gestión Integral de Residuos (REAS)'], ['03', 'Control Sanitario de Vectores'], ['04', 'Gestión de Ropería'], ['05', 'Alimentación de Pacientes y Funcionarios']] },
-      { t: 'Servicios básicos', c: 'azul', s: [['06', 'Mantenimiento y Operación de la Infraestructura'], ['07', 'Adm. y Mantenimiento de Mobiliario No Clínico'], ['08', 'Adquisición y Reposición de Mobiliario No Clínico']] },
-      { t: 'Servicios especiales obligatorios', c: 'durazno', s: [['09', 'Cafetería'], ['10', 'Seguridad y Vigilancia'], ['11', 'Estacionamiento de Funcionarios y Visitas'], ['12', 'Adm. y Mantenimiento de Equipamiento Médico y Mobiliario Clínico'], ['13', 'Adquisición y Reposición de Equipamiento Médico y Mobiliario Clínico'], ['14', 'Sistemas de Información e Infraestructura Tecnológica']] }
-    ]
+      { t: 'Servicios básicos no clínicos de apoyo', c: 'verde', s: [
+        { n: '01', t: 'Aseo y Limpieza General', sig: 'AS', dot: 'SC: 275 personas', ref: 'Ivania Wilenmann', cargo: 'Unidad de Medio Ambiente', sub: 'Tamara Catricura', subc: 'Jefa Unidad de Servicios Integrales', e: 'ok' },
+        { n: '02', t: 'Gestión Integral de Residuos (REAS)', sig: 'RE', dot: 'SC: 15 (compartida con INGER)', ref: 'Ivania Wilenmann', cargo: 'Unidad de Medio Ambiente', sub: 'Tamara Catricura', subc: 'Jefa Unidad de Servicios Integrales', e: 'ok' },
+        { n: '03', t: 'Control Sanitario de Vectores', sig: 'VE', dot: 'SC: 6 personas', ref: 'Ivania Wilenmann', cargo: 'Unidad de Medio Ambiente', sub: 'Tamara Catricura', subc: 'Jefa Unidad de Servicios Integrales', e: 'ok' },
+        { n: '04', t: 'Gestión de Ropería', sig: 'RO', dot: 'SC: 32 (compartida con INGER)', ref: 'Tamara Catricura', cargo: 'Jefa Unidad de Servicios Integrales', sub: 'Ivania Wilenmann', subc: 'Unidad de Medio Ambiente', e: 'ok' },
+        { n: '05', t: 'Alimentación de Pacientes y Funcionarios', sig: 'AL', dot: 'SC: 146 personas', ref: 'Carla Montesinos', cargo: 'Jefa Unidad de Alimentación', sub: 'Marcia Traslaviña', subc: 'Nutricionista · Unidad de Alimentación', e: 'ok' }
+      ] },
+      { t: 'Servicios básicos', c: 'azul', s: [
+        { n: '06', t: 'Mantenimiento y Operación de la Infraestructura', sig: 'MOI', dot: 'SC: 64 personas', ref: 'Cristian Romero', cargo: 'Jefe Unidad de Mantención', sub: 'Tamara Catricura', subc: 'Jefa Unidad de Servicios Integrales', e: 'ok' },
+        { n: '07', t: 'Adm. y Mantenimiento de Mobiliario No Clínico', sig: 'AMMNC', dot: 'SC: 5 personas', ref: 'Mariana Bravo', cargo: 'Jefa Unidad de Equipos Médicos', sub: 'Ivania Wilenmann', subc: 'Unidad de Medio Ambiente', e: 'ok' },
+        { n: '08', t: 'Adquisición y Reposición de Mobiliario No Clínico', sig: 'ARMNC', dot: 'SC: 2 personas', ref: 'Mariana Bravo', cargo: 'Jefa Unidad de Equipos Médicos', sub: 'Ivania Wilenmann', subc: 'Unidad de Medio Ambiente', e: 'ok' }
+      ] },
+      { t: 'Servicios especiales obligatorios', c: 'durazno', s: [
+        { n: '09', t: 'Cafetería', sig: 'CA', dot: 'SC: 11 personas', ref: 'Carla Montesinos', cargo: 'Jefa Unidad de Alimentación', sub: 'Marcia Traslaviña', subc: 'Nutricionista · Unidad de Alimentación', e: 'ok' },
+        { n: '10', t: 'Seguridad y Vigilancia', sig: 'VI', dot: 'SC: 75 personas', ref: 'Tamara Catricura', cargo: 'Jefa Unidad de Servicios Integrales', sub: 'Ivania Wilenmann', subc: 'Unidad de Medio Ambiente', e: 'ok' },
+        { n: '11', t: 'Estacionamiento de Funcionarios y Visitas', sig: 'ES', dot: 'SC: 1.474 plazas', ref: 'Tamara Catricura', cargo: 'Jefa Unidad de Servicios Integrales', sub: 'Ivania Wilenmann', subc: 'Unidad de Medio Ambiente', e: 'ok' },
+        { n: '12', t: 'Adm. y Mantenimiento de Equipamiento Médico y Mobiliario Clínico', sig: 'AMEQM', dot: 'SC: 21 personas', ref: 'Mariana Bravo', cargo: 'Jefa Unidad de Equipos Médicos', sub: 'Ivania Wilenmann', subc: 'Unidad de Medio Ambiente', nota: 'Referente EMMC: Ing. Matías Pinto', e: 'ok' },
+        { n: '13', t: 'Adquisición y Reposición de Equipamiento Médico y Mobiliario Clínico', sig: 'AREQM', dot: 'SC: 2 personas', ref: 'Mariana Bravo', cargo: 'Jefa Unidad de Equipos Médicos', sub: 'Ivania Wilenmann', subc: 'Unidad de Medio Ambiente', nota: 'Referente EMMC: Ing. Matías Pinto', e: 'ok' },
+        { n: '14', t: 'Sistemas de Información e Infraestructura Tecnológica', sig: 'SIIT', dot: 'SC: 17 personas', ref: 'Cynthia Soto', cargo: 'Jefa Depto. de Informática', sub: 'Elías Becerra', subc: 'Encargado Infraestructura TI · Depto. de Informática', e: 'ok' }
+      ] }
+    ],
+    fuentes: 'Referentes titular (A) y subrogante (B) definidos por Matías Pinto el 01-12-2026. Dotación de la Sociedad Concesionaria según los PAPS HDS 2026; cargos según la dotación y las firmas del correo institucional.'
   }
 };

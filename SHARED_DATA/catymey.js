@@ -99,14 +99,14 @@
     return `<div class="cty-card"><div class="cty-ct">${esc(VIDEO.titulo)}</div>
       <div class="cty-mut">Cápsula de ${VIDEO.dur}: por qué dejamos el papel, cómo se marca cada requisito y qué pasa al firmar.</div>
       <video class="cty-vid" controls playsinline preload="none" poster="${VIDEO.poster}" src="${VIDEO.src}"></video>
-      <div class="cty-chips"><span class="cty-chip" data-q="cómo aplico una pauta">Los 7 pasos por escrito</span><span class="cty-chip" data-q="qué significa CUMPLE, NO CUMPLE y N/A">Los tres estados</span></div></div>`;
+      <div class="cty-chips"><span class="cty-chip" data-q="cómo aplico una pauta">Los 7 pasos por escrito</span><span class="cty-chip" data-q="cómo marco cada requisito">Los tres estados</span></div></div>`;
   }
-  function pasos(){ return `<div class="cty-card"><div class="cty-ct">📘 Cómo aplicar una pauta · 7 pasos</div><ol class="cty-ol">${KB.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol><div class="cty-chips"><span class="cty-chip" data-q="qué significa CUMPLE, NO CUMPLE y N/A">Los tres estados</span><a class="cty-chip" href="${esc(KB.identidad.links.guia)}" target="_blank">Guía completa</a></div></div>`; }
+  function pasos(){ return `<div class="cty-card"><div class="cty-ct">📘 Cómo aplicar una pauta · 7 pasos</div><ol class="cty-ol">${KB.pasos.map(p => `<li>${esc(p)}</li>`).join('')}</ol><div class="cty-chips"><span class="cty-chip" data-q="cómo marco cada requisito">Los tres estados</span><a class="cty-chip" href="${esc(KB.identidad.links.guia)}" target="_blank">Guía completa</a></div></div>`; }
   function estados(){
-    const cls = {'CUMPLE': 'cty-ok', 'NO CUMPLE': 'cty-nc', 'N/A': 'cty-na'};
+    const cls = ['cty-ok', 'cty-nc', 'cty-na'];   // por posición: la etiqueta de cada estado la trae la base de conocimiento
     return `<div class="cty-card"><div class="cty-ct">Cómo se marca cada requisito</div>`
-      + KB.definiciones.slice(0, 3).map(d => `<div class="${cls[d.k] || 'cty-na'}"><strong>${esc(d.k)}</strong>${esc(d.t)}</div>`).join('')
-      + `<div class="cty-def"><strong>Un NO CUMPLE bien descrito vale más que un CUMPLE apurado.</strong></div></div>`;
+      + KB.definiciones.slice(0, 3).map((d, i) => `<div class="${cls[i]}"><strong>${esc(d.k)}</strong>${esc(d.t)}</div>`).join('')
+      + `<div class="cty-def"><strong>Un NO bien descrito vale más que un SÍ apurado.</strong></div></div>`;
   }
   function solicitud(filtro){
     let L = KB.precotejo.solicitud_concesionaria || [];
@@ -160,7 +160,7 @@
     // código de recinto
     const cm = q.match(/\b(\d{1,3}(?:\.\d{1,3}){1,3}(?:\.[a-z])?)\b/i);
     if (cm){ const rs = REC.filter(r => r.code.toLowerCase() === cm[1].toLowerCase()); if (rs.length){ if (/falta|precotejo|evidencia/.test(n)) return rs.slice(0, 2).map(r => faltas('rec', r)).join(''); return rs.slice(0, 3).map(cardRecinto).join('') + (rs.length > 3 ? `<div class="cty-mut">… ${rs.length - 3} recintos más con ese código.</div>` : ''); } }
-    if (/\b(cumple|no cumple|n\/a|na\b|no aplica|estados|marco|marcar)\b/.test(n) && /\b(que|como|cuando|significa|es|son|diferencia|marco|marcar|estados)\b/.test(n)) return estados();
+    if (/\b(cumple|no cumple|n\/a|na\b|no aplica|estados|marca|marco|marcar)\b/.test(n) && /\b(que|como|cuando|significa|es|son|diferencia|marco|marcar|estados)\b/.test(n)) return estados();
     if (/\b(video|capsula|tutorial|animacion|ver como)\b/.test(n)
         || /\bcomo (funciona|se automatiza|automatizar)\b/.test(n)) return video();
     if (/\b(paso|pasos|como (aplico|aplicar|empiezo|empezar|cotejo|cotejar|entro|entrar|uso|usar|se aplica|se usa)|guia|instructivo|manual)\b/.test(n)) return pasos() + video();
@@ -186,7 +186,7 @@
     if (!out && rs.length) out = rs.slice(0, 3).map(cardRecinto).join('');
     return out || `<div class="cty-card">No encontré eso. Prueba con el código del recinto (p. ej. <span class="cty-chip" data-q="17.2.6">17.2.6</span>), el nombre del servicio, un artículo de una norma, o una de estas:<div class="cty-chips">${sugeridas()}</div></div>`;
   }
-  const SUG = ['▶ Ver la cápsula de 1 minuto', '¿Cómo aplico una pauta?', '¿Qué significa CUMPLE, NO CUMPLE y N/A?', '¿Qué pauta lleva un box de consulta?', 'Pautas de DIALISIS', 'Responsable de DERMATOLOGIA', 'Qué falta en UCI', 'Solicitud a la Concesionaria', 'Reglas de asignación', 'Requisitos del quirófano'];
+  const SUG = ['▶ Ver la cápsula de 1 minuto', '¿Cómo aplico una pauta?', '¿Cómo marco cada requisito?', '¿Qué pauta lleva un box de consulta?', 'Pautas de DIALISIS', 'Responsable de DERMATOLOGIA', 'Qué falta en UCI', 'Solicitud a la Concesionaria', 'Reglas de asignación', 'Requisitos del quirófano'];
   const sugeridas = () => SUG.map(s => `<span class="cty-chip" data-q="${esc(s)}">${esc(s)}</span>`).join('');
 
   /* ── UI ──────────────────────────────────────────────────────────────── */

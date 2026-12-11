@@ -1,7 +1,7 @@
-// SHARED_DATA/numeracion_recintos.js — generado por _DEV/numeracion_recintos/4_matriz.py, no editar a mano
+// SHARED_DATA/numeracion_recintos.js — generado por _DEV/numeracion_recintos/4_matriz.py + 6_actualizacion_caro.py, no editar a mano
 window.NUMERACION_RECINTOS = {
  "version": "RDI 1361 REV 5 · Numeración de recintos (señalética CN) + planos PE-21 señalética (BIM)",
- "generado": "2026-10-02",
+ "generado": "2026-11-27",
  "fuente": {
   "planilla": "Señaléticas CN Numeración Recintos SSMO.xlsx (hoja «CN REV 5»): elaborada por la Sociedad Concesionaria, con incorporaciones del SSMO marcadas en rosado",
   "planos": [
@@ -23138,14 +23138,16 @@ window.NUMERACION_RECINTOS = {
    "servicio": "A.11",
    "servicio_nombre": "NEUROLOGÍA",
    "clase": "recinto",
-   "numero": "",
+   "numero": "319",
    "numeros": [
     "319",
     "320"
    ],
    "nombre_senaletica": "Procedimiento Neurología",
    "pma": "11.2.4",
-   "nombre": "Sala de Procedimientos Neurología"
+   "nombre": "Sala de Procedimientos Neurología",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO",
+   "fuente_numero": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11"
   },
   "A0414": {
    "edificio": "AA",
@@ -24433,7 +24435,16 @@ window.NUMERACION_RECINTOS = {
     "413-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0015": {
    "edificio": "HDS",
@@ -24459,7 +24470,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "414",
    "nombre_senaletica": "Esclusa",
    "pma": "34.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0017": {
    "edificio": "HDS",
@@ -24470,7 +24490,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "415",
    "nombre_senaletica": "Esclusa",
    "pma": "34.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0018": {
    "edificio": "HDS",
@@ -24532,7 +24561,16 @@ window.NUMERACION_RECINTOS = {
     "449-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0069": {
    "edificio": "HDS",
@@ -24543,7 +24581,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "03",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.2.TP",
-   "nombre": "S.O.Q. Alta Complejidad Transplante"
+   "nombre": "S.O.Q. Alta Complejidad Transplante",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0070": {
    "edificio": "HDS",
@@ -24554,7 +24601,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "04",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.2",
-   "nombre": "S.O.Q. Alta Complejidad"
+   "nombre": "S.O.Q. Alta Complejidad",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0071": {
    "edificio": "HDS",
@@ -24592,7 +24648,16 @@ window.NUMERACION_RECINTOS = {
     "24"
    ],
    "pma": "29.3.1/28.11.8",
-   "nombre": "Sala Preparación Recuperación Pacientes Cirugia Amb."
+   "nombre": "Sala Preparación Recuperación Pacientes Cirugia Amb.",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x20 cm",
+    "texto": "RECUPERACIÓN",
+    "n_placas": 25
+   }
   },
   "H0087": {
    "edificio": "HDS",
@@ -24603,7 +24668,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "02",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.2.TM",
-   "nombre": "S.O.Q. Alta Complejidad Traumatología"
+   "nombre": "S.O.Q. Alta Complejidad Traumatología",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0088": {
    "edificio": "HDS",
@@ -24614,7 +24688,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "01",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.2.TM",
-   "nombre": "S.O.Q. Alta Complejidad Traumatología"
+   "nombre": "S.O.Q. Alta Complejidad Traumatología",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0090": {
    "edificio": "HDS",
@@ -24625,7 +24708,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "06",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.2.U",
-   "nombre": "S.O.Q. Alta Complejidad Urgencia"
+   "nombre": "S.O.Q. Alta Complejidad Urgencia",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0091": {
    "edificio": "HDS",
@@ -24636,7 +24728,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "05",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.3",
-   "nombre": "S.O.Q. Complejidad Regular"
+   "nombre": "S.O.Q. Complejidad Regular",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0092": {
    "edificio": "HDS",
@@ -24647,7 +24748,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "07",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.3",
-   "nombre": "S.O.Q. Complejidad Regular"
+   "nombre": "S.O.Q. Complejidad Regular",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0095": {
    "edificio": "HDS",
@@ -24658,7 +24768,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "09",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.3",
-   "nombre": "S.O.Q. Complejidad Regular"
+   "nombre": "S.O.Q. Complejidad Regular",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0096": {
    "edificio": "HDS",
@@ -24669,7 +24788,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "20",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.3",
-   "nombre": "S.O.Q.Comp.Regular Oftalmo."
+   "nombre": "S.O.Q.Comp.Regular Oftalmo.",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0097": {
    "edificio": "HDS",
@@ -24680,7 +24808,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "15",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.4",
-   "nombre": "S.O.Q.C.Regular Otorrino y Otros"
+   "nombre": "S.O.Q.C.Regular Otorrino y Otros",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0098": {
    "edificio": "HDS",
@@ -24691,7 +24828,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "14",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.5",
-   "nombre": "Sala Litotripcia"
+   "nombre": "Sala Litotripcia",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0116": {
    "edificio": "HDS",
@@ -24735,7 +24881,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "21",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.3",
-   "nombre": "S.O.Q.Comp.Regular Oftalmo."
+   "nombre": "S.O.Q.Comp.Regular Oftalmo.",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0169": {
    "edificio": "HDS",
@@ -24746,7 +24901,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "22",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.3",
-   "nombre": "S.O.Q.Comp.Regular Oftalmo."
+   "nombre": "S.O.Q.Comp.Regular Oftalmo.",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0170": {
    "edificio": "HDS",
@@ -24757,7 +24921,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "23",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.3",
-   "nombre": "S.O.Q.Comp.Regular Oftalmo."
+   "nombre": "S.O.Q.Comp.Regular Oftalmo.",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0171": {
    "edificio": "HDS",
@@ -24768,7 +24941,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "24",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.3",
-   "nombre": "S.O.Q.Comp.Regular Oftalmo."
+   "nombre": "S.O.Q.Comp.Regular Oftalmo.",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0172": {
    "edificio": "HDS",
@@ -24779,7 +24961,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "19",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.3",
-   "nombre": "S.O.Q.Comp.Regular Oftalmo."
+   "nombre": "S.O.Q.Comp.Regular Oftalmo.",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0173": {
    "edificio": "HDS",
@@ -24790,7 +24981,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "17",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.2",
-   "nombre": "S.O.Q.Alta Complejidad"
+   "nombre": "S.O.Q.Alta Complejidad",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0174": {
    "edificio": "HDS",
@@ -24801,7 +25001,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "18",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.2",
-   "nombre": "S.O.Q.Alta Complejidad"
+   "nombre": "S.O.Q.Alta Complejidad",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0175": {
    "edificio": "HDS",
@@ -24812,7 +25021,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "13",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.2",
-   "nombre": "S.O.Q.Alta Complejidad"
+   "nombre": "S.O.Q.Alta Complejidad",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0176": {
    "edificio": "HDS",
@@ -24823,7 +25041,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "16",
    "nombre_senaletica": "Quirófano",
    "pma": "28.10.4",
-   "nombre": "S.O.Q.C.Regular Otorrino y Otros"
+   "nombre": "S.O.Q.C.Regular Otorrino y Otros",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0204": {
    "edificio": "HDS",
@@ -24840,7 +25067,16 @@ window.NUMERACION_RECINTOS = {
     "412-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0205": {
    "edificio": "HDS",
@@ -24857,7 +25093,16 @@ window.NUMERACION_RECINTOS = {
     "411-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0206": {
    "edificio": "HDS",
@@ -24874,7 +25119,16 @@ window.NUMERACION_RECINTOS = {
     "416-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0207": {
    "edificio": "HDS",
@@ -24891,7 +25145,16 @@ window.NUMERACION_RECINTOS = {
     "417-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0208": {
    "edificio": "HDS",
@@ -24908,7 +25171,16 @@ window.NUMERACION_RECINTOS = {
     "418-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0209": {
    "edificio": "HDS",
@@ -24925,7 +25197,16 @@ window.NUMERACION_RECINTOS = {
     "409-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0210": {
    "edificio": "HDS",
@@ -24942,7 +25223,16 @@ window.NUMERACION_RECINTOS = {
     "401-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0211": {
    "edificio": "HDS",
@@ -24959,7 +25249,16 @@ window.NUMERACION_RECINTOS = {
     "402-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0212": {
    "edificio": "HDS",
@@ -24976,7 +25275,16 @@ window.NUMERACION_RECINTOS = {
     "403-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0213": {
    "edificio": "HDS",
@@ -24993,7 +25301,16 @@ window.NUMERACION_RECINTOS = {
     "406-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0214": {
    "edificio": "HDS",
@@ -25010,7 +25327,16 @@ window.NUMERACION_RECINTOS = {
     "407-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0215": {
    "edificio": "HDS",
@@ -25027,7 +25353,16 @@ window.NUMERACION_RECINTOS = {
     "408-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0239": {
    "edificio": "HDS",
@@ -25068,7 +25403,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "405",
    "nombre_senaletica": "Esclusa",
    "pma": "34.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0242": {
    "edificio": "HDS",
@@ -25079,7 +25423,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "404",
    "nombre_senaletica": "Esclusa",
    "pma": "34.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0245": {
    "edificio": "HDS",
@@ -25126,7 +25479,16 @@ window.NUMERACION_RECINTOS = {
     "424-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0252": {
    "edificio": "HDS",
@@ -25137,7 +25499,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "422",
    "nombre_senaletica": "Esclusa",
    "pma": "35.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0253": {
    "edificio": "HDS",
@@ -25148,7 +25519,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "423",
    "nombre_senaletica": "Esclusa",
    "pma": "35.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0254": {
    "edificio": "HDS",
@@ -25159,7 +25539,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "450",
    "nombre_senaletica": "Esclusa",
    "pma": "36.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0255": {
    "edificio": "HDS",
@@ -25170,7 +25559,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "451",
    "nombre_senaletica": "Esclusa",
    "pma": "36.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0256": {
    "edificio": "HDS",
@@ -25187,7 +25585,16 @@ window.NUMERACION_RECINTOS = {
     "425-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0257": {
    "edificio": "HDS",
@@ -25204,7 +25611,16 @@ window.NUMERACION_RECINTOS = {
     "426-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0258": {
    "edificio": "HDS",
@@ -25221,7 +25637,16 @@ window.NUMERACION_RECINTOS = {
     "427-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0259": {
    "edificio": "HDS",
@@ -25238,7 +25663,16 @@ window.NUMERACION_RECINTOS = {
     "421-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0260": {
    "edificio": "HDS",
@@ -25255,7 +25689,16 @@ window.NUMERACION_RECINTOS = {
     "420-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0261": {
    "edificio": "HDS",
@@ -25272,7 +25715,16 @@ window.NUMERACION_RECINTOS = {
     "419-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0262": {
    "edificio": "HDS",
@@ -25289,7 +25741,16 @@ window.NUMERACION_RECINTOS = {
     "436-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0263": {
    "edificio": "HDS",
@@ -25306,7 +25767,16 @@ window.NUMERACION_RECINTOS = {
     "435-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0264": {
    "edificio": "HDS",
@@ -25323,7 +25793,16 @@ window.NUMERACION_RECINTOS = {
     "434-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0265": {
    "edificio": "HDS",
@@ -25340,7 +25819,16 @@ window.NUMERACION_RECINTOS = {
     "431-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0266": {
    "edificio": "HDS",
@@ -25357,7 +25845,16 @@ window.NUMERACION_RECINTOS = {
     "430-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0267": {
    "edificio": "HDS",
@@ -25374,7 +25871,16 @@ window.NUMERACION_RECINTOS = {
     "428-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0268": {
    "edificio": "HDS",
@@ -25391,7 +25897,16 @@ window.NUMERACION_RECINTOS = {
     "429-04"
    ],
    "pma": "35.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0294": {
    "edificio": "HDS",
@@ -25432,7 +25947,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "432",
    "nombre_senaletica": "Esclusa",
    "pma": "35.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0299": {
    "edificio": "HDS",
@@ -25443,7 +25967,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "433",
    "nombre_senaletica": "Esclusa",
    "pma": "35.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0308": {
    "edificio": "HDS",
@@ -25457,7 +25990,16 @@ window.NUMERACION_RECINTOS = {
     "465"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0309": {
    "edificio": "HDS",
@@ -25471,7 +26013,16 @@ window.NUMERACION_RECINTOS = {
     "464"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0312": {
    "edificio": "HDS",
@@ -25488,7 +26039,16 @@ window.NUMERACION_RECINTOS = {
     "452-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0313": {
    "edificio": "HDS",
@@ -25505,7 +26065,16 @@ window.NUMERACION_RECINTOS = {
     "453-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0314": {
    "edificio": "HDS",
@@ -25522,7 +26091,16 @@ window.NUMERACION_RECINTOS = {
     "454-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0315": {
    "edificio": "HDS",
@@ -25539,7 +26117,16 @@ window.NUMERACION_RECINTOS = {
     "446-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0316": {
    "edificio": "HDS",
@@ -25556,7 +26143,16 @@ window.NUMERACION_RECINTOS = {
     "448-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0317": {
    "edificio": "HDS",
@@ -25573,7 +26169,16 @@ window.NUMERACION_RECINTOS = {
     "447-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0318": {
    "edificio": "HDS",
@@ -25590,7 +26195,16 @@ window.NUMERACION_RECINTOS = {
     "445-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0319": {
    "edificio": "HDS",
@@ -25607,7 +26221,16 @@ window.NUMERACION_RECINTOS = {
     "437-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0320": {
    "edificio": "HDS",
@@ -25624,7 +26247,16 @@ window.NUMERACION_RECINTOS = {
     "438-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0321": {
    "edificio": "HDS",
@@ -25641,7 +26273,16 @@ window.NUMERACION_RECINTOS = {
     "439-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0322": {
    "edificio": "HDS",
@@ -25658,7 +26299,16 @@ window.NUMERACION_RECINTOS = {
     "444-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0323": {
    "edificio": "HDS",
@@ -25675,7 +26325,16 @@ window.NUMERACION_RECINTOS = {
     "443-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0324": {
    "edificio": "HDS",
@@ -25692,7 +26351,16 @@ window.NUMERACION_RECINTOS = {
     "442-04"
    ],
    "pma": "36.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0325": {
    "edificio": "HDS",
@@ -25733,7 +26401,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "441",
    "nombre_senaletica": "Esclusa",
    "pma": "36.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0354": {
    "edificio": "HDS",
@@ -25744,7 +26421,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "440",
    "nombre_senaletica": "Esclusa",
    "pma": "36.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0361": {
    "edificio": "HDS",
@@ -25791,7 +26477,16 @@ window.NUMERACION_RECINTOS = {
     "349-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0367": {
    "edificio": "HDS",
@@ -25802,7 +26497,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "350",
    "nombre_senaletica": "Esclusa",
    "pma": "33.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0368": {
    "edificio": "HDS",
@@ -25813,7 +26517,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "351",
    "nombre_senaletica": "Esclusa",
    "pma": "33.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0370": {
    "edificio": "HDS",
@@ -25830,7 +26543,16 @@ window.NUMERACION_RECINTOS = {
     "352-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0371": {
    "edificio": "HDS",
@@ -25847,7 +26569,16 @@ window.NUMERACION_RECINTOS = {
     "353-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0372": {
    "edificio": "HDS",
@@ -25864,7 +26595,16 @@ window.NUMERACION_RECINTOS = {
     "354-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0373": {
    "edificio": "HDS",
@@ -25881,7 +26621,16 @@ window.NUMERACION_RECINTOS = {
     "348-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0374": {
    "edificio": "HDS",
@@ -25898,7 +26647,16 @@ window.NUMERACION_RECINTOS = {
     "347-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0375": {
    "edificio": "HDS",
@@ -25915,7 +26673,16 @@ window.NUMERACION_RECINTOS = {
     "337-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0376": {
    "edificio": "HDS",
@@ -25932,7 +26699,16 @@ window.NUMERACION_RECINTOS = {
     "338-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0377": {
    "edificio": "HDS",
@@ -25949,7 +26725,16 @@ window.NUMERACION_RECINTOS = {
     "339-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0378": {
    "edificio": "HDS",
@@ -25966,7 +26751,16 @@ window.NUMERACION_RECINTOS = {
     "344-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0379": {
    "edificio": "HDS",
@@ -25983,7 +26777,16 @@ window.NUMERACION_RECINTOS = {
     "343-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0380": {
    "edificio": "HDS",
@@ -26000,7 +26803,16 @@ window.NUMERACION_RECINTOS = {
     "342-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0381": {
    "edificio": "HDS",
@@ -26026,7 +26838,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "340",
    "nombre_senaletica": "Esclusa",
    "pma": "33.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0408": {
    "edificio": "HDS",
@@ -26043,7 +26864,16 @@ window.NUMERACION_RECINTOS = {
     "313-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0411": {
    "edificio": "HDS",
@@ -26069,7 +26899,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "314",
    "nombre_senaletica": "Esclusa",
    "pma": "31.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0413": {
    "edificio": "HDS",
@@ -26080,7 +26919,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "315",
    "nombre_senaletica": "Esclusa",
    "pma": "31.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0414": {
    "edificio": "HDS",
@@ -26112,7 +26960,16 @@ window.NUMERACION_RECINTOS = {
     "312-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0421": {
    "edificio": "HDS",
@@ -26129,7 +26986,16 @@ window.NUMERACION_RECINTOS = {
     "311-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0422": {
    "edificio": "HDS",
@@ -26146,7 +27012,16 @@ window.NUMERACION_RECINTOS = {
     "316-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0423": {
    "edificio": "HDS",
@@ -26163,7 +27038,16 @@ window.NUMERACION_RECINTOS = {
     "317-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0424": {
    "edificio": "HDS",
@@ -26180,7 +27064,16 @@ window.NUMERACION_RECINTOS = {
     "301-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0425": {
    "edificio": "HDS",
@@ -26197,7 +27090,16 @@ window.NUMERACION_RECINTOS = {
     "303-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0426": {
    "edificio": "HDS",
@@ -26214,7 +27116,16 @@ window.NUMERACION_RECINTOS = {
     "306-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0427": {
    "edificio": "HDS",
@@ -26231,7 +27142,16 @@ window.NUMERACION_RECINTOS = {
     "307-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0428": {
    "edificio": "HDS",
@@ -26248,7 +27168,16 @@ window.NUMERACION_RECINTOS = {
     "308-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0449": {
    "edificio": "HDS",
@@ -26289,7 +27218,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "305",
    "nombre_senaletica": "Esclusa",
    "pma": "31.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0452": {
    "edificio": "HDS",
@@ -26300,7 +27238,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "304",
    "nombre_senaletica": "Esclusa",
    "pma": "31.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0461": {
    "edificio": "HDS",
@@ -26347,7 +27294,16 @@ window.NUMERACION_RECINTOS = {
     "324-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0468": {
    "edificio": "HDS",
@@ -26358,7 +27314,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "322",
    "nombre_senaletica": "Esclusa",
    "pma": "32.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0469": {
    "edificio": "HDS",
@@ -26369,7 +27334,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "323",
    "nombre_senaletica": "Esclusa",
    "pma": "32.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0470": {
    "edificio": "HDS",
@@ -26386,7 +27360,16 @@ window.NUMERACION_RECINTOS = {
     "325-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0471": {
    "edificio": "HDS",
@@ -26403,7 +27386,16 @@ window.NUMERACION_RECINTOS = {
     "326-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0472": {
    "edificio": "HDS",
@@ -26420,7 +27412,16 @@ window.NUMERACION_RECINTOS = {
     "327-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0473": {
    "edificio": "HDS",
@@ -26437,7 +27438,16 @@ window.NUMERACION_RECINTOS = {
     "320-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0474": {
    "edificio": "HDS",
@@ -26454,7 +27464,16 @@ window.NUMERACION_RECINTOS = {
     "336-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0475": {
    "edificio": "HDS",
@@ -26471,7 +27490,16 @@ window.NUMERACION_RECINTOS = {
     "335-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0476": {
    "edificio": "HDS",
@@ -26488,7 +27516,16 @@ window.NUMERACION_RECINTOS = {
     "334-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0477": {
    "edificio": "HDS",
@@ -26505,7 +27542,16 @@ window.NUMERACION_RECINTOS = {
     "331-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0478": {
    "edificio": "HDS",
@@ -26522,7 +27568,16 @@ window.NUMERACION_RECINTOS = {
     "330-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0479": {
    "edificio": "HDS",
@@ -26539,7 +27594,16 @@ window.NUMERACION_RECINTOS = {
     "329-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0480": {
    "edificio": "HDS",
@@ -26556,7 +27620,16 @@ window.NUMERACION_RECINTOS = {
     "328-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0505": {
    "edificio": "HDS",
@@ -26582,7 +27655,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "332",
    "nombre_senaletica": "Esclusa",
    "pma": "32.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0509": {
    "edificio": "HDS",
@@ -26593,7 +27675,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "333",
    "nombre_senaletica": "Esclusa",
    "pma": "32.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0516": {
    "edificio": "HDS",
@@ -26604,7 +27695,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "10",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.3",
-   "nombre": "S.O.Q. Complejidad Regular"
+   "nombre": "S.O.Q. Complejidad Regular",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0517": {
    "edificio": "HDS",
@@ -26615,7 +27715,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "11",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.2.TM",
-   "nombre": "S.O.Q. Alta Complejidad Traumatología"
+   "nombre": "S.O.Q. Alta Complejidad Traumatología",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0525": {
    "edificio": "HDS",
@@ -26626,7 +27735,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "26",
    "nombre_senaletica": "Pabellón Angiógrafo General y Vascular",
    "pma": "30.3",
-   "nombre": "Sala Angiografo General y Vascular Periferia"
+   "nombre": "Sala Angiografo General y Vascular Periferia",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0530": {
    "edificio": "HDS",
@@ -26637,7 +27755,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "25",
    "nombre_senaletica": "Pabellón Angiógrago Hemodinamia Cardiaca",
    "pma": "30.2",
-   "nombre": "Sala Angiógrafo Hemodinamia Cardiaca"
+   "nombre": "Sala Angiógrafo Hemodinamia Cardiaca",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H0559": {
    "edificio": "HDS",
@@ -26648,7 +27775,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "16",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "39.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H0560": {
    "edificio": "HDS",
@@ -26659,7 +27795,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "15",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "39.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H0561": {
    "edificio": "HDS",
@@ -26670,7 +27815,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "24",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "41.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H0567": {
    "edificio": "HDS",
@@ -26813,7 +27967,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "24",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H0633": {
    "edificio": "HDS",
@@ -26863,7 +28026,16 @@ window.NUMERACION_RECINTOS = {
     "319-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H0746": {
    "edificio": "HDS",
@@ -26923,7 +28095,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "12",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H0818": {
    "edificio": "HDS",
@@ -26946,7 +28127,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "14",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0821": {
    "edificio": "HDS",
@@ -26957,7 +28147,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "15",
    "nombre_senaletica": "Esclusa",
    "pma": "37.1.4.3_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0823": {
    "edificio": "HDS",
@@ -26968,7 +28167,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "13",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0824": {
    "edificio": "HDS",
@@ -27001,7 +28209,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "10",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0832": {
    "edificio": "HDS",
@@ -27012,7 +28229,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "9",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0833": {
    "edificio": "HDS",
@@ -27023,7 +28249,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "8",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0835": {
    "edificio": "HDS",
@@ -27034,7 +28269,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "5",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0836": {
    "edificio": "HDS",
@@ -27045,7 +28289,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "3",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0839": {
    "edificio": "HDS",
@@ -27056,7 +28309,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "1",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H0842": {
    "edificio": "HDS",
@@ -27070,7 +28332,16 @@ window.NUMERACION_RECINTOS = {
     "467"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0843": {
    "edificio": "HDS",
@@ -27084,7 +28355,16 @@ window.NUMERACION_RECINTOS = {
     "466"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0846": {
    "edificio": "HDS",
@@ -27098,7 +28378,16 @@ window.NUMERACION_RECINTOS = {
     "469"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0847": {
    "edificio": "HDS",
@@ -27112,7 +28401,16 @@ window.NUMERACION_RECINTOS = {
     "468"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0850": {
    "edificio": "HDS",
@@ -27126,7 +28424,16 @@ window.NUMERACION_RECINTOS = {
     "462"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0851": {
    "edificio": "HDS",
@@ -27140,7 +28447,16 @@ window.NUMERACION_RECINTOS = {
     "456"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0852": {
    "edificio": "HDS",
@@ -27154,7 +28470,16 @@ window.NUMERACION_RECINTOS = {
     "455"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0855": {
    "edificio": "HDS",
@@ -27168,7 +28493,16 @@ window.NUMERACION_RECINTOS = {
     "458"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0856": {
    "edificio": "HDS",
@@ -27182,7 +28516,16 @@ window.NUMERACION_RECINTOS = {
     "457"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0859": {
    "edificio": "HDS",
@@ -27196,7 +28539,16 @@ window.NUMERACION_RECINTOS = {
     "474"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0860": {
    "edificio": "HDS",
@@ -27210,7 +28562,16 @@ window.NUMERACION_RECINTOS = {
     "475"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0863": {
    "edificio": "HDS",
@@ -27224,7 +28585,16 @@ window.NUMERACION_RECINTOS = {
     "472"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0864": {
    "edificio": "HDS",
@@ -27238,7 +28608,16 @@ window.NUMERACION_RECINTOS = {
     "473"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0867": {
    "edificio": "HDS",
@@ -27252,7 +28631,16 @@ window.NUMERACION_RECINTOS = {
     "470"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0868": {
    "edificio": "HDS",
@@ -27266,7 +28654,16 @@ window.NUMERACION_RECINTOS = {
     "471"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0871": {
    "edificio": "HDS",
@@ -27280,7 +28677,16 @@ window.NUMERACION_RECINTOS = {
     "476"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0873": {
    "edificio": "HDS",
@@ -27294,7 +28700,16 @@ window.NUMERACION_RECINTOS = {
     "365"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0874": {
    "edificio": "HDS",
@@ -27308,7 +28723,16 @@ window.NUMERACION_RECINTOS = {
     "364"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0877": {
    "edificio": "HDS",
@@ -27322,7 +28746,16 @@ window.NUMERACION_RECINTOS = {
     "367"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0878": {
    "edificio": "HDS",
@@ -27336,7 +28769,16 @@ window.NUMERACION_RECINTOS = {
     "366"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0881": {
    "edificio": "HDS",
@@ -27350,7 +28792,16 @@ window.NUMERACION_RECINTOS = {
     "369"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0882": {
    "edificio": "HDS",
@@ -27364,7 +28815,16 @@ window.NUMERACION_RECINTOS = {
     "368"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0885": {
    "edificio": "HDS",
@@ -27378,7 +28838,16 @@ window.NUMERACION_RECINTOS = {
     "361"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0886": {
    "edificio": "HDS",
@@ -27392,7 +28861,16 @@ window.NUMERACION_RECINTOS = {
     "360"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0889": {
    "edificio": "HDS",
@@ -27406,7 +28884,16 @@ window.NUMERACION_RECINTOS = {
     "363"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0890": {
    "edificio": "HDS",
@@ -27420,7 +28907,16 @@ window.NUMERACION_RECINTOS = {
     "362"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0893": {
    "edificio": "HDS",
@@ -27434,7 +28930,16 @@ window.NUMERACION_RECINTOS = {
     "356"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0894": {
    "edificio": "HDS",
@@ -27448,7 +28953,16 @@ window.NUMERACION_RECINTOS = {
     "355"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0897": {
    "edificio": "HDS",
@@ -27462,7 +28976,16 @@ window.NUMERACION_RECINTOS = {
     "358"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0898": {
    "edificio": "HDS",
@@ -27476,7 +28999,16 @@ window.NUMERACION_RECINTOS = {
     "357"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0901": {
    "edificio": "HDS",
@@ -27490,7 +29022,16 @@ window.NUMERACION_RECINTOS = {
     "374"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0902": {
    "edificio": "HDS",
@@ -27504,7 +29045,16 @@ window.NUMERACION_RECINTOS = {
     "375"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0905": {
    "edificio": "HDS",
@@ -27518,7 +29068,16 @@ window.NUMERACION_RECINTOS = {
     "372"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0906": {
    "edificio": "HDS",
@@ -27532,7 +29091,16 @@ window.NUMERACION_RECINTOS = {
     "373"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0909": {
    "edificio": "HDS",
@@ -27546,7 +29114,16 @@ window.NUMERACION_RECINTOS = {
     "370"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0910": {
    "edificio": "HDS",
@@ -27560,7 +29137,16 @@ window.NUMERACION_RECINTOS = {
     "371"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0913": {
    "edificio": "HDS",
@@ -27574,7 +29160,16 @@ window.NUMERACION_RECINTOS = {
     "359"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0915": {
    "edificio": "HDS",
@@ -27588,7 +29183,16 @@ window.NUMERACION_RECINTOS = {
     "376"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H0952": {
    "edificio": "HDS",
@@ -27650,7 +29254,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "2",
    "nombre_senaletica": "Triage",
    "pma": "26.2.3",
-   "nombre": "Box Categ. Pacientes"
+   "nombre": "Box Categ. Pacientes",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "TRIAGE",
+    "n_placas": 1
+   }
   },
   "H0957": {
    "edificio": "HDS",
@@ -27661,7 +29274,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "1",
    "nombre_senaletica": "Triage",
    "pma": "26.2.3",
-   "nombre": "Box Categ. Pacientes"
+   "nombre": "Box Categ. Pacientes",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "TRIAGE",
+    "n_placas": 1
+   }
   },
   "H0960": {
    "edificio": "HDS",
@@ -27782,7 +29404,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "7",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H1071": {
    "edificio": "HDS",
@@ -27851,7 +29482,16 @@ window.NUMERACION_RECINTOS = {
     "461"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H1175": {
    "edificio": "HDS",
@@ -27865,7 +29505,16 @@ window.NUMERACION_RECINTOS = {
     "460"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H1176": {
    "edificio": "HDS",
@@ -27879,7 +29528,16 @@ window.NUMERACION_RECINTOS = {
     "459"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H1177": {
    "edificio": "HDS",
@@ -27893,7 +29551,16 @@ window.NUMERACION_RECINTOS = {
     "463"
    ],
    "pma": "42.4.3",
-   "nombre": "Habitación Pensionado"
+   "nombre": "Habitación Pensionado",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "PENSIONADO",
+    "n_placas": 1
+   }
   },
   "H1190": {
    "edificio": "HDS",
@@ -27910,7 +29577,16 @@ window.NUMERACION_RECINTOS = {
     "302-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H1193": {
    "edificio": "HDS",
@@ -27927,7 +29603,16 @@ window.NUMERACION_RECINTOS = {
     "318-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H1321": {
    "edificio": "HDS",
@@ -27953,7 +29638,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "341",
    "nombre_senaletica": "Esclusa",
    "pma": "33.4.5_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "5x20 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H1325": {
    "edificio": "HDS",
@@ -27970,7 +29664,16 @@ window.NUMERACION_RECINTOS = {
     "410-04"
    ],
    "pma": "34.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H1328": {
    "edificio": "HDS",
@@ -27987,7 +29690,16 @@ window.NUMERACION_RECINTOS = {
     "310-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H1382": {
    "edificio": "HDS",
@@ -27998,7 +29710,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "6",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H1467": {
    "edificio": "HDS",
@@ -28036,7 +29757,16 @@ window.NUMERACION_RECINTOS = {
     "309-04"
    ],
    "pma": "31.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H1729": {
    "edificio": "HDS",
@@ -28044,7 +29774,7 @@ window.NUMERACION_RECINTOS = {
    "servicio": "I.3",
    "servicio_nombre": "IMAGENOLOGIA",
    "clase": "sala con cupos",
-   "numero": "",
+   "numero": "5",
    "nombre_senaletica": "Observación",
    "cupos": [
     "1",
@@ -28054,7 +29784,9 @@ window.NUMERACION_RECINTOS = {
     "5"
    ],
    "pma": "47.4.3",
-   "nombre": "Recuperación Pacientes"
+   "nombre": "Recuperación Pacientes",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO",
+   "fuente_numero": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11"
   },
   "H1800": {
    "edificio": "HDS",
@@ -28076,7 +29808,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "4",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H1802": {
    "edificio": "HDS",
@@ -28087,7 +29828,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "3",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H1803": {
    "edificio": "HDS",
@@ -28098,7 +29848,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "5",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H1804": {
    "edificio": "HDS",
@@ -28120,7 +29879,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "AISLAMIENTO - A",
    "nombre_senaletica": "Cuidados Especiales",
    "pma": "43.4.4b",
-   "nombre": "Sala Cuidados Especiales"
+   "nombre": "Sala Cuidados Especiales",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "7.5x25 cm",
+    "texto": "AISLAMIENTO - A",
+    "n_placas": 1
+   }
   },
   "H1810": {
    "edificio": "HDS",
@@ -28179,7 +29947,16 @@ window.NUMERACION_RECINTOS = {
     "22"
    ],
    "pma": "27.5.2",
-   "nombre": "Sala Preanestesia"
+   "nombre": "Sala Preanestesia",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x20 cm",
+    "texto": "PRE-ANESTESIA",
+    "n_placas": 13
+   }
   },
   "H1872": {
    "edificio": "HDS",
@@ -28190,7 +29967,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "18",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "39.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H1887": {
    "edificio": "HDS",
@@ -28201,7 +29987,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "17",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "39.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H1892": {
    "edificio": "HDS",
@@ -28218,7 +30013,16 @@ window.NUMERACION_RECINTOS = {
     "321-04"
    ],
    "pma": "32.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H1905": {
    "edificio": "HDS",
@@ -28229,7 +30033,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "25",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1906": {
    "edificio": "HDS",
@@ -28240,7 +30053,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "26",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1907": {
    "edificio": "HDS",
@@ -28251,7 +30073,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "27",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1908": {
    "edificio": "HDS",
@@ -28262,7 +30093,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "28",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1909": {
    "edificio": "HDS",
@@ -28273,7 +30113,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "29",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1910": {
    "edificio": "HDS",
@@ -28284,7 +30133,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "30",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1911": {
    "edificio": "HDS",
@@ -28295,7 +30153,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "31",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1912": {
    "edificio": "HDS",
@@ -28306,7 +30173,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "32",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1913": {
    "edificio": "HDS",
@@ -28317,7 +30193,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "33",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1914": {
    "edificio": "HDS",
@@ -28328,7 +30213,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "34",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1915": {
    "edificio": "HDS",
@@ -28339,7 +30233,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "47",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1931": {
    "edificio": "HDS",
@@ -28350,7 +30253,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "2",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1932": {
    "edificio": "HDS",
@@ -28361,7 +30273,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "3",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1933": {
    "edificio": "HDS",
@@ -28372,7 +30293,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "4",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1934": {
    "edificio": "HDS",
@@ -28383,7 +30313,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "5",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1935": {
    "edificio": "HDS",
@@ -28394,7 +30333,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "6",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1936": {
    "edificio": "HDS",
@@ -28405,7 +30353,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "11",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1937": {
    "edificio": "HDS",
@@ -28416,7 +30373,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "10",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1938": {
    "edificio": "HDS",
@@ -28427,7 +30393,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "9",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1939": {
    "edificio": "HDS",
@@ -28438,7 +30413,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "8",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1940": {
    "edificio": "HDS",
@@ -28449,7 +30433,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "7",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H1978": {
    "edificio": "HDS",
@@ -28475,7 +30468,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "6",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H2000": {
    "edificio": "HDS",
@@ -28486,7 +30488,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "7",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H2001": {
    "edificio": "HDS",
@@ -28497,7 +30508,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "2",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H2004": {
    "edificio": "HDS",
@@ -28508,7 +30528,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "11",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2005": {
    "edificio": "HDS",
@@ -28519,7 +30548,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "10",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2006": {
    "edificio": "HDS",
@@ -28530,7 +30568,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "9",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2007": {
    "edificio": "HDS",
@@ -28541,7 +30588,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "8",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2008": {
    "edificio": "HDS",
@@ -28552,7 +30608,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "7",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2009": {
    "edificio": "HDS",
@@ -28563,7 +30628,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "6",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2010": {
    "edificio": "HDS",
@@ -28574,7 +30648,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "5",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2011": {
    "edificio": "HDS",
@@ -28585,7 +30668,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "4",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2012": {
    "edificio": "HDS",
@@ -28596,7 +30688,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "3",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2013": {
    "edificio": "HDS",
@@ -28607,7 +30708,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "2",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2014": {
    "edificio": "HDS",
@@ -28618,7 +30728,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "4",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.1.4.3",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H2018": {
    "edificio": "HDS",
@@ -28629,7 +30748,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "1",
    "nombre_senaletica": "Habitación 1 Cama",
    "pma": "37.2.5.2",
-   "nombre": "Habitación 1 Cama"
+   "nombre": "Habitación 1 Cama",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UHI UNIDAD HEMATOLOGÍA INTENSIVA",
+    "n_placas": 1
+   }
   },
   "H2037": {
    "edificio": "HDS",
@@ -28680,7 +30808,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "16",
    "nombre_senaletica": "Esclusa",
    "pma": "37.1.4.3_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H2057": {
    "edificio": "HDS",
@@ -28691,7 +30828,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "18",
    "nombre_senaletica": "Esclusa",
    "pma": "37.1.4.3_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H2065": {
    "edificio": "HDS",
@@ -28702,7 +30848,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "17",
    "nombre_senaletica": "Esclusa",
    "pma": "37.1.4.3_E",
-   "nombre": "Esclusa"
+   "nombre": "Esclusa",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UIH UNIDAD INTERMEDIO HEMATOLOGÍA",
+    "n_placas": 1
+   }
   },
   "H2071": {
    "edificio": "HDS",
@@ -28744,7 +30899,16 @@ window.NUMERACION_RECINTOS = {
     "10"
    ],
    "pma": "27.5.2",
-   "nombre": "Sala Preanestesia"
+   "nombre": "Sala Preanestesia",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x20 cm",
+    "texto": "PRE-ANESTESIA",
+    "n_placas": 11
+   }
   },
   "H2096": {
    "edificio": "HDS",
@@ -28782,7 +30946,16 @@ window.NUMERACION_RECINTOS = {
     "24"
    ],
    "pma": "27.7.9/30.1.5",
-   "nombre": "Sala Recuperación Postanestésica"
+   "nombre": "Sala Recuperación Postanestésica",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x20 cm",
+    "texto": "RECUPERACIÓN",
+    "n_placas": 25
+   }
   },
   "H2125": {
    "edificio": "HDS",
@@ -28818,7 +30991,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "2",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2181": {
    "edificio": "HDS",
@@ -28829,7 +31011,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "AISLAMIENTO - B",
    "nombre_senaletica": "Cuidados Especiales",
    "pma": "43.4.4b",
-   "nombre": "Sala Cuidados Especiales"
+   "nombre": "Sala Cuidados Especiales",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "7.5x25 cm",
+    "texto": "AISLAMIENTO - B",
+    "n_placas": 1
+   }
   },
   "H2186": {
    "edificio": "HDS",
@@ -28840,7 +31031,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "13",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "39.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2187": {
    "edificio": "HDS",
@@ -28851,7 +31051,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "14",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "39.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2202": {
    "edificio": "HDS",
@@ -28862,7 +31071,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "11",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "38.5.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2219": {
    "edificio": "HDS",
@@ -28873,7 +31091,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "1",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "38.5.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2365": {
    "edificio": "HDS",
@@ -28912,7 +31139,16 @@ window.NUMERACION_RECINTOS = {
     "346-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H2452": {
    "edificio": "HDS",
@@ -28929,7 +31165,16 @@ window.NUMERACION_RECINTOS = {
     "345-04"
    ],
    "pma": "33.4.3",
-   "nombre": "Habitación 4 Camas"
+   "nombre": "Habitación 4 Camas",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "HOSPITALIZACIÓN MEDICO QUIRÚRGICO",
+    "n_placas": 1
+   }
   },
   "H2504": {
    "edificio": "HDS",
@@ -28951,7 +31196,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "12",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "40.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2518": {
    "edificio": "HDS",
@@ -28962,7 +31216,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "23",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "41.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2519": {
    "edificio": "HDS",
@@ -28973,7 +31236,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "22",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "41.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2520": {
    "edificio": "HDS",
@@ -28984,7 +31256,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "21",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "41.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2521": {
    "edificio": "HDS",
@@ -28995,7 +31276,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "20",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "41.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2522": {
    "edificio": "HDS",
@@ -29006,7 +31296,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "19",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "41.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2523": {
    "edificio": "HDS",
@@ -29017,7 +31316,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "22",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2524": {
    "edificio": "HDS",
@@ -29028,7 +31336,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "21",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2525": {
    "edificio": "HDS",
@@ -29039,7 +31356,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "20",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2526": {
    "edificio": "HDS",
@@ -29050,7 +31376,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "19",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2527": {
    "edificio": "HDS",
@@ -29061,7 +31396,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "18",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2528": {
    "edificio": "HDS",
@@ -29072,7 +31416,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "17",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2529": {
    "edificio": "HDS",
@@ -29083,7 +31436,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "16",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2530": {
    "edificio": "HDS",
@@ -29094,7 +31456,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "15",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2531": {
    "edificio": "HDS",
@@ -29105,7 +31476,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "14",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2532": {
    "edificio": "HDS",
@@ -29116,7 +31496,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "13",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2533": {
    "edificio": "HDS",
@@ -29127,7 +31516,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "12",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2534": {
    "edificio": "HDS",
@@ -29138,7 +31536,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "46",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2535": {
    "edificio": "HDS",
@@ -29149,7 +31556,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "45",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2536": {
    "edificio": "HDS",
@@ -29160,7 +31576,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "44",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2537": {
    "edificio": "HDS",
@@ -29171,7 +31596,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "43",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2538": {
    "edificio": "HDS",
@@ -29182,7 +31616,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "42",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2539": {
    "edificio": "HDS",
@@ -29193,7 +31636,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "41",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2540": {
    "edificio": "HDS",
@@ -29204,7 +31656,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "40",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2541": {
    "edificio": "HDS",
@@ -29215,7 +31676,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "39",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2542": {
    "edificio": "HDS",
@@ -29226,7 +31696,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "38",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2543": {
    "edificio": "HDS",
@@ -29237,7 +31716,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "37",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2544": {
    "edificio": "HDS",
@@ -29248,7 +31736,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "36",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "39.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2545": {
    "edificio": "HDS",
@@ -29259,7 +31756,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "4",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "38.5.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2546": {
    "edificio": "HDS",
@@ -29270,7 +31776,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "10",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "40.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2547": {
    "edificio": "HDS",
@@ -29281,7 +31796,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "9",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "40.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2548": {
    "edificio": "HDS",
@@ -29292,7 +31816,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "8",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "40.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2549": {
    "edificio": "HDS",
@@ -29303,7 +31836,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "7",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "40.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2550": {
    "edificio": "HDS",
@@ -29314,7 +31856,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "6",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "40.4.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2649": {
    "edificio": "HDS",
@@ -29325,7 +31876,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "2",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "38.5.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2650": {
    "edificio": "HDS",
@@ -29336,7 +31896,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "3",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "38.5.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2651": {
    "edificio": "HDS",
@@ -29347,7 +31916,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "5",
    "nombre_senaletica": "Cubículo Paciente UCI",
    "pma": "38.5.1",
-   "nombre": "Cubículo Paciente UCI"
+   "nombre": "Cubículo Paciente UCI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UCI UNIDAD CUIDADOS INTENSIVOS",
+    "n_placas": 1
+   }
   },
   "H2660": {
    "edificio": "HDS",
@@ -29358,7 +31936,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "1",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "40.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2663": {
    "edificio": "HDS",
@@ -29369,7 +31956,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "23",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "38.5.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2664": {
    "edificio": "HDS",
@@ -29380,7 +31976,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "35",
    "nombre_senaletica": "Cubículo Paciente UTI",
    "pma": "41.4.2",
-   "nombre": "Cubículo Paciente UTI"
+   "nombre": "Cubículo Paciente UTI",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "UTI UNIDAD TRATAMIENTO INTERMEDIO",
+    "n_placas": 1
+   }
   },
   "H2668": {
    "edificio": "HDS",
@@ -29391,7 +31996,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "14",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2669": {
    "edificio": "HDS",
@@ -29402,7 +32016,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "13",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2670": {
    "edificio": "HDS",
@@ -29413,7 +32036,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "11",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2671": {
    "edificio": "HDS",
@@ -29424,7 +32056,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "15",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2672": {
    "edificio": "HDS",
@@ -29435,7 +32076,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "8",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2674": {
    "edificio": "HDS",
@@ -29446,7 +32096,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "9",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2675": {
    "edificio": "HDS",
@@ -29457,7 +32116,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "10",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2680": {
    "edificio": "HDS",
@@ -29468,7 +32136,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "17",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2681": {
    "edificio": "HDS",
@@ -29479,7 +32156,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "18",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2682": {
    "edificio": "HDS",
@@ -29490,7 +32176,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "16",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2685": {
    "edificio": "HDS",
@@ -29501,7 +32196,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "19",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2690": {
    "edificio": "HDS",
@@ -29512,7 +32216,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "20",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H2691": {
    "edificio": "HDS",
@@ -29636,7 +32349,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "08",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.2",
-   "nombre": "S.O.Q. Alta Complejidad"
+   "nombre": "S.O.Q. Alta Complejidad",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H3041": {
    "edificio": "HDS",
@@ -29647,7 +32369,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "12",
    "nombre_senaletica": "Quirófano",
    "pma": "27.6.3",
-   "nombre": "S.O.Q. Complejidad Regular"
+   "nombre": "S.O.Q. Complejidad Regular",
+   "placa": {
+    "ubicacion": "Puerta",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "10x10 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H3094": {
    "edificio": "HDS",
@@ -29746,7 +32477,16 @@ window.NUMERACION_RECINTOS = {
    "numero": "1",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
   },
   "H3122": {
    "edificio": "HDS",
@@ -29757,7 +32497,3463 @@ window.NUMERACION_RECINTOS = {
    "numero": "12",
    "nombre_senaletica": "Habitación",
    "pma": "43.4.3",
-   "nombre": "Habitación"
+   "nombre": "Habitación",
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "17.6x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "H1577": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "A",
+   "nombre_senaletica": "Procedimiento Enfermería",
+   "pma": "34.3.8",
+   "nombre": "Procedimiento Enfermería",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0197": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "B",
+   "nombre_senaletica": "Procedimiento Enfermería",
+   "pma": "35.3.8",
+   "nombre": "Procedimiento Enfermería",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0306": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "C",
+   "nombre_senaletica": "Procedimiento Enfermería",
+   "pma": "36.3.8",
+   "nombre": "Procedimiento Enfermería",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2326": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "D",
+   "nombre_senaletica": "Sala Procedimientos Botagua",
+   "pma": "42.3.8",
+   "nombre": "Sala Procedimientos Botagua",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0036": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "R1",
+   "nombre_senaletica": "Rayos X Dental Ortopantom.",
+   "pma": "12.2.9",
+   "nombre": "Rayos X Dental Ortopantom.",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0035": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "R2",
+   "nombre_senaletica": "Rayos X Scanner Dental",
+   "pma": "12.2.10",
+   "nombre": "Rayos X Scanner Dental",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0399": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "R3",
+   "nombre_senaletica": "Rayos X Intraoral Extraoral",
+   "pma": "12.2.8",
+   "nombre": "Rayos X Intraoral Extraoral",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0401": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "R4",
+   "nombre_senaletica": "Rayos X Intraoral Extraoral",
+   "pma": "12.2.8",
+   "nombre": "Rayos X Intraoral Extraoral",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0115": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "308 A",
+   "nombre_senaletica": "Procedimientos odontologicos",
+   "pma": "12.2.4",
+   "nombre": "Procedimientos odontologicos",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0424": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "329 A",
+   "nombre_senaletica": "Procedimiento Electromiografía",
+   "pma": "11.2.6",
+   "nombre": "Procedimiento Electromiografía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0123": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "328 A",
+   "nombre_senaletica": "Procedimiento Electroencefalografía",
+   "pma": "11.2.7",
+   "nombre": "Procedimiento Electroencefalografía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0124": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "332 A",
+   "nombre_senaletica": "Procedimiento Electroencefalografía",
+   "pma": "11.2.7",
+   "nombre": "Procedimiento Electroencefalografía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0279": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "342 A",
+   "nombre_senaletica": "Procedimiento Dermatologico",
+   "pma": "17.3.3",
+   "nombre": "Procedimiento Dermatologico",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0278": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "341 A",
+   "nombre_senaletica": "Procedimiento Laser",
+   "pma": "17.3.1",
+   "nombre": "Procedimiento Laser",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0280": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "340 A",
+   "nombre_senaletica": "Procedimiento ETS",
+   "pma": "17.2.7",
+   "nombre": "Procedimiento ETS",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0269": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "339 A",
+   "nombre_senaletica": "Procedimiento Dermatología",
+   "pma": "17.2.8",
+   "nombre": "Procedimiento Dermatología",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0277": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "338 A",
+   "nombre_senaletica": "Procedimiento Dermatologico",
+   "pma": "17.3.2",
+   "nombre": "Procedimiento Dermatologico",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0025": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "359 A",
+   "nombre_senaletica": "Procedimientos nasofibroscopía",
+   "pma": "14.2.9",
+   "nombre": "Procedimientos nasofibroscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0026": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "358 A",
+   "nombre_senaletica": "Procedimientos nasofibroscopía",
+   "pma": "14.2.9",
+   "nombre": "Procedimientos nasofibroscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0126": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "356 A",
+   "nombre_senaletica": "Procedimiento Estroboscopía",
+   "pma": "14.2.10",
+   "nombre": "Procedimiento Estroboscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1610": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "A",
+   "nombre_senaletica": "Procedimiento Enfermería",
+   "pma": "31.3.8",
+   "nombre": "Procedimiento Enfermería",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2766": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "B",
+   "nombre_senaletica": "Procedimiento Enfermería",
+   "pma": "32.3.8",
+   "nombre": "Procedimiento Enfermería",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1649": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "C",
+   "nombre_senaletica": "Procedimiento Enfermería",
+   "pma": "33.3.8",
+   "nombre": "Procedimiento Enfermería",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2311": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "D",
+   "nombre_senaletica": "Procedimiento Enfermería",
+   "pma": "42.3.8",
+   "nombre": "Procedimiento Enfermería",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0447": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "244 A",
+   "nombre_senaletica": "Consulta",
+   "pma": "7.2.4",
+   "nombre": "Consulta",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0446": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "245 A",
+   "nombre_senaletica": "Consulta",
+   "pma": "7.2.3",
+   "nombre": "Consulta",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0298": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "253 A",
+   "nombre_senaletica": "EVNI",
+   "pma": "10.2.14",
+   "nombre": "EVNI",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0691": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "254 A",
+   "nombre_senaletica": "Procedimiento Ecodoppler",
+   "pma": "10.2.13",
+   "nombre": "Procedimiento Ecodoppler",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2124": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Procedimiento Endoscopía",
+   "pma": "8.2.7",
+   "nombre": "Procedimiento Endoscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2123": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "2",
+   "nombre_senaletica": "Procedimiento Endoscopía",
+   "pma": "8.2.7",
+   "nombre": "Procedimiento Endoscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2119": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "3",
+   "nombre_senaletica": "Procedimiento Endoscopía",
+   "pma": "8.2.7",
+   "nombre": "Procedimiento Endoscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2120": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "4",
+   "nombre_senaletica": "Procedimiento Endoscopía",
+   "pma": "8.2.6",
+   "nombre": "Procedimiento Endoscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2121": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "5",
+   "nombre_senaletica": "Procedimiento Endoscopía",
+   "pma": "8.2.5",
+   "nombre": "Procedimiento Endoscopía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2118": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "6",
+   "nombre_senaletica": "Procedimiento Manometría",
+   "pma": "8.2.8",
+   "nombre": "Procedimiento Manometría",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0295": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "125 A",
+   "nombre_senaletica": "Procedimiento Oftalmologico",
+   "pma": "13.3.1",
+   "nombre": "Procedimiento Oftalmologico",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0047": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "21",
+   "nombre_senaletica": "Toma Muestras",
+   "pma": "24.1.8",
+   "nombre": "Toma Muestras",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0281": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "22",
+   "nombre_senaletica": "Toma Muestras",
+   "pma": "24.1.8",
+   "nombre": "Toma Muestras",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1076": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "2",
+   "nombre_senaletica": "Procedimiento UTO",
+   "pma": "26.12.2.3",
+   "nombre": "Procedimiento UTO",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0104": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "3",
+   "nombre_senaletica": "Procedimiento tecnología médica",
+   "pma": "26.12.2.2",
+   "nombre": "Procedimiento tecnología médica",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1082": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "4",
+   "nombre_senaletica": "Triaje",
+   "pma": "26.12.2.1",
+   "nombre": "Triaje",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1713": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Resonancia Magnética",
+   "pma": "47.9.1",
+   "nombre": "Resonancia Magnética",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1712": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "2",
+   "nombre_senaletica": "Scanner",
+   "pma": "47.8.1",
+   "nombre": "Scanner",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1718": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "3",
+   "nombre_senaletica": "Scanner",
+   "pma": "47.8.1",
+   "nombre": "Scanner",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1732": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "6",
+   "nombre_senaletica": "Rayos X",
+   "pma": "47.5.1",
+   "nombre": "Rayos X",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1731": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "7",
+   "nombre_senaletica": "Rayos X",
+   "pma": "47.5.1",
+   "nombre": "Rayos X",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1768": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "8",
+   "nombre_senaletica": "Rayos X",
+   "pma": "47.5.1",
+   "nombre": "Rayos X",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1767": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "9",
+   "nombre_senaletica": "Rayos X",
+   "pma": "47.5.1",
+   "nombre": "Rayos X",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1720": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "10",
+   "nombre_senaletica": "Fluoroscopia Digestiva",
+   "pma": "47.7.1",
+   "nombre": "Fluoroscopia Digestiva",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1730": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "4",
+   "nombre_senaletica": "Procedimiento",
+   "pma": "47.4.2",
+   "nombre": "Procedimiento",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1725": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "11",
+   "nombre_senaletica": "Ecotomografía",
+   "pma": "47.6.1",
+   "nombre": "Ecotomografía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1724": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "12",
+   "nombre_senaletica": "Ecotomografía",
+   "pma": "47.6.1",
+   "nombre": "Ecotomografía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1723": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "13",
+   "nombre_senaletica": "Ecotomografía",
+   "pma": "47.6.1",
+   "nombre": "Ecotomografía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1722": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "14",
+   "nombre_senaletica": "Ecotomografía",
+   "pma": "47.6.1",
+   "nombre": "Ecotomografía",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1721": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "15",
+   "nombre_senaletica": "Densitometría osea",
+   "pma": "47.10.1",
+   "nombre": "Densitometría osea",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0533": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "20 A",
+   "nombre_senaletica": "Procedimiento preparación paciente",
+   "pma": "23.2.7/23.2.8/23.2.9",
+   "nombre": "Procedimiento preparación paciente",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0555": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "19 A",
+   "nombre_senaletica": "Procedimiento preparación paciente",
+   "pma": "23.2.7/23.2.8/23.2.9",
+   "nombre": "Procedimiento preparación paciente",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0410": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "32 A",
+   "nombre_senaletica": "Consulta",
+   "pma": "5.2.1",
+   "nombre": "Consulta",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0169": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "31 A",
+   "nombre_senaletica": "Procedimiento ECG",
+   "pma": "9.2.6",
+   "nombre": "Procedimiento ECG",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0779": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "30 A",
+   "nombre_senaletica": "Procedimiento ECG",
+   "pma": "9.2.6",
+   "nombre": "Procedimiento ECG",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "A0425": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "23 A",
+   "nombre_senaletica": "Procedimiento preparación paciente",
+   "pma": "9.2.13",
+   "nombre": "Procedimiento preparación paciente",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1462": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "5",
+   "nombre_senaletica": "Aislamiento",
+   "pma": "19.2.11",
+   "nombre": "Aislamiento",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "la SC propuso 21; el SSMO pide 5 (numeración correlativa con los cupos de Diálisis)"
+  },
+  "H1463": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "6",
+   "nombre_senaletica": "Aislamiento",
+   "pma": "19.2.11",
+   "nombre": "Aislamiento",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "la SC propuso 22; el SSMO pide 6"
+  },
+  "H1464": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "7",
+   "nombre_senaletica": "Aislamiento",
+   "pma": "19.2.11",
+   "nombre": "Aislamiento",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "la SC propuso 23; el SSMO pide 7"
+  },
+  "H1465": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "8",
+   "nombre_senaletica": "Aislamiento",
+   "pma": "19.2.11",
+   "nombre": "Aislamiento",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "la SC propuso 24; el SSMO pide 8"
+  },
+  "H0947": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "4",
+   "nombre_senaletica": "Procedimiento Diálisis",
+   "pma": "19.1.19",
+   "nombre": "Procedimiento Diálisis",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0515": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "3",
+   "nombre_senaletica": "Consulta",
+   "pma": "19.2.17",
+   "nombre": "Consulta",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0514": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "2",
+   "nombre_senaletica": "Consulta",
+   "pma": "19.2.16",
+   "nombre": "Consulta",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0513": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Consulta",
+   "pma": "19.2.3",
+   "nombre": "Consulta",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0946": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "5",
+   "nombre_senaletica": "Procedimiento peritoneo dialisis",
+   "pma": "19.2.18",
+   "nombre": "Procedimiento peritoneo dialisis",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0945": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "6",
+   "nombre_senaletica": "Procedimiento peritoneo dialisis",
+   "pma": "19.2.18",
+   "nombre": "Procedimiento peritoneo dialisis",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0801": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "015",
+   "nombre_senaletica": "Consulta",
+   "pma": "15.2.21B",
+   "nombre": "Consulta",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0051": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "016",
+   "nombre_senaletica": "Entrenamiento Laboral",
+   "pma": "15.2.26",
+   "nombre": "Entrenamiento Laboral",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2719": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "017",
+   "nombre_senaletica": "Taller terapia de vida diaria",
+   "pma": "15.2.25",
+   "nombre": "Taller terapia de vida diaria",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2715": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "018",
+   "nombre_senaletica": "Taller terapia ocupacional",
+   "pma": "15.2.24",
+   "nombre": "Taller terapia ocupacional",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0037": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "019",
+   "nombre_senaletica": "Rehabilitación",
+   "pma": "15.2.14",
+   "nombre": "Rehabilitación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2718": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "020",
+   "nombre_senaletica": "Educación",
+   "pma": "15.2.23",
+   "nombre": "Educación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H0046": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "10A",
+   "nombre_senaletica": "Taller Ortesis",
+   "pma": "15.2.27",
+   "nombre": "Taller Ortesis",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2371": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "7",
+   "nombre_senaletica": "Sala Procedimientos Inyección / Espera PET/CT",
+   "pma": "48.5.2.a",
+   "nombre": "Sala Procedimientos Inyección / Espera PET/CT",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1989": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "6",
+   "nombre_senaletica": "Sala Procedimientos Inyección / Espera PET/CT",
+   "pma": "48.5.2",
+   "nombre": "Sala Procedimientos Inyección / Espera PET/CT",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H3149": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "5",
+   "nombre_senaletica": "Sala Procedimientos Inyección / Espera PET/CT",
+   "pma": "48.5.2.a",
+   "nombre": "Sala Procedimientos Inyección / Espera PET/CT",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1975": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "4",
+   "nombre_senaletica": "Castillo plomado",
+   "pma": "48.5.1",
+   "nombre": "Castillo plomado",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H2386": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "3",
+   "nombre_senaletica": "Procedimiento medicina nuclear",
+   "pma": "48.5.5",
+   "nombre": "Procedimiento medicina nuclear",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H1962": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "2",
+   "nombre_senaletica": "Procedimiento inyectable",
+   "pma": "48.5.2",
+   "nombre": "Procedimiento inyectable",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "H3147": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Procedimiento inyectable",
+   "pma": "48.5.2",
+   "nombre": "Procedimiento inyectable",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nota_numero": "propuesta SC 18-11-2026 · sin observaciones del SSMO"
+  },
+  "I0211": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "301",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "301-A",
+    "301-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0210": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "302",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "302-A",
+    "302-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0209": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "303",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "303-A",
+    "303-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0242": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "304",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "304-A",
+    "304-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0241": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "305",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "305-A",
+    "305-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0244": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "306",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "306-A",
+    "306-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0243": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "307",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "307-A",
+    "307-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0246": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "312",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "312-A",
+    "312-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0245": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "313",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "313-A",
+    "313-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0248": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "314",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "314-A",
+    "314-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0247": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "315",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "315-A",
+    "315-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0215": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "316",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "316-A",
+    "316-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0216": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "317",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "317-A",
+    "317-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0217": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "318",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "318-A",
+    "318-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0218": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "319",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "319-A",
+    "319-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0219": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "324",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "324-A",
+    "324-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0220": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "325",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "325-A",
+    "325-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0221": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "326",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "326-A",
+    "326-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0222": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "327",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "327-A",
+    "327-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0213": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "328",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "328-A",
+    "328-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0214": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "329",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "4.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "329-A",
+    "329-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0335": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "401",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "401-A",
+    "401-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0314": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "402",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "402-A",
+    "402-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0313": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "403",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "403-A",
+    "403-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0331": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "404",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "404-A",
+    "404-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0328": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "405",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "405-A",
+    "405-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0329": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "406",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "406-A",
+    "406-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0330": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "407",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "407-A",
+    "407-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0333": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "412",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "412-A",
+    "412-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0332": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "413",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "413-A",
+    "413-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0315": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "414",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "414-A",
+    "414-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0334": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "415",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "415-A",
+    "415-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0319": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "416",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "416-A",
+    "416-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0320": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "417",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "417-A",
+    "417-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0321": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "418",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "418-A",
+    "418-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0322": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "419",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "419-A",
+    "419-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0323": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "424",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "424-A",
+    "424-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0324": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "425",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "425-A",
+    "425-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0325": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "426",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "426-A",
+    "426-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0326": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "427",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "427-A",
+    "427-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0317": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "428",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "428-A",
+    "428-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "I0318": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "429",
+   "nombre_senaletica": "Habitación 2 Camas",
+   "pma": "3.4.5",
+   "nombre": "Habitación 2 Camas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "camas": [
+    "429-A",
+    "429-B"
+   ],
+   "placa": {
+    "ubicacion": "Muro",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "25x25 cm",
+    "texto": "CAMA",
+    "n_placas": 1
+   }
+  },
+  "A0224": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Entrega Medicamentos",
+   "pma": "25.3.4",
+   "nombre": "Entrega Medicamentos",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "A0076": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Recep. Y Digit. Recetas",
+   "pma": "25.3.2",
+   "nombre": "Módulo Recep. Y Digit. Recetas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 7
+   }
+  },
+  "A0219": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "9",
+   "nombre_senaletica": "Entrega Medicamentos",
+   "pma": "25.3.4",
+   "nombre": "Entrega Medicamentos",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "I0627": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Atención Personalizada",
+   "pma": "12.1.4",
+   "nombre": "Atención Personalizada",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "I0629": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "4",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "12.1.3",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "I0630": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Caja",
+   "pma": "12.1.5",
+   "nombre": "Módulo Caja",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "5",
+    "6"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "I0623": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Some-Digitación",
+   "pma": "12.2.1",
+   "nombre": "Módulo Secretaría Some-Digitación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 4
+   }
+  },
+  "I0023": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Digitación Recetas",
+   "pma": "1.3.1.1",
+   "nombre": "Recepción Digitación Recetas",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "I0028": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Entrega Medicamentos",
+   "pma": "1.3.2.1",
+   "nombre": "Entrega Medicamentos",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "3",
+    "4",
+    "5"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "I0412": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "4.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "I0414": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "3.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "3",
+    "4",
+    "5"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "I0400": {
+   "edificio": "INGER",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaria Some-Digitación",
+   "pma": "1.1.2",
+   "nombre": "Módulo Secretaria Some-Digitación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "6",
+    "7"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0294": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Secretaría/Adm./Recaudación",
+   "pma": "A.13.1.5",
+   "nombre": "Secretaría/Adm./Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "A0050": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Módulo Secretaría-Recepción-Espera",
+   "pma": "25.1.3",
+   "nombre": "Módulo Secretaría-Recepción-Espera",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "A0289": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría",
+   "pma": "24.1.4",
+   "nombre": "Módulo Secretaría",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 10
+   }
+  },
+  "A0742": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Orientación",
+   "pma": "2.1.3",
+   "nombre": "Módulo Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 5
+   }
+  },
+  "H1064": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Orientación",
+   "pma": "2.2.1",
+   "nombre": "Módulo Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H1062": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Recepción",
+   "pma": "2.2.2",
+   "nombre": "Módulo Secretaría Recepción",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "3",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H1373": {
+   "edificio": "AA",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Entrega Exámenes",
+   "pma": "2.1.4",
+   "nombre": "Entrega Exámenes",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "5",
+    "6"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H0804": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Admisión Recaudación",
+   "pma": "A.16.1.3",
+   "nombre": "Módulo Secretaría Admisión Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 4
+   }
+  },
+  "H0110": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Secret. / Administ. / Recaudación",
+   "pma": "B.26.1.4",
+   "nombre": "Secret. / Administ. / Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 4
+   }
+  },
+  "H1074": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión-Recaudación",
+   "pma": "B.26.12.1.2",
+   "nombre": "Admisión-Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "H0760": {
+   "edificio": "HDS",
+   "piso": "P1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "31.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0299": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Secretaría-Adm.-Recaud.",
+   "pma": "6.1.2",
+   "nombre": "Secretaría-Adm.-Recaud.",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "A0427": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Secretaría-Adm.-Recaud.",
+   "pma": "7.1.2",
+   "nombre": "Secretaría-Adm.-Recaud.",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0473": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Secretaría-Adm.-Recaud.",
+   "pma": "10.2",
+   "nombre": "Secretaría-Adm.-Recaud.",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "3",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0504": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Admisión",
+   "pma": "21.1.2",
+   "nombre": "Módulo Secretaría Admisión",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "A0510": {
+   "edificio": "AA",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría-Admisión-Recaudación",
+   "pma": "22.1.2",
+   "nombre": "Módulo Secretaría-Admisión-Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "H1540": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Admisión Recaudación",
+   "pma": "30.1.2",
+   "nombre": "Módulo Secretaría Admisión Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "H2132": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Admisión Recaudación",
+   "pma": "8.1.2",
+   "nombre": "Módulo Secretaría Admisión Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "H2652": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "38.2.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H0584": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "39.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "H2659": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "37.1.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H1879": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "40.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H2662": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "41.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "3",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H2224": {
+   "edificio": "HDS",
+   "piso": "P2",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "37.2.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "I0182": {
+   "edificio": "INGER",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Área Recepción - Espera",
+   "pma": "2.2.1/2.3.1/2.5.1/2.6.1/2.7.1/2.9.1",
+   "nombre": "Área Recepción - Espera",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 7
+   }
+  },
+  "I0179": {
+   "edificio": "INGER",
+   "piso": "P2",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Some-Digitación",
+   "pma": "6.1.2",
+   "nombre": "Módulo Secretaría Some-Digitación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0798": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Admisión",
+   "pma": "11.1.2",
+   "nombre": "Módulo Secretaría Admisión",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0404": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Secretaría/Admisión",
+   "pma": "12.1.2",
+   "nombre": "Secretaría/Admisión",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "A0127": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Secretaría-Adm.-Rec.",
+   "pma": "14.1.2",
+   "nombre": "Secretaría-Adm.-Rec.",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "A0229": {
+   "edificio": "AA",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Secr.-Adm.-Rec.",
+   "pma": "17.1.2",
+   "nombre": "Secr.-Adm.-Rec.",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "I0310": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "5.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "I0227": {
+   "edificio": "INGER",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "4.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H2342": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "42.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "H1650": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "33.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H1622": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "32.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H1619": {
+   "edificio": "HDS",
+   "piso": "P3",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "31.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "2",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0365": {
+   "edificio": "AA",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Secrfetaría Recep",
+   "pma": "56.1.2",
+   "nombre": "Secrfetaría Recep",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "A0106": {
+   "edificio": "AA",
+   "piso": "P4",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría-Recepción-Espera",
+   "pma": "57.1.2/57.1.3",
+   "nombre": "Módulo Secretaría-Recepción-Espera",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 7
+   }
+  },
+  "A0376": {
+   "edificio": "AA",
+   "piso": "P4",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Recepción",
+   "pma": "60.1.1",
+   "nombre": "Módulo Recepción",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H0199": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "35.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H0185": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "34.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H2349": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "36.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H2346": {
+   "edificio": "HDS",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "42.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "I0205": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Recepción Orientación",
+   "pma": "3.1.2",
+   "nombre": "Recepción Orientación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "I0127": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Secretaría-Recepción",
+   "pma": "10.1.2",
+   "nombre": "Secretaría-Recepción",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "I0129": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Secretaría Recepción Despacho",
+   "pma": "10.2.1",
+   "nombre": "Secretaría Recepción Despacho",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "I0130": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Secretaría Recepción Despacho",
+   "pma": "10.2.1",
+   "nombre": "Secretaría Recepción Despacho",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "I0198": {
+   "edificio": "INGER",
+   "piso": "P4",
+   "clase": "recinto",
+   "numero": "1",
+   "nombre_senaletica": "Secretaría-Recepción",
+   "pma": "11.1.2",
+   "nombre": "Secretaría-Recepción",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Naranjo",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 1
+   }
+  },
+  "A0290": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión",
+   "pma": "3.1.2",
+   "nombre": "Admisión",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "A0494": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión/ Recaudación",
+   "pma": "4.1.2",
+   "nombre": "Admisión/ Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0182": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión/Recaudación",
+   "pma": "5.1.2",
+   "nombre": "Admisión/Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "A0420": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión/ Recaudación",
+   "pma": "9.1.2",
+   "nombre": "Admisión/ Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "3",
+    "4",
+    "5"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
+  },
+  "A0381": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión /Recaudación",
+   "pma": "18.1.2",
+   "nombre": "Admisión /Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 4
+   }
+  },
+  "A0551": {
+   "edificio": "AA",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión/Recaudación",
+   "pma": "23.1.3",
+   "nombre": "Admisión/Recaudación",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Azul",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H0688": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Admisión",
+   "pma": "19.1.2",
+   "nombre": "Admisión",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 2
+   }
+  },
+  "H1565": {
+   "edificio": "HDS",
+   "piso": "P-1",
+   "clase": "sala con cupos",
+   "numero": "",
+   "nombre_senaletica": "Módulo Secretaría Administrativa",
+   "pma": "15.1.3",
+   "nombre": "Módulo Secretaría Administrativa",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "cupos": [
+    "1",
+    "2",
+    "3"
+   ],
+   "placa": {
+    "ubicacion": "Vidrio MOA",
+    "anclaje": "ADOSADO",
+    "color": "Turqueza",
+    "altura": "1.7 m",
+    "medida": "15x15 cm",
+    "texto": "",
+    "n_placas": 3
+   }
   }
  },
  "pabellones": [
@@ -30520,5 +36716,22 @@ window.NUMERACION_RECINTOS = {
   },
   "solo_atlas": [],
   "nota": "Cotejo referencial contra el último estado guardado del Atlas. La importación debe resolver el recinto en vivo con rBim(id)."
- }
+ },
+ "actualizaciones": [
+  {
+   "fecha": "2026-11-27",
+   "fuente": "Señalética de Carolina Rivera (envío 23-11-2026): Señaletica.xlsx · propuesta SC 18-11 · observaciones SSMO 20-11",
+   "nuevos": 194,
+   "completados": 2,
+   "placas": 415,
+   "diferencias": [
+    {
+     "bim": "H1077",
+     "rev5": "2",
+     "caro": "1",
+     "hoja": "REUNION 04-11"
+    }
+   ]
+  }
+ ]
 };

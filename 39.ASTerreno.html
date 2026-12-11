@@ -787,6 +787,17 @@ body.view-only #dkPmCentral,body.view-only #dkPmDelta,body.view-only #backupBadg
 .ficha-x:hover{background:var(--surface-sunken);color:var(--text);border-color:var(--border-strong)}
 .ficha-body{padding:16px 18px 20px;overflow-y:auto}
 .fk-sec{margin-bottom:18px}
+.fk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:6px 0 8px}
+.fk-tab{display:flex;align-items:center;gap:3px;min-width:0;padding:4px 5px;border:1px solid var(--border,#e2e8f0);border-radius:8px;background:var(--surface,#fff);color:var(--text-1,#1e293b);font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.fk-tab .ic{flex:none;font-size:12px}.fk-tab .lb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:left}.fk-tab b{flex:none;font-size:11.5px}
+.fk-tab.on{background:#073763;border-color:#073763;color:#fff}
+.fk-inv-barra{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#eef1f5;margin:2px 0 4px}.fk-inv-barra i{display:block}
+.fk-inv-res{font-size:11px;color:var(--text-2);margin-bottom:2px}
+.fk-est{margin-left:auto;display:flex;gap:3px;align-items:center;flex:none}
+.fk-ch{font-size:10.5px;font-weight:600;padding:0 6px;border-radius:9px;white-space:nowrap}.fk-ch.i{background:#e2e8f0;color:#334155}.fk-ch.l{background:#fdf3d0;color:#8a6500}.fk-ch.f{background:#fde4e0;color:#a3392c}
+.fk-pl{font-size:10.5px;white-space:nowrap}.fk-pl.ok{color:#16a34a}.fk-pl.dif{color:#b45309}
+.fk-inv .fk-eq .fam{display:none}   /* la pestaña ya dice la categoría */
+.fk-solo-plano{font-size:11px;color:#5b21b6;background:#f5f0ff;border:1px dashed #c4b5fd;border-radius:7px;padding:5px 8px;margin-top:6px;line-height:1.5}
 .fk-sec-t.fk-plegable{cursor:pointer;user-select:none}
 .fk-sec-t.fk-plegable::before{content:"▾";font-size:10px;color:var(--text-3);width:10px;display:inline-block}
 .fk-sec.cerrada{margin-bottom:8px}
@@ -1339,6 +1350,8 @@ function _cargarJS(L){
       <button class="tb-btn" id="btnMoves" onclick="openMovesList()" style="display:none" title="Ver el listado completo de traslados propuestos">↪ 0</button>
       <span class="tb-div"></span>
       <button class="tb-btn" id="btnExpServ" onclick="exportServicioHTML()" style="display:none" title="Exportar este servicio como HTML autónomo: imagen del plano recortada al contorno punteado, recintos clicables con su ficha completa (superficie, letrero, camas, dotación cubicada con nombre y sin RUT, Autorización Sanitaria, equipamiento, mobiliario, TI, MNC y objetos del DWG), capas de puestos y camas, y resumen del servicio con la dotación no asignada. Uso interno HDS.">📄 Exportar servicio</button>
+      <button class="tb-btn" id="btnJefServ" onclick="jefaturaAbrir()" style="display:none" title="HTML para una jefatura: junta todos sus servicios (de cualquier piso o edificio) con el piso alrededor, el nombre de los demás servicios, 🧭 recorridos (líneas de piso, accesos, ascensores, circulación) y la ficha completa de cada recinto">👩‍⚕️ Jefatura</button>
+      <button class="tb-btn" id="btnHojaServ" onclick="exportHojaServicio()" style="display:none" title="Hoja de servicio en carta (PDF): el plano del servicio a hoja completa (en tramos si es alargado) y, en las páginas siguientes, el resumen de recintos por tipo y cada recinto con su equipamiento médico, mobiliario clínico, equipamiento informático y mobiliario adosado en obra">📑 Hoja de servicio</button>
       <button class="tb-btn" id="btnMapaServ" onclick="mapaServAbrir()" style="display:none" title="Mapa de navegación de este servicio en página carta: plano a página completa, recintos numerados y leyenda con nombre, código y señalética. Se eligen las secciones a sumar (ficha de recintos, Autorización Sanitaria, dotación cubicada) o ninguna: sólo el plano. Se guarda el HTML y se abre el diálogo de impresión para Guardar como PDF.">🗺 Mapa carta (PDF)</button>
       <button class="tb-btn" id="btnDotServ" onclick="openDotServicio()" style="display:none" title="Dotación de ESTE servicio, como la exportación general de cubicación pero sólo del servicio: completa, cubicada (con puesto en el Atlas) o no cubicada (sin puesto). PDF carta para imprimir o Excel.">👥 Dotación del servicio</button>
       <button class="tb-btn" id="btnMurosServ" onclick="exportMurosServicio()" style="display:none" title="Medidas de muros del servicio en hoja carta, para instalar mobiliario: cada recinto con su contorno sobre el plano, cada muro numerado con su largo, y tabla por muro (orientación, largo, puertas y tramo libre). Portada con el plano del servicio numerado. Se abre el diálogo de impresión para Guardar como PDF.">📐 Muros carta (PDF)</button>
@@ -2041,6 +2054,7 @@ function _cargarJS(L){
 <script src="SHARED_DATA/recinto_pma_bim.js"></script>
 <script>_lazyTag("SHARED_DATA/ccdd_recinto.js")</script>
 <script>_lazyTag("SHARED_DATA/puntos_pins_recinto.js")</script>
+<script src="SHARED_DATA/pins_estado_bim.js"></script>
 <script>_lazyTag("SHARED_DATA/telefonia_ip.js")</script>
 <script src="SHARED_DATA/recintos_revisar.js"></script>
 <script src="SHARED_DATA/observaciones_unidades.js"></script>
@@ -4841,7 +4855,7 @@ function _dwgObjLayer(){
   svg.appendChild(g);
 }
 // Ficha: superficie (matriz / plano / dibujo) y objetos del DWG dentro del recinto
-function _fichaPlanoHtml(roomId){
+function _fichaPlanoHtml(roomId, sinDwg){
   const e=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;'), f2=v=>v.toFixed(2).replace('.',',');
   const mat=roomMatrizM2(roomId), pl=roomPlanoM2(roomId), dib=roomDrawnM2(roomId);
   let h='<div class="fk-sec"><div class="fk-sec-t">📐 Superficie</div><div style="font-size:12px;line-height:1.7">';
@@ -4853,7 +4867,7 @@ function _fichaPlanoHtml(roomId){
   if(!mat&&!pl&&!dib) h+='<span style="color:#94a3b8">Sin superficie registrada.</span>';
   h+='</div></div>';
   const ctx=_findRoom(roomId), sh=boxState.rooms[roomId]||[];
-  const O=ctx?_dwgEnCajas(ctx.floor.id, sh):[];
+  const O=(ctx&&!sinDwg)?_dwgEnCajas(ctx.floor.id, sh):[];
   if(O.length){
     const G=(window.DWG_OBJETOS||{}).grupos||{}, by={};
     O.forEach(o=>{ const t=(by[o.g]=by[o.g]||{}); t[o.fam]=(t[o.fam]||0)+1; });
@@ -6521,8 +6535,11 @@ function _rosterRecinto(room, b, E){
   // número de cada puesto = orden de su primera aparición en el listado
   const num=new Map(); filas.forEach(f=>{ if(!num.has(f.e.i)) num.set(f.e.i, num.size+1); });
   // número sobre cada puesto
+  // Contraste (02-12-2026, pedido de Matías: «cuesta leer»): con número, el círculo pasa a fondo blanco sólido y anillo
+  // más grueso del mismo color (no se pierde el estado), y la cifra lleva halo blanco para leerse sobre cualquier mueble.
   E.forEach(e=>{ const n=num.get(e.i); if(!n) return;
-    e.g.appendChild(el('text',{x:0,y:0.5,'text-anchor':'middle','dominant-baseline':'central','font-size':n>99?7.5:9,'font-weight':800,fill:'#0f172a','pointer-events':'none',class:'roster-num'},String(n))); });
+    const c=e.g.querySelector('circle'); if(c){ c.setAttribute('fill','#ffffff'); c.setAttribute('fill-opacity','0.96'); c.setAttribute('stroke-width','3'); }
+    e.g.appendChild(el('text',{x:0,y:0.5,'text-anchor':'middle','dominant-baseline':'central','font-size':n>99?8:9.6,'font-weight':900,fill:'#0b1220',stroke:'#ffffff','stroke-width':2.2,'paint-order':'stroke fill','stroke-linejoin':'round','pointer-events':'none',class:'roster-num'},String(n))); });
   // geometría (unidades del plano, como las tarjetas): filas de 15 (caja 12 + aire), columnas de 252.
   // La línea base va explícita (y + rh/2 + 0,36·fs): Safari no centra igual con dominant-baseline.
   const fs=7.6, rh=15, cw=252, gh=17, pad=7, bh=12, base=y=>y+rh/2+fs*0.36;
@@ -6546,7 +6563,7 @@ function _rosterRecinto(room, b, E){
       const RF=ROL_FONDO[it.rol], n=num.get(it.e.i);
       const row=el('g',{class:'roster-fila',style:'cursor:pointer'});
       const yc=y+rh/2;
-      row.appendChild(el('circle',{cx:x+6,cy:yc,r:5.6,fill:it.e.col+'33',stroke:it.e.col,'stroke-width':1.2}));
+      row.appendChild(el('circle',{cx:x+6,cy:yc,r:5.6,fill:'#ffffff',stroke:it.e.col,'stroke-width':1.6}));
       const tn=el('text',{x:x+6,y:yc+(n>99?5.4:6.4)*0.36,'text-anchor':'middle','font-size':n>99?5.4:6.4,'font-weight':800,fill:'#0f172a','pointer-events':'none'}); tn.textContent=n; row.appendChild(tn);
       row.appendChild(el('rect',{x:x+14.5,y:yc-bh/2,width:cw-20,height:bh,rx:3,fill:RF?RF[1]:'#ffffff',stroke:RF?RF[3]:'#cbd5e1','stroke-width':0.9}));
       if(it.area) row.appendChild(el('rect',{x:x+14.5,y:yc-bh/2,width:2.8,height:bh,rx:1,fill:it.area.col,'pointer-events':'none'}));
@@ -8607,7 +8624,7 @@ const DOCK_MAPA=[
   ['dkCons',  ['btnAutSan','btnEquip','btnMob','btnScen','btnMoves','btnServPuestos']],
   ['dkEdit2', ['btnUndo','btnDraw','btnMerge','btnUnmerge','btnRename','btnDel','btnDelDot','btnOrdenarDots']],
   ['dkAdd',   ['btnPuertas','puertaTipoSel','btnPuertaDel','btnPuertaDelAll','btnPuertasAuto','btnDupMueble','btnStruct']],
-  ['dkExp',   ['btnExpServ','btnMapaServ','btnMurosServ','btnDotServ']]
+  ['dkExp',   ['btnExpServ','btnJefServ','btnHojaServ','btnMapaServ','btnMurosServ','btnDotServ']]
 ];
 // ═══ ➕ AGREGAR (22-10-2026) ════════════════════════════════════════════════
 // Un solo botón junto a ✏️ Editar con TODO lo que se coloca en el plano, agrupado. Cada opción
@@ -12740,6 +12757,61 @@ function _fkOrganiza(body){
     d.textContent='Sin datos para este recinto: '+vacias.map(v=>v.replace(/^[^A-Za-zÁÉÍÓÚÑáéíóúñ]+/,'').split(' · ')[0]).join(', ')+'.';
     body.appendChild(d); }
 }
+// ── Ficha · inventario en PESTAÑAS (30-11-2026, propuesta B elegida por Matías) ──────────────────────
+// Antes la ficha listaba el equipamiento dos veces: catálogo EMMC/MNC (4 secciones) y «📦 En el DWG de
+// coordinación». Ahora: barra de estado + 4 pestañas en UNA línea; cada fila trae el estado PINS (por BIM ×
+// tipo, SHARED_DATA/pins_estado_bim.js) y si está dibujado en el plano (DWG may-2026, por parecido de nombre).
+// Lo que el DWG dibuja y el catálogo no trae queda al pie de su pestaña («Solo en el plano»).
+const _FK_STOP=new Set(['DE','LA','EL','CON','PARA','Y','A','EN','DEL','LOS','LAS','P','CM','I','II']);
+function _fkTok(s){ return new Set(String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9 ]+/g,' ').split(/\s+/).filter(t=>t.length>1&&!_FK_STOP.has(t))); }
+function _fkParecido(a,b){ const A=_fkTok(a), B=_fkTok(b); if(!A.size||!B.size) return 0; let n=0; A.forEach(t=>{ if(B.has(t)) n++; }); return n/Math.min(A.size,B.size); }
+function _fkTabSel(k){ if(k){ _lsPref('cabida_fk_tab',k); return k; } try{ return localStorage.getItem('cabida_fk_tab')||'eq'; }catch(e){ return 'eq'; } }
+function _fkInventarioHtml(roomId, ctx, CATS, rowHtml, notaComp){
+  const PB=(window.PINS_ESTADO_BIM||{}).bim||{}, bims=(String(rBim(roomId)||'').match(/[A-Za-z]\d{3,5}/g)||[]).map(b=>b.toUpperCase());
+  const pins=t=>{ const r=[0,0,0]; bims.forEach(b=>{ const v=(PB[b]||{})[String(t||'')]; if(v) v.forEach((q,i)=>r[i]+=q); }); return r; };
+  // DWG del recinto, por grupo: eq → equipos/informática · moa, mnc → mobiliario
+  const dwg=ctx?_dwgEnCajas(ctx.floor.id, boxState.rooms[roomId]||[]):[];
+  const libres={eq:dwg.filter(o=>o.g==='eq').map(o=>o.fam.split(' - ').pop()), mob:dwg.filter(o=>o.g==='moa'||o.g==='mnc').map(o=>o.fam.split(' - ').pop())};
+  const poolDe=k=>(k==='eq'||k==='ti'||k==='mob')?libres.eq:k==='mnc'?libres.mob:[];   // el DWG dibuja el mobiliario clínico (taburetes, camillas) en el grupo de equipos
+  const tieneDwg=dwg.length>0, hayPins=Object.keys(PB).length>0 && bims.length>0;
+  const tot={u:0,i:0,l:0,f:0,pl:0};
+  const filas=CATS.map(c=>{
+    const usar=c.arr.length?c.arr:[], pool=poolDe(c.k); let u=0;
+    const rows=usar.map(e=>{
+      const q=+e.c||1; u+=q; let pl=0;
+      if(tieneDwg) for(let j=0;j<q;j++){ let bi=-1, bp=0; pool.forEach((n,ix)=>{ const p=_fkParecido(n,e.n); if(p>bp){ bp=p; bi=ix; } }); if(bp>=.6){ pool.splice(bi,1); pl++; } }
+      let chips='';
+      if(hayPins && e.t && c.k!=='mnc'){ const [i,l]=pins(e.t), ii=Math.min(i,q), ll=Math.min(l,q-ii), ff=q-ii-ll;
+        tot.i+=ii; tot.l+=ll; tot.f+=ff;
+        chips=(ii?`<span class="fk-ch i" title="Instalado (PINS: recinto definitivo)">✔ ${ii}</span>`:'')+(ll?`<span class="fk-ch l" title="Llegó, sin instalar (PINS: bulto o despliegue)">◐ ${ll}</span>`:'')+(ff?`<span class="fk-ch f" title="Falta (PINS: sin recepción o sin registro)">✖ ${ff}</span>`:''); }
+      tot.pl+=pl;
+      const plano=!tieneDwg?'':pl>=q?'<span class="fk-pl ok" title="Dibujado en el plano de coordinación (may-2026)">▣ plano</span>'
+        :pl?`<span class="fk-pl dif" title="El plano dibuja ${pl} de ${q}">▣ ${pl}/${q}</span>`:'<span class="fk-pl dif" title="No está dibujado en el plano de coordinación">▢ sin plano</span>';
+      const est=`<span class="fk-est">${plano}${chips}</span>`, rh=rowHtml(e,c.click);
+      return rh.includes('<span class="fk-go">')?rh.replace('<span class="fk-go">', est+'<span class="fk-go">'):rh.replace(/<\/div>$/, est+'</div>');
+    });
+    if(c.k!=='mnc') tot.u+=u;
+    let h=rows.length?rows.join(''):(c.comp&&c.comp.length?notaComp+c.comp.map(e=>rowHtml({...e,_comp:1},c.click)).join(''):`<div class="fk-empty">${c.vacio}</div>`);
+    return {c, u:rows.length?u:0, h};
+  });
+  // lo que el plano dibuja y el catálogo no trae, al pie de su pestaña
+  const pie={eq:libres.eq, mob:libres.mob};
+  const cuenta=L=>{ const m={}; L.forEach(n=>m[n]=(m[n]||0)+1); return Object.entries(m).sort((a,b)=>b[1]-a[1]); };
+  filas.forEach(F=>{ const L=F.c.k==='eq'?pie.eq:F.c.k==='mnc'?pie.mob:null; if(!L||!L.length) return;
+    F.h+=`<div class="fk-solo-plano"><b>Solo en el plano (DWG may-2026), sin catálogo:</b> `+cuenta(L).map(([n,q])=>`${q}× ${esc(n)}`).join(' · ')+`</div>`; });
+  if(filas.every(F=>!F.u && /fk-empty/.test(F.h) && !/fk-solo-plano/.test(F.h))) return `<div class="fk-sec"><div class="fk-sec-t">🧰 Equipamiento y mobiliario</div><div class="fk-empty">La matriz no registra equipamiento ni mobiliario para este recinto.</div></div>`;
+  const sel=filas.some(F=>F.c.k===_fkTabSel())?_fkTabSel():filas[0].c.k;
+  const tP=tot.i+tot.l+tot.f;   // solo lo que tiene código EMMC (el MNC de informática no pasa por PINS)
+  const barra=(hayPins&&tP)?`<div class="fk-inv-barra" title="Estado PINS de lo que tiene código EMMC"><i style="width:${100*tot.i/tP}%;background:#64748b"></i><i style="width:${100*tot.l/tP}%;background:#d4a017"></i><i style="width:${100*tot.f/tP}%;background:#e06b5c"></i></div>`
+    +`<div class="fk-inv-res">${tot.u} equipos · <span style="color:#475569">${tot.i} instalados</span> · <span style="color:#8a6500">${tot.l} llegaron</span> · <span style="color:#a3392c">${tot.f} faltan</span>${tieneDwg?` · ${tot.pl} dibujados en el plano`:''}</div>`:'';
+  const tabs=`<div class="fk-tabs">`+filas.map(F=>`<button class="fk-tab${F.c.k===sel?' on':''}" data-k="${F.c.k}" title="${esc(F.c.tit)}" onclick="_fkTab(this)"><span class="ic">${F.c.ico}</span><span class="lb">${esc(F.c.lbl)}</span><b>${F.u}</b></button>`).join('')+`</div>`;
+  const panes=filas.map(F=>`<div class="fk-pane" data-k="${F.c.k}"${F.c.k===sel?'':' style="display:none"'}>${F.h}</div>`).join('');
+  const fte=`<div class="fk-inst-fte">Catálogo EMMC/MNC${hayPins?` · estado: PINS ${esc((window.PINS_ESTADO_BIM||{}).corte||'')}`:''}${tieneDwg?' · plano: DWG de coordinación may-2026':''}</div>`;
+  return `<div class="fk-sec fk-inv"><div class="fk-sec-t">🧰 Equipamiento y mobiliario <span class="cnt">${tot.u}</span></div>${barra}${tabs}${panes}${fte}</div>`;
+}
+function _fkTab(b){ const sec=b.closest('.fk-inv'); if(!sec) return; _fkTabSel(b.dataset.k);
+  sec.querySelectorAll('.fk-tab').forEach(x=>x.classList.toggle('on',x===b));
+  sec.querySelectorAll('.fk-pane').forEach(p=>p.style.display=p.dataset.k===b.dataset.k?'':'none'); }
 function openFichaRecinto(roomId){
   const ctx=_findRoom(roomId); if(!ctx) return;
   const code=rCode(roomId), nm=rName(roomId), tp=(ROOM_TYPES[rType(roomId)]||ROOM_TYPES['']).label;
@@ -12837,15 +12909,17 @@ function openFichaRecinto(roomId){
       `style="width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-size:14px;font-family:inherit" `+
       `onchange="setSenaletica('${roomId}',this.value)">`+
     (senMatriz?`<div style="font-size:10.5px;color:#94a3b8;margin-top:4px">Matriz: ${esc(senMatriz)}${senVal&&senVal!==senMatriz?' · (con override)':''}</div>`:'')+
+    _placaHtml(roomId)+
     `</div>`;
   document.getElementById('fkBody').innerHTML=
     senHtml+
-    _fichaPlanoHtml(roomId)+
-    `<div class="fk-sec"><div class="fk-sec-t">⚙️ Equipamiento <span class="cnt">${eq.length}</span></div>${eqHtml}</div>`+
+    _fichaPlanoHtml(roomId, true)+
+    _fkInventarioHtml(roomId, ctx, [
+      {k:'eq',  ico:'⚙️', lbl:'Equipos',       tit:'Equipamiento médico',  arr:eq,          comp:_cEq,     click:true,  vacio:_nada('equipamiento médico')},
+      {k:'mob', ico:'🛏️', lbl:'Clínico',       tit:'Mobiliario clínico',   arr:mobCli,      comp:_cMobCli, click:false, vacio:_nada('mobiliario clínico')},
+      {k:'ti',  ico:'🖥️', lbl:'TI',            tit:'Informática',          arr:informatica, comp:_cTI,     click:true,  vacio:_nada('equipos de informática')},
+      {k:'mnc', ico:'🪑', lbl:'No clínico',    tit:'Mobiliario no clínico', arr:mobNc,      comp:_cMobNc,  click:false, vacio:_nada('mobiliario no clínico')}], rowHtml, _notaComp)+
     _dmHtml(roomId)+
-    `<div class="fk-sec"><div class="fk-sec-t">🛏️ Mobiliario Clínico <span class="cnt">${mobCli.length}</span></div>${mobCliHtml}</div>`+
-    `<div class="fk-sec"><div class="fk-sec-t">🖥️ Informática <span class="cnt">${informatica.length}</span></div>${tiHtml}</div>`+
-    `<div class="fk-sec"><div class="fk-sec-t">🪑 Mobiliario No Clínico <span class="cnt">${mobNc.length}</span></div>${mobNcHtml}</div>`+
     _instalacionesHtml(roomId)+
     `<div class="fk-sec"><div class="fk-sec-t">📋 Pauta de Autorización Sanitaria</div>${pautaHtml}</div>`;
   _fkOrganiza(document.getElementById('fkBody'));
@@ -13235,7 +13309,11 @@ function _avBarra(a,n,alto,m){   // m = marcados virtuales: siguen a lo real, en
 // Marcas de quien aún no tiene recinto (02-11-2026): cuentan para llegar al 100 %, pero no como ubicadas.
 // nameState.avMarcas[nombre normalizado] = {t, nota, ts}. Si la persona recibe puesto, manda el puesto.
 // La observación es texto libre: build_atlas_web_data.py no la publica en el 🟡.
-const AV_MARCA={hds:{ico:'🏛',lbl:'Se queda en HDS actual',col:'#b45309'}, obs:{ico:'📝',lbl:'Virtual con observación',col:'#6d28d9'}};
+const AV_MARCA={hds:{ico:'🏛',lbl:'Se queda en HDS actual',col:'#b45309'}, obs:{ico:'📝',lbl:'Virtual con observación',col:'#6d28d9'},
+  // 🗑 (01-12-2026, pedido de Matías): no corresponde a la dotación (egreso, duplicado, error de la matriz). Sale del conteo
+  // del avance, sigue visible para deshacerlo y va al listado que se reporta a RRHH (Rodrigo Quijada, Análisis de Dotación).
+  elim:{ico:'🗑',lbl:'Eliminar · reportar a RRHH',col:'#b91c1c'}};
+const _avElim=(s,asg)=>((_avMarcaDe(s,asg)||{}).t==='elim');
 function _avMarcaDe(s,asg){ const k=norm(s.nombre); return asg[k]?null:((nameState.avMarcas||{})[k]||null); }
 function _avMarcaSet(nom,t,nota){
   const M=(nameState.avMarcas=nameState.avMarcas||{}), k=norm(nom);
@@ -13245,9 +13323,9 @@ function avMarcar(nom,t){
   if(S.viewOnly) return;
   if(t){
     const act=(nameState.avMarcas||{})[norm(nom)], D=AV_MARCA[t];
-    const nota=prompt(D.ico+' '+D.lbl+'\n'+nom+'\n\nObservación'+(t==='obs'?':':' (opcional):'), act?act.nota:'');
+    const nota=prompt(D.ico+' '+D.lbl+'\n'+nom+'\n\n'+(t==='elim'?'Motivo para RRHH (egreso, duplicado, no corresponde…):':('Observación'+(t==='obs'?':':' (opcional):'))), act?act.nota:'');
     if(nota===null) return;
-    if(t==='obs' && !nota.trim()){ alert('Escribe la observación.'); return; }
+    if((t==='obs'||t==='elim') && !nota.trim()){ alert(t==='elim'?'Escribe el motivo: es lo que se reporta a RRHH.':'Escribe la observación.'); return; }
     if(/\b\d{1,2}\.?\d{3}\.?\d{3}-?[\dkK]\b/.test(nota)){ alert('La observación no puede llevar un RUT.'); return; }
     _avMarcaSet(nom,t,nota.trim());
   } else _avMarcaSet(nom,null);
@@ -13260,9 +13338,9 @@ function _avStaff(){ return _dpStaffAll().filter(s=>!s.beca && !s.externo); }
 function _avBadge(){
   const b=document.getElementById('sbAvN'); if(!b||!dotDB||!dotDB.staff) return;
   const asg=_dpAsignados(), all=_avStaff();
-  let a=0, m=0; all.forEach(s=>{ if(asg[norm(s.nombre)]) a++; else if(_avMarcaDe(s,asg)) m++; });
-  b.textContent=_avPct(a+m,all.length)+'%';
-  _hdrAvance(a,all.length,m);
+  let a=0, m=0, x=0; all.forEach(s=>{ if(asg[norm(s.nombre)]) a++; else if(_avElim(s,asg)) x++; else if(_avMarcaDe(s,asg)) m++; });
+  b.textContent=_avPct(a+m,all.length-x)+'%';
+  _hdrAvance(a,all.length-x,m);
 }
 // Único % de avance a la vista (cabecera): dotación asignada a un recinto.
 function _hdrAvance(a,n,m=0){
@@ -13321,7 +13399,8 @@ function _avPersonas(sd,sv,u,asg){
       +'<span style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(g.nombre)+(g.cargo?(' <span style="color:#94a3b8">· '+esc(g.cargo)+'</span>'):'')
       +(D?('<div style="font-weight:600">'+D.lbl+(M.nota?(' · <span style="font-weight:400">'+esc(M.nota)+'</span>'):'')+'</div>'):'')+'</span>'
       +(puede&&!ok?(D?boton(g.nombre,null,'✕','Quitar la marca')
-        :boton(g.nombre,'hds','🏛','Se queda en el HDS actual: cuenta como virtual')+boton(g.nombre,'obs','📝','Virtual con observación')):'')+'</div>';
+        :boton(g.nombre,'hds','🏛','Se queda en el HDS actual: cuenta como virtual')+boton(g.nombre,'obs','📝','Virtual con observación')
+         +boton(g.nombre,'elim','🗑','Eliminar: no corresponde a la dotación. Sale del avance y se suma al listado para RRHH (Rodrigo Quijada)')):'')+'</div>';
   }).join('')+'</div>';
 }
 // Árbol sd → sv → u de la dotación (sin becados), con personas y asignadas por nodo.
@@ -13363,6 +13442,17 @@ function exportFaltantes(){
   xlsxDownload(rows,'Faltan por cubicar','Faltan_por_cubicar'+suf+'_'+new Date().toISOString().slice(0,10)+'.xlsx',
     [{wch:38},{wch:44},{wch:40},{wch:40},{wch:30},{wch:22}]);
 }
+// 🗑 Para eliminar: listado que se reporta a RRHH (Rodrigo Quijada). Toda la dotación (no respeta el filtro de grupo). Sin RUT.
+function _avEliminarFilas(){
+  const asg=_dpAsignados(), rows=[['Subdirección','Servicio / Departamento','Unidad','Nombre','Cargo','Estamento','Motivo','Marcado el']];
+  _avStaff().filter(s=>_avElim(s,asg)).sort((a,b)=>String(a.subdireccion||'').localeCompare(String(b.subdireccion||''),'es')||String(a.nombre).localeCompare(String(b.nombre),'es'))
+    .forEach(s=>{ const M=_avMarcaDe(s,asg); rows.push([s.subdireccion||'(sin subdirección)',s.servicio||'(sin departamento)',s.unidad||'(sin unidad)',s.nombre,s.cargo||'',s.estamento||'',M.nota||'',M.ts?new Date(M.ts).toLocaleDateString('es-CL'):'']); });
+  return rows;
+}
+function exportEliminar(){
+  const rows=_avEliminarFilas(); if(rows.length<2){ alert('No hay personas marcadas para eliminar.'); return; }
+  xlsxDownload(rows,'Para eliminar','Dotacion_para_eliminar_RRHH_'+new Date().toISOString().slice(0,10)+'.xlsx',[{wch:38},{wch:44},{wch:40},{wch:40},{wch:30},{wch:22},{wch:50},{wch:12}]);
+}
 // Marcados virtuales (🏛 / 📝), listos para Excel.
 function exportMarcados(){
   const asg=_dpAsignados(), rows=[['Subdirección','Servicio / Departamento','Unidad','Nombre','Cargo','Marca','Observación']];
@@ -13387,6 +13477,7 @@ function _avArbol(){
     const B=A.hijos[sv]||(A.hijos[sv]={n:0,a:0,m:0,hijos:{}});
     const C=B.hijos[u]||(B.hijos[u]={n:0,a:0,m:0});
     const ok=!!asg[norm(s.nombre)];
+    if(!ok && _avElim(s,asg)){ A.x=(A.x||0)+1; B.x=(B.x||0)+1; C.x=(C.x||0)+1; return; }   // 🗑 a eliminar: fuera del conteo
     A.n++; B.n++; C.n++;
     if(ok){ A.a++; B.a++; C.a++; }
     else if(_avMarcaDe(s,asg)){ A.m++; B.m++; C.m++; }
@@ -13394,7 +13485,8 @@ function _avArbol(){
   const tN=Object.values(arbol).reduce((x,v)=>x+v.n,0);
   const tA=Object.values(arbol).reduce((x,v)=>x+v.a,0);
   const tM=Object.values(arbol).reduce((x,v)=>x+v.m,0);
-  return {asg,arbol,nBec,nExt,tN,tA,tM};
+  const tX=Object.values(arbol).reduce((x,v)=>x+(v.x||0),0);
+  return {asg,arbol,nBec,nExt,tN,tA,tM,tX};
 }
 // ── ¿Cuántos somos? ── cifras oficiales confirmadas con la sesión de Matriz Dotación (14-10-2026).
 // Se calculan en vivo sobre la matriz (window.SHARED_DOTACION), así cambian solas con cada corte.
@@ -13460,7 +13552,7 @@ function renderAvance(){
   if(!dotDB||!dotDB.staff){ cont.innerHTML='<div style="padding:8px;color:#64748b">La matriz de dotación no está cargada.</div>'; return; }
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const corto=s=>String(s||'').replace(/^SUBDIRECCION\s+(DE\s+)?/i,'').replace(/^DEPARTAMENTO\s+/i,'Depto. ').replace(/^SERVICIO\s+(DE\s+)?/i,'');
-  const {asg,arbol,nBec,nExt,tN,tA,tM}=_avArbol();
+  const {asg,arbol,nBec,nExt,tN,tA,tM,tX}=_avArbol();
   const nHds=_avStaffFiltrado().filter(s=>(_avMarcaDe(s,asg)||{}).t==='hds').length;
   // La categoría de RRHH sólo existe mientras haya personas sin clasificar.
   const PEND_RRHH='PENDIENTE DE CLASIFICAR POR RRHH';
@@ -13473,6 +13565,7 @@ function renderAvance(){
     +'<div style="padding:0 4px 6px">'+_avBarra(tA,tN,8,tM)
     +'<div style="font-size:10.5px;color:#64748b;margin-top:3px" title="Base del porcentaje: registros de la matriz con nombre, sin becados ni personal de otra institución. Un médico con dos cargos cuenta dos veces. No es «cuántos somos»: ver el recuadro de abajo.">'+_avNum(tA)+' de '+_avNum(tN)+' registros de la matriz · faltan '+_avNum(tN-tA-tM)+'</div>'
     +(tM?'<div style="font-size:10.5px;color:#6d28d9;margin-top:2px" title="Marcados sin recinto: cuentan para el total, pero no son personas ubicadas en el NHDS">'+_avPct(tA,tN)+'% en recinto + '+_avNum(tM)+' virtuales · 🏛 '+_avNum(nHds)+' se quedan en HDS actual · 📝 '+_avNum(tM-nHds)+' con observación</div>':'')
+    +(tX?'<div style="font-size:10.5px;color:#b91c1c;margin-top:2px" title="Marcados con 🗑: no corresponden a la dotación y no se cuentan. Se reportan a RRHH (Rodrigo Quijada) con «⬇ Para eliminar (RRHH)»">🗑 '+_avNum(tX)+' para eliminar · fuera del conteo, por reportar a RRHH</div>':'')
     +((!_avFiltro&&nBec)?'<div style="font-size:10.5px;color:#94a3b8;margin-top:2px" title="Los becados en formación no pertenecen a una subdirección">🎓 '+nBec+' becados no considerados</div>':'')
     +((!_avFiltro&&nExt)?'<div style="font-size:10.5px;color:#94a3b8;margin-top:2px" title="Personal de otra institución (Universidad de Chile) que trabaja en el hospital: está en la matriz para ubicarlo, pero no es dotación del HDS">🏛 '+nExt+' de otra institución no considerados</div>':'')
     +(nPend?'<div style="font-size:10.5px;color:#b45309;margin-top:2px" title="Personal contratado que RRHH aún no clasifica por departamento ni subdirección. La categoría desaparece cuando llegue la clasificación.">📋 '+nPend+' sin clasificar por RRHH ('+(tN? (nPend*100/tN<1 ? (nPend*100/tN).toFixed(1) : _avPct(nPend,tN)) : 0)+'% de la dotación)</div>':'')
@@ -13488,7 +13581,8 @@ function renderAvance(){
     +'<a href="#" class="av-falt'+(_avSoloFaltan?' on':'')+'" onclick="avSoloFaltan();return false" title="Ver sólo dónde falta gente por cubicar y quiénes son (el % restante)">'
     +(_avSoloFaltan?'✕ Ver todo':'○ Sólo faltantes ('+(tN-tA-tM)+')')+'</a>'
     +'<a href="#" onclick="exportFaltantes();return false" title="Excel con nombre, cargo, subdirección, servicio y unidad de cada persona que aún no tiene recinto">⬇ Exportar faltantes</a>'
-    +(tM?'<a href="#" onclick="exportMarcados();return false" title="Excel con las personas marcadas como virtuales y su observación">⬇ Exportar marcados</a>':'')+'</div>');
+    +(tM?'<a href="#" onclick="exportMarcados();return false" title="Excel con las personas marcadas como virtuales y su observación">⬇ Exportar marcados</a>':'')
+    +(tX?'<a href="#" onclick="exportEliminar();return false" title="Excel para RRHH (Rodrigo Quijada): personas que no corresponden a la dotación, con su motivo. Sin RUT">⬇ Para eliminar (RRHH)</a>':'')+'</div>');
   // Líneas guía del árbol (sutiles): cada fila hija se conecta con su padre (├ / └) y la línea del
   // abuelo sigue mientras queden hermanos abajo. sigue[L] = la guía del nivel L continúa bajo esta fila.
   const GX=[8.5,20.5];                       // centro del chevron de los niveles 0 y 1
@@ -16046,6 +16140,16 @@ function _numValor(e){
   return '';
 }
 function _numNorm(v){ return String(v==null?'':v).trim().toUpperCase().replace(/\s+/g,' ').replace(/^0+(?=\d)/,''); }
+// Número de la placa (REV 5 + señalética de Caro 23-11) y detalle de la placa por BIM, para la ficha del recinto
+function _placaHtml(rid){
+  const m=_numREV5(rid); if(!m) return '';
+  const e=m.e, p=e.placa||{}, v=_numValor(e), info=_numInfo(e);
+  const det=[p.ubicacion, p.anclaje&&p.anclaje.toLowerCase(), p.medida, p.color&&('color '+p.color.toLowerCase()), p.altura&&('a '+p.altura)].filter(Boolean).join(' · ');
+  return '<div style="font-size:11.5px;color:#334155;margin-top:8px;line-height:1.55;border-top:1px dashed #e2e8f0;padding-top:6px">'
+    +'🔢 Placa N° <b>'+esc(v||'sin número')+'</b>'+(info?(' · '+esc(info)):'')+(e.nota_numero?('<br><span style="color:#b45309">'+esc(e.nota_numero)+'</span>'):'')
+    +(det?('<br>🪧 '+esc(det)+(p.texto?(' · texto «'+esc(p.texto)+'»'):'')+(p.n_placas>1?(' · '+p.n_placas+' placas'):'')):'')
+    +'<br><span style="color:#94a3b8">BIM '+esc(m.bim)+' · '+esc(e.fuente||'RDI 1361 REV 5')+'</span></div>';
+}
 function _numInfo(e){
   if(!e) return '';
   const p=[];
@@ -16915,6 +17019,8 @@ function updateUI(){
     if(S.level<2&&S.puertaMode){ S.puertaMode=false; if(bpu)bpu.classList.remove('active'); const ph=document.getElementById('puertaHint'); if(ph)ph.classList.remove('show'); svg.style.cursor=''; }
     if(S.level!==3&&S.stampMode){ S.stampMode=false; if(bdm)bdm.classList.remove('active'); const sh=document.getElementById('stampHint'); if(sh)sh.classList.remove('show'); svg.style.cursor=''; }
     const bxs=document.getElementById('btnExpServ'); if(bxs) bxs.style.display=(S.level===2)?'':'none';
+    const bjf=document.getElementById('btnJefServ'); if(bjf) bjf.style.display=(S.level===2)?'':'none';
+    const bhs=document.getElementById('btnHojaServ'); if(bhs) bhs.style.display=(S.level===2)?'':'none';
     const bms=document.getElementById('btnMapaServ'); if(bms) bms.style.display=(S.level===1||S.level===2)?'':'none';
     const bmu=document.getElementById('btnMurosServ'); if(bmu) bmu.style.display=(S.level===2)?'':'none';
     const bds=document.getElementById('btnDotServ'); if(bds) bds.style.display=(S.level===2)?'':'none'; }
@@ -17636,6 +17742,262 @@ _EXP_ZOOM_JS,
   });
   return html;
 }
+// ═══ 👩‍⚕️ HTML PARA JEFATURAS: uno o varios servicios, de uno o varios pisos (30-11-2026, pedido de Matías) ═══
+// Lo mismo que el HTML del servicio de la Dra. Román (ficha completa de cada recinto, zoom y arrastre), pero:
+//  · junta TODOS los servicios de una jefatura (p. ej. Dra. Katiuska Núñez: «UMT» HDS -1 + «PROCEDIMIENTOS UMT» AA -1);
+//  · muestra el piso alrededor (atenuado) con el NOMBRE de los demás servicios, para ubicarse;
+//  · capa 🧭 Recorridos: líneas de piso (señalética), accesos, ascensores y escaleras, y la red de circulación por zona;
+//  · la ficha suma el 🧱 mobiliario adosado en obra (DWG de coordinación may-2026) y ya no repite el DWG.
+// Incluye nombres de funcionarios con puesto (sin RUT): uso interno HDS. Se guarda en Respaldo y Export ATLAS/Servicios.
+async function exportJefaturaHTML(ids, opt){
+  opt=opt||{};
+  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  const sel=(ids||[]).map(id=>{ const fl=FLOORS.find(f=>f.areas.some(a=>a.id===id)); return fl?{fl, area:fl.areas.find(a=>a.id===id)}:null; }).filter(x=>x && aShapes(x.area).length);
+  if(!sel.length){ alert('Elige al menos un servicio con contorno dibujado.'); return null; }
+  const porPiso=[]; FLOORS.forEach(f=>{ const L=sel.filter(x=>x.fl.id===f.id); if(L.length) porPiso.push({fl:f, areas:L.map(x=>x.area)}); });
+  const LP=_lpD(), LPC=(LP&&LP._meta&&LP._meta.leyenda)||{}, AC=_accD(), VE=window.NAV_VERTICALES||{floors:{}}, CR=window.CIRC_RED||{pisos:{}};
+  const ZCOL={general:'#5b8def', semi:'#9b6bd6', restr:'#2aa876', func:'#8a8f98'};
+  const fecha=new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const pisos=[]; let taint=false;
+  for(const P of porPiso){
+    const fid=P.fl.id, DIM=FLOOR_DIMS[fid]||{w:IMG_W,h:IMG_H}, mpx=_mPx(fid);
+    const sh=[].concat(...P.areas.map(a=>aShapes(a))), ab=bounds(sh), PAD=Math.round(14/mpx);   // ~14 m de contexto alrededor
+    const b={x:Math.max(0,ab.x-PAD), y:Math.max(0,ab.y-PAD)}; b.w=Math.min(DIM.w,ab.x+ab.w+PAD)-b.x; b.h=Math.min(DIM.h,ab.y+ab.h+PAD)-b.y;
+    let img=null, k=1;
+    if(fid===S.floorId && floorImg && floorImg.naturalWidth){ img=floorImg; k=_imgK(); } else { try{ ({img,k}=await _imgPiso(fid)); }catch(e){} }
+    let dataURL=null;
+    if(img){ try{ const sc=Math.min(1, 2800/Math.max(b.w,b.h)), cv=document.createElement('canvas'); cv.width=Math.round(b.w*sc); cv.height=Math.round(b.h*sc);
+      const cx=cv.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height);
+      cx.globalAlpha=0.42; cx.drawImage(img, b.x*k,b.y*k,b.w*k,b.h*k, 0,0,cv.width,cv.height); cx.globalAlpha=1;   // el piso, atenuado
+      cx.save(); cx.beginPath(); sh.forEach(q=>cx.rect((q.x-b.x)*sc,(q.y-b.y)*sc,q.w*sc,q.h*sc)); cx.clip();       // los servicios de la jefatura, nítidos
+      cx.fillStyle='#fff'; cx.fillRect(0,0,cv.width,cv.height); cx.drawImage(img, b.x*k,b.y*k,b.w*k,b.h*k, 0,0,cv.width,cv.height); cx.restore();
+      dataURL=cv.toDataURL('image/jpeg',0.85); }catch(e){ taint=true; } }
+    const rel=q=>({x:q.x-b.x, y:q.y-b.y, w:q.w, h:q.h}), rd=d=>d.replace(/-?\d+\.\d+/g,m=>(+m).toFixed(1));
+    const dentro=(x,y,m)=>x>=b.x-(m||0)&&x<=b.x+b.w+(m||0)&&y>=b.y-(m||0)&&y<=b.y+b.h+(m||0);
+    const areas=P.areas.map(a=>{ const s2=aShapes(a), bb=bounds(s2); return {id:a.id, n:aName(a.id)||'', d:rd(unionPath(s2.map(rel))), cx:bb.x+bb.w/2-b.x, cy:bb.y+bb.h/2-b.y, w:bb.w, h:bb.h}; });
+    const otros=P.fl.areas.filter(a=>!P.areas.includes(a)).map(a=>{ const s2=aShapes(a); if(!s2.length) return null; const bb=bounds(s2);
+      if(bb.x>b.x+b.w||bb.x+bb.w<b.x||bb.y>b.y+b.h||bb.y+bb.h<b.y) return null;
+      const cx=Math.min(Math.max(bb.x+bb.w/2,b.x+40),b.x+b.w-40), cy=Math.min(Math.max(bb.y+bb.h/2,b.y+40),b.y+b.h-40);
+      return {n:aName(a.id)||'', d:rd(unionPath(s2.map(rel))), cx:cx-b.x, cy:cy-b.y, w:Math.min(bb.w,b.w), h:Math.min(bb.h,b.h)}; }).filter(Boolean);
+    const rooms=[]; let sinDibujo=0; const resumenes=[];
+    P.areas.forEach((a,ai)=>{ const L=[];
+      (a.rooms||[]).forEach(r=>{ const s2=rShapes(r); if(!s2.length){ sinDibujo++; return; }
+        const m=ROOM_TYPES[rType(r.id)]||ROOM_TYPES[''], x=_expExtra(r.id, b, fid); x.moa=_moaDeRecinto(fid, r.id);
+        L.push({a:ai, nm:rName(r.id)||r.id, code:rCode(r.id)||'', bim:rBim(r.id)||'', tipo:m.label, col:m.col, m2:roomM2Label(r.id)||'',
+          sen:rSenaletica(r.id)||'', senN:rSenNum(r.id)||'', sh:s2.map(q=>({x:+(q.x-b.x).toFixed(1), y:+(q.y-b.y).toFixed(1), w:+q.w.toFixed(1), h:+q.h.toFixed(1)})),
+          d:rd(unionPath(s2.map(rel))), f:_expFichaData(r.id), x}); });
+      L.sort((u,v)=>String(u.code).localeCompare(String(v.code),'es',{numeric:true}));
+      resumenes.push(Object.assign(_expResumen(a, L), {serv:areas[ai].n})); rooms.push(...L); });
+    // 🧭 recorridos
+    const lineas=((LP&&LP.pisos[fid])||[]).map(c=>{ const seg=c.s.filter(q=>dentro(q[0],q[1],200)||dentro(q[2],q[3],200)); if(!seg.length) return null;
+      return {n:c.d, col:LPC[c.d]||'#64748b', d:seg.map(q=>'M'+(q[0]-b.x).toFixed(0)+' '+(q[1]-b.y).toFixed(0)+'L'+(q[2]-b.x).toFixed(0)+' '+(q[3]-b.y).toFixed(0)).join('')}; }).filter(Boolean);
+    const accesos=((AC.pisos||{})[fid]||[]).filter(a=>dentro(a.x,a.y)).map(a=>{ const T=ACC_TIPO[a.tipo]||ACC_TIPO.peatonal; return {x:a.x-b.x, y:a.y-b.y, ic:T.ic, col:T.col, n:a.nombre, para:a.para||''}; });
+    const KIND={elevator:'🛗',lift:'🛗','asc-S':'🛗','asc-P':'🛗','asc-C':'🛗',stair:'🪜',escalator:'↗'};
+    const vert=((VE.floors||{})[fid]||[]).filter(v=>dentro(v.x+(v.w||0)/2, v.y+(v.h||0)/2)).map(v=>({x:v.x-b.x, y:v.y-b.y, w:v.w||40, h:v.h||40, ic:KIND[v.kind]||(/asc|elev|lift/i.test(v.kind)?'🛗':/stair|esc/i.test(v.kind)?'🪜':'⇅'), etq:v.etq||''}));
+    const circ=(((CR.pisos||{})[fid]||{}).tramos||[]).filter(t=>t.pts.some(q=>dentro(q[0],q[1]))).map(t=>({z:t.zona, col:ZCOL[t.zona]||'#94a3b8', d:'M'+t.pts.map(q=>(q[0]-b.x).toFixed(0)+' '+(q[1]-b.y).toFixed(0)).join('L')}));
+    pisos.push({fid, piso:P.fl.label||fid, w:b.w, h:b.h, mpx, img:dataURL?{d:dataURL}:{u:new URL('CABIDA_DATA/plan_'+fid+'.webp',location.href).href, full:{w:DIM.w,h:DIM.h}, off:{x:b.x,y:b.y}},
+      areas, otros, rooms, res:resumenes, sinDibujo, lineas, accesos, vert, circ,
+      tipos:Object.entries(rooms.reduce((t,r)=>{ (t[r.tipo]=t[r.tipo]||{n:0,col:r.col}).n++; return t; },{})).sort((u,v)=>v[1].n-u[1].n).map(([t,v])=>({t,n:v.n,col:v.col}))});
+  }
+  const titulo=opt.titulo||[...new Set(sel.map(x=>aName(x.area.id)))].join(' + ');
+  const quien=opt.para?(' · para '+opt.para):'';
+  const nRec=pisos.reduce((a,p)=>a+p.rooms.length,0);
+  const DATA={titulo, para:opt.para||'', fecha, pisos, zonas:{general:'Público',semi:'Semirrestringida',restr:'Restringida (estéril)',func:'Funcionarios'}, zcol:ZCOL};
+  const J=JSON.stringify(DATA).replace(/<\//g,'<\\/');
+  const html=['<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">','<meta name="viewport" content="width=device-width,initial-scale=1">',
+'<title>'+esc(titulo)+' · Atlas HDS</title>','<style>',
+
+'*{margin:0;padding:0;box-sizing:border-box}',
+'body{background:#cdd9e6;color:#1a3a5c;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}',
+'header{background:#1d5fa0;color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}',
+'header h1{font-size:17px;font-weight:800;letter-spacing:.4px}',
+'header .sub{font-size:11px;opacity:.85;margin-top:2px}',
+'header .sp{flex:1}',
+'#tgl,.hb{background:#fff;color:#1d5fa0;border:none;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:800;cursor:pointer}',
+'.hb.on{background:#fde68a}',
+'.kv{font-size:11.5px;color:#334155;line-height:1.6}','.kv b{color:#0f172a}',
+'.tag{display:inline-block;font-size:10px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px}',
+'.res-g{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}','.res-g div{background:#eef4fa;border-radius:8px;padding:6px 8px;font-size:10.5px;color:#48687e}','.res-g b{display:block;font-size:17px;color:#0f172a}',
+'.pu{cursor:help}','.ca text{font-weight:800}',
+'.leyenda{display:flex;gap:10px;flex-wrap:wrap;background:#eef4fa;padding:7px 20px;font-size:10.5px;color:#334155;border-bottom:1px solid #cbd5e1}',
+'.leyenda .it{display:flex;align-items:center;gap:5px;font-weight:600}',
+'.leyenda .sw{width:10px;height:10px;border-radius:3px;display:inline-block}',
+'.wrap{display:flex;gap:14px;padding:14px 20px;align-items:flex-start}',
+'.mapa{flex:1;min-width:0;background:#fff;border:1px solid #a9c3d6;border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(15,30,52,.15);position:relative}',
+'.lienzo{position:relative;width:100%;height:420px}',
+'.lienzo svg{display:block;width:100%;height:100%;background:#fff;touch-action:none;cursor:grab}',
+'.lienzo svg.arr{cursor:grabbing}',
+'.zctl{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;align-items:center;background:rgba(255,255,255,.94);border:1px solid #a9c3d6;border-radius:10px;padding:4px;box-shadow:0 2px 10px rgba(15,30,52,.15)}',
+'.zctl button{width:30px;height:30px;border:none;border-radius:7px;background:#1d5fa0;color:#fff;font-size:16px;font-weight:800;cursor:pointer}',
+'.zctl span{min-width:44px;text-align:center;font-size:11px;font-weight:800;color:#1d5fa0}',
+'.rosa svg{width:100%;height:100%;display:block}',
+'.zhint{position:absolute;left:10px;bottom:10px;font-size:10.5px;color:#64748b;background:rgba(255,255,255,.9);border-radius:6px;padding:3px 7px}',
+'.rbx{cursor:pointer}',
+'.rbx rect{transition:fill-opacity .12s}',
+'.rbx:hover rect{fill-opacity:.42}',
+'.rbx.sel rect{stroke:#eab308;stroke-width:6}',
+'text{font-family:"Segoe UI",sans-serif;font-weight:700;pointer-events:none;paint-order:stroke fill;stroke:rgba(255,255,255,.9)}',
+'aside{width:350px;flex-shrink:0;background:#fff;border:1px solid #a9c3d6;border-radius:12px;padding:14px 16px;position:sticky;top:12px;max-height:calc(100vh - 40px);overflow-y:auto;box-shadow:0 6px 24px rgba(15,30,52,.15)}',
+'aside .vacio{color:#94a3b8;font-size:12px;padding:22px 6px;text-align:center}',
+'aside h2{font-size:14px;font-weight:800;color:#0f172a}',
+'aside .meta{font-size:11px;color:#48687e;margin:3px 0 10px;line-height:1.6}',
+'aside .meta b{color:#1e293b}',
+'.sec{margin-top:11px}',
+'.sec .t{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#1d5fa0;border-bottom:2px solid #dbe7f2;padding-bottom:3px;margin-bottom:5px;display:flex;justify-content:space-between}',
+'.sec .t .n{color:#64748b}',
+'.fila{display:flex;gap:7px;font-size:11.5px;padding:3px 0;border-bottom:1px solid #f1f5f9;color:#0f172a}',
+'.fila .q{font-weight:800;color:#1d5fa0;min-width:26px;text-align:right}',
+'.fila .fam{margin-left:auto;color:#94a3b8;font-size:9.5px;white-space:nowrap;padding-top:2px}',
+'.aviso{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:8px;padding:7px 9px;font-size:10.5px;margin-top:8px}',
+'.nada{color:#94a3b8;font-size:10.5px;font-style:italic;padding:2px 0}',
+'footer{padding:8px 20px 16px;font-size:10px;color:#48687e}',
+'@media(max-width:900px){.wrap{flex-direction:column}aside{width:100%;position:static;max-height:none}}',
+'@media print{header .sp,#tgl{display:none}aside{position:static;max-height:none}}',
+
+'.pisos{display:flex;gap:6px;padding:8px 20px;background:#e6eef7;border-bottom:1px solid #cbd5e1;flex-wrap:wrap}','.pisos button{border:1px solid #a9c3d6;background:#fff;color:#1d5fa0;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;cursor:pointer}','.pisos button.on{background:#1d5fa0;color:#fff}',
+'.otro text{fill:#64748b;font-weight:800;letter-spacing:.3px}','.srv text{fill:#be123c;font-weight:900}',
+'.lyR .acc text,.lyR .vt text{stroke:none}','.lp-ley{display:none;gap:10px;flex-wrap:wrap;padding:6px 20px;font-size:10.5px;background:#f8fafc;border-bottom:1px solid #e2e8f0}','.lp-ley.on{display:flex}','.lp-ley i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:2px}',
+'.srvcard{border:1px solid #dbe7f2;border-radius:10px;padding:8px 10px;margin-top:8px;cursor:pointer}','.srvcard:hover{background:#f6f9fc}','.srvcard h3{font-size:12.5px;color:#be123c}',
+'</style></head><body>',
+'<header><div><h1>🏥 '+esc(titulo)+'</h1>',
+'<div class="sub">'+esc(pisos.map(p=>p.piso).join(' · '))+' · '+nRec+' recintos'+esc(quien)+' · Atlas HDS · exportado '+fecha+'</div></div>',
+'<div class="sp"></div><button class="hb" id="bRec" onclick="capa(\'rec\')">🧭 Recorridos</button><button class="hb on" id="bOt" onclick="capa(\'ot\')">🏷 Otros servicios</button><button class="hb" id="bPu" onclick="capa(\'pu\')">👥 Puestos</button><button class="hb" id="bCa" onclick="capa(\'ca\')">🛏 Camas</button><button class="hb" onclick="pick(-1)">📊 Resumen</button><button id="tgl" onclick="tgl()">👁 Ocultar cajas</button></header>',
+'<div class="pisos" id="pisos"'+(pisos.length>1?'':' style="display:none"')+'></div>',
+'<div class="leyenda" id="ley"></div><div class="lp-ley" id="lpley"></div>',
+'<div class="wrap"><div class="mapa"><div class="lienzo" id="lienzo"></div>'+_rosaVientosHTML(0.9).replace('top:0.06in;right:0.06in','top:10px;right:10px')+'<div class="zhint">Rueda o pellizco: zoom · arrastrar: mover · clic en un recinto: su ficha</div><div class="zctl"><button onclick="zBtn(1/1.4)" title="Acercar">+</button><span id="zPct">100%</span><button onclick="zBtn(1.4)" title="Alejar">−</button><button onclick="zReset()" title="Ver todo">⤢</button></div></div>',
+'<aside id="ficha"></aside></div>',
+'<footer>Documento generado por Atlas HDS · solo consulta · uso interno HDS: incluye nombres de funcionarios con puesto, sin RUT · el piso alrededor se muestra atenuado y con el nombre de los demás servicios · recorridos: líneas de piso de la señalética (17-11-2026), accesos (PAPS), ascensores y escaleras, red de circulación del Atlas</footer>',
+'<script>',
+'const DATA='+J+';',
+'const D={}; let PI=0, SEL=-1, CAJAS=true, CAPA={pu:false,ca:false,rec:false,ot:true};',
+'const _ex=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");',
+'function piso(i){ PI=i; Object.assign(D, DATA.pisos[i]); D.serv=DATA.titulo; document.querySelectorAll("#pisos button").forEach((b,j)=>b.classList.toggle("on",j===i)); build(); zReset(); pick(-1); }',
+'function build(){',
+' const L=document.getElementById("lienzo"), m=1/D.mpx;',
+' let s=\'<svg viewBox="0 0 \'+D.w+\' \'+D.h+\'" preserveAspectRatio="xMidYMid meet">\';',
+' if(D.img.d) s+=\'<image href="\'+D.img.d+\'" x="0" y="0" width="\'+D.w+\'" height="\'+D.h+\'"/>\';',
+' else s+=\'<image href="\'+D.img.u+\'" x="\'+(-D.img.off.x)+\'" y="\'+(-D.img.off.y)+\'" width="\'+D.img.full.w+\'" height="\'+D.img.full.h+\'" opacity=".5"/>\';',
+' s+=\'<g id="lyOt" class="otro">\'; D.otros.forEach(o=>{ const fs=Math.max(m*.9,Math.min(m*2.2,o.w/12,o.h/3)); s+=\'<path d="\'+o.d+\'" fill="#94a3b8" fill-opacity=".06" stroke="#94a3b8" stroke-width="\'+(m*.12)+\'" stroke-dasharray="\'+(m*.6)+\' \'+(m*.4)+\'"/>\'+\'<text x="\'+o.cx+\'" y="\'+o.cy+\'" text-anchor="middle" font-size="\'+fs+\'" stroke-width="\'+(fs*.3)+\'">\'+_ex(o.n)+\'</text>\'; }); s+="</g>";',
+' s+=\'<g id="lyR" class="lyR" style="display:\'+(CAPA.rec?"":"none")+\'">\';',
+' D.circ.forEach(c=>{ s+=\'<path d="\'+c.d+\'" fill="none" stroke="\'+c.col+\'" stroke-width="\'+(m*.35)+\'" stroke-opacity=".45" stroke-linecap="round"/>\'; });',
+' D.lineas.forEach(l=>{ s+=\'<path d="\'+l.d+\'" fill="none" stroke="\'+l.col+\'" stroke-width="\'+(m*.22)+\'" stroke-linecap="round"><title>Línea de piso · \'+_ex(l.n)+\'</title></path>\'; });',
+' D.vert.forEach(v=>{ const cx=v.x+v.w/2, cy=v.y+v.h/2, r=Math.max(m*.6,Math.min(v.w,v.h)*.45); s+=\'<g class="vt"><rect x="\'+v.x+\'" y="\'+v.y+\'" width="\'+v.w+\'" height="\'+v.h+\'" fill="#1d5fa0" fill-opacity=".12" stroke="#1d5fa0" stroke-width="\'+(m*.08)+\'"/><text x="\'+cx+\'" y="\'+(cy+r*.35)+\'" text-anchor="middle" font-size="\'+r+\'">\'+v.ic+\'</text>\'+(v.etq?\'<text x="\'+cx+\'" y="\'+(v.y-m*.3)+\'" text-anchor="middle" font-size="\'+(m*.7)+\'" fill="#1d5fa0">\'+_ex(v.etq)+\'</text>\':"")+\'</g>\'; });',
+' D.accesos.forEach(a=>{ const r=m*.9; s+=\'<g class="acc"><rect x="\'+(a.x-r)+\'" y="\'+(a.y-r)+\'" width="\'+(2*r)+\'" height="\'+(2*r)+\'" rx="\'+(r*.3)+\'" fill="\'+a.col+\'" stroke="#fff" stroke-width="\'+(r*.15)+\'"/><text x="\'+a.x+\'" y="\'+(a.y+r*.35)+\'" text-anchor="middle" font-size="\'+r+\'">\'+a.ic+\'</text><text x="\'+a.x+\'" y="\'+(a.y+r*2.1)+\'" text-anchor="middle" font-size="\'+(r*.7)+\'" fill="\'+a.col+\'" stroke="#fff" stroke-width="\'+(r*.25)+\'" style="paint-order:stroke">\'+_ex(a.n.replace(/^Acceso /,""))+\'</text><title>\'+_ex(a.n+(a.para?" · "+a.para:""))+\'</title></g>\'; });',
+' s+="</g>";',
+' D.areas.forEach(a=>{ s+=\'<path d="\'+a.d+\'" fill="none" stroke="#e11d48" stroke-width="\'+(m*.18)+\'" stroke-dasharray="\'+(m*.9)+\' \'+(m*.45)+\'" stroke-linejoin="round"/>\'; });',
+' s+=\'<g id="ov">\';',
+' D.rooms.forEach((r,i)=>{',
+'  s+=\'<g class="rbx" data-i="\'+i+\'" onclick="pick(\'+i+\')">\';',
+'  if(r.d){ s+=\'<path d="\'+r.d+\'" fill-rule="evenodd" fill="\'+r.col+\'" fill-opacity=".18" stroke="\'+r.col+\'" stroke-width="3" stroke-linejoin="round"/>\'; }',
+'  else r.sh.forEach(q=>{ s+=\'<rect x="\'+q.x+\'" y="\'+q.y+\'" width="\'+q.w+\'" height="\'+q.h+\'" rx="8" fill="\'+r.col+\'" fill-opacity=".18" stroke="\'+r.col+\'" stroke-width="3"/>\'; });',
+'  const bx=r.sh.reduce((a,q)=>({x0:Math.min(a.x0,q.x),y0:Math.min(a.y0,q.y),x1:Math.max(a.x1,q.x+q.w),y1:Math.max(a.y1,q.y+q.h)}),{x0:1e9,y0:1e9,x1:-1e9,y1:-1e9});',
+'  const bw=bx.x1-bx.x0, bh=bx.y1-bx.y0, fs=Math.max(15,Math.min(40,bw/9,bh/4));',
+'  const words=String(r.nm).split(/\\s+/); let l1=r.nm,l2="";',
+'  if(r.nm.length*fs*.56>bw*.94&&words.length>1){ let best=null;',
+'   for(let j=1;j<words.length;j++){ const a=words.slice(0,j).join(" "),c=words.slice(j).join(" ");',
+'    const m=Math.max(a.length,c.length); if(!best||m<best.m) best={a,c,m}; }',
+'   l1=best.a; l2=best.c; }',
+'  const cx=bx.x0+bw/2, cy=bx.y0+bh/2;',
+'  s+=\'<title>\'+_ex(r.nm)+(r.code?(" \\u00b7 "+_ex(r.code)):"")+\'</title>\';',
+'  s+=\'<text x="\'+cx+\'" y="\'+(cy-(l2?fs*.55:fs*.15))+\'" text-anchor="middle" font-size="\'+fs+\'" fill="\'+r.col+\'" stroke-width="\'+(fs*.28)+\'">\'+_ex(l1)+\'</text>\';',
+'  if(l2) s+=\'<text x="\'+cx+\'" y="\'+(cy+fs*.55)+\'" text-anchor="middle" font-size="\'+fs+\'" fill="\'+r.col+\'" stroke-width="\'+(fs*.28)+\'">\'+_ex(l2)+\'</text>\';',
+'  if(r.code) s+=\'<text x="\'+cx+\'" y="\'+(cy+(l2?fs*1.55:fs*.95))+\'" text-anchor="middle" font-size="\'+(fs*.62)+\'" fill="#334155" stroke-width="\'+(fs*.18)+\'">\'+_ex(r.code)+\'</text>\';',
+'  s+="</g>";',
+' });',
+' s+="</g>";',
+' const kk=Math.max(D.w,D.h)/180;',
+' s+=\'<g id="lyPu" style="display:none">\'; D.rooms.forEach(r=>(r.x.puestos||[]).forEach(p=>{ s+=\'<circle class="pu mk" data-r="\'+kk*.55+\'" cx="\'+p.x+\'" cy="\'+p.y+\'" r="\'+kk*.55+\'" fill="\'+(p.n?"#2563eb":"#cbd5e1")+\'" stroke="#fff" stroke-width="\'+kk*.15+\'"><title>\'+(p.n?_ex(p.n):"Puesto sin persona")+(p.din?" (turnos)":"")+\'</title></circle>\'; })); s+="</g>";',
+' s+=\'<g id="lyCa" class="ca" style="display:none">\'; D.rooms.forEach(r=>(r.x.camas||[]).forEach(c=>{ s+=\'<circle class="mk" data-r="\'+kk*.6+\'" cx="\'+c.x+\'" cy="\'+c.y+\'" r="\'+kk*.6+\'" fill="#e11d48" stroke="#fff" stroke-width="\'+kk*.15+\'"/><text x="\'+c.x+\'" y="\'+(c.y-kk*.9)+\'" text-anchor="middle" font-size="\'+kk*.75+\'" fill="#9f1239" stroke-width="\'+kk*.2+\'">\'+_ex(c.n)+\'</text>\'; })); s+="</g>";',
+' D.areas.forEach(a=>{ const fs=Math.max(m*1.6,Math.min(m*3,Math.max(a.w,a.h)/9)); s+=\'<g class="srv"><text x="\'+a.cx+\'" y="\'+(a.cy-Math.min(a.h*.42,fs*3))+\'" text-anchor="middle" font-size="\'+fs+\'" stroke-width="\'+(fs*.3)+\'">\'+_ex(a.n)+\'</text></g>\'; });',
+' s+="</svg>";',
+' L.innerHTML=s; zAlto(); vbSet();',
+' document.getElementById("ley").innerHTML=D.tipos.map(t=>\'<span class="it"><span class="sw" style="background:\'+t.col+\'"></span>\'+_ex(t.t)+\' · \'+t.n+\'</span>\').join("");',
+' document.getElementById("lpley").innerHTML=\'<b style="margin-right:4px">🧭 Recorridos</b>\'+D.lineas.map(l=>\'<span><i style="background:\'+l.col+\'"></i>\'+_ex(l.n)+\'</span>\').join("")+Object.entries(DATA.zonas).map(([z,t])=>\'<span><i style="background:\'+DATA.zcol[z]+\';opacity:.5"></i>Circulación \'+_ex(t.toLowerCase())+\'</span>\').join("")+(D.accesos.length?\'<span>🚪 accesos</span>\':"")+(D.vert.length?\'<span>🛗 ascensores · 🪜 escaleras</span>\':"");',
+' document.getElementById("lpley").classList.toggle("on",CAPA.rec);',
+'}',
+'function capa(k){ CAPA[k]=!CAPA[k]; const id={pu:"lyPu",ca:"lyCa",rec:"lyR",ot:"lyOt"}[k], b={pu:"bPu",ca:"bCa",rec:"bRec",ot:"bOt"}[k];',
+' const g=document.getElementById(id); if(g) g.style.display=CAPA[k]?"":"none"; document.getElementById(b).classList.toggle("on",CAPA[k]); if(k==="rec") document.getElementById("lpley").classList.toggle("on",CAPA.rec); }',
+'function tgl(){ CAJAS=!CAJAS; document.getElementById("ov").style.display=CAJAS?"":"none"; document.getElementById("tgl").textContent=CAJAS?"👁 Ocultar cajas":"🙈 Mostrar cajas"; }',
+'function sec(tit,arr){',
+' let h=\'<div class="sec"><div class="t"><span>\'+tit+\'</span><span class="n">\'+arr.length+\'</span></div>\';',
+' h+=arr.length?arr.map(e=>\'<div class="fila"><span class="q">\'+e.c+\'×</span><span>\'+_ex(e.n)+\'</span><span class="fam">\'+_ex(e.f)+\'</span></div>\').join(""):\'<div class="nada">Sin registro en la matriz.</div>\';',
+' return h+"</div>";',
+'}',
+'const AS_TX={sin:"🔴 Sin pauta",sugerida:"🟠 Sugerida · por validar",validada:"🟢 Validada",no_corresponde:"⚪ No corresponde"};',
+'const f2=v=>(+v).toFixed(2).replace(".",",");',
+'function secH(tit,n,h){ return \'<div class="sec"><div class="t"><span>\'+tit+\'</span>\'+(n!=null?\'<span class="n">\'+n+\'</span>\':"")+\'</div>\'+h+"</div>"; }',
+'function pick(i){',
+' SEL=i;',
+' document.querySelectorAll(".rbx").forEach(g=>g.classList.toggle("sel",+g.dataset.i===i));',
+' if(i<0){ resumen(); return; }',
+' const r=D.rooms[i], f=r.f, x=r.x;',
+' let h=\'<h2>\'+_ex(r.nm)+\'</h2><div class="meta"><b>\'+_ex(D.areas[r.a].n)+\'</b> · \'+_ex(D.piso)+\'<br>\';',
+' if(r.code) h+="Código <b>"+_ex(r.code)+"</b> · ";',
+' if(r.bim) h+="BIM <b>"+_ex(r.bim)+"</b><br>";',
+' h+=_ex(r.tipo)+(x.aforo?(" · aforo "+x.aforo):"");',
+' if(r.sen||r.senN) h+="<br>🪧 Letrero: <b>"+_ex([r.sen,r.senN?("N° "+r.senN):""].filter(Boolean).join(" · "))+"</b>";',
+' h+="</div>";',
+' const m=x.m2; h+=secH("📐 Superficie",null,\'<div class="kv">\'+(m.mat!=null?("Matriz <b>"+f2(m.mat)+" m²</b><br>"):"")+(m.pl!=null?("Plano de circulación jun-2026 <b>"+f2(m.pl)+" m²</b><br>"):"")+(m.dib!=null?("Dibujo ≈ "+f2(m.dib)+" m²"):"")+((m.mat&&m.pl&&Math.abs(m.mat-m.pl)>=1&&Math.abs(m.mat-m.pl)/m.mat>=.1)?\'<br><span style="color:#b45309">⚠ matriz y plano difieren \'+Math.round((m.pl-m.mat)/m.mat*100)+" %</span>":"")+"</div>");',
+' if(x.camas.length) h+=secH("🛏 Camas",x.camas.length,\'<div class="kv">\'+x.camas.map(c=>_ex(c.n)).join(" · ")+"</div>");',
+' h+=secH("👥 Dotación cubicada",x.dot.P.length,(x.dot.P.length?x.dot.P.map(p=>\'<div class="fila"><span>\'+_ex(p[0])+\'</span><span class="fam">\'+_ex([p[1],p[2],p[3]].filter(Boolean).join(" · "))+"</span></div>").join(""):\'<div class="nada">Sin personas con puesto en este recinto.</div>\')+(x.dot.libres?(\'<div class="nada">\'+x.dot.libres+" puesto(s) sin persona.</div>"):""));',
+' h+=secH("🩺 Autorización Sanitaria",null,\'<div class="kv">\'+(AS_TX[x.as.e]||"")+"</div>"+x.as.p.map(p=>\'<div class="fila"><span><b>\'+_ex(p[0])+"</b> "+_ex(p[1])+(p[2]?(" · "+_ex(p[2])):"")+"</span></div>").join(""));',
+' if(f.aviso) h+=\'<div class="aviso">⚠ \'+_ex(f.aviso)+\'</div>\';',
+' h+=sec("⚙️ Equipamiento",f.eq)+sec("🛏️ Mobiliario Clínico",f.mob)+sec("🖥️ Informática",f.ti)+sec("🪑 Mobiliario No Clínico",f.mnc);',
+' if(x.moa&&x.moa.length) h+=sec("🧱 Mobiliario adosado en obra",x.moa.map(e=>({c:e.c,n:e.n,f:e.cod})));',
+' document.getElementById("ficha").innerHTML=h;',
+'}',
+'function irArea(pi,ai){ if(pi!==PI) piso(pi); const a=D.areas[ai], k=1.25; VB.w=Math.max(a.w,a.h*D.w/D.h)*k; VB.h=VB.w*D.h/D.w; VB.x=a.cx-VB.w/2; VB.y=a.cy-VB.h/2; vbSet(); }',
+'function resumen(){ let h=\'<h2>\'+_ex(DATA.titulo)+\'</h2><div class="meta">\'+(DATA.para?("Para <b>"+_ex(DATA.para)+"</b> · "):"")+"resumen · clic en un servicio para ir a él, o en un recinto para su ficha</div>";',
+' DATA.pisos.forEach((P,pi)=>P.res.forEach((R,ai)=>{ h+=\'<div class="srvcard" onclick="irArea(\'+pi+\',\'+ai+\')"><h3>\'+_ex(R.serv)+\'</h3><div class="meta" style="margin:2px 0 4px">\'+_ex(P.piso)+\'</div>\';',
+'  h+=\'<div class="res-g"><div><b>\'+R.recintos+\'</b>recintos</div><div><b>\'+String(R.m2).replace(".",",")+\'</b>m² aprox.</div><div><b>\'+R.camas+\'</b>camas</div><div><b>\'+R.personas+\'</b>personas con puesto\'+(R.libres?(" · "+R.libres+" libres"):"")+\'</div></div>\';',
+'  h+=\'<div class="kv">🩺 \'+Object.entries(R.as).map(([k,n])=>AS_TX[k]+" <b>"+n+"</b>").join(" · ")+"</div>";',
+'  if(R.na&&R.na.unidades.length&&R.na.P.length) h+=\'<div class="kv" style="margin-top:4px">⚠️ Dotación no asignada: <b>\'+R.na.P.length+\'</b> (RRHH informa \'+R.na.total+\')</div>\';',
+'  h+="</div>"; }));',
+' const tp={}; DATA.pisos.forEach(P=>P.tipos.forEach(t=>{ (tp[t.t]=tp[t.t]||{n:0,col:t.col}).n+=t.n; }));',
+' h+=secH("🏷 Recintos por tipo",null,\'<div class="kv">\'+Object.entries(tp).sort((a,b)=>b[1].n-a[1].n).map(([t,v])=>\'<span class="tag" style="background:\'+v.col+\'22;color:#0f172a;border:1px solid \'+v.col+\'">\'+v.n+" "+_ex(t)+"</span>").join(" ")+"</div>");',
+' document.getElementById("ficha").innerHTML=h; }',
+'document.getElementById("pisos").innerHTML=DATA.pisos.map((P,i)=>\'<button onclick="piso(\'+i+\')">\'+_ex(P.piso)+\' · \'+P.areas.map(a=>_ex(a.n)).join(" + ")+\'</button>\').join("");',
+'Object.assign(D, DATA.pisos[0]);',
+_EXP_ZOOM_JS,
+'piso(0);',
+'<\/script></body></html>'].join('\n');
+  const nomArch='Jefatura_'+String(opt.para||titulo).replace(/[^A-Za-z0-9Ññ]+/g,'_').replace(/^_|_$/g,'').slice(0,60)+'_'+new Date().toISOString().slice(0,10)+'.html';
+  if(/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/.test(html.replace(/data:image\/[^"']+/g,''))){ alert('⛔ El HTML tendría algo con forma de RUT: no se guarda.'); return null; }
+  if(window.__expServNoGuardar) return html;
+  guardarArchivo('Servicios', nomArch, html, 'text/html');
+  if(taint && typeof tbInfo!=='undefined' && tbInfo){ tbInfo.textContent='⚠ Un plano no pudo incrustarse: el HTML lo referencia desde la carpeta del Atlas.'; setTimeout(()=>{ if(tbInfo) tbInfo.textContent=''; },6000); }
+  return html;
+}
+// Selector de servicios para el HTML de jefatura: parte con el servicio abierto y los que comparten su nombre
+// (p. ej. «UMT» → «PROCEDIMIENTOS UMT»), de cualquier piso o edificio.
+function jefaturaAbrir(){
+  const cur=S.level===2?curArea():null, base=cur?norm(aName(cur.id)||''):'';
+  const todos=[]; FLOORS.forEach(f=>f.areas.forEach(a=>{ if(aShapes(a).length) todos.push({f, a, n:aName(a.id)||''}); }));
+  const marcado=x=>cur && (x.a.id===cur.id || (base.length>=3 && new RegExp('\\b'+base.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(norm(x.n))));
+  let m=document.getElementById('jefModal');
+  if(!m){ m=document.createElement('div'); m.id='jefModal'; m.className='modal-fondo'; m.onclick=e=>{ if(e.target===m) m.classList.remove('show'); }; document.body.appendChild(m); }
+  const e2=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  m.innerHTML='<div class="modal" style="max-width:560px;max-height:86vh;overflow:auto;padding:18px 22px;background:var(--surface);border-radius:14px">'
+    +'<div style="font-size:17px;font-weight:800">👩‍⚕️ HTML para una jefatura</div>'
+    +'<div style="font-size:12px;color:var(--text-2);margin:4px 0 10px">Junta en un solo archivo todos sus servicios (de cualquier piso), con el piso alrededor, el nombre de los demás servicios, 🧭 recorridos y la ficha completa de cada recinto. Incluye nombres de funcionarios con puesto, sin RUT.</div>'
+    +'<label style="font-size:12px;font-weight:700">Para (jefatura)</label><input id="jefPara" placeholder="p. ej. Dra. Katiuska Núñez · UMT" style="width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;margin:3px 0 10px;font:inherit">'
+    +'<input id="jefBus" placeholder="Buscar servicio…" style="width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;margin-bottom:6px;font:inherit">'
+    +'<div id="jefLista" style="max-height:44vh;overflow:auto;border:1px solid #e2e8f0;border-radius:8px;padding:4px 8px">'
+    +todos.map((x,i)=>'<label class="jef-it" data-n="'+e2(norm(x.n))+'" style="display:flex;gap:8px;padding:4px 0;font-size:12.5px;cursor:pointer"><input type="checkbox" value="'+e2(x.a.id)+'" '+(marcado(x)?'checked':'')+'><span><b>'+e2(x.n)+'</b> <span style="color:var(--text-2)">· '+e2(x.f.label)+'</span></span></label>').join('')
+    +'</div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px"><button class="tb-btn" onclick="document.getElementById(\'jefModal\').classList.remove(\'show\')">Cancelar</button>'
+    +'<button class="tb-btn active" onclick="jefaturaExportar()">⬇ Exportar HTML</button></div></div>';
+  // los marcados primero
+  const L=document.getElementById('jefLista'); [...L.querySelectorAll('.jef-it')].filter(x=>x.querySelector('input').checked).reverse().forEach(x=>L.prepend(x));
+  document.getElementById('jefBus').oninput=ev=>{ const q=norm(ev.target.value); L.querySelectorAll('.jef-it').forEach(x=>x.style.display=(!q||x.dataset.n.includes(q)||x.querySelector('input').checked)?'flex':'none'); };
+  m.classList.add('show');
+}
+async function jefaturaExportar(){
+  const ids=[...document.querySelectorAll('#jefLista input:checked')].map(c=>c.value), para=(document.getElementById('jefPara').value||'').trim();
+  if(!ids.length){ alert('Marca al menos un servicio.'); return; }
+  document.getElementById('jefModal').classList.remove('show');
+  if(typeof tbInfo!=='undefined'&&tbInfo) tbInfo.textContent='👩‍⚕️ Armando el HTML de la jefatura…';
+  await exportJefaturaHTML(ids, {para});
+}
 // ═══ MAPA DE NAVEGACIÓN DE UN SERVICIO · CARTA · PDF (22-sep-2026) ═══════════
 // Página carta con el plano del servicio a página completa, recintos numerados
 // y leyenda (N° · nombre · código · señalética). La orientación sale sola de la
@@ -18006,7 +18368,7 @@ function _mcDotRecinto(rid){
 // el Atlas asocia al servicio (_dsUnidades, las mismas de «👥 Dotación del servicio»). Con puesto =
 // tiene puesto en cualquier recinto del Atlas. Sin puesto: motivo = marca del Avance (🏛 / 📝), pendiente
 // de clasificar por RRHH, o falta asignar.
-const MC_MOTIVO={hds:{ico:'🏛',lbl:'Se queda en HDS actual'}, obs:{ico:'📝',lbl:'Virtual con observación'}, pend:{ico:'⏳',lbl:'Pendiente de clasificar por RRHH'}, falta:{ico:'⬜',lbl:'Falta asignar puesto'}};
+const MC_MOTIVO={hds:{ico:'🏛',lbl:'Se queda en HDS actual'}, obs:{ico:'📝',lbl:'Virtual con observación'}, elim:{ico:'🗑',lbl:'Para eliminar · reportado a RRHH'}, pend:{ico:'⏳',lbl:'Pendiente de clasificar por RRHH'}, falta:{ico:'⬜',lbl:'Falta asignar puesto'}};
 function _mcNoAsig(area, M, asg){
   M=M||_dsAsigMap(); asg=asg||_dpAsignados();
   const U=new Set(_dsUnidades(area,M).filter(x=>x.sel).map(x=>x.u));
@@ -18072,6 +18434,114 @@ function _mcSeccionesHTML(R, o){
     +'.xt td.es{white-space:nowrap}.xt td.c{text-align:center;font-weight:700}.xt .cd{color:#64748b;font-size:.92em}.xt .it{display:block;line-height:1.3}.xt .vac{color:#94a3b8}'
     +'.xt .av{color:#92400e;font-size:.9em;margin-top:2px}.xn{font-size:7.2pt;color:#64748b;margin:4px 0}</style>';
   return css+h;
+}
+// ═══ 📑 HOJA DE SERVICIO: plano a hoja completa + recintos con sus ítems (30-11-2026, pedido de Matías) ═══
+// Página 1: el plano del servicio a hoja completa, con los recintos coloreados por tipo y numerados.
+// Página 2 en adelante: resumen de recintos por tipo (x consultas, x procedimientos, x administrativas…) y, por
+// recinto, los 4 grupos que importan: ⚙️ equipamiento médico · 🛏️ mobiliario clínico · 🖥️ equipamiento
+// informático (catálogo EMMC/MNC por código) · 🧱 mobiliario adosado en obra (DWG de coordinación may-2026, grupo moa).
+// Mismo N° que en el plano. Sin funcionarios.
+function _moaNombre(fam){
+  let s=String(fam||'').split(' - ')[0].trim(); const cod=(s.match(/^([A-Z]{1,5}\d?(?:_[A-Za-z0-9]{1,3})*)_/)||[])[1]||'';
+  s=s.replace(/_\d+$/,'').replace(/^[A-Z]{1,5}\d?(?:_[A-Za-z0-9]{1,3})*_/,'').replace(/_/g,' ').trim().toLowerCase();
+  s=s.charAt(0).toUpperCase()+s.slice(1);
+  return {n:s||String(fam||''), cod};
+}
+function _moaDeRecinto(fid, rid){
+  const sh=boxState.rooms[rid]||[]; if(!sh.length || typeof _dwgEnCajas!=='function') return [];
+  const m={}; _dwgEnCajas(fid, sh).filter(o=>o.g==='moa' && !/tirador/i.test(o.fam)).forEach(o=>{ const x=_moaNombre(o.fam), k=x.n+'|'+x.cod; (m[k]=m[k]||{n:x.n,cod:x.cod,c:0}).c++; });
+  return Object.values(m).sort((a,b)=>b.c-a.c||a.n.localeCompare(b.n,'es'));
+}
+// N° de señalética del recinto para la hoja (01-12-2026, pedido de Matías vía la sesión eje): el del Atlas
+// (nameState.senalNum) y, si falta, el oficial por BIM (numeracion_recintos: REV 5 + Caro 23-11), con camas y cupos.
+function _hojaNum(rid){
+  const m=_numREV5(rid), e=m?m.e:null, n=String(rSenNum(rid)||_numValor(e)||'').trim();
+  return {n, camas:(e&&e.camas)||[], cupos:(e&&e.cupos)||[]};
+}
+function _hojaNombreNum(nm, n){
+  if(!n) return nm;
+  if(!/^\d+[A-Za-z]?$/.test(n)) return nm+' · '+n;                      // rótulo («RECUPERACIÓN 1»)
+  const hc=String(nm).match(/^hab(?:itaci[oó]n)?\.?\s*(\d+)\s*camas?\b(.*)$/i);   // «Hab 4 Camas» → «Habitación 401 (4 camas)»
+  if(hc) return 'Habitación '+n+' ('+hc[1]+' cama'+(hc[1]==='1'?'':'s')+')'+hc[2];
+  return /habitaci|^hab\b|pieza|aislad/i.test(nm) ? nm+' '+n : nm+' N° '+n;
+}
+function _hojaServicioHTML(R){
+  const esc=v=>String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  // mismo orden en el plano y en la tabla: por código y, dentro del código, por N° de letrero (1, 2, 3…)
+  const _nk=r=>{ const v=_hojaNum(r.id).n, d=parseInt(v,10); return isNaN(d)?1e9:d; };
+  R=Object.assign({}, R, {rooms:R.rooms.slice().sort((a,c)=>String(a.code).localeCompare(String(c.code),'es',{numeric:true})||_nk(a)-_nk(c)||String(a.nm).localeCompare(String(c.nm),'es'))});
+  const nomServ=aName(R.area.id), fl=R.floor||curFloor(), piso=(fl||{}).label||S.floorId, fid=(fl||{}).id||S.floorId;
+  const fecha=new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const P=MC_PAG.land, cab=MC_PAG.cab, pie=MC_PAG.pie, mapW=P.w, mapH=P.h-cab-pie-0.12;
+  // Servicios muy alargados (franjas): el plano se parte en 1–3 tramos apilados, los que dejen el plano más grande.
+  const GAPT=0.12; let nT=1, scale=0;
+  for(let n=1;n<=3;n++){ const sc=Math.min(mapW/(R.b.w/n), (mapH-(n-1)*GAPT)/n/R.b.h); if(sc>scale*1.15){ scale=sc; nT=n; } }
+  const Ly={mapW, mapH, scale};
+  const {svg, tipos}=_mapaSvgLey(R, 'h', MC_PAG.marca/scale);
+  // La rosa va junto al título, chica, para no tapar recintos (pedido de Matías 30-11-2026).
+  const rosa=_rosaVientosHTML(0.44, 'position:relative;flex:none;top:auto;right:auto');
+  const tramoW=R.b.w/nT, solape=nT>1?Math.min(tramoW*0.04, 0.4/scale):0;
+  const tramos=Array.from({length:nT},(_,i)=>{ const x0=Math.max(0,i*tramoW-solape), w=Math.min(R.b.w,(i+1)*tramoW+solape)-x0;
+    return '<div class="mapa" style="width:'+(w*scale).toFixed(2)+'in;height:'+(R.b.h*scale).toFixed(2)+'in;'+(i?'margin-top:'+GAPT+'in':'')+'">'
+      +svg.replace(/viewBox="[^"]*"/, 'viewBox="'+x0.toFixed(1)+' 0 '+w.toFixed(1)+' '+R.b.h+'"').replace(/id="cph"/g,'id="cph'+i+'"').replace(/url\(#cph\)/g,'url(#cph'+i+')')
+      +(nT>1?'<div class="tramo">Tramo '+(i+1)+' de '+nT+'</div>':'')+'</div>'; }).join('');
+  // datos por recinto
+  const filas=R.rooms.map((r,i)=>{ const f=_expFichaData(r.id), moa=_moaDeRecinto(fid, r.id), m2=roomM2Label(r.id)||'', num=_hojaNum(r.id);
+    return {r, i, f, moa, m2, num}; });
+  const suma=a=>a.reduce((t,e)=>t+(+e.c||1),0);
+  const tot={eq:0,mob:0,ti:0,moa:0}; filas.forEach(x=>{ tot.eq+=suma(x.f.eq); tot.mob+=suma(x.f.mob); tot.ti+=suma(x.f.ti); tot.moa+=suma(x.moa); });
+  const m2tot=R.rooms.reduce((a,r)=>{ const v=(typeof roomMatrizM2==='function'&&roomMatrizM2(r.id))||(typeof roomPlanoM2==='function'&&roomPlanoM2(r.id)); return a+(v?v.m2:0); },0);
+  const tiposOrd=Object.entries(tipos).sort((a,c)=>c[1].n-a[1].n);
+  const lst=(a,moa)=>a&&a.length?a.map(e=>'<span class="it"><b>'+(e.c||1)+'×</b> '+esc(e.n)+(moa&&e.cod?' <span class="cd">'+esc(e.cod)+'</span>':'')+'</span>').join(''):'<span class="vac">—</span>';
+  const resumen='<div class="res"><div class="res-t">Recintos del servicio: <b>'+R.rooms.length+'</b>'+(m2tot?' · '+Math.round(m2tot).toLocaleString('es-CL')+' m²':'')+(R.sinDibujo?' · '+R.sinDibujo+' sin dibujar (no se cuentan)':'')+'</div>'
+    +'<div class="tipos-g">'+tiposOrd.map(([t,v])=>'<div class="tg" style="border-left-color:'+v.col+'"><b>'+v.n+'</b><span>'+esc(t)+'</span></div>').join('')+'</div>'
+    +'<div class="tot-g"><div><b>'+tot.eq+'</b>⚙️ Equipamiento médico</div><div><b>'+tot.mob+'</b>🛏️ Mobiliario clínico</div><div><b>'+tot.ti+'</b>🖥️ Equipamiento informático</div><div><b>'+tot.moa+'</b>🧱 Mobiliario adosado</div></div></div>';
+  const tabla='<table class="xt"><thead><tr><th>N°</th><th>Recinto</th><th>⚙️ Equipamiento médico</th><th>🛏️ Mobiliario clínico</th><th>🖥️ Equipamiento informático</th><th>🧱 Mobiliario adosado en obra</th></tr></thead><tbody>'
+    +filas.map(x=>'<tr><td class="nn" style="border-left:4px solid '+x.r.col+'">'+(x.i+1)+'</td><td><b>'+esc(_hojaNombreNum(x.r.nm, x.num.n))+'</b><br><span class="cd">'+esc([x.r.tipo, x.r.code, x.r.bim?('BIM '+x.r.bim):'', x.m2].filter(Boolean).join(' · '))+'</span>'
+      +(x.num.camas.length?'<div class="cm">Camas '+esc(x.num.camas.join(' · '))+'</div>':'')
+      +(x.num.cupos.length?'<div class="cm">Cupos '+esc(x.num.cupos.length>3&&x.num.cupos.every(c=>/^\d+$/.test(c))?(x.num.cupos[0]+'–'+x.num.cupos[x.num.cupos.length-1]):x.num.cupos.join(', '))+'</div>':'')
+      +(x.f.aviso?'<div class="av">⚠ código compartido: total del código</div>':'')+'</td><td>'+lst(x.f.eq)+'</td><td>'+lst(x.f.mob)+'</td><td>'+lst(x.f.ti)+'</td><td>'+lst(x.moa,true)+'</td></tr>').join('')
+    +'</tbody></table>';
+  return ['<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Servicio '+esc(nomServ)+' · '+esc(piso)+' · Atlas HDS</title>','<style>',
+'@page{size:letter landscape;margin:0.25in}','*{margin:0;padding:0;box-sizing:border-box}',
+'html,body{background:#fff;color:#0f172a;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}',
+'body{width:'+P.w+'in;margin:0 auto}','.hoja{height:'+(P.h-0.02)+'in;overflow:hidden}','.pag2{break-before:page}',
+'header{height:'+cab+'in;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid #1d5fa0;padding-bottom:3px;margin-bottom:0.06in}',
+'header h1{font-size:15pt;font-weight:800;color:#1d5fa0;line-height:1.15}','header .sub{font-size:9pt;color:#475569;margin-top:2px;white-space:nowrap}',
+'header .tipos{font-size:8pt;color:#334155;text-align:right;max-width:5.6in;line-height:1.45}','header .tipos i{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 3px 0 8px;vertical-align:-1px}',
+MC_CSS_HOJA,'.mapa{margin:0 auto}','.tramo{position:absolute;left:0.06in;top:0.04in;font-size:7.5pt;font-weight:700;color:#1d5fa0;background:rgba(255,255,255,.9);border-radius:4px;padding:1px 6px}',
+'footer{height:'+pie+'in;margin-top:0.04in;font-size:6.8pt;color:#64748b;display:flex;justify-content:space-between;gap:12px;white-space:nowrap}',
+'.res{margin:0.02in 0 0.1in}','.res-t{font-size:10.5pt;color:#0f172a;margin-bottom:5px}',
+'.tipos-g{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}','.tg{border:1px solid #dbe3ec;border-left:5px solid #888;border-radius:6px;padding:3px 8px;display:flex;align-items:baseline;gap:5px;font-size:8.5pt}','.tg b{font-size:12pt;color:#0f172a}',
+'.tot-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}','.tot-g div{background:#f1f5f9;border-radius:6px;padding:4px 8px;font-size:8.5pt;color:#334155}','.tot-g b{font-size:13pt;color:#1d5fa0;margin-right:6px}',
+'.xt{width:100%;border-collapse:collapse;font-size:7.4pt}','.xt thead{display:table-header-group}','.xt th{background:#1d5fa0;color:#fff;text-align:left;padding:3px 4px;font-weight:700}',
+'.xt td{border-bottom:.5pt solid #cbd5e1;padding:3px 4px;vertical-align:top}','.xt tr{break-inside:avoid}','.xt td.nn{font-weight:800;color:#1d5fa0;width:26px;text-align:center}',
+'.xt th:nth-child(2),.xt td:nth-child(2){width:17%}','.xt .cm{color:#1d5fa0;font-size:.92em;font-weight:600;margin-top:1px}','.xt .cd{color:#64748b;font-size:.92em}','.xt .it{display:block;line-height:1.3}','.xt .vac{color:#94a3b8}','.xt .av{color:#92400e;font-size:.9em;margin-top:2px}',
+'.xn{font-size:7.2pt;color:#64748b;margin:5px 0}',
+'#ctl{position:fixed;top:10px;right:10px;display:flex;gap:6px}','#ctl button{background:#1d5fa0;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}','@media print{#ctl{display:none}}',
+'</style></head><body>',
+'<div id="ctl"><button onclick="document.body.classList.toggle(\'conbim\')">🏷 BIM en el plano</button><button onclick="window.print()">🖨 Imprimir / Guardar PDF</button></div>',
+'<div class="hoja"><header><div style="display:flex;gap:10px;align-items:center">'+rosa+'<div><h1>🗺 '+esc(nomServ)+'</h1><div class="sub">'+esc(piso)+' · '+R.rooms.length+' recintos · Plano del servicio · Atlas HDS · '+fecha+'</div></div></div>',
+'<div class="tipos">'+tiposOrd.map(([t,v])=>'<i style="background:'+v.col+'"></i>'+esc(t)+' '+v.n).join('')+'</div></header>',
+tramos,
+'<footer><span>Contorno punteado = límite del servicio · color = tipo de recinto · número = recinto (detalle en la página siguiente)'+(nT>1?' · el plano va en '+nT+' tramos de izquierda a derecha':'')+'</span><span>Solo consulta · sin funcionarios</span></footer></div>',
+'<section class="pag2"><header><div><h1>📋 '+esc(nomServ)+' · recintos</h1><div class="sub">'+esc(piso)+' · equipamiento y mobiliario por recinto · Atlas HDS · '+fecha+'</div></div><div></div></header>',
+resumen, tabla,
+'<p class="xn">Fuentes: equipamiento médico, mobiliario clínico e informático = matriz EMMC/MNC por código de recinto (cuando un código se reparte entre varios recintos se indica el total del código). Mobiliario adosado en obra = objetos del DWG de coordinación de equipamiento y mobiliario (may-2026, grupo PE-15-MOA) dibujados dentro del recinto. Mismo N° que el plano.</p></section>',
+'</body></html>'].join('\n');
+}
+// Botón 📑 Hoja de servicio: guarda el HTML en Servicios/ y abre el diálogo de impresión (Guardar como PDF).
+function exportHojaServicio(){
+  const R=_servRecorte();
+  if(!R){ alert('Entra a un servicio (vista 2) para sacar su hoja.'); return null; }
+  if(R.error){ alert(R.error); return null; }
+  if(!R.rooms.length){ alert('Este servicio no tiene recintos dibujados.'); return null; }
+  const html=_hojaServicioHTML(R);
+  const nom='Hoja_'+String(aName(R.area.id)).replace(/[^A-Za-z0-9Ññ]+/g,'_').replace(/^_|_$/g,'')+'_'+S.floorId+'_'+new Date().toISOString().slice(0,10)+'.html';
+  guardarArchivo('Servicios', nom, html, 'text/html');
+  const w=window.open('', '_blank');
+  if(w){ w.document.open(); w.document.write(html); w.document.close(); w.onload=()=>setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} },500); }
+  return html;
 }
 function exportMapaServicio(soloHtml, opc){
   const R=_servRecorte();
@@ -20388,6 +20858,18 @@ async function runSelfTest(){
       return m2ok && capa && dwg && rev && ficha && calib;
     } finally { _pjOn=pj; _dwgOn=dw; S.floorId=fPrev; S.level=lPrev; S.areaId=aPrev; renderSVG(); }
   });
+  T('Ficha de recinto: inventario en 4 pestañas en una línea, sin repetir el DWG, con estado PINS y plano', ()=>{
+    let rid=null; for(const fl of FLOORS){ for(const a of fl.areas){ for(const r of (a.rooms||[])){ if(rShapes(r).length && equipForRoom(r.id).length>3){ rid=r.id; break; } } if(rid) break; } if(rid) break; }
+    if(!rid) return 'omitir';
+    try{ openFichaRecinto(rid); const b=document.getElementById('fkBody'), tabs=[...b.querySelectorAll('.fk-inv .fk-tab')];
+      const unaLinea=tabs.length===4 && new Set(tabs.map(t=>t.offsetTop)).size===1;
+      const sinDwg=!/En el DWG de coordinación \(may-2026\)/.test(b.innerHTML);
+      const unPane=[...b.querySelectorAll('.fk-pane')].filter(p=>p.style.display!=='none').length===1;
+      tabs[1].click(); const cambia=b.querySelector('.fk-pane[data-k="mob"]').style.display!=='none';
+      tabs[0].click();
+      return unaLinea && sinDwg && unPane && cambia && typeof _fkParecido==='function' && _fkParecido('MICROTOMO ROTATORIO SEMIAUTOMATICO','Microtomo Rotatorio Semiautomático')===1;
+    } finally { try{ closeFicha(); }catch(e){} }
+  });
   T('Pulso de cambio de vista: ±5 % alrededor del destino, sin mover ese punto, y apagado en el selftest', ()=>{
     const pin=_pulsoDestino(1), pout=_pulsoDestino(-1); if(!pin) return 'omitir';
     const fijo=p=>Math.abs((p.ax-p.ox1)/p.z1-(p.ax-p.ox0)/p.z0)<1e-6 && Math.abs((p.ay-p.oy1)/p.z1-(p.ay-p.oy0)/p.z0)<1e-6;
@@ -20474,6 +20956,14 @@ async function runSelfTest(){
     const D=_lpD(); if(!D) return false;
     return ['P-1','P1','P2','P3','P4'].every(p=>(D.pisos[p]||[]).length) && (D._meta.lineas||[]).length>=45 && /Inicio:/.test(_lpInfo((D.pisos.P1[0]||{}).d||''))
       && _lpNom('INGER · TOMA DE MUESTRAS')==='INGER · toma de muestras';
+  });
+  T('Señalética de Caro (23-11): números nuevos y detalle de placa en la ficha, sin pisar la REV 5', ()=>{
+    const N=window.NUMERACION_RECINTOS; if(!N||!N.por_bim) return false;
+    const act=(N.actualizaciones||[]).find(a=>/Carolina Rivera/.test(a.fuente)); if(!act || act.nuevos<100) return false;
+    if(N.por_bim.H1462 && N.por_bim.H1462.numero!=='5') return false;                     // obs. SSMO: Diálisis 5–8
+    if(N.por_bim.H0012 && N.por_bim.H0012.numero!=='413') return false;                    // REV 5 intacta
+    const rid=_recintosDibujados().map(x=>x.rid).find(r=>{ const m=_numREV5(r); return m && m.e.placa; }); if(!rid) return 'omitir';
+    const h=_placaHtml(rid); return /Placa N°/.test(h) && /🪧/.test(h);
   });
   T('Respaldo a archivo: sólo desde el Atlas de trabajo (un preview en otro puerto no pisa el estado)', ()=>{
     return FBAK_PUERTOS.indexOf('8790')>=0 && FBAK_PUERTOS.length<=2
@@ -20739,7 +21229,9 @@ async function runSelfTest(){
       const pct=_avExportFilas()[1].slice(4,10).join()==='3,0,1,0,2,67';
       const manda=_avMarcaDe({nombre:'ZZ UNO'},{[norm('ZZ UNO')]:1})===null;
       _avMarcaSet('ZZ UNO',null); const quita=!_avMarcaDe({nombre:'ZZ UNO'},{});
-      return cuenta && pct && manda && quita;
+      _avMarcaSet('ZZ TRES','elim','egreso'); const r2=_avArbol();
+      const elim=r2.tN===2 && r2.tX===1 && _avFaltantes().length===1 && _avFaltantes()[0].nombre==='ZZ UNO' && _avEliminarFilas().length===2 && _avEliminarFilas()[1][6]==='egreso';
+      return cuenta && pct && manda && quita && elim;
     } finally { dotDB.staff=st; nameState.avMarcas=M0; if(M0===undefined) delete nameState.avMarcas; _avFiltro=aF; }
   });
   T('Plano web: parte liviano, sube a mid al acercarse y nunca a full; cambiar de resolución no re-encuadra', ()=>{

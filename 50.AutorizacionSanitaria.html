@@ -146,14 +146,14 @@ details.tgs{width:100%}details.tgs>summary{list-style:none;cursor:pointer;displa
 <div id="toast" hidden></div>
 <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
 <input type="file" id="fDoc" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,image/*,application/pdf" hidden>
-<script src="data/as_app/datos.6e56b7a3.js"></script>
+<script src="data/as_app/datos.82d8d93f.js"></script>
 <script>
 'use strict';
 /* ═══ Autorización Sanitaria NHDS · app única (SPEC-AS-unaApp.md) ═══════════════════════════════════════════════
    Datos: window.ASD (paquete liviano) · window.ASR (propuesta Catymey, solo referentes, se carga al abrir Asignar).
    Backend: Apps Script v4 (token por código al correo). Mismas claves que la 39: rec|recinto|ámbito · svc|servicio|ámbito.
    Modo demostración: ?demo=1 (backend simulado en este navegador; código 123456). */
-const URLC='https://script.google.com/macros/s/AKfycbzOkdj1TkaZG7BS6NdVDx8hUKLShOqxZTI37YpCPeGRRZPGLqlqECwnhf8MhYeLNxWW-w/exec', REF_SRC='data/as_app/ref.a648c063.js', VER='72510a9d';
+const URLC='https://script.google.com/macros/s/AKfycbzOkdj1TkaZG7BS6NdVDx8hUKLShOqxZTI37YpCPeGRRZPGLqlqECwnhf8MhYeLNxWW-w/exec', REF_SRC='data/as_app/ref.a86e465b.js', VER='bc88cb1b';
 const DEMO=/[?&]demo=1/.test(location.search);
 const D=window.ASD, Q=new URLSearchParams(location.search);
 const $=id=>document.getElementById(id);
@@ -170,16 +170,21 @@ D.recintos.forEach(r=>{REC[r[0]]=r;(RECS[r[3]]=RECS[r[3]]||[]).push(r[0]);});
 D.puntos.forEach(p=>PTO[p.id]=p);
 const NORMA_CORTA={atencion_cerrada:'Anexo 1 DS 58',cirugia_menor:'Anexo 2 DS 58',dialisis:'Diálisis',laboratorio:'Laboratorio',
   imagenologia:'Radiaciones',medicina_nuclear:'Medicina nuclear',quimioterapia:'Quimioterapia',farmacia:'Farmacia',
-  hospitalizacion_psiquiatrica:'Hosp. psiquiátrica',al:'Alimentación',re:'REAS',cp:'Calderas y autoclaves',dr:'Droguería',cz:'Central de mezclas'};
+  hospitalizacion_psiquiatrica:'Hosp. psiquiátrica',circuitos:'Circuitos AS',al:'Alimentación',re:'REAS',cp:'Calderas y autoclaves',dr:'Droguería',cz:'Central de mezclas'};
 const NIVELES={HOSPITAL:'Hospital (todo el establecimiento)','EDIFICIO AA':'Edificio de Atención Ambulatoria',...(D.niv||{})};
-/* alcance por fases: las 20 pautas de evaluación (Catherine Sepúlveda, 01-12-2026). PAU = pauta por id · PD = pauta de cada
-   sección · NIVS = unidades que no son un servicio del plano (pisos de la Fase 1; antes Hospital y Edificio). */
+/* alcance por fases: las 20 pautas de evaluación y el cronograma de Catherine Sepúlveda (04-12-2026). PAU = pauta por id ·
+   PD = pauta de cada sección · NIVS = unidades que no son un servicio del plano (los dos edificios de la Fase 1, con la
+   Pauta 1 y sus circuitos) · NPAU = las pautas sin contar el documento de circuitos. */
 const FASES=!!D.fases, PAU={}, PD={};
 (D.pautas||[]).forEach(p=>{PAU[p[0]]=p;p[7].forEach(a=>PD[a]=p[0]);});
 const NIVS=Object.keys(D.asign_svc||{}).filter(k=>!SVC[k]);
 const nomU=s=>NIVELES[s]||(D.nomc&&D.nomc[s]?D.nomc[s]+' · '+s:s);
 const HOY=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))(new Date());
 const cal=s=>(D.cal||{})[s]||null, esHoy=s=>!!(cal(s)&&cal(s)[2].includes(HOY));
+const NPAU=(D.pautas||[]).filter(p=>p[0]!=='CIRC').length;
+// fecha de la unidad con las iniciales de quien la lidera: «lunes 4 de enero · líder CS+NJ · »
+const calTx=s=>FASES&&cal(s)?cal(s)[1]+(cal(s)[3]?' · '+(/^Grupo/.test(cal(s)[3])?'grupo completo':'líder '+cal(s)[3]):'')+' · ':'';
+const notaU=s=>cal(s)&&cal(s)[4]?`<div class="card" style="background:var(--warn-bg);border-color:#F3D98B"><b>Para esta visita</b><p style="margin:6px 0 0;white-space:pre-line">${esc(cal(s)[4])}</p></div>`:'';
 const nro=r=>r[3]||r[0];       // N° que se muestra (el de la pauta de Cathy cuando difiere del interno)
 function svcCanon(n){
   const k=nrm(n), a=(D.alias||{})[String(n||'').toUpperCase()]||(D.alias||{})[k];
@@ -266,6 +271,7 @@ function setSync(c){$('sync').className='sync '+(c||'');}
 function sesionVencida(){toast('Tu sesión venció: vuelve a entrar. Lo marcado queda guardado.');SES=null;LS.set(P+'ses',null);setTimeout(()=>ir('#/'),1200);}
 async function bajarEstados(){
   if(!SES)return;
+  const t0=Date.now(), vistas=new Set();
   try{
     const r=await apiGet({token:SES.token});
     if(r.ok===false){if(r.error==='sesion')sesionVencida();setSync('err');return;}
@@ -273,9 +279,12 @@ async function bajarEstados(){
       if(k.startsWith('__'))return;
       if(k.startsWith('svc|')){const p=k.split('|'),c=svcCanon(p[1]);if(c&&c!==p[1]){k='svc|'+c+'|'+p.slice(2).join('|');v={...v,servicio:c};}}
       if(k.startsWith('rec|')){const p=k.split('|'),nid=(D.ridmap||{})[p[1]];if(nid&&nid!==p[1]){k=['rec',nid].concat(p.slice(2)).join('|');v={...v,recinto:nid};}}
+      vistas.add(k);
       const loc=EST[k];
       if(!loc||new Date(v.ts)>=new Date(loc.ts||0)){if(!COLA.some(c=>c.clave===k))EST[k]=v;}
     });
+    // el servidor manda: lo que ya no está allá, no espera en la cola y no se marcó durante esta descarga se quita de este equipo
+    Object.keys(EST).forEach(k=>{if(!vistas.has(k)&&!COLA.some(c=>c.clave===k)&&!(new Date(EST[k].ts||0).getTime()>=t0))delete EST[k];});
     guardaLocal();setSync(COLA.length?'pend':'');
   }catch(e){setSync('off');}
 }
@@ -341,7 +350,7 @@ function cerrarHoja(){const h=$('hoja');if(h)h.remove();}
 function ring(p){if(p===null||p===undefined)return '';return `<span class="ring ${p>=100?'full':p?'':'cero'}" style="--p:${p}"><span>${p>=100?'✓':p+'%'}</span></span>`;}
 function menu(){
   hoja(`<h2>${esc(SES.nombre||'')}</h2><p class="sub">${esc(SES.correo||'')} · ${esRef()?'Referente AS':'Responsable de servicio'}</p>
-  <button class="item" onclick="cerrarHoja();ir('#/normas')"><span class="tx"><b>📚 ${FASES?'Pautas':'Normas'}</b><span class="sub">Lee cualquier requisito de las ${FASES?D.pautas.length+' pautas':Object.keys(D.normas).length+' normas'}</span></span></button>
+  <button class="item" onclick="cerrarHoja();ir('#/normas')"><span class="tx"><b>📚 ${FASES?'Pautas':'Normas'}</b><span class="sub">Lee cualquier requisito de las ${FASES?NPAU+' pautas':Object.keys(D.normas).length+' normas'}</span></span></button>
   ${esRef()?`<button class="item" onclick="cerrarHoja();ir('#/expediente')"><span class="tx"><b>📂 Expediente de la solicitud</b><span class="sub">Trámites y documentos para la SEREMI</span></span></button>
   <a class="item" href="16.AutorizacionSanitaria.html" style="text-decoration:none;color:inherit"><span class="tx"><b>🛠 Modo avanzado</b><span class="sub">La plataforma anterior (biblioteca de normas, informes tipo)</span></span></a>`:''}
   <button class="item" onclick="instalar()"><span class="tx"><b>📲 Agregar a la pantalla de inicio</b><span class="sub">Abre como una app, también sin señal</span></span></button>
@@ -445,15 +454,18 @@ function vInicio(){
   titulo(esRef()?'Servicios':'Mis servicios',SES.nombre);
   const lista=mios.map(n=>({n,a:avanceSvc(n),s:SVC[n]})).filter(x=>x.a.n||!esRef()).sort((a,b)=>a.n.localeCompare(b.n));
   const item=x=>`<button class="item" data-q="${esc(nrm(nomU(x.n)))}" onclick="ir('#/s/${encodeURIComponent(x.n)}')">
-      <span class="tx"><b>${esc(nomU(x.n))}</b><span class="sub">${FASES&&cal(x.n)?esc(cal(x.n)[1])+' · ':''}${x.a.n?x.a.n+(x.a.n===1?' pauta · ':' pautas · ')+x.a.listas+(x.a.listas===1?' completa':' completas'):'Sin pautas asignadas'}${x.s&&x.s.cong?' · en pausa':''}</span></span>${esHoy(x.n)?'<span class="pill ok">Hoy</span>':''}${x.a.n?ring(x.a.p):''}</button>`;
+      <span class="tx"><b>${esc(nomU(x.n))}</b><span class="sub" style="white-space:normal">${esc(calTx(x.n))}${x.a.n?x.a.n+(x.a.n===1?' pauta · ':' pautas · ')+x.a.listas+(x.a.listas===1?' completa':' completas'):'Sin pautas asignadas'}${x.s&&x.s.cong?' · en pausa':''}</span></span>${esHoy(x.n)?'<span class="pill ok">Hoy</span>':''}${x.a.n?ring(x.a.p):''}</button>`;
   const niveles=lista.filter(x=>NIVS.includes(x.n)), servicios=lista.filter(x=>!NIVS.includes(x.n));
   // por fase: cada unidad en la fase y la fecha de su evaluación
   const porFase=()=>D.fases.map(([f,nom,fechas])=>{
-    const xs=lista.filter(x=>(cal(x.n)||[2])[0]===f).sort((a,b)=>((cal(a.n)||[0,'',['']])[2][0]).localeCompare((cal(b.n)||[0,'',['']])[2][0])||(cal(a.n)||[0,''])[1].localeCompare((cal(b.n)||[0,''])[1])||a.n.localeCompare(b.n));
+    const dia=n=>(cal(n)||[0,'',[]])[2][0]||'9';      // sin día en el cronograma: al final de su fase
+    const xs=lista.filter(x=>(cal(x.n)||[2])[0]===f).sort((a,b)=>dia(a.n).localeCompare(dia(b.n))||(cal(a.n)||[0,''])[1].localeCompare((cal(b.n)||[0,''])[1])||a.n.localeCompare(b.n));
     return xs.length?`<h3>Fase ${f} · ${esc(fechas)} · ${esc(nom)}</h3>${xs.map(item).join('')}`:'';}).join('');
   $('app').innerHTML=`<input class="buscar" placeholder="Buscar servicio…" oninput="filtra(this.value,'.item')">
     ${!mios.length?'<div class="vacio">Tu correo no tiene servicios asignados. Avisa a las referentes de Autorización Sanitaria.</div>':''}
     ${esRef()?vbTarjeta():''}
+    ${FASES&&D.horario?`<p class="sub" style="margin:0 4px 4px">Revisión de ${esc(D.horario)}. Junto a cada fecha van las iniciales de quien lidera la unidad.</p>`:''}
+    ${FASES&&D.hitos?`<details class="pl"><summary>Hitos del proceso</summary><div>${D.hitos.map(h=>`<p style="margin:8px 0"><b>${esc(h[0])}.</b> ${esc(h[1])}</p>`).join('')}</div></details>`:''}
     ${FASES?porFase():`${niveles.length?`<h3>Una vez para todo el hospital</h3>${niveles.map(item).join('')}<h3>Servicios</h3>`:''}${servicios.map(item).join('')}`}`;
 }
 function filtra(q,sel){q=nrm(q);document.querySelectorAll(sel).forEach(e=>{e.hidden=q&&!(e.dataset.q||'').includes(q);});}
@@ -465,7 +477,7 @@ function listaServicio(svc,selRid){
   const ptos=D.puntos.filter(p=>p.svc===svc);
   recs.sort((a,b)=>(b.n?1:0)-(a.n?1:0)||a.r[1].localeCompare(b.r[1],'es',{numeric:true})||nomRec(a.rid).localeCompare(nomRec(b.rid),'es',{numeric:true}));
   const sinPauta=recs.filter(x=>!x.n).length;
-  return `${unidad.length?`<h3>${FASES?(NIVS.includes(svc)?'Pauta del piso':'De la unidad · se marca una vez'):'Pautas de la unidad'}</h3>${listaUnidad(svc)}`:''}
+  return `${unidad.length?`<h3>${FASES?(NIVS.includes(svc)?'Del edificio · lo marca el grupo completo':'De la unidad · se marca una vez'):'Pautas de la unidad'}</h3>${listaUnidad(svc)}`:''}
     ${ptos.length?`<h3>${FASES?'Una ficha por equipo':'Puntos específicos'}</h3>${ptos.map(p=>{const n=grupos('rec',p.id).length;return `<button class="item ${selRid===p.id?'sel':''}" onclick="ir('#/r/${encodeURIComponent(p.id)}')"><span class="tx"><b>${esc(p.n)}</b><span class="sub">${n?n+(n===1?' pauta':' pautas'):'Sin pautas asignadas'}</span></span>${n?ring(avanceRec(p.id)):''}</button>`;}).join('')}`:''}
     ${recs.length?`<h3>${FASES?'En cada recinto':'Recintos'}</h3><input class="buscar" placeholder="Buscar recinto o código…" oninput="filtra(this.value,'.item.rc')">
     ${recs.filter(x=>x.n).map(x=>itemRec(x,selRid)).join('')}
@@ -501,8 +513,8 @@ function vServicio(svc){
   svc=svcCanon(svc);
   if(!puedo(svc))return sinAcceso();
   const a=avanceSvc(svc);
-  titulo(nomU(svc),(FASES&&cal(svc)?cal(svc)[1]+' · ':'')+(a.n?a.n+(a.n===1?' pauta · ':' pautas · ')+a.p+'% de avance':''));
-  $('app').innerHTML=`<div class="cols"><div class="izq">${listaServicio(svc)}
+  titulo(nomU(svc),calTx(svc)+(a.n?a.n+(a.n===1?' pauta · ':' pautas · ')+a.p+'% de avance':''));
+  $('app').innerHTML=`<div class="cols"><div class="izq">${notaU(svc)}${listaServicio(svc)}
     ${esRef()?`<button class="btn sec full" style="margin-top:8px" onclick="ir('#/asignar/${SVC[svc]?encodeURIComponent(svc):'hospital'}')">🧩 Asignar pautas ${SVC[svc]?'en este servicio':'aquí'}</button>`:''}</div>
     <div class="solo-ancho"><div class="vacio">Elige un recinto o una pauta para empezar.</div></div></div>`;
 }
@@ -832,13 +844,13 @@ function asgHospital(){
   const bloque=(tipo,id,nombre)=>{const ks=(tipo==='svc'?pautasSvc(id):pautasRec(id)).map(a=>tipo+'|'+id+'|'+a);
     return `<div class="asg"><div class="cab"><b>${esc(nombre)}</b><button class="mini btn sec" style="min-height:36px" aria-label="Agregar pauta" onclick="pickPauta('${tipo}','${esc(id)}')">＋</button></div>
       <div class="pa">${ks.map(tag).join('')||'<span class="sub">Sin pautas</span>'}</div></div>`;};
-  return `<p class="sub">${FASES?'Lo que no es un recinto: la pauta de cada piso (Fase 1) y las fichas por equipo de Esterilización.':'Lo que se coteja una sola vez: los requisitos generales del hospital, el edificio de Atención Ambulatoria y los puntos con norma propia.'}</p>
+  return `<p class="sub">${FASES?'Lo que no es un recinto: los dos edificios de la Fase 1 (Pauta 1 y circuitos) y las fichas por equipo de Esterilización.':'Lo que se coteja una sola vez: los requisitos generales del hospital, el edificio de Atención Ambulatoria y los puntos con norma propia.'}</p>
     ${NIVS.map(n=>bloque('svc',n,nomU(n))).join('')}
     ${D.puntos.length?`<h3>${FASES?'Una ficha por equipo':'Puntos específicos'}</h3>${D.puntos.map(p=>bloque('rec',p.id,p.n)).join('')}`:''}`;
 }
 function asgCriterios(){
   const R=window.ASR||R0, r=R.res||{};
-  return `${R.defs?`<div class="card"><b>${r.pautas} pautas</b> de evaluación · <b>${r.servicios} servicios</b> y ${r.pisos} pisos · ${r.recintos_con_pauta} recintos
+  return `${R.defs?`<div class="card"><b>${r.pautas} pautas</b> de evaluación · <b>${r.servicios} servicios</b> y ${r.edificios} edificios · ${r.recintos_con_pauta} recintos
       <p class="sub" style="margin:6px 0 0">${r.requisitos_por_marcar} requisitos por marcar en ${r.secciones_asignadas} secciones. Versión ${esc(R.gen||'')}.</p></div>
     <details class="pl" open><summary>Definiciones de las referentes</summary><div>${R.defs.map(x=>`<p style="margin:8px 0">${esc(x)}</p>`).join('')}</div></details>`
     :`<div class="card"><b>${r.con_pauta_propuesta||0} recintos</b> con pauta de ${r.recintos||0} · <b>${r.unidades_con_pauta||0} servicios</b> con pautas de unidad
@@ -901,12 +913,12 @@ async function vVistoBueno(arg){
     ${r.sig?`<button class="btn acc full" style="margin-bottom:12px" onclick="ir('#/vb/${encodeURIComponent(r.sig)}')">Seguir con ${esc(nomU(r.sig))}</button>`
       :'<div class="card" style="background:var(--ok-bg);border-color:#bfe0c9"><b>✓ Todos los servicios están revisados.</b></div>'}
     ${us.map(u=>{const d=vb('svc',u),n=clavesSvc(u).length,m=avanceSvc(u).n;return `<button class="item" onclick="ir('#/vb/${encodeURIComponent(u)}')"><span class="tx"><b>${esc(nomU(u))}</b>
-      <span class="sub">${FASES&&cal(u)?esc(cal(u)[1])+' · ':''}${m} ${m===1?'pauta':'pautas'}${d?' · '+fecha(d.ts):''}</span></span>${vbPill(d,n)}</button>`;}).join('')}`;
+      <span class="sub">${esc(calTx(u))}${m} ${m===1?'pauta':'pautas'}${d?' · '+fecha(d.ts):''}</span></span>${vbPill(d,n)}</button>`;}).join('')}`;
 }
 function vVistoBuenoSvc(svc){
   const n=clavesSvc(svc).length, d=vb('svc',svc);
   if(!n){titulo('Sin pautas');$('app').innerHTML='<div class="vacio">Este servicio no tiene pautas asignadas.</div>';return;}
-  const m=avanceSvc(svc).n; titulo(nomU(svc),(FASES&&cal(svc)?cal(svc)[1]+' · ':'')+m+(m===1?' pauta asignada':' pautas asignadas'));
+  const m=avanceSvc(svc).n; titulo(nomU(svc),calTx(svc)+m+(m===1?' pauta asignada':' pautas asignadas'));
   const rev=k=>(porque(k)||{}).c==='revisar';
   // toca una pauta para leer sus requisitos (📚 Normas) y vuelve con ‹
   const lee=(a,k,pre)=>`<button class="tg vig ${rev(k)?'rev':''}" style="width:100%;padding:8px 10px;margin-bottom:6px" onclick="ir('#/normas/${encodeURIComponent(a)}')">${rev(k)?'⚠ ':pre||''}${esc(nomAmb(a))}</button>`;
@@ -974,7 +986,7 @@ function vNormas(arg){
   if(arg&&AMB[arg]){const a=AMB[arg];titulo(nomAmb(arg),normaAmb(arg));let g=-2;
     $('app').innerHTML=a[4].map(r=>{let h='';if(r[2]!==g&&r[2]>=0)h=`<div class="grupo">${esc(a[3][r[2]])}</div>`;g=r[2];
       return h+`<div class="req"><div class="t" style="margin:0"><span class="n">${esc(nro(r))}.</span>${esc(r[1])}</div></div>`;}).join('');return;}
-  if(FASES){titulo('Pautas',D.pautas.length+' pautas de evaluación');
+  if(FASES){titulo('Pautas',NPAU+' pautas de evaluación');
     $('app').innerHTML=`<input class="buscar" placeholder="Buscar una pauta o un requisito…" oninput="filtra(this.value,'.item')">
       ${D.pautas.map(p=>`<h3>${esc(p[1])} · ${p[6]} requisitos</h3><p class="sub" style="margin:0 4px 8px">${esc(p[5])}</p>${p[7].map(a=>`<button class="item" data-q="${esc(nrm(p[1]+' '+nomAmb(a)+' '+AMB[a][4].map(r=>r[1]).join(' ')))}" onclick="ir('#/normas/${encodeURIComponent(a)}')">
         <span class="tx"><b>${esc(nomAmb(a))}</b><span class="sub">${AMB[a][4].length} requisitos</span></span></button>`).join('')}`).join('')}`;return;}

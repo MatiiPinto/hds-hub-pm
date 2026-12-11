@@ -274,6 +274,21 @@
   .ox .serv div{background:#fff;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:600;display:flex;gap:8px;align-items:center}
   .ox .serv b{display:inline-flex;min-width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;background:#1F2A55;color:#fff}
   .ox .nota{font-size:11.5px;color:#475569;margin-top:10px}
+  /* 01-12-2026 · vista «Hospital concesionado»: referente del hospital por servicio */
+  .ox .punt{border-style:dashed!important} .ox .pp1{margin-top:5px;font-size:12px;font-weight:800;color:#1F2A55}
+  .ox .coord,.ox .ramas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .ox .resumen{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;font-weight:800;margin-bottom:10px} .ox .resumen .corte{color:#64748b;font-weight:600}
+  .ox .serv2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+  .ox .svc{background:#fff;border-radius:11px;padding:9px 11px 10px;border-left:5px solid #94a3b8;display:flex;flex-direction:column;gap:2px}
+  .ox .svc .h{display:flex;gap:8px;align-items:center}
+  .ox .svc .h b{display:inline-flex;flex-shrink:0;min-width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;background:#1F2A55;color:#fff}
+  .ox .svc .nm{font-size:12.5px;font-weight:800;line-height:1.2;flex:1} .ox .svc .sig{font-size:10px;font-weight:800;color:#1F2A55;background:#EEF2F8;border-radius:6px;padding:1px 6px}
+  .ox .svc .dot,.ox .svc .cg,.ox .svc .nt,.ox .svc .ref,.ox .svc .est{margin-left:34px}
+  .ox .svc .dot{font-size:11px;color:#64748b} .ox .svc .ref{font-size:13px;font-weight:800;margin-top:4px} .ox .svc .cg{font-size:11px;color:#475569}
+  .ox .svc .nt{font-size:10.5px;color:#64748b;font-style:italic}
+  .ox .svc .sb{margin-left:34px;margin-top:4px;font-size:11.5px;font-weight:700;color:#1F2A55} .ox .svc .sb span{font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#64748b;background:#EEF2F8;border-radius:6px;padding:1px 5px;margin-right:3px} .ox .svc .sb i{font-weight:500;color:#64748b;font-style:normal;font-size:10.5px}
+  .ox .svc .est{align-self:flex-start;margin-top:6px;font-size:10px;font-weight:800;border:1px solid;border-radius:8px;padding:1px 7px;background:#fff}
+  @media (max-width:900px){.ox .coord,.ox .ramas{grid-template-columns:1fr}}
   @media (max-width:900px){.ox .fases,.ox .grid{grid-template-columns:1fr 1fr}}
 
   /* ── Editor de organigrama por widgets (vista Puesta en Marcha) ── */
@@ -2117,14 +2132,25 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="nota">${D.notas.map(esc).join('<br>')} Las etiquetas «por confirmar» marcan lo que no se lee con certeza en la pizarra. Los cambios del editor quedan guardados en este navegador; «Exportar» descarga el organigrama para compartirlo.</div></div>`;
   }
   function conc(){
-    const D = E.concesionado;
+    const D = E.concesionado, EST = { ok: ['Confirmado', '#0E7C66'], pc: ['Por confirmar', '#B45309'], no: ['Sin referente nombrado', '#B91C1C'] };
+    const todos = D.categorias.flatMap(c => c.s), cuenta = k => todos.filter(x => x.e === k).length;
+    const card = x => `<div class="card c-${x.c}${x.punt ? ' punt' : ''}"><div class="t" style="font-weight:800;font-size:13px">${esc(x.t)}</div>${x.s ? `<div style="font-size:11px;color:#475569;margin-top:3px">${esc(x.s)}</div>` : ''}${x.p ? `<div class="pp1">${esc(x.p)}</div>` : ''}</div>`;
+    const svc = x => { const [et, col] = EST[x.e] || EST.pc; return `<div class="svc" style="border-left-color:${col}">
+        <div class="h"><b>${x.n}</b><span class="nm">${esc(x.t)}</span>${x.sig ? `<span class="sig">${esc(x.sig)}</span>` : ''}</div>
+        <div class="dot">${esc(x.dot || '')}</div>
+        <div class="ref" style="color:${x.e === 'no' ? col : '#1F2A55'}">${esc(x.ref)}</div>${x.cargo ? `<div class="cg">${esc(x.cargo)}</div>` : ''}${x.sub ? `<div class="sb"><span>Subrogante</span> ${esc(x.sub)}${x.subc ? ` · <i>${esc(x.subc)}</i>` : ''}</div>` : ''}${x.nota ? `<div class="nt">${esc(x.nota)}</div>` : ''}
+        <span class="est" style="color:${col};border-color:${col}">${et}</span></div>`; };
     return `<div class="ox"><h2>${esc(D.titulo)}</h2><div class="sub">${esc(D.sub)}</div>
-      <div class="sec">Conducto formal</div>
-      <div class="flujo">${D.conducto.map((n,i)=>(i?'<div class="fl">→</div>':'')+`<div class="card c-${n.c}"><div class="t" style="font-weight:800;font-size:13px">${esc(n.t)}</div><div style="font-size:11px;color:#475569;margin-top:3px">${esc(n.s)}</div></div>`).join('')}</div>
+      <div class="sec">Conducto formal · desde la PSP (10-11-2026)</div>
+      <div class="flujo">${D.conducto.map((x,i)=>(i?'<div class="fl">→</div>':'')+card(x)).join('')}</div>
       <div class="nota">${esc(D.nota)}</div>
-      <div class="sec">Servicios de la Sociedad Concesionaria · 14 PAPS</div>
-      ${D.categorias.map(c=>`<div class="card cat c-${c.c}"><div class="ct">${esc(c.t)} · ${c.s.length}</div><div class="serv">${c.s.map(x=>`<div><b>${x[0]}</b>${esc(x[1])}</div>`).join('')}</div></div>`).join('')}
-      <div class="nota">Detalle de cada servicio en la plataforma 13 · PAPS.</div></div>`;
+      <div class="sec">Quién conduce los servicios concesionados en el hospital</div>
+      <div class="coord">${D.coordinacion.map(card).join('')}</div>
+      <div class="ramas">${D.ramas.map(card).join('')}</div>
+      <div class="sec">Servicios de la Sociedad Concesionaria · 14 PAPS · referente del hospital</div>
+      <div class="resumen">${[['ok','con titular y subrogante','#0E7C66'],['pc','por confirmar','#B45309'],['no','sin referente nombrado','#B91C1C']].filter(([k])=>cuenta(k)).map(([k,l,col])=>`<span style="color:${col}">● ${cuenta(k)} ${l}</span>`).join('')}<span class="corte">${esc(D.corte)}</span></div>
+      ${D.categorias.map(c=>`<div class="card cat c-${c.c}"><div class="ct">${esc(c.t)} · ${c.s.length}</div><div class="serv2">${c.s.map(svc).join('')}</div></div>`).join('')}
+      <div class="nota">${esc(D.fuentes)} Detalle de cada servicio en la plataforma <a href="13.PAPS.html">13 · PAPS</a>.</div></div>`;
   }
   const alt = document.getElementById('altView');
   function ver(v){

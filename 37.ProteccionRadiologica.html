@@ -1166,7 +1166,7 @@ function vCopr(){
   if(H){
     h+='<div class="card"><h2>🎟 Dosímetros activos según la CChEN · hojas de control '+esc((H.periodo||[]).join(' → '))+'</h2>'
       +'<div class="d">Lo que la CChEN tiene asignado hoy, contrato por contrato, cruzado con el gran cotejo y con las respuestas de la CChEN a las consultas de la OPR. '
-      +'Cirugía y Urología no tienen contrato propio: sus expuestos no tienen dosímetro a su nombre.</div>'
+      +'Desde nov-2026 Cirugía (2096), Urología (2097) y Radiología Intervencional (2098) tienen contrato propio; las altas nuevas traen su propio período en la hoja de control.</div>'
       +kpis([['Dosímetros activos',H.activos,'var(--tx)'],['Expuestos con dosímetro a su nombre',H.expuestos_con_activo,'var(--ok)'],
              ['Expuestos sin dosímetro a su nombre',H.expuestos_sin_activo,'var(--warn)'],['Activos de personas fuera del cotejo',H.activos_fuera_del_cotejo,'var(--vio)'],
              ['⛔ Contrato cruzado (activos)',H.contrato_cruzado_activo||0,(H.contrato_cruzado_activo?'var(--bad)':'var(--ok)')]])

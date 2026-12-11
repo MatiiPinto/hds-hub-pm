@@ -38,6 +38,7 @@
 <script>document.write('<scr'+'ipt src="SHARED_DATA/cartera.js?v='+Date.now()+'"></scr'+'ipt>');</script>
 <script>document.write('<scr'+'ipt src="SHARED_DATA/cartera_re3535.js?v='+Date.now()+'"></scr'+'ipt>');</script>
 <script>document.write('<scr'+'ipt src="SHARED_DATA/cartera_normativa.js?v='+Date.now()+'"></scr'+'ipt>');</script>
+<script>document.write('<scr'+'ipt src="SHARED_DATA/cartera_validacion.js?v='+Date.now()+'"></scr'+'ipt>');</script>
 
 <!-- HEADER -->
 <header class="bg-gradient-to-r from-blue-900 to-blue-700 text-white shadow-lg sticky top-0 z-50">
@@ -65,6 +66,7 @@
     <button data-view="explorar" class="nav-btn px-4 py-2 rounded-t-md text-sm font-medium tab-inactive">Explorar Cartera</button>
     <button data-view="servicio" class="nav-btn px-4 py-2 rounded-t-md text-sm font-medium tab-inactive">Por Servicio Clínico</button>
     <button data-view="revisiones" class="nav-btn px-4 py-2 rounded-t-md text-sm font-medium tab-inactive">Revisiones por Servicio</button>
+    <button data-view="validacion" class="nav-btn px-4 py-2 rounded-t-md text-sm font-medium tab-inactive">✅ Validación por servicio</button>
     <button data-view="re3535" class="nav-btn px-4 py-2 rounded-t-md text-sm font-medium tab-inactive">📜 Cartera oficial RE-3535</button>
     <button data-view="normativa" class="nav-btn px-4 py-2 rounded-t-md text-sm font-medium tab-inactive">⚖️ Normativa y proceso SSMO</button>
     <button data-view="issues" class="nav-btn px-4 py-2 rounded-t-md text-sm font-medium tab-inactive">Issues y Brechas</button>
@@ -211,6 +213,26 @@
   <div id="revisiones-container" class="space-y-4"></div>
 </section>
 
+<!-- VIEW: VALIDACIÓN POR SERVICIO (carteras de Javiera Flores · 26-11-2026) -->
+<section id="view-validacion" class="view hidden">
+  <h2 class="text-2xl font-bold text-slate-800 mb-1">Validación de la cartera por servicio</h2>
+  <p class="text-slate-500 mb-4 text-sm" id="val-sub"></p>
+  <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-4" id="val-kpis"></div>
+  <div class="bg-white rounded-lg shadow p-4 mb-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+      <div class="md:col-span-2"><label class="text-xs font-medium text-slate-600">Buscar servicio o prestación</label>
+        <input id="val-q" type="text" placeholder="Ej.: UEH, plaquetas, 0801004…" class="w-full mt-1 px-3 py-2 border border-slate-300 rounded text-sm"></div>
+      <div><label class="text-xs font-medium text-slate-600">Estado</label>
+        <select id="val-est" class="w-full mt-1 px-3 py-2 border border-slate-300 rounded text-sm bg-white">
+          <option value="">Todos</option><option value="VALIDADA">Validada</option><option value="PENDIENTE DE VALIDAR">Pendiente de validar</option></select></div>
+      <label class="flex items-center gap-2 text-sm text-slate-600"><input id="val-curso" type="checkbox" checked> Solo servicios en proceso</label>
+    </div>
+  </div>
+  <div id="val-container" class="space-y-4"></div>
+  <div id="val-resto" class="mt-6"></div>
+  <div id="val-otros" class="mt-6"></div>
+</section>
+
 <!-- VIEW: RE-3535 -->
 <section id="view-re3535" class="view hidden">
   <h2 class="text-2xl font-bold text-slate-800 mb-1">Cartera oficial · Resolución Exenta N° 3535 (30-09-2026)</h2>
@@ -308,7 +330,8 @@ function applyPublicMode(){
   if(!PUBLIC) return;
   document.body.classList.add('public');
   // Edición no hay (plataforma de consulta); lo interno es Issues y Brechas.
-  document.querySelectorAll('[data-view="issues"]').forEach(el=>el.remove());
+  document.querySelectorAll('[data-view="issues"],[data-view="validacion"]').forEach(el=>el.remove());
+  const vv = document.getElementById('view-validacion'); if(vv) vv.remove();
   const vi = document.getElementById('view-issues'); if(vi) vi.remove();
 }
 
@@ -723,6 +746,70 @@ function renderIssues() {
   `).join('');
 }
 
+// === VALIDACIÓN POR SERVICIO ===
+const VAL = window.CARTERA_VALIDACION || null;
+function renderValidacion(){
+  const sub = document.getElementById('val-sub'); if(!sub) return;
+  if(!VAL){ sub.textContent = 'No se cargó SHARED_DATA/cartera_validacion.js'; return; }
+  const fmt = f => f ? f.split('-').reverse().join('-') : '';
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const dias = Math.round((new Date(VAL.plazo_servicios+'T00:00:00') - hoy) / 864e5);
+  sub.innerHTML = `Corte ${fmt(VAL.corte)} · los servicios devuelven su cartera revisada a más tardar el <b>${fmt(VAL.plazo_servicios)}</b>`
+    + ` (${dias >= 0 ? 'quedan '+dias+' días' : 'plazo vencido hace '+(-dias)+' días'}). Fuente: carteras consolidadas por Javiera Flores`
+    + ` (Drive «CPS OK») y, para el resto, el borrador v2.1 del Anexo 1 SSMO.`;
+  const S = VAL.servicios, R = VAL.resumen;
+  const enviadas = S.filter(s => s.fecha_envio).length;
+  const kpi = (n, l, c) => `<div class="bg-white rounded-lg shadow p-3 text-center"><div class="text-2xl font-bold ${c}">${n}</div><div class="text-[11px] text-slate-500 uppercase">${l}</div></div>`;
+  document.getElementById('val-kpis').innerHTML =
+    kpi(R.servicios_validados, 'servicios validados', 'text-emerald-600') + kpi(R.servicios_pendientes, 'servicios pendientes', 'text-amber-600') +
+    kpi(enviadas, 'enviadas a jefatura', 'text-blue-700') + kpi(R.lineas_validadas.toLocaleString('es-CL'), 'líneas validadas', 'text-emerald-600') +
+    kpi(R.lineas_pendientes.toLocaleString('es-CL'), 'líneas pendientes', 'text-amber-600') + kpi(dias >= 0 ? dias : '—', 'días al plazo', dias <= 3 ? 'text-rose-600' : 'text-slate-700');
+  const badge = e => e === 'VALIDADA' ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">✅ Validada</span>'
+                                      : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">⏳ Pendiente de validar</span>';
+  const enCurso = s => !!(s.archivo || s.fecha_envio || s.hilo);
+  const draw = () => {
+    const q = (document.getElementById('val-q').value || '').trim().toLowerCase();
+    const est = document.getElementById('val-est').value, soloCurso = document.getElementById('val-curso').checked;
+    const pasa = s => (!est || s.estado === est) && (!q || (s.nombre+' '+s.detalle+' '+(s.lineas||[]).map(l => l.glosa+' '+l.mai).join(' ')).toLowerCase().includes(q));
+    const curso = S.filter(s => enCurso(s) && pasa(s)), resto = S.filter(s => !enCurso(s) && pasa(s));
+    document.getElementById('val-container').innerHTML = curso.map(s => {
+      const k = (n, l) => n ? `<div class="text-center px-3"><div class="text-xl font-bold text-slate-800">${n}</div><div class="text-[10px] text-slate-500 uppercase leading-tight">${l}</div></div>` : '';
+      const tabla = (s.lineas||[]).filter(l => !q || (l.glosa+' '+l.mai).toLowerCase().includes(q) || s.nombre.toLowerCase().includes(q));
+      return `<div class="bg-white rounded-lg shadow overflow-hidden border-l-4 ${s.estado === 'VALIDADA' ? 'border-emerald-500' : 'border-amber-400'}">
+        <div class="px-5 py-4 flex flex-wrap items-start gap-4">
+          <div class="flex-1 min-w-[260px]">
+            <div class="flex items-center gap-2 flex-wrap"><span class="text-lg font-bold text-slate-800">${esc(s.nombre)}</span>${badge(s.estado)}</div>
+            <p class="text-sm text-slate-700 mt-1">${esc(s.detalle)}</p>
+            ${s.evidencia ? `<p class="text-xs text-slate-500 mt-1">📌 ${esc(s.evidencia)}</p>` : ''}
+            ${s.enviada_a ? `<p class="text-xs text-slate-500 mt-1">Enviada a ${esc(s.enviada_a)}${s.fecha_envio ? ' · '+fmt(s.fecha_envio) : ''}</p>` : ''}
+          </div>
+          <div class="flex gap-1 bg-slate-50 rounded-lg py-2">
+            ${k(s.n_enviada, 'enviadas al jefe')}${k(s.n_javiera, 'consolidada')}${k(s.salen && s.salen.length ? '−'+s.salen.length : 0, 'salen tras respuesta')}${k(s.entran && s.entran.length ? '+'+s.entran.length : 0, 'entran tras respuesta')}${k(s.n_borrador, 'en borrador v2.1')}
+          </div>
+        </div>
+        ${tabla.length ? `<details class="px-5 pb-3"><summary class="cursor-pointer text-sm font-semibold text-blue-700">Ver las ${tabla.length} prestaciones de la cartera consolidada</summary>
+          <div class="max-h-80 overflow-auto scrollbar mt-2"><table class="w-full text-xs"><thead class="bg-slate-100 sticky top-0"><tr>
+            <th class="px-2 py-1 text-left">Código MAI</th><th class="px-2 py-1 text-left">Prestación</th><th class="px-2 py-1 text-left">Estamento</th><th class="px-2 py-1 text-left">Actual / nueva</th><th class="px-2 py-1 text-left">Compra</th></tr></thead>
+            <tbody>${tabla.map(l => `<tr class="border-t"><td class="px-2 py-1 font-mono">${esc(l.mai||'')}${l.mle && l.mle !== l.mai && l.mle !== 'S/C' ? ' <span class="text-slate-400">MLE '+esc(l.mle)+'</span>' : ''}</td><td class="px-2 py-1">${esc(l.glosa)}</td><td class="px-2 py-1 text-slate-500">${esc(l.estamento||'')}</td><td class="px-2 py-1">${esc(l.nueva||'')}</td><td class="px-2 py-1">${esc(l.compra||'')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}
+        ${(s.salen||[]).length ? `<details class="px-5 pb-3"><summary class="cursor-pointer text-sm font-semibold text-amber-700">Salen de la cartera tras la respuesta del servicio (${s.salen.length})</summary>
+          <ul class="text-xs text-slate-600 mt-2 space-y-0.5 max-h-56 overflow-auto scrollbar">${s.salen.map(x => `<li>• <span class="font-mono">${esc(x.mai)}</span> ${esc(x.glosa)} <span class="text-slate-400">→ ${esc(x.destino)}</span></li>`).join('')}</ul></details>` : ''}
+        ${(s.entran||[]).length ? `<details class="px-5 pb-3"><summary class="cursor-pointer text-sm font-semibold text-emerald-700">Entran tras la respuesta del servicio (${s.entran.length})</summary>
+          <ul class="text-xs text-slate-600 mt-2 space-y-0.5">${s.entran.map(x => `<li>• <span class="font-mono">${esc(x.mai)}</span> ${esc(x.glosa)}</li>`).join('')}</ul></details>` : ''}
+      </div>`;
+    }).join('') || '<div class="bg-white rounded-lg shadow p-4 text-sm text-slate-500">Ningún servicio en proceso calza con el filtro.</div>';
+    document.getElementById('val-resto').innerHTML = soloCurso ? `<p class="text-xs text-slate-500">${S.filter(s => !enCurso(s)).length} servicios del borrador aún no se envían a su jefatura (todos pendientes de validar). Desmarca «Solo servicios en proceso» para verlos.</p>`
+      : `<h3 class="font-semibold text-slate-700 mb-2">Aún no enviados a su jefatura (${resto.length})</h3>
+         <div class="bg-white rounded-lg shadow overflow-hidden"><table class="w-full text-sm"><thead class="bg-slate-800 text-white"><tr><th class="px-3 py-2 text-left">Servicio (borrador v2.1)</th><th class="px-3 py-2 text-left">Estado</th><th class="px-3 py-2 text-right">Líneas en borrador</th></tr></thead>
+         <tbody>${resto.sort((a,b) => b.n_borrador - a.n_borrador).map(s => `<tr class="border-t"><td class="px-3 py-1.5">${esc(s.nombre)}</td><td class="px-3 py-1.5">${badge(s.estado)}</td><td class="px-3 py-1.5 text-right">${s.n_borrador}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  document.getElementById('val-otros').innerHTML = (VAL.otros||[]).length ? `<h3 class="font-semibold text-slate-700 mb-2">Otros temas de cartera abiertos</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">${VAL.otros.map(o => `<div class="bg-white rounded-lg shadow p-4 border-l-4 border-amber-400">
+      <div class="flex items-center gap-2 flex-wrap"><span class="font-semibold text-slate-800">${esc(o.nombre)}</span>${badge(o.estado)}</div>
+      <p class="text-sm text-slate-700 mt-1">${esc(o.detalle)}</p>${o.evidencia ? `<p class="text-xs text-slate-500 mt-1">📌 ${esc(o.evidencia)}</p>` : ''}</div>`).join('')}</div>` : '';
+  ['val-q','val-est','val-curso'].forEach(id => document.getElementById(id).addEventListener(id === 'val-q' ? 'input' : 'change', draw));
+  draw();
+}
+
 // === INIT ===
 window.addEventListener('DOMContentLoaded', () => {
   applyPublicMode();
@@ -731,7 +818,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderServicios();
   renderRevisiones();
   renderBannerOficial(); setupRE(); renderNormativa();
-  if(!PUBLIC) renderIssues();
+  if(!PUBLIC) { renderIssues(); renderValidacion(); }
 });
 </script>
 <script src="hub-home.js"></script>
