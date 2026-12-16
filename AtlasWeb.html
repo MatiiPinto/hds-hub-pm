@@ -6280,6 +6280,7 @@ function renderL2(){
 
 function renderL3(){
   const room=curRoom(); if(!room)return;
+  const _mx=_rxMixto(room.id);   // mesón/atención de usuarios: depto + subdirección bajo cada nombre
   const sh=rShapes(room);
   if(!sh.length){
     // No box yet: show full-floor clickable zone for placing dots
@@ -6302,12 +6303,12 @@ function renderL3(){
       const c=el('circle',{r:DOT_R,fill:col+'33',stroke:col,'stroke-width':2.5});
       const ic=el('text',{'text-anchor':'middle','dominant-baseline':'middle','font-size':din&&turnos.length>0?12:10,fill:col,'pointer-events':'none','font-weight':din&&turnos.length>0?'700':'400'});
       ic.textContent=din?(turnos.length>0?String(turnos.length):'↻'):(asig?'●':'○');
-      const ttl=el('title'); ttl.textContent=dotTitle(dot); g.appendChild(ttl);
+      const ttl=el('title'); ttl.textContent=_mx?_conDepto(dotTitle(dot).split('\n'),dot).join('\n'):dotTitle(dot); g.appendChild(ttl);
       g.appendChild(c); g.appendChild(ic); if(dot.id)_renderedDotKeys.add(room.id+'§'+dot.id); _scheduleDotOverlays();
       if(_dotConReemplazo(dot)) g.appendChild(el('circle',{r:DOT_R+3.5,class:'reemp-ring','pointer-events':'none'}));
       if(S.showDotNames && asig){
         // La tarjeta se coloca en una pasada global anti-solape (_placeDotCards).
-        _dotCardQueue.push({dx:dot.x, dy:dot.y, lines:_rolLineas(dot), col, nk:(dot.id||(room.id+':'+i)), defR:(i%2===0), rol:_rolFondoDot(dot), area:(_rolFondoDot(dot)==='tens'?_tensAreaDot(dot):null)});
+        _dotCardQueue.push({dx:dot.x, dy:dot.y, lines:(_mx?_conDepto(_rolLineas(dot),dot):_rolLineas(dot)), col, nk:(dot.id||(room.id+':'+i)), defR:(i%2===0), rol:_rolFondoDot(dot), area:(_rolFondoDot(dot)==='tens'?_tensAreaDot(dot):null)});
       }
       g.addEventListener('mousedown',e=>startDotDrag(e,room.id,i));
     g.addEventListener('contextmenu',e=>{ e.preventDefault(); e.stopPropagation(); dotClicDerecho(room.id,i); });
@@ -6352,13 +6353,13 @@ function renderL3(){
     const c=el('circle',{r:DOT_R,fill:col+'33',stroke:col,'stroke-width':2.5});
     const ic=el('text',{'text-anchor':'middle','dominant-baseline':'middle','font-size':din&&turnos.length>0?12:10,fill:col,'pointer-events':'none','font-weight':din&&turnos.length>0?'700':'400'});
     ic.textContent=din?(turnos.length>0?String(turnos.length):'↻'):(asig?'●':'○');
-    const ttl=el('title'); ttl.textContent=dotTitle(dot); g.appendChild(ttl);
+    const ttl=el('title'); ttl.textContent=_mx?_conDepto(dotTitle(dot).split('\n'),dot).join('\n'):dotTitle(dot); g.appendChild(ttl);
     g.appendChild(c); g.appendChild(ic); if(dot.id)_renderedDotKeys.add(room.id+'§'+dot.id); _scheduleDotOverlays();
     if(_dotConReemplazo(dot)) g.appendChild(el('circle',{r:DOT_R+3.5,class:'reemp-ring','pointer-events':'none'}));
     if(_enLista && asig){ _rosterE.push({i, dot, col, g}); ic.textContent=''; }
     else if(S.showDotNames && asig){
       // La tarjeta se coloca en una pasada global anti-solape (_placeDotCards).
-      _dotCardQueue.push({dx:dot.x, dy:dot.y, lines:_rolLineas(dot), col, nk:(dot.id||(room.id+':'+i)), defR:(i%2===0), rol:_rolFondoDot(dot), area:(_rolFondoDot(dot)==='tens'?_tensAreaDot(dot):null)});
+      _dotCardQueue.push({dx:dot.x, dy:dot.y, lines:(_mx?_conDepto(_rolLineas(dot),dot):_rolLineas(dot)), col, nk:(dot.id||(room.id+':'+i)), defR:(i%2===0), rol:_rolFondoDot(dot), area:(_rolFondoDot(dot)==='tens'?_tensAreaDot(dot):null)});
     }
     g.addEventListener('mousedown',e=>startDotDrag(e,room.id,i));
     g.addEventListener('contextmenu',e=>{ e.preventDefault(); e.stopPropagation(); dotClicDerecho(room.id,i); });
@@ -6555,6 +6556,35 @@ function _tensAreaDot(dot){
   const as=ps.map(p=>_tensArea(p.nombre,p)).filter(Boolean); const u=new Set(as.map(a=>a.sigla));
   return u.size===1 ? as[0] : null;
 }
+// ── DEPARTAMENTO Y SUBDIRECCIÓN en mesones y atención de usuarios (16-12-2026, pedido de Matías) ──
+// En Atención Usuario Ambulatorio/Hospitalizado y en recepciones, admisiones, informaciones y mesones se
+// mezclan funcionarios de departamentos distintos: bajo cada nombre va su departamento y la sigla de su
+// subdirección (matriz de dotación). Siglas iguales a _DEV/build_listado_servicios_nhds.py.
+const SD_SIGLA={'SUBDIRECCION MEDICA':'SDM','SUBDIRECCION GESTION DEL CUIDADO':'SDGC','SUBDIRECCION APOYO DIAGNOSTICO Y TERAPEUTICO':'SDADT',
+  'SUBDIRECCION ADMINISTRATIVA':'SDA','SUBDIRECCION DE PERSONAS':'SDP','DIRECCION':'DIR'};
+function _rxMixto(roomId){
+  const c=_findRoom(roomId), an=c?(aName(c.area.id)||''):'', n=rName(roomId)||'';
+  return /ATENCION USUARIO (AMBULATORIO|HOSPITALIZADO)/i.test(an) || (/recepci|admisi|informaci|mes[oó]n/i.test(n) && !/muestra|sucio/i.test(n));
+}
+function _deptoSd(nombre, p){
+  const s=_staffDe(nombre);
+  if(!s) return (p&&p.cds)?'Compra de servicio':'Fuera de la matriz';
+  const sdN=String(s.subdireccion||'').trim().toUpperCase(), sd=SD_SIGLA[sdN]||_cortaTxt(s.subdireccion||'',18);
+  let dp=String(s.servicio||'').trim(); if(dp.toUpperCase()===sdN) dp='';
+  const chico=new Set(['de','del','la','las','los','al','y','en']);
+  dp=dp.toLowerCase().replace(/^departamento\s+(de\s+)?/,'depto. ').replace(/^servicio\s+(de\s+)?/,'serv. ').replace(/^unidad\s+(de\s+)?/,'unidad ')
+    .split(/\s+/).map((w,i)=>(i&&chico.has(w))?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ');
+  return [dp,sd].filter(Boolean).join(' · ');
+}
+// agrega «↳ depto · sigla» bajo la línea de cada persona (tarjeta y tooltip)
+function _conDepto(L, dot){
+  const out=L.slice();
+  (dot.tipo==='dinamico'?(dot.turnos||[]):[dot]).filter(p=>p&&p.nombre).forEach(p=>{
+    const k=out.findIndex(l=>/^(\[[^\]]+\] )?👤/.test(l) && l.indexOf(p.nombre)>=0 && !(out[out.indexOf(l)+1]||'').startsWith('   ↳'));
+    if(k>=0) out.splice(k+1,0,'   ↳ '+_deptoSd(p.nombre,p));
+  });
+  return out;
+}
 function _rolLineas(dot){
   const L=dotTitle(dot).split('\n');
   // turno de cada persona (matriz de Rodrigo): ☀ diurno · 🌙 4° turno · ◐ 3er turno
@@ -6581,7 +6611,7 @@ function _turnoDe(nombre, p){
 const ROSTER_MIN=8;
 const _ROL_ORDEN=['med','med15','enf','tm','nutri','rehab','tens','aux','otro',''];
 function _rosterRecinto(room, b, E){
-  const filas=[];
+  const filas=[], _mx=_rxMixto(room.id);
   E.forEach(e=>{ const ps=(e.dot.tipo==='dinamico'?(e.dot.turnos||[]):[e.dot]).filter(p=>p&&p.nombre);
     ps.forEach(p=>{ const st=_rolStaff(p.nombre,p)||{};
       filas.push({e, p, nombre:p.nombre, cargo:(st.cargo||p.cargo||st.estamento||p.estamento||''), rol:_rolFondoClase(p.nombre,p),
@@ -6599,7 +6629,7 @@ function _rosterRecinto(room, b, E){
     e.g.appendChild(el('text',{x:0,y:0.5,'text-anchor':'middle','dominant-baseline':'central','font-size':n>99?8:9.6,'font-weight':900,fill:'#0b1220',stroke:'#ffffff','stroke-width':2.2,'paint-order':'stroke fill','stroke-linejoin':'round','pointer-events':'none',class:'roster-num'},String(n))); });
   // geometría (unidades del plano, como las tarjetas): filas de 15 (caja 12 + aire), columnas de 252.
   // La línea base va explícita (y + rh/2 + 0,36·fs): Safari no centra igual con dominant-baseline.
-  const fs=7.6, rh=15, cw=252, gh=17, pad=7, bh=12, base=y=>y+rh/2+fs*0.36;
+  const fs=7.6, rh=15, cw=_mx?380:252, gh=17, pad=7, bh=12, base=y=>y+rh/2+fs*0.36;
   const items=[]; let gPrev=null;
   filas.forEach(f=>{ if(f.t.k!==gPrev){ items.push({hdr:f.t, n:filas.filter(x=>x.t.k===f.t.k).length}); gPrev=f.t.k; } items.push(f); });
   const maxH=Math.max(b.h*1.25, 260), porCol=Math.max(10, Math.floor((maxH-22)/rh));
@@ -6627,9 +6657,9 @@ function _rosterRecinto(room, b, E){
       const tx=el('text',{x:x+19.5,y:base(y),'font-size':fs,fill:'#111827','font-family':'Segoe UI,sans-serif','pointer-events':'none'});
       const sig=it.area?('['+it.area.sigla+'] '):'';
       const nom=el('tspan',{'font-weight':700}); nom.textContent=sig+(it.reemp?'⇄ ':'')+_cortaTxt(it.nombre, 36);
-      const car=el('tspan',{fill:'#475569'}); car.textContent='  '+_cortaTxt(_cargoCorto(it.cargo), 18);
+      const car=el('tspan',{fill:'#475569'}); car.textContent='  '+_cortaTxt(_cargoCorto(it.cargo), 18)+(_mx?(' · '+_deptoSd(it.nombre,it.p)):'');
       tx.appendChild(nom); tx.appendChild(car); row.appendChild(tx); _ajustar.push([tx, cw-26]);
-      const tt=el('title'); tt.textContent='Puesto '+n+' · '+it.nombre+' · '+(it.cargo||'')+(RF?(' · '+RF[0]):'')+(it.area?(' · '+it.area.lbl):'')+' · '+(it.t.raw||'sin dato de turno')+' · clic: abrir el puesto'; row.appendChild(tt);
+      const tt=el('title'); tt.textContent='Puesto '+n+' · '+it.nombre+' · '+(it.cargo||'')+(_mx?(' · '+_deptoSd(it.nombre,it.p)):'')+(RF?(' · '+RF[0]):'')+(it.area?(' · '+it.area.lbl):'')+' · '+(it.t.raw||'sin dato de turno')+' · clic: abrir el puesto'; row.appendChild(tt);
       row.addEventListener('mouseenter',()=>it.e.g.classList.add('roster-hl')); row.addEventListener('mouseleave',()=>it.e.g.classList.remove('roster-hl'));
       row.addEventListener('mousedown',ev=>ev.stopPropagation());
       row.addEventListener('click',ev=>{ ev.stopPropagation(); if(didPan) return; openModal(room.id, it.e.i); });
