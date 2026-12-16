@@ -705,6 +705,8 @@ body.view-only #dkPmCentral,body.view-only #dkPmDelta,body.view-only #backupBadg
 .sector-velo{fill:#f1f5f9;fill-opacity:.86;cursor:default}
 .sector-lbl{fill:#1d4ed8;fill-opacity:.16;font-weight:900;font-family:Segoe UI,sans-serif;text-anchor:middle;dominant-baseline:middle}
 .sector-lbl.on{fill-opacity:.32}
+.sector-lbl.chico{letter-spacing:.12em;fill-opacity:.55;stroke:#fff;stroke-opacity:.6;stroke-width:6;paint-order:stroke}.sector-lbl.letra{fill-opacity:.42;stroke:#fff;stroke-opacity:.6;stroke-width:14;paint-order:stroke}.sector-lbl.letra.on{fill-opacity:.6}
+.sector-arista{stroke:transparent;fill:none}.sector-arista:hover{stroke:#1d4ed8;stroke-opacity:.35}
 .sector-perim{fill:#1d4ed8;fill-opacity:.04;stroke:#1d4ed8;stroke-width:10;stroke-dasharray:40 24;stroke-opacity:.55}
 .sector-perim.on{fill-opacity:.1;stroke-opacity:.95;stroke-width:14}
 .sector-mover{cursor:move}.sector-mover circle{fill:#1d4ed8;stroke:#fff;stroke-width:2}.sector-mover text{fill:#fff;font-weight:900;text-anchor:middle;dominant-baseline:central}
@@ -830,21 +832,21 @@ body.view-only #dkPmCentral,body.view-only #dkPmDelta,body.view-only #backupBadg
 #ppLegend{position:absolute;right:12px;bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-2);padding:8px 10px;font-size:11px;line-height:1.5;z-index:9;display:none;max-width:280px}
 #ppLegend .pp-tit{display:block;font-weight:700;margin-bottom:3px}
 #lpLegend{position:absolute;left:12px;bottom:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);box-shadow:var(--shadow-2);padding:8px 10px;font-size:11px;line-height:1.6;z-index:9;display:none;max-width:300px}
-#lpLegend .lp-sw{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+#lpLegend .lp-sw,#circLegend .lp-sw{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
 #ccddLegend[style*="block"]+#ppLegend{bottom:auto;top:12px}
 /* Leyendas en la barra de vistas (a continuación de «Vista General»): una fila, desplazable si no caben */
 #navBar{height:auto;min-height:var(--navbar-h);flex-wrap:wrap;row-gap:4px;padding-top:4px;padding-bottom:4px}
 #navLegends{flex:1 1 320px;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-left:4px}
 #navLegends>div{position:static!important;transform:none!important;inset:auto!important;box-shadow:none!important;max-width:100%!important;flex-shrink:1;white-space:nowrap!important;flex-wrap:wrap!important;align-items:center;gap:6px;padding:3px 10px!important;border-radius:var(--r-pill)!important;font-size:var(--fs-xs)!important;line-height:1.3!important;background:var(--surface-2,#f1f5f9)!important;border:1px solid var(--border)!important;z-index:auto!important}
-#navLegends #ccddLegend[style*="block"],#navLegends #ppLegend[style*="block"],#navLegends #lpLegend[style*="block"]{display:flex!important}
+#navLegends #ccddLegend[style*="block"],#navLegends #ppLegend[style*="block"],#navLegends #lpLegend[style*="block"],#navLegends #circLegend[style*="block"]{display:flex!important}
 #navLegends br{display:none}
 #accLegend{display:flex;align-items:center;gap:6px}
 #entLegend{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 #entLegend .cp-pt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:-1px}
 #accLegend .cp-pt{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:3px;vertical-align:-1px}
 #accLegend button{border:1px solid var(--border);background:var(--surface);border-radius:var(--r-pill);padding:2px 10px;font-size:var(--fs-xs);font-weight:700;cursor:pointer;color:var(--text)}
-#navLegends #ccddLegend b,#navLegends .pp-tit,#navLegends #lpLegend label,#navLegends #ppLegend>div{display:inline-flex!important;align-items:center;gap:3px;margin:0 0 0 2px!important}
-#navLegends #ccddLegend>div,#navLegends #ppLegend>div[style*="color"],#navLegends #lpLegend>div{display:none!important}
+#navLegends #ccddLegend b,#navLegends .pp-tit,#navLegends #lpLegend label,#navLegends #circLegend label,#navLegends #ppLegend>div{display:inline-flex!important;align-items:center;gap:3px;margin:0 0 0 2px!important}
+#navLegends #ccddLegend>div,#navLegends #ppLegend>div[style*="color"],#navLegends #lpLegend>div,#navLegends #circLegend>div{display:none!important}
 #navLegends #lpLegend>span{display:inline!important}
 .fk-pp-det summary{cursor:pointer;font-size:11.5px;color:var(--text-2);margin:2px 0}
 .fk-pp-lista{font-size:11px;color:var(--text-1);line-height:1.5;margin:2px 0 4px;word-break:break-word}
@@ -1179,6 +1181,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         <div id="ccddLegend"></div>
         <div id="ppLegend"></div>
         <div id="lpLegend"></div>
+        <div id="circLegend" style="display:none"></div>
         <div id="ubicLegend" style="display:none"></div>
         <div id="cpLegend" style="display:none"></div>
         <div id="dmLegend" style="display:none"></div>
@@ -1238,6 +1241,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       <button class="tb-btn" id="btnAsigN" onclick="toggleAsigNum()" title="Mostrar en cada recinto cuántos funcionarios tiene asignados (solo el número, abajo a la derecha)">🧑 N° asignados</button>
       <button class="tb-btn" id="btnOficinas" onclick="toggleOficinas()" title="Vista 2: encuadra el servicio y escribe dentro de cada oficina a sus funcionarios. Al apagarlo vuelve al encuadre anterior.">🏢 Oficinas</button>
       <button class="tb-btn" id="btnTiPrint" onclick="toggleTiPrint()" title="Mostrar en cada recinto (vista de servicio) las impresoras del HDS según el archivo Comodatos Jun-2026 cruzado con el PMA/BIM, abajo a la izquierda: 🖨 + 👤 láser monousuario · 👥 láser multiusuario · 📠 multifuncional · 🎨 multifuncional color. Clic abre la ficha.">🖨 Impresoras</button>
+      <button class="tb-btn" id="btnCirc" onclick="toggleCirc()" title="Áreas de circulación por BIM, ceñidas al pasillo (planos de Coordinación Mobiliario). Un color por tipo; borde punteado = tramo sin línea de separación en el plano (repartido por recorrido); magenta = atípico por revisar. Pasa el mouse para ver BIM, nombre y m². Sólo lectura.">🚶 Circulaciones</button>
       <button class="tb-btn" id="btnLineas" onclick="toggleLineasPiso()" title="Líneas de piso de circulación general: el recorrido de color hacia cada destino (Oftalmología, Farmacia, Toma de muestras…), de los planos de señalización de recorridos (PE 21). Leyenda con filtro por destino. Sólo lectura.">🟩 Líneas de piso</button>
       <button class="tb-btn" id="btnPP" onclick="togglePP()" title="Puntos de datos y enchufes · planos PINS 2024-2025: cada punto de corrientes débiles (datos, comunicaciones, seguridad, llamado de enfermería) y cada enchufe (normal o circuito C), registrados sobre el Atlas. En vista de piso, un testigo por recinto. Sólo lectura.">📐 Puntos PINS</button>
       <button class="tb-btn" id="btnCcdd" onclick="toggleCcdd()" title="Mostrar sobre el plano los puntos de corrientes débiles (CE y CCDD) leídos de los planos CDE rev. 20-03-2020: llamada enfermera, seguridad y control de accesos, CCTV, megafonía, gestión de turnos, telefonía, WiFi/celular. Pasa el mouse por un punto para ver qué es. Las clases «por confirmar» se muestran con su letra del plano.">📡 Corrientes débiles</button>
@@ -1836,6 +1840,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 <script src="SHARED_DATA/planos_calibracion.js"></script>
 <script src="SHARED_DATA/pm_deltas_pendientes.js"></script>
 <script src="SHARED_DATA/dea_catalogo.js"></script>
+<script src="SHARED_DATA/circulaciones_bim.js"></script>
 <script src="SHARED_DATA/planos_jun2026.js"></script>
 <script src="SHARED_DATA/dwg_objetos_may2026.js"></script>
 <script src="SHARED_DATA/dispensadores_medicamentos.js"></script>
@@ -4381,6 +4386,53 @@ function _lineasPisoLayer(){
       +todos.filter(d=>aqui.has(d)).map(d=>'<label title="'+esc(_lpInfo(d))+'" style="cursor:pointer;display:block"><input type="checkbox" '+(S.lpOff[d]?'':'checked')+' onchange="lpFiltro(\''+d.replace(/'/g,"\\'")+'\')"> <span class="lp-sw" style="background:'+C[d]+'"></span>'+esc(_lpNom(d))+'</label>').join('')
       +'<div style="color:var(--text-2);margin-top:3px">Cintas de vinilo · señalética 17-11-2026</div>'; }
 }
+// ── 🚶 Circulaciones por BIM (15-12-2026) ─────────────────────────────────────
+// SHARED_DATA/circulaciones_bim.js (_DEV/build_circulaciones_bim.py): por cada BIM de circulación del catálogo PMA,
+// el área de pasillo que le corresponde, cerrada por muros, puertas y separaciones de los PDF de Coordinación Mobiliario.
+// calidad: ok · compartida (sin separación en el plano: repartida por recorrido) · revisar (atípico) · sin_plano.
+const CIRC_TIPOS={general:['#0ea5e9','Circulación general'],acceso:['#22c55e','Hall / acceso'],personal:['#a855f7','Circulación de personal'],
+  logistica:['#f59e0b','Logística'],quirurgica:['#14b8a6','Circulación quirúrgica'],critica:['#ef4444','Circulación de paciente crítico'],
+  esclusa:['#64748b','Esclusa'],nicho:['#94a3b8','Nicho en el pasillo (lavado, calentador, extintor…)']};
+function _circD(){ const D=window.CIRCULACIONES_BIM; return (D&&D.floors)?D:null; }
+// pendientes de la pestaña Revisión: los BIM con calidad «revisar» (< 2 m² o hall compartido > 600 m²)
+function _circRevPend(){ const D=_circD(), out=[]; if(!D) return out;
+  Object.entries(D.floors).forEach(([fid,L])=>L.forEach(a=>{ if(a.calidad!=='revisar') return;
+    const code='circrev|'+fid+'|'+a.bim; if(nameState.recintosRev && nameState.recintosRev[code]) return;
+    out.push(Object.assign({fid, code}, a)); }));
+  return out; }
+function _circGo(p){ if(!S.showCirc) toggleCirc();
+  const P=(p.poly||[]).flat(); if(!P.length){ _pjGo(p.fid,p.x,p.y); return; }
+  const xs=P.map(q=>q[0]), ys=P.map(q=>q[1]), x0=Math.min(...xs), y0=Math.min(...ys), w=Math.max(...xs)-x0, h=Math.max(...ys)-y0, m=Math.max(220,Math.max(w,h)*0.25);
+  if(S.floorId!==p.fid) goFloor(p.fid); setTimeout(()=>zoomTo({x:x0-m,y:y0-m,w:w+2*m,h:h+2*m},60),p.fid===S.floorId?0:500); }
+function toggleCirc(){ S.showCirc=!S.showCirc; _lsPref('hdsact_show_circ', S.showCirc?'1':'0');
+  const b=document.getElementById('btnCirc'); if(b) b.classList.toggle('active',!!S.showCirc); renderSVG(); }
+function circFiltro(t){ S.circOff=S.circOff||{}; S.circOff[t]=!S.circOff[t]; renderSVG(); }
+function _circLayer(){
+  const lg=document.getElementById('circLegend'), D=_circD();
+  if(S.showCirc===undefined){ let v=null; try{ v=localStorage.getItem('hdsact_show_circ'); }catch(e){} S.showCirc=(v==='1'); const b=document.getElementById('btnCirc'); if(b) b.classList.toggle('active',!!S.showCirc); }
+  if(!S.showCirc || !D){ if(lg) lg.style.display='none'; return; }
+  S.circOff=S.circOff||{};
+  const L=(D.floors[S.floorId]||[]), w=1.5/Math.max(S.zoom,0.001);
+  const g=el('g',{class:'circ-layer'});
+  const m2={}, n={};
+  L.forEach(a=>{ if(!a.poly||!a.poly.length) return; const t=CIRC_TIPOS[a.tipo]?a.tipo:'general';
+    n[t]=(n[t]||0)+1; m2[t]=(m2[t]||0)+(a.m2||0); if(S.circOff[t]) return;
+    const rev=a.calidad==='revisar', col=rev?'#d946ef':CIRC_TIPOS[t][0];
+    const d=a.poly.map(pl=>'M'+pl.map(q=>q[0]+' '+q[1]).join('L')+'Z').join('');
+    const pa=el('path',{d, fill:col,'fill-opacity':0.32, stroke:col,'stroke-width':w,'fill-rule':'evenodd',
+      'stroke-dasharray':(a.calidad==='compartida'||rev)?(4*w)+' '+(3*w):'none'});
+    const ti=el('title'); ti.textContent=(a.bim||'')+' · '+(a.n||'Circulación')+(a.c?' · '+a.c:'')+'\n'+CIRC_TIPOS[t][1]
+      +(a.m2!=null?' · '+String(a.m2).replace('.',',')+' m²':'')+(a.servicio?'\nServicio: '+a.servicio:'')
+      +'\nCalidad: '+a.calidad+(a.motivo?' ('+a.motivo+')':'')+(a.comparte_con?'\nSin separación con: '+a.comparte_con.join(', '):'');
+    pa.appendChild(ti); g.appendChild(pa); });
+  svg.appendChild(g);
+  if(lg){ lg.style.display='block';
+    const f=v=>Math.round(v).toLocaleString('es-CL');
+    lg.innerHTML='<b>🚶 Circulaciones · '+esc(curFloor()?curFloor().label:S.floorId)+'</b><br>'
+      +(L.length?'':'<span style="color:#b45309">Sin plano de coordinación para este piso</span><br>')
+      +Object.keys(CIRC_TIPOS).filter(t=>n[t]).map(t=>'<label style="cursor:pointer;display:block" title="'+n[t]+' BIM · '+f(m2[t])+' m²"><input type="checkbox" '+(S.circOff[t]?'':'checked')+' onchange="circFiltro(\''+t+'\')"> <span class="lp-sw" style="background:'+CIRC_TIPOS[t][0]+'"></span>'+CIRC_TIPOS[t][1]+' ('+n[t]+')</label>').join('')
+      +'<div style="color:var(--text-2);margin-top:3px">Punteado = sin separación en el plano · magenta = por revisar</div>'; }
+}
 function _areaLogo(area){ const f=(FLOORS.find(x=>x.areas.includes(area))||{}).id;
   return AREA_LOGOS.find(L=>L.piso===f && norm(aName(area.id)||area.name||'')===norm(L.area))||null; }
 function _logosLayer(){
@@ -5133,8 +5185,9 @@ function setSector(k){
   const L=_sectores(area), s=L.find(x=>x.k===k);
   S.sector=s?{area:area.id, k}:null;
   if(S.secDraw && (!s || S.secDraw.k!==k)) S.secDraw=null;
-  const sh=s?s.sh:aShapes(area); if(sh.length && !S.editMode) zoomTo(bounds(sh), s?60:80);
+  const sh=s?s.sh:aShapes(area); if(sh.length && !S.editMode) zoomTo(bounds(sh), s?60:80, ()=>renderSVG());
   renderSVG();
+  if(s && s.man && _secEditable(area) && typeof tbInfo!=='undefined' && tbInfo) tbInfo.textContent='Sector '+k+': arrastra un vértice o una arista para ajustarlo · ✥ al centro para moverlo · ✎ Letra para renombrar · los recintos se siguen editando con clic';
 }
 // edición: la barra aparece en ✏ Editar en los servicios de hospitalización o con sectores dibujados
 function _secEditable(area){ return !!(area && S.editMode && S.level===2 && !S.viewOnly && (SECTOR_RX.test(aName(area.id)||'') || _secManual(area.id).length)); }
@@ -5143,7 +5196,7 @@ function secNuevo(){
   nameState.sectores=nameState.sectores||{}; const L=(nameState.sectores[area.id]=(nameState.sectores[area.id]||[]).filter(s=>s&&s.r&&s.r.length));
   let k='A'; while(L.some(s=>s.k===k)) k=String.fromCharCode(k.charCodeAt(0)+1);
   L.push({k, r:[]}); S.sector={area:area.id, k}; S.secDraw={area:area.id, k};
-  if(typeof tbInfo!=='undefined'&&tbInfo) tbInfo.textContent='▭ Sector '+k+': arrastra rectángulos sobre el plano para dibujar su perímetro (puedes sumar varios) · ESC para terminar';
+  if(typeof tbInfo!=='undefined'&&tbInfo) tbInfo.textContent='▭ Sector '+k+': arrastra un rectángulo sobre el plano para dibujar su perímetro (después ajustas vértices y aristas) · ESC para cancelar';
   renderSVG();
 }
 function secDibujar(){
@@ -5166,9 +5219,12 @@ function secAuto(){
 function secLetra(){
   const area=curArea(), k=_sectorActivo(); if(!_secEditable(area) || !k) return;
   const L=nameState.sectores[area.id]||[], s=L.find(x=>x.k===k); if(!s) return;
-  let v=prompt('Nueva letra del Sector '+k+' (hasta 3 caracteres):', k); if(v==null) return;
+  let v=prompt('Nueva letra del Sector '+k+' (hasta 3 caracteres).\nSi otro sector del piso ya la tiene, se le quita y recibe la '+k+'.', k); if(v==null) return;
   v=String(v).trim().toUpperCase().slice(0,3); if(!v || v===k) return;
-  if(L.some(x=>x.k===v)){ alert('Ya existe un Sector '+v+' en este servicio.'); return; }
+  // la letra manda donde se escribe: si otro sector del mismo piso la tenía, se le quita y recibe la letra anterior (intercambio)
+  const fl=curFloor(), otro=fl && fl.areas.map(a=>((nameState.sectores||{})[a.id]||[]).map(x=>({a,x}))).flat().find(o=>o.x!==s && o.x.k===v);
+  if(otro){ const libre=k; otro.x.k=libre;
+    if(typeof tbInfo!=='undefined'&&tbInfo) tbInfo.textContent='✎ La letra '+v+' pasó a este sector; el que la tenía'+(otro.a.id!==area.id?(' en «'+aName(otro.a.id)+'»'):'')+' quedó como Sector '+libre; }
   s.k=v; S.sector={area:area.id, k:v}; if(S.secDraw) S.secDraw=null; sNames(); renderSVG();
 }
 // Ajuste fino del perímetro: arrastrar un rectángulo lo mueve; sus tiradores lo estiran.
@@ -5292,6 +5348,13 @@ function _sectorLayer(area){
       body.addEventListener('mousedown',e=>_secAjuste(e, area, r, 'mover')); body.addEventListener('click',e=>e.stopPropagation());
       const t0=el('title'); t0.textContent='Arrastra para mover este rectángulo del Sector '+s.k+' (se imanta a los bordes de los recintos)'; body.appendChild(t0);
       g.appendChild(body);
+      // aristas: toda la línea del lado se arrastra (franja invisible de ~12 px en pantalla)
+      [['n',r.x,r.y,r.x+r.w,r.y],['s',r.x,r.y+r.h,r.x+r.w,r.y+r.h],['w',r.x,r.y,r.x,r.y+r.h],['e',r.x+r.w,r.y,r.x+r.w,r.y+r.h]].forEach(([m,x1,y1,x2,y2])=>{
+        const a=el('line',{x1,y1,x2,y2,class:'sector-arista',style:'cursor:'+(m==='n'||m==='s'?'ns':'ew')+'-resize','stroke-width':12*k});
+        const ta=el('title'); ta.textContent='Arrastra esta arista para ajustar el Sector '+s.k; a.appendChild(ta);
+        a.addEventListener('mousedown',e=>_secAjuste(e, area, r, m)); a.addEventListener('click',e=>e.stopPropagation());
+        g.appendChild(a);
+      });
       [['nw',0,0],['n',.5,0],['ne',1,0],['e',1,.5],['se',1,1],['s',.5,1],['sw',0,1],['w',0,.5]].forEach(([m,fx,fy])=>{
         const h=el('rect',{x:r.x+fx*r.w-H, y:r.y+fy*r.h-H, width:2*H, height:2*H, class:'sector-tir', style:'cursor:'+m+'-resize','stroke-width':1.5*k});
         h.addEventListener('mousedown',e=>_secAjuste(e, area, r, m)); h.addEventListener('click',e=>e.stopPropagation());
@@ -5311,8 +5374,13 @@ function _sectorLayer(area){
   if(!on || ed) L.forEach(s=>{
     if(!s.sh.length) return;
     let A=0,X=0,Y=0; s.sh.forEach(r=>{ const a=r.w*r.h; A+=a; X+=(r.x+r.w/2)*a; Y+=(r.y+r.h/2)*a; });
-    const fs=Math.max(90,Math.min(320,Math.sqrt(A)/7));
-    g.appendChild(txt(X/A, Y/A, 'Sector '+s.k, {class:'sector-lbl'+(ed&&on===s.k?' on':''),'font-size':fs,'pointer-events':'none'}));
+    const fs=Math.max(90,Math.min(320,Math.sqrt(A)/7)), F=fs*2.2, cls='sector-lbl'+(ed&&on===s.k?' on':'');
+    g.appendChild(txt(X/A, Y/A-F*0.62, 'SECTOR', {class:cls+' chico','font-size':fs*0.55,'pointer-events':'none'}));
+    const L1=txt(X/A, Y/A+fs*0.1, s.k, {class:cls+' letra','font-size':F});
+    L1.style.cursor='pointer'; L1.addEventListener('mousedown',e=>e.stopPropagation());
+    L1.addEventListener('click',e=>{ e.stopPropagation(); setSector(on===s.k&&!ed?null:s.k); });
+    const tl=el('title'); tl.textContent='Sector '+s.k+(ed?' · clic para elegirlo y ajustar sus vértices y aristas':' · clic para ver solo este sector'); L1.appendChild(tl);
+    g.appendChild(L1);
   });
   // lienzo de dibujo del sector activo
   if(ed && S.secDraw && S.secDraw.area===area.id && S.secDraw.k===on){
@@ -5328,7 +5396,9 @@ function _sectorLayer(area){
         const w=Math.abs(p1.x-p0.x), h=Math.abs(p1.y-p0.y); if(w<40||h<40) return;
         const s=(nameState.sectores[area.id]||[]).find(z=>z.k===on); if(!s) return;
         s.r.push({x:Math.round(Math.min(p0.x,p1.x)), y:Math.round(Math.min(p0.y,p1.y)), w:Math.round(w), h:Math.round(h)});
-        sNames(); renderSVG(); };
+        S.secDraw=null;   // un rectángulo por vez: el lienzo tapaba los recintos y escondía los tiradores
+        sNames(); renderSVG();
+        if(typeof tbInfo!=='undefined'&&tbInfo) tbInfo.textContent='▭ Sector '+on+' dibujado: ajusta sus vértices y aristas · ▭ Dibujar para sumarle otro rectángulo'; };
       window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);
     });
     g.appendChild(bg);
@@ -5817,6 +5887,7 @@ function renderSVG(){
   try{ renderEscSel(); }catch(e){}
   if(S.level===2) try{ _sectorLayer(curArea()); }catch(e){ console.warn('sectores',e); }
   try{ _secSelRender(); }catch(e){}
+  try{ _circLayer(); }catch(e){ console.warn('circulaciones',e); }
   try{ _lineasPisoLayer(); }catch(e){ console.warn('líneas de piso',e); }
   try{ _logosLayer(); }catch(e){ console.warn('logos de áreas',e); }
   try{ _capasArriba(); }catch(e){ console.warn('orden de capas',e); }
@@ -8796,7 +8867,7 @@ const CAPAS_BARRA=[
   ['btnDotNames','Nombres'],['btnDotLista','En lista'],['btnAsigN','N° asig.'],['btnSoloReemp','Reemplazos'],'|',
   ['btnVert','Ascensores'],['btnReloj','Relojes'],['btnCorreoN','Correo N.'],['btnEstac','Estacion.'],['btnPuertasVis','Puertas'],['btnJardines','Jardines'],['btnLaminas','Láminas'],['btnOficinas','Oficinas'],'|',
   ['dkUbicCarro','Carros paro'],['dkUbicMed','MedStation'],['dkUbicAcc','Accesos'],['dkUbicEnt','Entorno'],['dkUbicDea','DEA'],['dkUbicTotem','Tótems'],['btnImpresoras','Impresoras'],['btnShowPC','PC'],'|',
-  ['btnShowTomas','Tomas'],['btnShowGases','Gases'],['btnCcdd','C. débiles'],['btnPP','PINS'],['btnLineas','Líneas piso'],['btnPlanJun','Planos jun'],['btnDwgObj','Objetos DWG']
+  ['btnShowTomas','Tomas'],['btnShowGases','Gases'],['btnCcdd','C. débiles'],['btnPP','PINS'],['btnLineas','Líneas piso'],['btnCirc','Circulac.'],['btnPlanJun','Planos jun'],['btnDwgObj','Objetos DWG']
 ];
 const DOCK_MAPA=[
   ['dkIr',    ['btnBuscaRec']],
@@ -16460,6 +16531,14 @@ function _bimPlanoPendientes(){
   return out;
 }
 const REV_CHECKS={
+  circ_rev:{label:'Circulaciones: BIM por revisar',
+    find:_circRevPend, flat:true, approve:true,
+    okTitle:'Revisado: el área de circulación de este BIM queda como está',
+    allLabel:n=>'✓ Marcar los '+n+' como revisados',
+    apply:p=>{ nameState.recintosRev=nameState.recintosRev||{}; nameState.recintosRev[p.code]=1; },
+    go:p=>_circGo(p), goDestino:()=>true,
+    subText:p=>'🚶 '+p.bim+' · '+(p.n||'Circulación')+' · '+p.fid+' · '+String(p.m2).replace('.',',')+' m² · '+(p.motivo||'atípico'),
+    done:'No quedan BIM de circulación atípicos por revisar.'},
   pj_nuevos:{label:'Planos jun-2026: recintos nuevos sin dibujar',
     find:_pjNuevosPend, flat:true, approve:true,
     okTitle:'Ya está dibujado o no corresponde',
@@ -21232,7 +21311,7 @@ async function runSelfTest(){
   });
   T('Sectores dibujados: mandan sobre los automáticos, recinto por centro, perímetro, ✕ por rectángulo y velo', ()=>{
     const ids=['st_da','st_db'], rooms=[], prevN=nameState.areas.st_sec, prevS=S.sector, prevSec=(nameState.sectores||{}).st_sec, fA=S.areaId, fL=S.level, fE=S.editMode;
-    let L=[], per=0, xs=0, velo=0, bar='', borr=false;
+    let L=[], per=0, xs=0, velo=0, bar='', borr=false, aris=0, rot=false;
     try{
       nameState.areas.st_sec='HOSPITALIZACION MQ 9'; nameState.sectores=nameState.sectores||{};
       ids.forEach((p,i)=>{ for(let j=0;j<6;j++){ const id=p+j; rooms.push({id}); boxState.rooms[id]=[{x:j*120,y:i*1000,w:100,h:100}]; nameState.codes[id]=(31+i)+'.3.'+j; } });
@@ -21241,7 +21320,8 @@ async function runSelfTest(){
       const A={id:'st_sec',rooms};
       L=_sectores(A);
       S.level=2; S.areaId='st_sec'; S.editMode=true; S.sector={area:'st_sec',k:'C'};
-      _sectorLayer(A); per=svg.querySelectorAll('.sector-perim').length; xs=svg.querySelectorAll('.sector-x').length; _secSelRender(A); bar=document.getElementById('secSel').textContent;
+      _sectorLayer(A); per=svg.querySelectorAll('.sector-perim').length; xs=svg.querySelectorAll('.sector-x').length; _secSelRender(A);
+      aris=svg.querySelectorAll('.sector-arista').length; rot=[...svg.querySelectorAll('.sector-lbl.letra')].map(t=>t.textContent.replace(/Sector.*/,'')).join()==='A,B,C' && svg.querySelectorAll('.sector-lbl.chico').length===3; bar=document.getElementById('secSel').textContent;
       svg.querySelectorAll('.sector-layer').forEach(g=>g.remove());
       S.editMode=false; _sectorLayer(A); velo=svg.querySelectorAll('.sector-velo').length; svg.querySelectorAll('.sector-layer').forEach(g=>g.remove());
       S.editMode=true; _secQuitarRect('st_sec','C',1); borr=_sectores(A).find(s=>s.k==='C').ids.size===3;
@@ -21251,7 +21331,7 @@ async function runSelfTest(){
       if(prevSec===undefined) delete nameState.sectores.st_sec; else nameState.sectores.st_sec=prevSec;
       S.sector=prevS; S.areaId=fA; S.level=fL; S.editMode=fE; renderSVG();
     }
-    return L.map(s=>s.k+s.ids.size).join()==='A3,B3,C6' && L.every(s=>s.man) && per===3 && xs===2 && velo===1 && borr
+    return L.map(s=>s.k+s.ids.size).join()==='A3,B3,C6' && L.every(s=>s.man) && per===3 && xs===2 && velo===1 && borr && aris===8 && rot
       && /＋ Sector/.test(bar) && /Dibujar/.test(bar) && /Automáticos/.test(bar);
   });
   T('Sectores: cambiar letra, imán a bordes y calce entre pisos por ascensores de igual letra', ()=>{
@@ -21262,8 +21342,8 @@ async function runSelfTest(){
       nameState.areas.st_sec='HOSPITALIZACION MQ 9'; nameState.sectores=nameState.sectores||{};
       nameState.sectores.st_sec=[{k:'A',r:[{x:0,y:0,w:300,h:300}]},{k:'B',r:[{x:400,y:0,w:300,h:300}]}];
       const A={id:'st_sec',rooms:[]}, fl=curFloor(); fl.areas.push(A); S.level=2; S.areaId='st_sec'; S.editMode=true; S.sector={area:'st_sec',k:'A'};
-      try{ window.prompt=()=>'b'; secLetra(); const dup=nameState.sectores.st_sec.map(x=>x.k).join()==='A,B';   // B ya existe: no cambia
-           window.prompt=()=>'d'; secLetra(); letra=dup && nameState.sectores.st_sec.map(x=>x.k).join()==='D,B' && S.sector.k==='D'; }
+      try{ window.prompt=()=>'b'; secLetra(); const inter=nameState.sectores.st_sec.map(x=>x.k).join()==='B,A' && S.sector.k==='B';   // B ya existía: queda aquí y el otro recibe la A
+           window.prompt=()=>'d'; secLetra(); letra=inter && nameState.sectores.st_sec.map(x=>x.k).join()==='D,A' && S.sector.k==='D'; }
       finally{ const i=fl.areas.indexOf(A); if(i>=0) fl.areas.splice(i,1); }
       iman=_secIman(103,[0,100,300],10)===100 && _secIman(150,[0,100,300],10)===150;
       // piso ZZ2 = ZZ1 corrido 500,200 y escala 1,02; un ascensor desplazado (atípico) no debe torcer el calce
@@ -21821,6 +21901,21 @@ async function runSelfTest(){
       const L=structsOf(fl.id), queda=L.some(x=>x.id==='pu1'&&x.x===1500) && L.some(x=>x.id==='zz') && !L.some(x=>x.id==='s1');
       return dib && enMenu && queda;
     } finally { window.NAV_VERTICALES=NVp; S.level=nivel; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
+  });
+  T('🚶 Circulaciones: el botón dibuja los polígonos del piso con tooltip BIM y m², la leyenda filtra por tipo y se apaga', ()=>{
+    const Dp=window.CIRCULACIONES_BIM, on=S.showCirc, off=S.circOff, fid=S.floorId;
+    try{
+      window.CIRCULACIONES_BIM={floors:{[fid]:[{bim:'ZZ1',n:'Circulación',tipo:'general',calidad:'ok',m2:12.5,poly:[[[100,100],[400,100],[400,160],[100,160]]]},
+        {bim:'ZZ2',n:'Lavado Quirúrgico',tipo:'nicho',calidad:'compartida',m2:1.4,poly:[[[500,100],[540,100],[540,140],[500,140]]]}]}};
+      S.showCirc=true; S.circOff={}; renderSVG();
+      const P=[...svg.querySelectorAll('.circ-layer path')], lg=document.getElementById('circLegend');
+      const dib=P.length===2 && /ZZ1 · Circulación[\s\S]*12,5 m²/.test(P[0].querySelector('title').textContent) && P[1].getAttribute('stroke-dasharray')!=='none' && lg.style.display==='block' && /\(2\)|\(1\)/.test(lg.textContent);
+      const enRev=_circRevPend().length===0 && REV_CHECKS.circ_rev.label.includes('Circulaciones');
+      circFiltro('nicho'); const filtra=svg.querySelectorAll('.circ-layer path').length===1;
+      S.showCirc=false; renderSVG(); const apaga=!svg.querySelector('.circ-layer') && lg.style.display==='none';
+      window.CIRCULACIONES_BIM.floors[fid][0].calidad='revisar'; const n1=_circRevPend().length===1;
+      return dib && filtra && apaga && enRev && n1;
+    } finally { window.CIRCULACIONES_BIM=Dp; S.showCirc=on; S.circOff=off; renderSVG(); }
   });
   T('Verticales: doble salida en cualquier combinación de lados (opuestos o contiguos) desde el panel; dos flechas y la gemela copia', ()=>{
     const snap=JSON.stringify(structuresState), nivel=S.level, ed=S.editMode, sel=S.structSel, mir=S.structMirror;
