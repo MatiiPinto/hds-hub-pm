@@ -106,6 +106,27 @@ table{width:100%;border-collapse:collapse;font-size:12.6px}
 th{background:var(--navy);text-align:left;padding:7px 9px;position:sticky;top:0}
 td{padding:6px 9px;border-bottom:1px solid var(--line)}
 tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+.ob-est{display:inline-block;font-weight:600;border-radius:20px;padding:2px 10px;font-size:11px}
+.ob-advertida{background:#3a2a12;color:#f0c07a}
+.ob-acogida{background:#12314f;color:#8fc4ff}
+.ob-rechazada{background:#4a1a1a;color:#ff9a9a}
+.ob-en-tramite{background:#3d2140;color:#e0a8ea}
+.ob-resuelta{background:#12362c;color:#7fd8bb}
+.ob-pasos{display:flex;margin:9px 0 8px;flex-wrap:wrap}
+.ob-paso{flex:1;min-width:110px;padding:5px 10px 0 0;font-size:11.5px;color:#6f819c;border-top:3px solid #2a3b57}
+.ob-paso.ok{color:var(--txt);border-top-color:#2E9E7A}
+.ob-paso.rech{color:#ff9a9a;border-top-color:#C0392B}
+.ob-paso.act{font-weight:700}
+.ob-paso small{display:block;color:var(--dim);font-weight:400;font-size:11px}
+.ob-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 8px}
+.ob-3>div{background:#14223a;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.45;color:#d5e1f1}
+.ob-3 b{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#8fa6c4;margin-bottom:3px}
+.ob-3 .rec{border-color:rgba(240,192,122,.4)}
+.ob-tl{margin:6px 0 0;padding-left:16px;font-size:12.3px;color:#c6d4e8}
+.ob-tl li{margin-bottom:4px}
+.ob-win{background:rgba(40,110,80,.14);border:1px solid rgba(120,220,170,.3)}
+.it a{color:#8fc4ff}
+@media (max-width:820px){ .ob-3{grid-template-columns:1fr} }
 .vacio{color:var(--dim);padding:20px;text-align:center}
 .chip.crit{background:#7a1414;color:#ffd9d9;font-weight:700}
 .it.crit{border-left:4px solid #e05252}
@@ -195,6 +216,7 @@ body.pub .solo-local{display:none!important}
     <div class="tab" data-p="ti" onclick="tab(this)">💻 TI · 8 ámbitos <span class="n" id="n-ti"></span></div>
     <div class="tab" data-p="piloto" onclick="tab(this)">🧪 Plan piloto <span class="n" id="n-pp"></span></div>
     <div class="tab" data-p="reub" onclick="tab(this)">🔁 Reubicaciones EMMC · SIC <span class="n" id="n-rb"></span></div>
+    <div class="tab" data-p="obs" onclick="tab(this)">📣 Observaciones EMMC · pedido vs recibido <span class="n" id="n-ob"></span></div>
     <div class="tab" data-p="cerr" onclick="tab(this)">✅ Cerrados <span class="n" id="n-c"></span></div>
   </div>
 </header>
@@ -323,6 +345,22 @@ body.pub .solo-local{display:none!important}
     <div id="lista-rb"></div>
   </div>
 
+  <!-- ══ OBSERVACIONES EMMC · pedido vs recibido (15-12-2026) ══ -->
+  <div class="panel" id="p-obs">
+    <div class="kpis" id="kpis-ob"></div>
+    <div id="ob-intro"></div>
+    <div class="bar">
+      <input class="q" id="qob" placeholder="Buscar equipo, código, servicio, proveedor…" oninput="renderObs()">
+      <select id="fob-est" onchange="renderObs()"></select>
+      <select id="fob-tipo" onchange="renderObs()"></select>
+      <select id="fob-srv" onchange="renderObs()"></select>
+      <label style="font-size:12.5px;color:var(--dim)"><input type="checkbox" id="fob-log" onchange="renderObs()"> solo 🏆 logros</label>
+      <button onclick="obEditar('')">＋ Nueva observación</button>
+      <button class="ghost" onclick="obExportar()">⤓ Excel (CSV)</button>
+    </div>
+    <div id="lista-ob"></div>
+  </div>
+
   <!-- ══ CERRADOS ══ -->
   <div class="panel" id="p-cerr"><div id="lista-c"></div></div>
 </main>
@@ -336,6 +374,7 @@ body.pub .solo-local{display:none!important}
 <script src="SHARED_DATA/cronograma_traslado.js"></script>
 <script src="SHARED_DATA/plan_piloto.js"></script>
 <script src="SHARED_DATA/reubicaciones_emmc.js"></script>
+<script src="SHARED_DATA/observaciones_emmc.js"></script>
 <script src="SHARED_DATA/ti_ambitos.js"></script>
 <script src="hub-home.js"></script>
 <script>
@@ -418,7 +457,7 @@ function tab(el){
   document.getElementById('p-'+p).classList.add('on');
   // el formulario de edición vive en la pestaña de pendientes
   if(p!=='pend') document.getElementById('form').classList.remove('on');
-  if(p==='actas') renderActas(); else if(p==='cron') renderCron(); else if(p==='piloto') renderPiloto(); else if(p==='ti') renderTI(); else if(p==='reub') renderReub(); else render();
+  if(p==='actas') renderActas(); else if(p==='cron') renderCron(); else if(p==='piloto') renderPiloto(); else if(p==='ti') renderTI(); else if(p==='reub') renderReub(); else if(p==='obs') renderObs(); else render();
   try{ localStorage.setItem('hds_bitacora_tab',p); }catch(e){}
 }
 
@@ -1385,6 +1424,165 @@ function rbExportar(){
       ((x.notas||[]).slice(-1)[0]||{}).texto]; });
   const b=new Blob(['\ufeff'+[C,...filas].map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Reubicaciones_EMMC_'+hoy()+'.csv'; a.click();
+}
+
+// ── Observaciones EMMC · pedido vs recibido (15-12-2026) ─────────────────────
+// Lo que el HDS advirtió a la SC, la AIF, la IF o el SSMO sobre el equipamiento: lo que pedían las EETT, lo que se
+// adjudicó (la oferta evaluada) y lo que llegó. Estados: Advertida → Acogida o Rechazada → En trámite → Resuelta.
+// Semilla: SHARED_DATA/observaciones_emmc.json · lo editado aquí vive en este navegador (hds_obs_emmc_v1).
+// Fusión por id: los campos editados aquí ganan; el historial se une (semilla + local); si la semilla trae un
+// cambio de estado más nuevo que el último cambio local, manda la semilla.
+const OB=window.OBSERVACIONES_EMMC||null;
+const KEY_OB='hds_obs_emmc_v1';
+let OL={}; try{ OL=JSON.parse(localStorage.getItem(KEY_OB)||'{}'); }catch(e){ OL={}; }
+const guardarOB=()=>{ try{ localStorage.setItem(KEY_OB,JSON.stringify(OL)); }catch(e){} };
+const OB_EST=(OB&&OB.estados)||['Advertida','Acogida','Rechazada','En trámite','Resuelta'];
+const OB_TIPOS=(OB&&OB.tipos)||[];
+const obCl=e=>'ob-'+nrm(e||'Advertida').replace(/\s+/g,'-');
+const obK=e=>String(e.fecha||'')+' '+String(e.hora||'');
+const obHora=()=>new Date().toTimeString().slice(0,5);
+const obHoy=()=>{ const t=new Date(); return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10); };   // fecha local (hoy() es UTC y en la noche adelanta un día)
+const OB_NIVEL={'Advertida':0,'Acogida':1,'Rechazada':1,'En trámite':2,'Resuelta':3};
+const OB_ORDEN={'Advertida':0,'Rechazada':1,'Acogida':2,'En trámite':3,'Resuelta':4};
+function obItems(){
+  const m=new Map(((OB&&OB.items)||[]).map(x=>[x.id,x]));
+  Object.entries(OL).forEach(([id,v])=>{ if(!v) return; if(v._borrado){ m.delete(id); return; }
+    const s=m.get(id)||{}, h=[...(s.historial||[])];
+    (v.historial||[]).forEach(e=>{ if(!h.some(y=>y.fecha===e.fecha&&y.texto===e.texto)) h.push(e); });
+    h.sort((a,b)=>obK(a).localeCompare(obK(b)));
+    const r={...s,...v,id,historial:h};
+    const uS=(s.historial||[]).filter(e=>e.estado).slice(-1)[0], uL=(v.historial||[]).filter(e=>e.estado).slice(-1)[0];
+    if(s.estado&&uS&&(!uL||obK(uS)>obK(uL))) r.estado=s.estado;
+    m.set(id,r); });
+  return [...m.values()].sort((a,b)=>((OB_ORDEN[a.estado]??9)-(OB_ORDEN[b.estado]??9))||String(b.advertida_fecha||'').localeCompare(String(a.advertida_fecha||'')));
+}
+(function(){ const t=document.querySelector('.tab[data-p="obs"]'); if(!OB){ if(t) t.style.display='none'; return; }   // sin semilla (p. ej. 🟡 publicado), no aparece
+  const n=document.getElementById('n-ob'); if(n) n.textContent=obItems().length; })();
+function obDias(x){ const h=x.historial||[], a=h.find(e=>e.estado==='Advertida'), r=h.find(e=>e.estado==='Acogida'||e.estado==='Rechazada');
+  return a&&r?Math.max(0,Math.round((new Date(r.fecha)-new Date(a.fecha))/864e5)):null; }
+const obDiasTx=d=>d===0?'el mismo día':d===1?'en 1 día':'en '+d+' días';
+function obEspera(x){ if(x.estado!=='Advertida'||!x.advertida_fecha) return '';
+  const d=Math.round((new Date(obHoy())-new Date(x.advertida_fecha))/864e5);
+  return d>0?`<span class="chip" style="background:#3a2a12;color:#f0c07a">${d} día${d>1?'s':''} sin respuesta</span>`:''; }
+function obPasos(x){
+  const h=x.historial||[], fe=e=>{ const y=h.find(z=>z.estado===e); return y?fmt(y.fecha):''; };
+  const n=OB_NIVEL[x.estado]??0, rech=x.estado==='Rechazada'||(!h.some(z=>z.estado==='Acogida')&&h.some(z=>z.estado==='Rechazada'));
+  const P=[['📣 Advertida','Advertida'],rech?['✋ Rechazada','Rechazada']:['🤝 Acogida','Acogida'],['⏳ En trámite','En trámite'],['✅ Resuelta','Resuelta']];
+  return '<div class="ob-pasos">'+P.map(([l,e],i)=>`<div class="ob-paso${i<=n?(rech&&i===1?' rech':' ok'):''}${i===n?' act':''}">${l}<small>${fe(e)||'&nbsp;'}</small></div>`).join('')+'</div>';
+}
+function obTarjeta(x){
+  const F=x.fuentes||{}, d=obDias(x), lg=x.logro;
+  const hilos=(F.hilos||[]).map(h=>`<a href="https://mail.google.com/mail/?authuser=mpinto@hsalvador.cl#all/${encodeURIComponent(h)}" target="_blank" rel="noopener">✉ hilo de correo ${esc(h)}</a>`).join(' · ');
+  const pend=(F.bitacora||[]).map(p=>`<a href="#" onclick="obVerP('${esc(p)}');return false">${esc(p)}</a>`).join(' · ');
+  const eq=[x.codigo_emmc&&('['+x.codigo_emmc+']'),x.equipo,x.marca_modelo].filter(Boolean).join(' · ');
+  const det=[x.dirigido_a&&('Dirigido a: '+esc(x.dirigido_a)),eq&&('Equipo: '+esc(eq)),x.recinto&&('Recinto: '+esc(x.recinto)),
+    F.informe&&('Informe: '+esc(F.informe)),F.carpeta&&('Carpeta: '+esc(F.carpeta)),F.otros&&esc(F.otros),hilos,pend&&('Bitácora: '+pend)].filter(Boolean).join('<br>');
+  return `<div class="it">
+    <h3 onclick="this.parentNode.querySelector('.notas').classList.toggle('on')">${esc(x.id)} · ${esc(x.titulo)}</h3>
+    <div class="meta"><span class="ob-est ${obCl(x.estado)}">${esc(x.estado||'Advertida')}</span>${x.tipo?`<span class="chip">${esc(x.tipo)}</span>`:''}
+      ${x.servicio?`<span class="chip">🏥 ${esc(x.servicio)}</span>`:''}${x.proveedor&&x.proveedor!=='No consta'?`<span class="chip">${esc(x.proveedor)}</span>`:''}
+      <span class="chip">📣 ${[fmt(x.advertida_fecha),esc(x.canal)].filter(Boolean).join(' · ')}</span>${d!=null?`<span class="chip">respuesta ${obDiasTx(d)}</span>`:''}${obEspera(x)}
+      ${lg?`<span class="chip" style="background:#12362c;color:#9ff0c8">🏆 logro</span>`:''}</div>
+    ${obPasos(x)}
+    <div class="ob-3"><div><b>Solicitado · EETT</b>${esc(x.solicitado||'—')}</div><div><b>Adjudicado · oferta</b>${esc(x.adjudicado||'No consta')}</div><div class="rec"><b>Recibido</b>${esc(x.recibido||'—')}</div></div>
+    ${x.impacto?`<div class="det">⚠ ${esc(x.impacto)}</div>`:''}
+    ${x.compromiso?`<div class="det"><b>Compromiso:</b> ${esc(x.compromiso)}</div>`:''}
+    ${x.proximo_paso?`<div class="det"><b>Próximo paso:</b> ${esc(x.proximo_paso)}</div>`:''}
+    ${lg?`<div class="avi ob-win" style="margin:6px 0"><b style="color:#9ff0c8">🏆 Logro · ${fmt(lg.fecha)}</b> ${esc(lg.texto)}</div>`:''}
+    <div class="notas"><b style="font-size:12px;color:#8fa6c4">Historial</b><ul class="ob-tl">${(x.historial||[]).map(e=>`<li><b>${fmt(e.fecha)}${e.hora?' '+esc(e.hora):''}</b> ${e.estado?`<span class="ob-est ${obCl(e.estado)}">${esc(e.estado)}</span> `:''}${esc(e.texto)}</li>`).join('')}</ul>
+      ${det?`<div style="margin-top:8px;color:var(--dim);font-size:12px;line-height:1.55">${det}</div>`:''}</div>
+    <div class="acts">
+      <select onchange="obEstado('${x.id}',this.value)" title="Cambiar estado">${OB_EST.map(e=>`<option ${e===x.estado?'selected':''}>${esc(e)}</option>`).join('')}</select>
+      <button class="ghost" onclick="obNota('${x.id}')">nota</button>
+      <button class="ghost" onclick="obEditar('${x.id}')">editar</button>
+      <button class="ghost" onclick="obLogro('${x.id}')">${lg?'🏆 editar logro':'🏆 marcar logro'}</button>
+      <button class="ghost" onclick="obAPendiente('${x.id}')">→ Pendiente</button>
+      <button class="ghost" onclick="this.closest('.it').querySelector('.notas').classList.toggle('on')">historial y fuentes</button></div></div>`;
+}
+function renderObs(){
+  const L0=obItems(), c=e=>L0.filter(x=>x.estado===e).length, n=document.getElementById('n-ob'); if(n) n.textContent=L0.length;
+  const dd=L0.map(obDias).filter(d=>d!=null), prom=dd.length?dd.reduce((a,b)=>a+b,0)/dd.length:null;
+  document.getElementById('kpis-ob').innerHTML=[['observaciones',L0.length],['📣 advertidas',c('Advertida')],['🤝 acogidas',c('Acogida')],['✋ rechazadas',c('Rechazada')],
+    ['⏳ en trámite',c('En trámite')],['✅ resueltas',c('Resuelta')],['🏆 logros',L0.filter(x=>x.logro).length],
+    ['días hasta la respuesta (prom.)',prom==null?'—':prom<1?'< 1':prom.toFixed(1).replace('.',',')]]
+    .map(([l,v])=>`<div class="k"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  document.getElementById('ob-intro').innerHTML=`<div class="avi" style="background:rgba(46,90,158,.14);border:1px solid rgba(143,196,255,.25)">${esc((OB&&OB.proposito)||'')}
+      <div style="margin-top:7px;line-height:1.9">${((OB&&OB.flujo)||[]).map(f=>`<span class="ob-est ${obCl(f.estado)}">${esc(f.estado)}</span> <span style="color:#c6d4e8;font-size:12.5px">${esc(f.texto)}</span>`).join('<br>')}</div></div>`
+    +(((OB&&OB.lecciones)||[]).length?`<div class="avi ob-win"><b style="color:#9ff0c8">🏆 Lo que funciona</b><ul style="margin:4px 0 0;padding-left:18px">${OB.lecciones.map(l=>`<li>${esc(l.texto)}${l.ref?` <span style="color:var(--dim)">· ${esc(l.ref)}</span>`:''}</li>`).join('')}</ul></div>`:'');
+  const sel=(id,arr,t)=>{ const el=document.getElementById(id), v=el.value; el.innerHTML=`<option value="">${t}</option>`+arr.map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join(''); };
+  sel('fob-est',OB_EST,'Estado: todos'); sel('fob-tipo',OB_TIPOS,'Tipo: todos'); sel('fob-srv',[...new Set(L0.map(x=>x.servicio).filter(Boolean))].sort(),'Servicio: todos');
+  const q=nrm(document.getElementById('qob').value), fe=document.getElementById('fob-est').value, ft=document.getElementById('fob-tipo').value,
+        fs=document.getElementById('fob-srv').value, fl=document.getElementById('fob-log').checked;
+  const L=L0.filter(x=>(!fe||x.estado===fe)&&(!ft||x.tipo===ft)&&(!fs||x.servicio===fs)&&(!fl||x.logro)&&
+    (!q||nrm([x.id,x.titulo,x.codigo_emmc,x.equipo,x.marca_modelo,x.proveedor,x.servicio,x.recinto,x.solicitado,x.adjudicado,x.recibido].join(' ')).includes(q)));
+  document.getElementById('lista-ob').innerHTML=L.length?L.map(obTarjeta).join(''):'<div class="vacio">Nada que mostrar con esos filtros.</div>';
+  document.getElementById('pie').innerHTML='Observaciones EMMC: semilla '+esc((OB&&OB.version)||'')+' — lo editado aquí se guarda en este navegador.';
+}
+function obGuardar(id,cambio){ OL[id]={...(OL[id]||{}),...cambio,actualizado:obHoy()}; guardarOB(); renderObs(); }
+function obVerP(p){ const tp=document.querySelector('.tab[data-p="pend"]'); if(tp) tab(tp); document.getElementById('q').value=p; render(); }
+function obEstado(id,e){ const x=obItems().find(y=>y.id===id); if(!x||e===x.estado) return;
+  const t=prompt('Pasa a «'+e+'». ¿Qué pasó? (quién respondió, qué se comprometió, fecha…)','');
+  if(t===null){ renderObs(); return; }
+  obGuardar(id,{estado:e,historial:[...((OL[id]||{}).historial||[]),{fecha:obHoy(),hora:obHora(),estado:e,texto:t.trim()||('Estado → '+e)}]}); }
+function obNota(id){ const t=prompt('Nota (respuesta, compromiso, fecha de entrega…):',''); if(!t||!t.trim()) return;
+  obGuardar(id,{historial:[...((OL[id]||{}).historial||[]),{fecha:obHoy(),hora:obHora(),texto:t.trim()}]}); }
+function obLogro(id){ const x=obItems().find(y=>y.id===id); if(!x) return;
+  const t=prompt('¿Por qué es un logro? (déjalo vacío para quitarlo)',(x.logro||{}).texto||''); if(t===null) return;
+  obGuardar(id,{logro:t.trim()?{fecha:(x.logro||{}).fecha||obHoy(),texto:t.trim()}:null}); }
+function obEditar(id){
+  const x=id?obItems().find(y=>y.id===id):{estado:'Advertida',advertida_fecha:obHoy(),fuentes:{}}; if(!x) return; const F=x.fuentes||{};
+  document.getElementById('mbox').innerHTML=`<h3>${id?'Editar '+esc(id):'Nueva observación'}</h3><div id="ob-f">
+    ${campo('Título','titulo',x.titulo)}
+    <div class="grid2">${campo('Código EMMC','codigo_emmc',x.codigo_emmc)}${campo('Equipo','equipo',x.equipo)}
+      ${campo('Marca y modelo','marca_modelo',x.marca_modelo)}${campo('Proveedor','proveedor',x.proveedor)}
+      ${campo('Servicio','servicio',x.servicio)}${campo('Recinto','recinto',x.recinto)}
+      ${campo('Tipo','tipo',x.tipo,OB_TIPOS)}${campo('Estado','estado',x.estado,OB_EST)}</div>
+    ${campo('Solicitado (EETT)','solicitado',x.solicitado,'ta')}${campo('Adjudicado (oferta evaluada)','adjudicado',x.adjudicado,'ta')}
+    ${campo('Recibido','recibido',x.recibido,'ta')}${campo('Impacto clínico u operativo','impacto',x.impacto,'ta')}
+    <div class="grid2">${campo('Fecha en que se advirtió','advertida_fecha',x.advertida_fecha,'date')}${campo('Canal (correo, informe técnico, ORD…)','canal',x.canal)}</div>
+    ${campo('Dirigido a','dirigido_a',x.dirigido_a)}
+    ${campo('Compromiso de la contraparte','compromiso',x.compromiso,'ta')}${campo('Próximo paso','proximo_paso',x.proximo_paso,'ta')}
+    <div class="grid2">${campo('Hilos de correo (id, separados por coma)','hilos',(F.hilos||[]).join(', '))}${campo('Pendientes de la Bitácora (P0NN, separados por coma)','bitacora',(F.bitacora||[]).join(', '))}</div>
+    ${campo('Informe o documento','informe',F.informe)}</div>
+    <div class="acts"><button onclick="obSalvar('${id||''}')">Guardar</button>
+      ${id?`<button class="ghost" onclick="if(confirm('¿Quitar ${esc(id)} de la lista?')){obGuardar('${id}',{_borrado:true});document.getElementById('modal').classList.remove('on')}">Quitar</button>`:''}
+      <button class="ghost" onclick="document.getElementById('modal').classList.remove('on')">Cancelar</button></div>`;
+  document.getElementById('modal').classList.add('on');
+}
+function obSalvar(id){
+  const f=document.getElementById('ob-f'), g=n=>((f.querySelector(`[name="${n}"]`)||{}).value||'').trim(), lista=s=>s.split(',').map(y=>y.trim()).filter(Boolean);
+  if(!g('titulo')){ alert('Falta el título.'); return; }
+  const x=id?obItems().find(y=>y.id===id):null;
+  const v={titulo:g('titulo'),codigo_emmc:g('codigo_emmc'),equipo:g('equipo'),marca_modelo:g('marca_modelo'),proveedor:g('proveedor'),servicio:g('servicio'),
+    recinto:g('recinto'),tipo:g('tipo'),solicitado:g('solicitado'),adjudicado:g('adjudicado'),recibido:g('recibido'),impacto:g('impacto'),
+    advertida_fecha:g('advertida_fecha'),canal:g('canal'),dirigido_a:g('dirigido_a'),compromiso:g('compromiso'),proximo_paso:g('proximo_paso'),
+    fuentes:{...((x&&x.fuentes)||{}),hilos:lista(g('hilos')),bitacora:lista(g('bitacora')),informe:g('informe')}};
+  const e=g('estado')||'Advertida', hl=[...((OL[id]||{}).historial||[])];
+  if(!id){ const n=obItems().reduce((m,y)=>/^O\d+$/.test(y.id)?Math.max(m,parseInt(y.id.slice(1))):m,0)+1; id='O'+String(n).padStart(3,'0'); v.creado=obHoy();
+    hl.push({fecha:v.advertida_fecha||obHoy(),hora:obHora(),estado:e,texto:'Observación registrada.'}); }
+  else if(x&&e!==x.estado) hl.push({fecha:obHoy(),hora:obHora(),estado:e,texto:'Estado → '+e});
+  v.estado=e; v.historial=hl;
+  document.getElementById('modal').classList.remove('on'); obGuardar(id,v);
+}
+function obAPendiente(id){
+  const x=obItems().find(y=>y.id===id); if(!x) return;
+  const t=prompt('Título del pendiente:','Observación '+x.id+' · '+x.titulo); if(!t||!t.trim()) return;
+  const n=D.reduce((m,y)=>Math.max(m,parseInt((y.id||'P0').slice(1))||0),0)+1, pid='P'+String(n).padStart(3,'0');
+  D.push({id:pid,titulo:t.trim(),detalle:'Solicitado: '+(x.solicitado||'—')+' Adjudicado: '+(x.adjudicado||'No consta')+' Recibido: '+(x.recibido||'—')+(x.proximo_paso?' Próximo paso: '+x.proximo_paso:''),
+    ambito:'EMMC',estado:'Abierto',prioridad:'Media',origen_tipo:'Trabajo interno',origen_ref:'Observaciones EMMC '+x.id,origen_fecha:obHoy(),creado:obHoy(),servicio:x.servicio||'',
+    notas:[{fecha:obHoy(),texto:'Creado desde la pestaña Observaciones EMMC.'}]});
+  guardar(); obGuardar(id,{fuentes:{...(x.fuentes||{}),bitacora:[...((x.fuentes||{}).bitacora||[]),pid]}}); alert('Creado '+pid+' en Pendientes.');
+}
+function obExportar(){
+  const C=['ID','Título','Estado','Tipo','Código EMMC','Equipo','Marca y modelo','Proveedor','Servicio','Recinto','Solicitado (EETT)','Adjudicado (oferta)','Recibido',
+    'Impacto','Advertida','Canal','Dirigido a','Días hasta la respuesta','Compromiso','Próximo paso','Logro','Hilos','Bitácora','Último hito'];
+  const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';
+  const filas=obItems().map(x=>{ const F=x.fuentes||{}, u=(x.historial||[]).slice(-1)[0]||{};
+    return [x.id,x.titulo,x.estado,x.tipo,x.codigo_emmc,x.equipo,x.marca_modelo,x.proveedor,x.servicio,x.recinto,x.solicitado,x.adjudicado,x.recibido,
+      x.impacto,fmt(x.advertida_fecha),x.canal,x.dirigido_a,obDias(x),x.compromiso,x.proximo_paso,(x.logro||{}).texto,(F.hilos||[]).join(', '),(F.bitacora||[]).join(', '),
+      u.texto?fmt(u.fecha)+' · '+u.texto:'']; });
+  const b=new Blob(['﻿'+[C,...filas].map(r=>r.map(q).join(';')).join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Observaciones_EMMC_'+obHoy()+'.csv'; a.click();
 }
 
 // ── TI · 8 ámbitos ──────────────────────────────────────────────────────────

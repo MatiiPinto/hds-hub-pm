@@ -815,5 +815,432 @@ window.VERTICALES_PARCHES = [
     "origen": "parada de público según señalética (cruce 15-10-2026); ducto de P1"
    }
   ]
+ },
+ {
+  "id": "escaleras-bim-2026-12-12-P-1",
+  "piso": "P-1",
+  "motivo": "BIM de cada escalera según el plano de Coordinación Mobiliario ARQ-PL-GEN-PS1-Ce-G-038 - Coordinación Mobiliario - CRA v.2.pdf (_DEV/build_escaleras_bim.py)",
+  "completar": [
+   {
+    "id": "P-1-nav-1785804807128_hzt",
+    "campos": {
+     "bim": "A0629"
+    }
+   },
+   {
+    "id": "P-1-nav-1785805129737_7vv",
+    "campos": {
+     "bim": "H1213"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804701998_kz8",
+    "campos": {
+     "bim": "A0631"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804713854_78u",
+    "campos": {
+     "bim": "H1211"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804817397_qon",
+    "campos": {
+     "bim": "A0630"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804796743_47b",
+    "campos": {
+     "bim": "H1209"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804788914_wje",
+    "campos": {
+     "bim": "H1215"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804756020_1ak",
+    "campos": {
+     "bim": "H1204"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804837906_6eh",
+    "campos": {
+     "bim": "H1210"
+    }
+   },
+   {
+    "id": "P-1-nav-1785804741486_1xh",
+    "campos": {
+     "bim": "H1212"
+    }
+   },
+   {
+    "id": "P-1-nav-1787053321191_ogd",
+    "campos": {
+     "bim": "I0582"
+    }
+   },
+   {
+    "id": "P-1-nav-1787053310978_jt5",
+    "campos": {
+     "bim": "I0485"
+    }
+   }
+  ]
+ },
+ {
+  "id": "escaleras-bim-2026-12-12-P-2",
+  "piso": "P-2",
+  "motivo": "BIM de cada escalera según el plano de Coordinación Mobiliario ARQ-PL-GEN-PS2-Ce-G-037 - Coordinación Mobiliario - CRA.pdf (_DEV/build_escaleras_bim.py)",
+  "completar": [
+   {
+    "id": "P-2-plano-3",
+    "campos": {
+     "bim": "H3581"
+    }
+   },
+   {
+    "id": "P-2-plano-5",
+    "campos": {
+     "bim": "I0949"
+    }
+   },
+   {
+    "id": "P-2-plano-2",
+    "campos": {
+     "bim": "H3580"
+    }
+   },
+   {
+    "id": "P-2-plano-6",
+    "campos": {
+     "bim": "H3577"
+    }
+   },
+   {
+    "id": "P-2-plano-7",
+    "campos": {
+     "bim": "I0950"
+    }
+   },
+   {
+    "id": "P-2-plano-4",
+    "campos": {
+     "bim": "H3579"
+    }
+   },
+   {
+    "id": "P-2-plano-8",
+    "campos": {
+     "bim": "A1035"
+    }
+   },
+   {
+    "id": "P-2-plano-10",
+    "campos": {
+     "bim": "H3578"
+    }
+   }
+  ]
+ },
+ {
+  "id": "escaleras-bim-2026-12-12-P1",
+  "piso": "P1",
+  "motivo": "BIM de cada escalera según el plano de Coordinación Mobiliario ARQ-PL-GEN-P1-Ce-G-039  - Coordinación Mobiliario.pdf (_DEV/build_escaleras_bim.py)",
+  "completar": [
+   {
+    "id": "P1-nav-1785246893251_84n",
+    "campos": {
+     "bim": "H1822"
+    }
+   },
+   {
+    "id": "P1-nav-1785247029976_0d1",
+    "campos": {
+     "bim": "H3089"
+    }
+   },
+   {
+    "id": "P1-nav-1785247193673_hed",
+    "campos": {
+     "bim": "A0633"
+    }
+   },
+   {
+    "id": "P1-nav-1787053224185_5ja",
+    "campos": {
+     "bim": "I0770"
+    }
+   },
+   {
+    "id": "P1-nav-1785246756856_tvc",
+    "campos": {
+     "bim": "H1219"
+    }
+   },
+   {
+    "id": "P1-nav-1785247236791_19n",
+    "campos": {
+     "bim": "H1216"
+    }
+   },
+   {
+    "id": "P1-nav-1785246843961_3bj",
+    "campos": {
+     "bim": "H1218"
+    }
+   },
+   {
+    "id": "P1-st-1790603905651",
+    "campos": {
+     "bim": "H1220"
+    }
+   },
+   {
+    "id": "P1-nav-1785247061760_q0w",
+    "campos": {
+     "bim": "A0635"
+    }
+   },
+   {
+    "id": "P1-nav-1785247020007_qdw",
+    "campos": {
+     "bim": "H1217"
+    }
+   },
+   {
+    "id": "P1-nav-1785246761053_6y4",
+    "campos": {
+     "bim": "H1222"
+    }
+   },
+   {
+    "id": "P1-nav-1785247167667_xav",
+    "campos": {
+     "bim": "A0634"
+    }
+   }
+  ]
+ },
+ {
+  "id": "escaleras-bim-2026-12-12-P2",
+  "piso": "P2",
+  "motivo": "BIM de cada escalera según el plano de Coordinación Mobiliario ARQ-PL-GEN-P2-Ce-G-040 - Coordinación Mobiliario.pdf (_DEV/build_escaleras_bim.py)",
+  "completar": [
+   {
+    "id": "P2-nav-1785786331436_zic",
+    "campos": {
+     "bim": "A0637"
+    }
+   },
+   {
+    "id": "P2-nav-1785786356974_aye",
+    "campos": {
+     "bim": "A0638"
+    }
+   },
+   {
+    "id": "P2-nav-1785786320373_bcy",
+    "campos": {
+     "bim": "A0636"
+    }
+   },
+   {
+    "id": "P2-nav-1785786401316_c5c",
+    "campos": {
+     "bim": "H2666"
+    }
+   },
+   {
+    "id": "P2-nav-1785786414673_wkg",
+    "campos": {
+     "bim": "H2665"
+    }
+   },
+   {
+    "id": "P2-nav-1785786449305_2js",
+    "campos": {
+     "bim": "H1348"
+    }
+   },
+   {
+    "id": "P2-nav-1787055831197_ppf",
+    "campos": {
+     "bim": "I0489"
+    }
+   },
+   {
+    "id": "P2-nav-1787055821388_trl",
+    "campos": {
+     "bim": "I0490"
+    }
+   },
+   {
+    "id": "P2-nav-1785786425886_hbq",
+    "campos": {
+     "bim": "H1401"
+    }
+   },
+   {
+    "id": "P2-nav-1785786437315_bu5",
+    "campos": {
+     "bim": "H1225"
+    }
+   },
+   {
+    "id": "P2-nav-1785786387619_nk5",
+    "campos": {
+     "bim": "H1226"
+    }
+   }
+  ]
+ },
+ {
+  "id": "escaleras-bim-2026-12-12-P3",
+  "piso": "P3",
+  "motivo": "BIM de cada escalera según el plano de Coordinación Mobiliario ARQ-PL-GEN-P3-Ce-G-041 - Coordinación Mobiliario.pdf (_DEV/build_escaleras_bim.py)",
+  "completar": [
+   {
+    "id": "P3-nav-1785804141518_1nu",
+    "campos": {
+     "bim": "A0640"
+    }
+   },
+   {
+    "id": "P3-nav-1785804149969_9qm",
+    "campos": {
+     "bim": "A0641"
+    }
+   },
+   {
+    "id": "P3-nav-1785804159202_ea0",
+    "campos": {
+     "bim": "A0642"
+    }
+   },
+   {
+    "id": "P3-nav-1787055882206_qa7",
+    "campos": {
+     "bim": "I0491"
+    }
+   },
+   {
+    "id": "P3-nav-1785804193143_ydw",
+    "campos": {
+     "bim": "H2775"
+    }
+   },
+   {
+    "id": "P3-nav-1785804181089_9ky",
+    "campos": {
+     "bim": "H2765"
+    }
+   },
+   {
+    "id": "P3-nav-1785804229021_sjv",
+    "campos": {
+     "bim": "H1227"
+    }
+   },
+   {
+    "id": "P3-nav-1787055872823_kti",
+    "campos": {
+     "bim": "I0492"
+    }
+   },
+   {
+    "id": "P3-nav-1785804217765_ke1",
+    "campos": {
+     "bim": "H1228"
+    }
+   },
+   {
+    "id": "P3-nav-1785804208905_clp",
+    "campos": {
+     "bim": "H1402"
+    }
+   }
+  ]
+ },
+ {
+  "id": "escaleras-bim-2026-12-12-P4",
+  "piso": "P4",
+  "motivo": "BIM de cada escalera según el plano de Coordinación Mobiliario ARQ-PL-GEN-P4-Ce-G-042 - Coordinación Mobiliario.pdf (_DEV/build_escaleras_bim.py)",
+  "completar": [
+   {
+    "id": "P4-nav-1785798713881_g68",
+    "campos": {
+     "bim": "A0645"
+    }
+   },
+   {
+    "id": "P4-nav-1785798720838_g2c",
+    "campos": {
+     "bim": "A0646"
+    }
+   },
+   {
+    "id": "P4-nav-1785798729522_hns",
+    "campos": {
+     "bim": "A0647"
+    }
+   },
+   {
+    "id": "P4-nav-1785798771131_g52",
+    "campos": {
+     "bim": "H1230"
+    }
+   },
+   {
+    "id": "P4-nav-1787057111170_7bt",
+    "campos": {
+     "bim": "I0493"
+    }
+   },
+   {
+    "id": "P4-nav-1785798757921_93a",
+    "campos": {
+     "bim": "H2780"
+    }
+   },
+   {
+    "id": "P4-nav-1787057103701_0z8",
+    "campos": {
+     "bim": "I0494"
+    }
+   },
+   {
+    "id": "P4-nav-1785798747430_1ts",
+    "campos": {
+     "bim": "H2779"
+    }
+   },
+   {
+    "id": "P4-nav-1785798785136_ju1",
+    "campos": {
+     "bim": "H1229"
+    }
+   }
+  ]
+ },
+ {
+  "id": "escalera-P2-8a9-2026-12-15",
+  "piso": "P2",
+  "motivo": "Matías 15-12-2026: la escalera 8 de P2 es la salida de emergencia de Pabellón que baja a P1 por fuera del edificio; es la misma escalera 9 de P1. Solo cambia el número; no se mueve.",
+  "completar": [
+   {
+    "id": "P2-st-1790603958381",
+    "campos": {
+     "etq": "9"
+    }
+   }
+  ]
  }
 ];

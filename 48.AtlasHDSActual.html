@@ -333,7 +333,8 @@ code,.mono{font-family:var(--font-mono)}
 #viewer.del-mode .ws-bed rect{stroke:#ef4444 !important;stroke-width:4 !important}
 #viewer.ficha-mode{cursor:help}
 .prop-g{cursor:move}
-svg.hide-room-labels .room-label,svg.hide-room-labels .room-code{display:none}
+svg.hide-room-labels .room-label,svg.hide-room-labels .room-code,svg.hide-room-labels .room-tipo{display:none}
+.room-tipo{stroke:rgba(255,255,255,.85);stroke-width:4;paint-order:stroke fill;font-family:'Segoe UI',sans-serif;font-weight:700;opacity:.85}
 .puerta-g{cursor:grab}
 .puerta-g:active{cursor:grabbing}
 .stamp-marquee{fill:rgba(13,148,136,.12);stroke:#0d9488;stroke-width:3;stroke-dasharray:12 8;pointer-events:none}
@@ -703,6 +704,12 @@ body.view-only #dkPmCentral,body.view-only #dkPmDelta,body.view-only #backupBadg
 #secSel .esc-b.on{background:#1d4ed8;border-color:#1d4ed8}
 .sector-velo{fill:#f1f5f9;fill-opacity:.86;cursor:default}
 .sector-lbl{fill:#1d4ed8;fill-opacity:.16;font-weight:900;font-family:Segoe UI,sans-serif;text-anchor:middle;dominant-baseline:middle}
+.sector-lbl.on{fill-opacity:.32}
+.sector-perim{fill:#1d4ed8;fill-opacity:.04;stroke:#1d4ed8;stroke-width:10;stroke-dasharray:40 24;stroke-opacity:.55}
+.sector-perim.on{fill-opacity:.1;stroke-opacity:.95;stroke-width:14}
+.sector-mover{cursor:move}.sector-mover circle{fill:#1d4ed8;stroke:#fff;stroke-width:2}.sector-mover text{fill:#fff;font-weight:900;text-anchor:middle;dominant-baseline:central}
+.sector-tir{fill:#fff;stroke:#1d4ed8}
+.sector-x{cursor:pointer}.sector-x circle{fill:#dc2626;stroke:#fff;stroke-width:3}.sector-x text{fill:#fff;font-weight:900;text-anchor:middle;dominant-baseline:central}
 .area-fantasma{fill:rgba(148,163,184,.08);stroke:#94a3b8;stroke-width:4;stroke-dasharray:18 12}
 .area-fantasma-lbl{fill:#94a3b8;font-weight:700;font-family:system-ui,-apple-system,sans-serif;opacity:.85}
 .inst-bloque{stroke-width:14;stroke-dasharray:60 18;stroke-linejoin:round}
@@ -1252,6 +1259,7 @@ window.addEventListener('DOMContentLoaded',()=>{
         <div class="sm-h">Otros</div>
         <button class="struct-opt" data-kind="stair"     style="--c:#7c3aed">🪜 <b>Escalera</b></button>
         <button class="struct-opt" data-kind="escalator" style="--c:#0891b2">⬆ <b>Escalera Mecánica</b></button>
+        <button class="struct-opt" data-kind="puente" style="--c:#B45309" title="Puente que conecta Atención Ambulatoria (AA) con AC. Clic en el plano lo deja de 12 × 3,5 m; después se ajusta con los vértices o en el panel (tamaño, etiqueta, BIM).">🌉 <b>Puente</b> <span style="opacity:.55">· conecta AA y AC</span></button>
         <button class="struct-opt" data-kind="circulation" style="--c:#475569">〰 <b>Línea de Circulación</b> <span style="opacity:.55">· dbl-click p/terminar</span></button>
         <div class="sm-h">Reloj control</div>
         <button class="struct-opt" data-kind="reloj" style="--c:#C026D3" title="Colocar a mano un reloj control (lector biométrico del control horario). Se ve en todas las vistas; se enciende y apaga con el botón ⏱ Relojes de la barra superior.">⏱ <b>Reloj control</b> <span style="opacity:.55">· lector biométrico</span></button>
@@ -2855,6 +2863,7 @@ if(!nameState.pabellon) nameState.pabellon={};       // tipo de pabellón: 'mayo
 if(!nameState.procKind) nameState.procKind={};       // sala procedimiento: 'generica' | 'dedicada' ('' = auto)
 if(!nameState.imagen) nameState.imagen={};
 if(!nameState.labtoma) nameState.labtoma={};         // laboratorio: nº de puestos de toma
+if(!nameState.procCupos) nameState.procCupos={};     // sala de procedimiento: nº de cupos (sin dato = 1)
 // Índice de señalética: cod_recinto → nombre de letrero (debe_llamarse)
 const SEN_BY_CODE=(function(){
   const o={}; try{ (window.SENALETICA_DATA&&window.SENALETICA_DATA.recintos||[]).forEach(s=>{
@@ -3041,10 +3050,23 @@ function rProcKind(id){
   }catch(e){ return 'generica'; }
 }
 function rLabToma(id){ return (nameState.labtoma||{})[id]||''; }     // nº puestos de toma (laboratorio)
+// Sala de procedimiento y Clínica: toda sala cuenta 1 cupo salvo que se indique otro número (p. ej. Medicina Transfusional).
+// El dato vive en nameState.procCupos para ambas tipologías.
+const CUPO_TIPOS=new Set(['proced','clinic']);
+function rProcCupos(id){ return parseInt((nameState.procCupos||{})[id],10)||1; }
 const PABELLON_LBL={mayor:'Cirugía Mayor', menor:'Cirugía Menor'};
 const PROC_LBL={generica:'General', dedicada:'Específica'};
 // Imagen: subtipo por blindaje. Por defecto ionizante (RX/TAC/mamógrafo).
 const IMAGEN_LBL={ion:'Blindaje ionizante', mag:'Blindaje magnético', noion:'No ionizante'};
+// Primera línea del rótulo del recinto: tipo + su clase (11-12-2026).
+function _tipoRotulo(id){
+  const t=rType(id), base=(ROOM_TYPES[t]||ROOM_TYPES['']).label;
+  if(t==='proced') return 'Procedimiento ('+(rProcKind(id)==='dedicada'?'Específico':'General')+')';
+  if(t==='pabellon'){ const pb=rPabellon(id)||'mayor', n=String(rSenNum(id)||'').trim();
+    return 'Pabellón ('+(PABELLON_LBL[pb]||pb)+')'+(/^\d{1,2}$/.test(n)?' · Pab. '+n.padStart(2,'0'):''); }
+  if(t==='imagen'){ const im=rImagen(id)||'ion'; return 'Imagen ('+(IMAGEN_LBL[im]||im)+')'; }
+  return base;
+}
 const IMAGEN_ICO={ion:'☢', mag:'🧲', noion:'〰'};
 const IMAGEN_COL={ion:'#b45309', mag:'#1d4ed8', noion:'#365314'};
 function rImagen(id){ return (nameState.imagen||{})[id]||''; }   // '' | 'ion' | 'mag' | 'noion'
@@ -4889,6 +4911,7 @@ window.addEventListener('keydown',e=>{
     else if(S.propMode)setPropMode(null);
     else if(S.stampMode)toggleStampMode();
     else if(S.puertaMode)togglePuertaMode();
+    else if(S.secDraw){ S.secDraw=null; renderSVG(); }
     else if(S.drawMode)toggleDraw();
     else if(S.editMode)toggleEdit();
     else if(S.history.length)goBack();
@@ -5078,8 +5101,21 @@ function renderEscSel(){
 // el resto del servicio (el velo tapa también las capas: equipos, camas, personas…).
 const SECTOR_RX=/HOSPITALIZ|PENSIONADO|\bUCI|\bUTI|\bUHI|\bUIH|AGUDOS|PSIQUIATR/i;
 function _pmaUnidad(id){ const m=String(rCode(id)||'').trim().match(/^(?:[A-Z]\.\d+\.)?(\d+)\./); return m?m[1]:''; }
+// ── Sectores DIBUJADOS a mano (15-12-2026) ─────────────────────────────────
+// nameState.sectores[areaId] = [{k:'A', r:[{x,y,w,h},…]}]: el perímetro del sector es la
+// unión de sus rectángulos; un recinto pertenece al sector que contiene su centro.
+// Si el servicio tiene sectores dibujados, mandan sobre los automáticos (por unidad PMA).
+// Se editan en la vista 2 con ✏ Editar desde la barra «Sector»: ＋ Sector, ▭ Dibujar, 🗑.
+function _secManual(aid){ return ((nameState.sectores||{})[aid]||[]).filter(s=>s&&s.r&&s.r.length); }
 function _sectores(area){
-  if(!area || !SECTOR_RX.test(aName(area.id)||'')) return [];
+  if(!area) return [];
+  const man=_secManual(area.id);
+  if(man.length){
+    const pts=[]; (area.rooms||[]).forEach(r=>{ const sh=rShapes(r); if(!sh.length) return; const b=bounds(sh); pts.push({id:r.id, x:b.x+b.w/2, y:b.y+b.h/2}); });
+    const den=(s,p)=>s.r.some(q=>p.x>=q.x && p.x<=q.x+q.w && p.y>=q.y && p.y<=q.y+q.h);
+    return man.slice().sort((a,b)=>a.k.localeCompare(b.k)).map(s=>({k:s.k, u:'', man:true, ids:new Set(pts.filter(p=>den(s,p)).map(p=>p.id)), sh:s.r, bb:bounds(s.r)}));
+  }
+  if(!SECTOR_RX.test(aName(area.id)||'')) return [];
   const pts=[], por={};
   (area.rooms||[]).forEach(r=>{ const sh=rShapes(r); if(!sh.length) return; const b=bounds(sh);
     const p={id:r.id, x:b.x+b.w/2, y:b.y+b.h/2, u:_pmaUnidad(r.id), sh}; pts.push(p); if(p.u) por[p.u]=(por[p.u]||0)+1; });
@@ -5096,35 +5132,207 @@ function setSector(k){
   const area=curArea(); if(!area) return;
   const L=_sectores(area), s=L.find(x=>x.k===k);
   S.sector=s?{area:area.id, k}:null;
-  const sh=s?s.sh:aShapes(area); if(sh.length) zoomTo(bounds(sh), s?60:80);
+  if(S.secDraw && (!s || S.secDraw.k!==k)) S.secDraw=null;
+  const sh=s?s.sh:aShapes(area); if(sh.length && !S.editMode) zoomTo(bounds(sh), s?60:80);
   renderSVG();
+}
+// edición: la barra aparece en ✏ Editar en los servicios de hospitalización o con sectores dibujados
+function _secEditable(area){ return !!(area && S.editMode && S.level===2 && !S.viewOnly && (SECTOR_RX.test(aName(area.id)||'') || _secManual(area.id).length)); }
+function secNuevo(){
+  const area=curArea(); if(!_secEditable(area)) return;
+  nameState.sectores=nameState.sectores||{}; const L=(nameState.sectores[area.id]=(nameState.sectores[area.id]||[]).filter(s=>s&&s.r&&s.r.length));
+  let k='A'; while(L.some(s=>s.k===k)) k=String.fromCharCode(k.charCodeAt(0)+1);
+  L.push({k, r:[]}); S.sector={area:area.id, k}; S.secDraw={area:area.id, k};
+  if(typeof tbInfo!=='undefined'&&tbInfo) tbInfo.textContent='▭ Sector '+k+': arrastra rectángulos sobre el plano para dibujar su perímetro (puedes sumar varios) · ESC para terminar';
+  renderSVG();
+}
+function secDibujar(){
+  const area=curArea(), k=_sectorActivo(); if(!_secEditable(area) || !k) return;
+  S.secDraw=(S.secDraw && S.secDraw.k===k) ? null : {area:area.id, k}; renderSVG();
+}
+function secQuitar(){
+  const area=curArea(), k=_sectorActivo(); if(!_secEditable(area) || !k) return;
+  if(!confirm('¿Quitar el Sector '+k+' y su perímetro dibujado?')) return;
+  nameState.sectores[area.id]=(nameState.sectores[area.id]||[]).filter(s=>s.k!==k);
+  if(!nameState.sectores[area.id].length) delete nameState.sectores[area.id];
+  S.sector=null; S.secDraw=null; sNames(); renderSVG();
+}
+function secAuto(){
+  const area=curArea(); if(!_secEditable(area) || !_secManual(area.id).length) return;
+  if(!confirm('¿Borrar los sectores dibujados de este servicio y volver a los automáticos (por unidad PMA)?')) return;
+  delete nameState.sectores[area.id]; S.sector=null; S.secDraw=null; sNames(); renderSVG();
+}
+// cambiar la letra (o nombre corto) del sector elegido
+function secLetra(){
+  const area=curArea(), k=_sectorActivo(); if(!_secEditable(area) || !k) return;
+  const L=nameState.sectores[area.id]||[], s=L.find(x=>x.k===k); if(!s) return;
+  let v=prompt('Nueva letra del Sector '+k+' (hasta 3 caracteres):', k); if(v==null) return;
+  v=String(v).trim().toUpperCase().slice(0,3); if(!v || v===k) return;
+  if(L.some(x=>x.k===v)){ alert('Ya existe un Sector '+v+' en este servicio.'); return; }
+  s.k=v; S.sector={area:area.id, k:v}; if(S.secDraw) S.secDraw=null; sNames(); renderSVG();
+}
+// Ajuste fino del perímetro: arrastrar un rectángulo lo mueve; sus tiradores lo estiran.
+// Imán a los bordes de los recintos del servicio y de los otros sectores (10 px en pantalla).
+function _secBordes(area, excluir){
+  const xs=[], ys=[];
+  (area.rooms||[]).forEach(r=>rShapes(r).forEach(q=>{ xs.push(q.x, q.x+q.w); ys.push(q.y, q.y+q.h); }));
+  _secManual(area.id).forEach(s=>s.r.forEach(q=>{ if(q===excluir) return; xs.push(q.x, q.x+q.w); ys.push(q.y, q.y+q.h); }));
+  return {xs, ys};
+}
+function _secIman(v, L, tol){ let b=v, bd=tol; L.forEach(u=>{ const d=Math.abs(u-v); if(d<bd){ bd=d; b=u; } }); return b; }
+function _secAjuste(e, area, r, modo){
+  if(e.button!==0) return; e.preventDefault(); e.stopPropagation();
+  const p0=s2i(e.clientX,e.clientY), o={...r}, B=_secBordes(area, r), tol=10*_cpK();
+  const pre=el('rect',{class:'draw-rect',x:r.x,y:r.y,width:r.w,height:r.h}); svg.appendChild(pre);
+  let n={...o};
+  const mv=ev=>{
+    const p=s2i(ev.clientX,ev.clientY), dx=p.x-p0.x, dy=p.y-p0.y;
+    let x0=o.x, y0=o.y, x1=o.x+o.w, y1=o.y+o.h;
+    if(modo==='mover'){
+      x0+=dx; y0+=dy;
+      const sx=_secIman(x0,B.xs,tol)-x0, sx2=_secIman(x0+o.w,B.xs,tol)-(x0+o.w), sy=_secIman(y0,B.ys,tol)-y0, sy2=_secIman(y0+o.h,B.ys,tol)-(y0+o.h);
+      x0+=Math.abs(sx)<=Math.abs(sx2)?(sx||sx2):sx2; y0+=Math.abs(sy)<=Math.abs(sy2)?(sy||sy2):sy2; x1=x0+o.w; y1=y0+o.h;
+    } else {
+      if(modo.includes('w')) x0=_secIman(o.x+dx,B.xs,tol); if(modo.includes('e')) x1=_secIman(o.x+o.w+dx,B.xs,tol);
+      if(modo.includes('n')) y0=_secIman(o.y+dy,B.ys,tol); if(modo.includes('s')) y1=_secIman(o.y+o.h+dy,B.ys,tol);
+    }
+    n={x:Math.min(x0,x1), y:Math.min(y0,y1), w:Math.abs(x1-x0), h:Math.abs(y1-y0)};
+    pre.setAttribute('x',n.x); pre.setAttribute('y',n.y); pre.setAttribute('width',n.w); pre.setAttribute('height',n.h);
+  };
+  const up=()=>{ window.removeEventListener('mousemove',mv); window.removeEventListener('mouseup',up); pre.remove();
+    if(n.w<40||n.h<40) return renderSVG();
+    if(n.x===o.x && n.y===o.y && n.w===o.w && n.h===o.h) return;
+    Object.assign(r,{x:Math.round(n.x), y:Math.round(n.y), w:Math.round(n.w), h:Math.round(n.h)}); sNames(); renderSVG(); };
+  window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);
+}
+// Copiar los sectores dibujados de este servicio a otro piso (p. ej. MQ 3 → MQ 4): la
+// posición se lleva con los ascensores de igual letra en ambos pisos (escala + traslación,
+// sin los atípicos) y el destino es el servicio del otro piso que más recintos cubre.
+function _secTransf(fa, fb){
+  const asc=p=>{ const m={}; (structuresState[p]||[]).forEach(x=>{ if(String(x.kind||'').startsWith('asc-') && x.etq) m[x.etq]=[x.x,x.y]; }); return m; };
+  const A=asc(fa), B=asc(fb), com=Object.keys(A).filter(e=>B[e]); if(com.length<3) return null;
+  let keep=com.slice(), k=1, tx=0, ty=0;
+  for(let it=0; it<60; it++){
+    const n=keep.length, ca=[0,0], cb=[0,0]; keep.forEach(e=>{ ca[0]+=A[e][0]/n; ca[1]+=A[e][1]/n; cb[0]+=B[e][0]/n; cb[1]+=B[e][1]/n; });
+    let sa=0, sb=0; keep.forEach(e=>{ sa+=(A[e][0]-ca[0])**2+(A[e][1]-ca[1])**2; sb+=(B[e][0]-cb[0])**2+(B[e][1]-cb[1])**2; });
+    k=Math.sqrt(sb/Math.max(sa,1e-9)); tx=cb[0]-k*ca[0]; ty=cb[1]-k*ca[1];
+    // se descarta de a uno el peor ascensor mientras se aleje más de 150 px (≈ 2,4 m)
+    const err=keep.map(e=>Math.hypot(k*A[e][0]+tx-B[e][0], k*A[e][1]+ty-B[e][1])), mx=Math.max(...err);
+    if(mx<150 || keep.length<=3) break; keep.splice(err.indexOf(mx),1);
+  }
+  const res=keep.map(e=>Math.hypot(k*A[e][0]+tx-B[e][0], k*A[e][1]+ty-B[e][1])).sort((a,b)=>a-b);
+  return {k, tx, ty, n:keep.length, med:res[Math.floor(res.length/2)]||0};
+}
+function secCopiar(){
+  const area=curArea(); if(!_secEditable(area)) return; const man=_secManual(area.id); if(!man.length) return;
+  const otros=FLOORS.filter(f=>f.id!==S.floorId).map(f=>f.id);
+  const sug=S.floorId.replace(/\d+$/,d=>String(+d+1)), fb=String(prompt('¿A qué piso copio los '+man.length+' sectores? ('+otros.join(', ')+')', otros.includes(sug)?sug:otros[0])||'').trim().toUpperCase();
+  if(!fb) return; const FB=FLOORS.find(f=>f.id===fb); if(!FB){ alert('No existe el piso '+fb+'.'); return; }
+  const T=_secTransf(S.floorId, fb); if(!T){ alert('No hay ascensores de igual letra suficientes entre '+S.floorId+' y '+fb+' para llevar la posición.'); return; }
+  const tr=q=>({x:Math.round(T.k*q.x+T.tx), y:Math.round(T.k*q.y+T.ty), w:Math.round(T.k*q.w), h:Math.round(T.k*q.h)});
+  const nuevos=man.map(s=>({k:s.k, r:s.r.map(tr)}));
+  const den=(p)=>nuevos.some(s=>s.r.some(q=>p.x>=q.x && p.x<=q.x+q.w && p.y>=q.y && p.y<=q.y+q.h));
+  let best=null, bn=0;
+  FB.areas.forEach(a=>{ const n=(a.rooms||[]).filter(r=>{ const sh=rShapes(r); if(!sh.length) return false; const b=bounds(sh); return den({x:b.x+b.w/2, y:b.y+b.h/2}); }).length; if(n>bn){ bn=n; best=a; } });
+  if(!best){ alert('En '+fb+' no hay recintos dentro de esos sectores.'); return; }
+  const ya=_secManual(best.id).length;
+  if(!confirm('Copiar los sectores '+man.map(s=>s.k).join(' · ')+' a «'+aName(best.id)+'» ('+fb+', '+bn+' recintos dentro).'
+    +(ya?('\nEse servicio ya tiene '+ya+' sectores dibujados: se reemplazan.'):'')
+    +'\nCalce por '+T.n+' ascensores, desfase mediano '+(T.med*_mPx(fb)).toFixed(1)+' m.')) return;
+  nameState.sectores[best.id]=nuevos; sNames();
+  try{ S.sector=null; goFloor(fb); goArea(best.id); }catch(e){}   // muestra el resultado en el otro piso
+  if(typeof tbInfo!=='undefined'&&tbInfo) tbInfo.textContent='⧉ '+nuevos.length+' sectores copiados a '+aName(best.id)+' ('+fb+'): revísalos y ajusta sus perímetros allá';
+  return best.id;
+}
+function _secQuitarRect(aid, k, i){
+  const s=(nameState.sectores[aid]||[]).find(x=>x.k===k); if(!s) return;
+  s.r.splice(i,1); sNames(); renderSVG();
 }
 function _secSelRender(area){
   const b=document.getElementById('secSel'); if(!b) return;
-  const L=S.level===2?_sectores(area||curArea()):[];
-  if(!L.length){ b.style.display='none'; return; }
-  const on=_sectorActivo();
+  area=area||curArea();
+  const L=S.level===2?_sectores(area):[], ed=_secEditable(area);
+  if(!L.length && !ed){ b.style.display='none'; return; }
+  const on=_sectorActivo(), man=!!(area && _secManual(area.id).length);
   b.style.display='flex';
   b.innerHTML='<span class="esc-t">Sector</span><button class="esc-b'+(on?'':' on')+'" onclick="setSector(null)" title="Todo el servicio">Todo</button>'
-    +L.map(s=>'<button class="esc-b'+(on===s.k?' on':'')+'" onclick="setSector(\''+s.k+'\')" title="Sector '+s.k+' · unidad PMA '+s.u+' · '+s.ids.size+' recintos">'+s.k+'</button>').join('');
+    +L.map(s=>'<button class="esc-b'+(on===s.k?' on':'')+'" onclick="setSector(\''+s.k+'\')" title="Sector '+s.k+(s.man?' · dibujado':' · unidad PMA '+s.u)+' · '+s.ids.size+' recintos">'+s.k+'</button>').join('')
+    +(ed?('<span class="esc-t" style="margin-left:6px">✏</span>'
+      +'<button class="esc-b" onclick="secNuevo()" title="Sector nuevo: después arrastra rectángulos sobre el plano para dibujar su perímetro">＋ Sector</button>'
+      +(on&&man?'<button class="esc-b'+(S.secDraw&&S.secDraw.k===on?' on':'')+'" onclick="secDibujar()" title="Sumar rectángulos al perímetro del Sector '+on+' (ESC para terminar). Para quitar un rectángulo, clic en su ✕">▭ Dibujar</button>'
+        +'<button class="esc-b" onclick="secLetra()" title="Cambiar la letra del Sector '+on+'">✎ Letra</button>'
+        +'<button class="esc-b" onclick="secQuitar()" title="Quitar el Sector '+on+'">🗑 Quitar</button>':'')
+      +(man?'<button class="esc-b" onclick="secCopiar()" title="Copiar los sectores dibujados de este servicio a otro piso (p. ej. MQ 3 → MQ 4), ubicados con los ascensores de igual letra">⧉ Copiar a otro piso</button>':'')
+      +(man?'<button class="esc-b" onclick="secAuto()" title="Borrar los sectores dibujados y volver a los automáticos (por unidad PMA)">↺ Automáticos</button>':'')):'');
 }
-// Vista 2: rótulo grande de cada sector en «Todo»; con un sector elegido, velo sobre lo que queda fuera
+// Vista 2: rótulo grande de cada sector en «Todo»; con un sector elegido, velo sobre lo que queda fuera.
+// Sectores dibujados: perímetro punteado; en ✏ Editar, ✕ por rectángulo y lienzo para dibujar.
 function _sectorLayer(area){
-  const L=_sectores(area); if(!L.length) return;
+  const L=_sectores(area), ed=_secEditable(area);
+  if(!L.length && !ed) return;
   const on=_sectorActivo(), g=el('g',{class:'sector-layer'});
-  if(on){
-    const s=L.find(x=>x.k===on); if(!s) return;
-    const P=80, pad=s.sh.map(r=>({x:r.x-P, y:r.y-P, w:r.w+2*P, h:r.h+2*P}));
-    const big=-50000, BIG=150000;
-    const v=el('path',{d:`M${big},${big}H${BIG}V${BIG}H${big}Z `+unionPath(pad),'fill-rule':'evenodd',class:'sector-velo'});
-    v.addEventListener('click',e=>e.stopPropagation());
-    g.appendChild(v);
+  if(on && !ed){
+    const s=L.find(x=>x.k===on);
+    if(s){
+      const P=s.man?0:80, pad=s.sh.map(r=>({x:r.x-P, y:r.y-P, w:r.w+2*P, h:r.h+2*P}));
+      const big=-50000, BIG=150000;
+      const v=el('path',{d:`M${big},${big}H${BIG}V${BIG}H${big}Z `+unionPath(pad),'fill-rule':'evenodd',class:'sector-velo'});
+      v.addEventListener('click',e=>e.stopPropagation());
+      g.appendChild(v);
+    }
   }
-  if(!on) L.forEach(s=>{
+  L.filter(s=>s.man).forEach(s=>{
+    const act=on===s.k;
+    g.appendChild(el('path',{d:unionPath(s.sh),'fill-rule':'evenodd',class:'sector-perim'+(act?' on':''),'pointer-events':'none'}));
+    // tiradores de ajuste (sin estar dibujando): mover el rectángulo y estirar sus 4 lados y esquinas
+    if(ed && act && !S.secDraw) s.sh.forEach(r=>{
+      // ✥ al centro para mover (no tapa los recintos: se pueden seguir editando con el sector elegido)
+      const k=_cpK(), H=7*k, body=el('g',{class:'sector-mover',transform:`translate(${r.x+r.w/2},${r.y+r.h/2}) scale(${k})`});
+      body.appendChild(el('circle',{cx:0,cy:0,r:12})); body.appendChild(txt(0,0,'✥',{'font-size':16,'pointer-events':'none'}));
+      body.addEventListener('mousedown',e=>_secAjuste(e, area, r, 'mover')); body.addEventListener('click',e=>e.stopPropagation());
+      const t0=el('title'); t0.textContent='Arrastra para mover este rectángulo del Sector '+s.k+' (se imanta a los bordes de los recintos)'; body.appendChild(t0);
+      g.appendChild(body);
+      [['nw',0,0],['n',.5,0],['ne',1,0],['e',1,.5],['se',1,1],['s',.5,1],['sw',0,1],['w',0,.5]].forEach(([m,fx,fy])=>{
+        const h=el('rect',{x:r.x+fx*r.w-H, y:r.y+fy*r.h-H, width:2*H, height:2*H, class:'sector-tir', style:'cursor:'+m+'-resize','stroke-width':1.5*k});
+        h.addEventListener('mousedown',e=>_secAjuste(e, area, r, m)); h.addEventListener('click',e=>e.stopPropagation());
+        g.appendChild(h);
+      });
+    });
+    if(ed && act) s.sh.forEach((r,i)=>{
+      // ✕ de tamaño fijo en pantalla (como las pastillas de láminas)
+      const k=_cpK(), R=11, x=el('g',{class:'sector-x',transform:`translate(${r.x+r.w-R*1.4*k},${r.y+R*1.4*k}) scale(${k})`});
+      x.appendChild(el('circle',{cx:0,cy:0,r:R})); x.appendChild(txt(0,0,'✕',{'font-size':R*1.1,'pointer-events':'none'}));
+      const t=el('title'); t.textContent='Quitar este rectángulo del Sector '+s.k; x.appendChild(t);
+      x.addEventListener('mousedown',e=>e.stopPropagation());
+      x.addEventListener('click',e=>{ e.stopPropagation(); _secQuitarRect(area.id, s.k, nameState.sectores[area.id].find(z=>z.k===s.k).r.indexOf(r)); });
+      g.appendChild(x);
+    });
+  });
+  if(!on || ed) L.forEach(s=>{
+    if(!s.sh.length) return;
     let A=0,X=0,Y=0; s.sh.forEach(r=>{ const a=r.w*r.h; A+=a; X+=(r.x+r.w/2)*a; Y+=(r.y+r.h/2)*a; });
     const fs=Math.max(90,Math.min(320,Math.sqrt(A)/7));
-    g.appendChild(txt(X/A, Y/A, 'Sector '+s.k, {class:'sector-lbl','font-size':fs,'pointer-events':'none'}));
+    g.appendChild(txt(X/A, Y/A, 'Sector '+s.k, {class:'sector-lbl'+(ed&&on===s.k?' on':''),'font-size':fs,'pointer-events':'none'}));
   });
+  // lienzo de dibujo del sector activo
+  if(ed && S.secDraw && S.secDraw.area===area.id && S.secDraw.k===on){
+    const bg=el('rect',{x:-50000,y:-50000,width:150000,height:150000,fill:'transparent',class:'sector-lienzo'});
+    bg.style.cursor='crosshair';
+    bg.addEventListener('click',e=>e.stopPropagation());
+    bg.addEventListener('mousedown',e=>{
+      if(e.button!==0) return; e.preventDefault(); e.stopPropagation();
+      const p0=s2i(e.clientX,e.clientY), rr=el('rect',{class:'draw-rect',x:p0.x,y:p0.y,width:1,height:1}); svg.appendChild(rr);
+      let p1=p0;
+      const mv=ev=>{ p1=s2i(ev.clientX,ev.clientY); rr.setAttribute('x',Math.min(p0.x,p1.x)); rr.setAttribute('y',Math.min(p0.y,p1.y)); rr.setAttribute('width',Math.abs(p1.x-p0.x)); rr.setAttribute('height',Math.abs(p1.y-p0.y)); };
+      const up=()=>{ window.removeEventListener('mousemove',mv); window.removeEventListener('mouseup',up); rr.remove();
+        const w=Math.abs(p1.x-p0.x), h=Math.abs(p1.y-p0.y); if(w<40||h<40) return;
+        const s=(nameState.sectores[area.id]||[]).find(z=>z.k===on); if(!s) return;
+        s.r.push({x:Math.round(Math.min(p0.x,p1.x)), y:Math.round(Math.min(p0.y,p1.y)), w:Math.round(w), h:Math.round(h)});
+        sNames(); renderSVG(); };
+      window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);
+    });
+    g.appendChild(bg);
+  }
   svg.appendChild(g);
 }
 function _areaPersonas(area){ const s=new Set(); (area.rooms||[]).forEach(r=>((wsState.dots||{})[r.id]||[]).forEach(d=>{ (d.tipo==='dinamico'?(d.turnos||[]).map(x=>x.nombre):[d.nombre]).filter(Boolean).forEach(n=>s.add(norm(n))); })); return s.size; }
@@ -5623,7 +5831,7 @@ function renderSVG(){
 function _capasArriba(){
   const lay=svg.querySelector('.structures-layer');
   if(lay){
-    const v=[...lay.children].filter(g=>g.classList.contains('struct-marker') && /^(asc-|stair$|escalator$)/.test(g.getAttribute('data-k')||''));
+    const v=[...lay.children].filter(g=>g.classList.contains('struct-marker') && /^(asc-|stair$|escalator$|puente$)/.test(g.getAttribute('data-k')||''));
     if(v.length){ const top=lay.cloneNode(false); top.setAttribute('class','structures-layer structures-top'); v.forEach(g=>top.appendChild(g)); svg.appendChild(top); if(!lay.children.length) lay.remove(); }
   }
   if(S.level===1) (_areaLabels||[]).forEach(a=>[a.lbl,a.sub,a.sub2].forEach(n=>{ if(n) svg.appendChild(n); }));
@@ -5902,39 +6110,62 @@ function renderL2(){
     }
     // (La X de borrado sobre el plano fue retirada: los recintos se eliminan desde
     //  el árbol de la barra lateral izquierda, en modo edición.)
-    // Nombre del recinto: anclado lo MÁS ARRIBA posible para liberar el centro
-    // de la caja (ahí se ve la información: código, aforo, señalética, badges).
-    const fs=Math.max(16,Math.min(50,b.w/10,b.h/5));
-    const hasCode=rCode(room.id).trim();
-    const nameY=b.y+fs*0.78;   // centro del texto cerca del borde superior
-    // Nombre en 1–3 líneas ajustadas al ancho de la caja: los nombres largos
-    // ya no se derraman sobre el recinto contiguo.
-    const _maxCh=Math.max(6, Math.floor((b.w*0.94)/(fs*0.56)));
+    // Rótulo del recinto (11-12-2026): bloque CENTRADO en la geometría, en este orden
+    //   1 · tipo con su clase   («Procedimiento (Específico)», «Pabellón (Cirugía Mayor)»)
+    //   2 · nombre              (1–3 líneas ajustadas al ancho de la caja)
+    //   3 · código PMA          (+ 👥 aforo si lo tiene)
+    //   4 · BIM                 (clic = edición en línea)
+    // y debajo, dentro del mismo bloque, lo opcional: señalética, camas de
+    // recuperación, puestos de toma. Las esquinas quedan para los testigos.
+    // Geometría en U / L / anillo (12-12-2026): si el centro del contorno cae FUERA de
+    // los rectángulos del recinto (p. ej. Proc Diálisis rodea la Est. Enfermería), el
+    // rótulo va al rectángulo más grande del recinto, dentro de su perímetro.
+    const _lb=(sh.length>1 && !sh.some(r=>b.x+b.w/2>=r.x && b.x+b.w/2<=r.x+r.w && b.y+b.h/2>=r.y && b.y+b.h/2<=r.y+r.h))
+      ? sh.reduce((m,r)=>r.w*r.h>m.w*m.h?r:m) : b;
+    const fs=Math.max(16,Math.min(50,_lb.w/10,_lb.h/5));
+    const _cx=_lb.x+_lb.w/2;
+    const _maxCh=Math.max(6, Math.floor((_lb.w*0.94)/(fs*0.56)));
     const _nmLines=wrapLabel(rName(room.id), _maxCh, 3);
-    _nmLines.forEach((ln,k)=>{
-      svg.appendChild(txt(b.x+b.w/2, nameY + k*fs*1.02, ln,
-        {class:'room-label',fill:rc,'font-size':fs,'pointer-events':'none'}));
-    });
-    const cap=rCapacity(room.id);
-    // Código de recinto (+ aforo si lo hay, en la misma línea) anclado JUSTO bajo
-    // el título (considerando las líneas del nombre), para no interferir con el
-    // centro del recinto.
-    const codeY=nameY + (_nmLines.length-1)*fs*1.02 + fs*1.05;
-    if(hasCode && cap){
-      svg.appendChild(txt(b.x+b.w/2 - fs*.25, codeY, hasCode,
-        {class:'room-code', fill:rc, 'font-size':fs*.6, 'text-anchor':'end', 'pointer-events':'none'}));
-      svg.appendChild(txt(b.x+b.w/2 + fs*.25, codeY, `👥 ${cap}`,
-        {fill:'#0f172a', stroke:'#ffffff', 'stroke-width':fs*.18, 'paint-order':'stroke fill',
-         'font-size':fs*.62, 'text-anchor':'start', 'pointer-events':'none',
-         'font-family':'Segoe UI,sans-serif', 'font-weight':'900', 'letter-spacing':'.3'}));
-    } else if(hasCode){
-      svg.appendChild(txt(b.x+b.w/2, codeY, hasCode,
-        {class:'room-code', fill:rc, 'font-size':fs*.6, 'pointer-events':'none'}));
-    } else if(cap){
-      svg.appendChild(txt(b.x+b.w/2, codeY, `👥 ${cap}`,
-        {fill:'#0f172a', stroke:'#ffffff', 'stroke-width':fs*.18, 'paint-order':'stroke fill',
-         'font-size':fs*.62, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'}));
+    const hasCode=rCode(room.id).trim(), cap=rCapacity(room.id), bim=rBim(room.id), _rt=rType(room.id);
+    const _ln=[];   // {h: alto de la línea, f: y => dibuja la línea centrada en y}
+    _ln.push({h:fs*.66, f:y=>svg.appendChild(txt(_cx, y, _tipoRotulo(room.id),
+      {class:'room-tipo', fill:rc, 'font-size':fs*.5, 'pointer-events':'none'}))});
+    _nmLines.forEach(ln=>_ln.push({h:fs*1.02, f:y=>svg.appendChild(txt(_cx, y, ln,
+      {class:'room-label',fill:rc,'font-size':fs,'pointer-events':'none'}))}));
+    if(hasCode||cap) _ln.push({h:fs*.78, f:y=>{
+      const capA={fill:'#0f172a', stroke:'#ffffff', 'stroke-width':fs*.18, 'paint-order':'stroke fill',
+        'font-size':fs*.62, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'};
+      if(hasCode && cap){
+        svg.appendChild(txt(_cx - fs*.25, y, hasCode, {class:'room-code', fill:rc, 'font-size':fs*.6, 'text-anchor':'end', 'pointer-events':'none'}));
+        svg.appendChild(txt(_cx + fs*.25, y, `👥 ${cap}`, {...capA, 'text-anchor':'start', 'letter-spacing':'.3'}));
+      } else if(hasCode){
+        svg.appendChild(txt(_cx, y, hasCode, {class:'room-code', fill:rc, 'font-size':fs*.6, 'pointer-events':'none'}));
+      } else svg.appendChild(txt(_cx, y, `👥 ${cap}`, capA));
+    }});
+    if(bim || !S.viewOnly) _ln.push({h:fs*.7, f:y=>{
+      const bimTx=txt(_cx, y, bim?('BIM '+bim):'✎ BIM',
+        {class:'room-bim', fill:bim?'#334155':'#94a3b8', stroke:'#ffffff', 'stroke-width':fs*.16, 'paint-order':'stroke fill',
+         'font-size':fs*.52, 'pointer-events':S.viewOnly?'none':'auto', 'font-family':'Courier New,monospace', 'font-weight':'700', 'letter-spacing':'.5'});
+      if(!S.viewOnly){
+        bimTx.setAttribute('cursor','pointer');
+        const ttl=el('title'); ttl.textContent='Clic para editar el código BIM'; bimTx.appendChild(ttl);
+        bimTx.addEventListener('mousedown',e=>e.stopPropagation());
+        bimTx.addEventListener('click',e=>{ e.stopPropagation(); openBimInline(room.id); });
+      }
+      svg.appendChild(bimTx);
+    }});
+    const _bdg=(t,col)=>_ln.push({h:fs*.74, f:y=>svg.appendChild(txt(_cx, y, t,
+      {fill:col, stroke:'#ffffff', 'stroke-width':fs*.18, 'paint-order':'stroke fill',
+       'font-size':fs*.55, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'}))});
+    if(S.showSen){
+      const sen=rSenaletica(room.id), senN=rSenNum(room.id);
+      if(sen||senN) _bdg('🏷 '+[sen,senN?('N° '+senN):''].filter(Boolean).join(' · '), '#7c2d12');
     }
+    if(_rt==='recup'){ const rr=rRecup(room.id); _bdg(`🛏 ${rr.camas} · 🪑 ${rr.bergere}`, '#9f1239'); }
+    if(_rt==='lab' && rLabToma(room.id)) _bdg(`🧪 ${rLabToma(room.id)} puestos de toma`, '#854d0e');
+    if(CUPO_TIPOS.has(_rt) && rProcCupos(room.id)>1) _bdg(`⭕ ${rProcCupos(room.id)} cupos`, _rt==='clinic'?'#0369a1':'#86198f');
+    { let _y=_lb.y+_lb.h/2 - _ln.reduce((a,l)=>a+l.h,0)/2;
+      _ln.forEach(l=>{ l.f(_y+l.h/2); _y+=l.h; }); }
     // N° de funcionarios asignados: esquina inferior derecha, donde no compite
     // con el nombre (arriba), el código+aforo (bajo el nombre) ni la tipología
     // (abajo al centro). Al doble de tamaño que antes: VERDE si hay al menos una
@@ -6024,74 +6255,6 @@ function renderL2(){
         svg.appendChild(_tt);
       }
     }
-    // Código BIM (del plano o manual), visible bajo el código de recinto.
-    // Clic sobre la línea = edición en línea del BIM (sin abrir el diálogo completo).
-    const bim=rBim(room.id);
-    if(bim || !S.viewOnly){
-      const bimTx=txt(b.x+b.w/2, codeY + fs*0.68, bim?('BIM '+bim):'✎ BIM',
-        {fill:bim?'#334155':'#94a3b8', stroke:'#ffffff', 'stroke-width':fs*.16, 'paint-order':'stroke fill',
-         'font-size':fs*.52, 'pointer-events':S.viewOnly?'none':'auto', 'font-family':'Courier New,monospace', 'font-weight':'700', 'letter-spacing':'.5'});
-      if(!S.viewOnly){
-        bimTx.setAttribute('cursor','pointer');
-        const ttl=el('title'); ttl.textContent='Clic para editar el código BIM'; bimTx.appendChild(ttl);
-        bimTx.addEventListener('mousedown',e=>e.stopPropagation());
-        bimTx.addEventListener('click',e=>{ e.stopPropagation(); openBimInline(room.id); });
-      }
-      svg.appendChild(bimTx);
-    }
-    // Señalética (cuando el toggle está activo): nombre del letrero + N° asignado,
-    // bajo el código (y bajo el BIM si existe).
-    if(S.showSen){
-      const sen=rSenaletica(room.id), senN=rSenNum(room.id);
-      if(sen||senN) svg.appendChild(txt(b.x+b.w/2, codeY + (bim?fs*1.38:fs*0.72),
-        '🏷 '+[sen,senN?('N° '+senN):''].filter(Boolean).join(' · '),
-        {fill:'#7c2d12', stroke:'#ffffff', 'stroke-width':fs*.16, 'paint-order':'stroke fill',
-         'font-size':fs*.55, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'800'}));
-    }
-    // Label de tipo (queda en color del recinto, atenuado), siempre al fondo.
-    const rTypeLbl=(ROOM_TYPES[rType(room.id)]||ROOM_TYPES['']).label;
-    svg.appendChild(txt(b.x+b.w/2, b.y+b.h - fs*.6, rTypeLbl,
-      {fill:rc, opacity:'.7', 'font-size':fs*.45, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'600'}));
-
-    // Recuperación: badge con camas/bergère (encima del centro para no chocar con el código).
-    if(rType(room.id)==='recup'){
-      const rr=rRecup(room.id);
-      svg.appendChild(txt(b.x+b.w/2, b.y+b.h/2 - fs*.2, `🛏 ${rr.camas} · 🪑 ${rr.bergere}`,
-        {fill:'#9f1239', stroke:'#ffffff', 'stroke-width':fs*.18, 'paint-order':'stroke fill',
-         'font-size':fs*.55, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'}));
-    }
-    // Pabellón: badge con tipo de cirugía (por defecto Cirugía Mayor).
-    // Se ubica cerca del borde inferior (sobre la etiqueta de tipo) para no
-    // superponerse con el nombre/código centrados del recinto.
-    if(rType(room.id)==='pabellon'){
-      const pb=rPabellon(room.id)||'mayor';
-      const _pn=rSenNum(room.id), _pnum=/^\d{1,2}$/.test(String(_pn).trim())?(' · Pab. '+String(_pn).trim().padStart(2,'0')):'';
-      svg.appendChild(txt(b.x+b.w/2, b.y+b.h - fs*1.7, `🔪 ${PABELLON_LBL[pb]||pb}${_pnum}`,
-        {fill:'#115e59', stroke:'#ffffff', 'stroke-width':fs*.2, 'paint-order':'stroke fill',
-         'font-size':fs*.6, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'}));
-    }
-    // Sala de procedimiento: badge General / Específica (misma posición que pabellón).
-    if(rType(room.id)==='proced'){
-      const pk=rProcKind(room.id);
-      svg.appendChild(txt(b.x+b.w/2, b.y+b.h - fs*1.7, `💉 ${PROC_LBL[pk]||pk}`,
-        {fill:'#86198f', stroke:'#ffffff', 'stroke-width':fs*.2, 'paint-order':'stroke fill',
-         'font-size':fs*.6, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'}));
-    }
-    // Imagen: badge con el subtipo de blindaje (por defecto ionizante).
-    if(rType(room.id)==='imagen'){
-      const im=rImagen(room.id)||'ion';
-      svg.appendChild(txt(b.x+b.w/2, b.y+b.h - fs*1.7, `${IMAGEN_ICO[im]||''} ${IMAGEN_LBL[im]||im}`,
-        {fill:IMAGEN_COL[im]||'#365314', stroke:'#ffffff', 'stroke-width':fs*.2, 'paint-order':'stroke fill',
-         'font-size':fs*.6, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'}));
-    }
-    // Laboratorio: badge con nº de puestos de toma.
-    if(rType(room.id)==='lab'){
-      const lt=rLabToma(room.id);
-      if(lt) svg.appendChild(txt(b.x+b.w/2, b.y+b.h - fs*1.7, `🧪 ${lt} puestos de toma`,
-        {fill:'#854d0e', stroke:'#ffffff', 'stroke-width':fs*.2, 'paint-order':'stroke fill',
-         'font-size':fs*.6, 'pointer-events':'none', 'font-family':'Segoe UI,sans-serif', 'font-weight':'900'}));
-    }
-
     // (La X de borrado ahora se dibuja por bloque dentro del loop de shapes:
     //  multi-bloque → borra el bloque; un solo bloque → borra el recinto.)
   });
@@ -8655,6 +8818,7 @@ const AGREGAR_MENU=[
     {ic:'🛗', lb:'Ascensor público', c:'#7AC143', k:'asc-G'}, {ic:'🛗', lb:'Ascensor de servicio', c:'#FBB000', k:'asc-S'},
     {ic:'🛗', lb:'Montacamas', c:'#29ABE2', k:'asc-P'}, {ic:'🛗', lb:'Montacamas mayor', c:'#0B2A6B', k:'asc-Pplus'},
     {ic:'🪜', lb:'Escalera', c:'#7c3aed', k:'stair'}, {ic:'⬆', lb:'Escalera mecánica', c:'#0891b2', k:'escalator'},
+    {ic:'🌉', lb:'Puente AA ↔ AC', c:'#B45309', k:'puente'},
     {ic:'〰', lb:'Línea de circulación', c:'#475569', k:'circulation'}]},
   {g:'Equipos y puestos', it:[
     {ic:'💚', lb:'DEA', c:PROP_DEF.dea.col, p:'dea'}, {ic:'🖥', lb:'Puesto de trabajo nuevo', c:PROP_DEF.desk.col, p:'desk'},
@@ -9452,6 +9616,9 @@ const STRUCT_TYPES = {
   'asc-Pplus':   {label:'Montacamas mayor',         short:'M+',  col:'#0B2A6B', symbol:'🛗', kind:'point'},
   'stair':       {label:'Escalera',             short:'',    col:'#7c3aed', symbol:'🪜', kind:'point'},
   'escalator':   {label:'Escalera Mecánica',    short:'',    col:'#0891b2', symbol:'⬆',  kind:'point'},
+  // Puente entre Atención Ambulatoria (AA) y AC (15-12-2026): parte del grupo de
+  // ascensores/escaleras (lo mueven el 🎯 y el ⇧+arrastrar; «Importar de Navegación» lo conserva).
+  'puente':      {label:'Puente AA ↔ AC',       short:'',    col:'#B45309', symbol:'🌉', kind:'point'},
   // Reloj control (lector biométrico): marcador redondo «Rc» como en los planos del
   // ORD 5040029-145. Es un punto, pero NO pertenece al grupo de ascensores/escaleras:
   // tiene su propio botón ⏱ y no lo mueven ni el 🎯 ni el ⇧+arrastrar de los verticales.
@@ -9564,7 +9731,9 @@ function _estTipoAuto(fid){
 }
 function _cnCol(it){ return (CN_SIS[it.sis]||{}).col || STRUCT_TYPES.cn.col; }
 let structuresState = {};
-try { structuresState = JSON.parse(localStorage.getItem('hdsact_cad_structures') || '{}'); } catch {}
+// 16-12-2026: vía lg() (no localStorage directo): en la versión web lg() entrega la foto publicada;
+// antes el 🟡 mostraba sólo lo que dejaban los parches, porque el navegador de cada usuario está vacío.
+try { structuresState = lg('hdsact_cad_structures',{}) || {}; } catch {}
 function sStruct(){ if(_lsPref('hdsact_cad_structures', JSON.stringify(structuresState))) _markSaved(); }
 function structsOf(floorId){ return structuresState[floorId] || []; }
 
@@ -9635,6 +9804,7 @@ function _structClickHandler(e){
   if(!tdef) return;
   if(tdef.kind === 'point'){
     const nuevo={ id: S.floorId+'-st-'+Date.now(), kind: _structKind, x: p.x, y: p.y };
+    if(_structKind==='puente'){ const k=_mPx(); nuevo.w=Math.round(12/k); nuevo.h=Math.round(3.5/k); }
     if(_structKind==='cn'){ nuevo.sis=S.cnSisDef||'T2'; nuevo.tipo='paso'; if(S.correoN===false) toggleCorreoN(); }
     if(_structKind==='est'){ const c=EST_CAT[S.estCatDef]||EST_CAT.pub, k=_mPxEst(); nuevo.cat=S.estCatDef||'pub'; nuevo.w=Math.round(c.w/k); nuevo.h=Math.round(c.h/k); const mt=_estTipoMedida(nuevo.cat); if(mt) _estAjustaATipo(nuevo, mt); if(S.estac===false) toggleEstac(); }
     addStruct(nuevo);
@@ -9701,7 +9871,7 @@ function paintStructures(){
   if(!items.length && !_structLine) return;
   const relojEditable = S.editMode && items.some(it=>_esMarca(it.kind));
   const g = el('g', {class:'structures-layer',
-    ...(S.level>1 && !relojEditable ?{'pointer-events':'none'}:{})});
+    ...(S.level>1 && !relojEditable && !S.editMode ?{'pointer-events':'none'}:{})});
   // plazas oficiales (PAPS) sin dibujar: debajo de todo lo dibujado
   if(S.estac!==false) try{ _eoFaltantesLayer(g); }catch(e){ console.warn('plazas oficiales',e); }
   // Renderizar todos los elementos persistidos. Orden de dibujo: plazas abajo (la TIPO
@@ -9764,7 +9934,24 @@ function renderStructMarker(it, tdef){
     g.appendChild(el('line',{x1:-cw/2+baseStrokeW,y1:-bh*0.2,x2:cw/2-baseStrokeW,y2:-bh*0.2,stroke:'#fff','stroke-width':Math.max(1.5,baseStrokeW*0.6),opacity:0.85,'pointer-events':'none'}));
     const t = el('text',{x:0,y:bh*0.14,'text-anchor':'middle','dominant-baseline':'middle','font-size':Math.min(cw,bh)*0.62,'font-weight':900,fill:'#fff','font-family':'system-ui,-apple-system,sans-serif','pointer-events':'none'});
     t.textContent = tp[0]; g.appendChild(t);
+  } else if(it.kind==='puente'){
+    // puente: tablero translúcido con dos barandas a lo largo del lado mayor
+    g.appendChild(el('rect',{x:-bw/2,y:-bh/2,width:bw,height:bh,rx:Math.min(10,R*0.15),fill:tdef.col,'fill-opacity':0.2,stroke:tdef.col,'stroke-width':baseStrokeW,'stroke-dasharray':(baseStrokeW*4)+','+(baseStrokeW*2)}));
+    const ins=Math.min(bw,bh)*0.14, sw=Math.max(2,baseStrokeW*0.9);
+    if(bw>=bh){ [-1,1].forEach(sg=>g.appendChild(el('line',{class:'struct-baranda',x1:-bw/2+ins,y1:sg*(bh/2-ins),x2:bw/2-ins,y2:sg*(bh/2-ins),stroke:tdef.col,'stroke-width':sw,'stroke-linecap':'round','pointer-events':'none'}))); }
+    else { [-1,1].forEach(sg=>g.appendChild(el('line',{class:'struct-baranda',x1:sg*(bw/2-ins),y1:-bh/2+ins,x2:sg*(bw/2-ins),y2:bh/2-ins,stroke:tdef.col,'stroke-width':sw,'stroke-linecap':'round','pointer-events':'none'}))); }
+    const fs=Math.max(10, Math.min(bw,bh)*0.42);
+    const t=el('text',{x:0,y:0,'text-anchor':'middle','dominant-baseline':'central','font-size':fs.toFixed(1),'font-weight':900,fill:tdef.col,stroke:'#fff','stroke-width':(fs*0.12).toFixed(1),'paint-order':'stroke fill','pointer-events':'none','font-family':'system-ui,-apple-system,sans-serif'});
+    t.textContent='🌉'+(it.etq?(' '+it.etq):''); g.appendChild(t);
+  } else if(it.kind==='stair' || it.kind==='escalator'){
+    // 11-12-2026: escalera y mecánica translúcidas, icono chico arriba y el BIM al centro
+    g.appendChild(el('rect',{x:-bw/2,y:-bh/2,width:bw,height:bh,rx:Math.min(14,R*0.25),fill:tdef.col,'fill-opacity':0.22,stroke:tdef.col,'stroke-width':baseStrokeW}));
   } else g.appendChild(el('rect',{x:-bw/2,y:-bh/2,width:bw,height:bh,rx:Math.min(14,R*0.25),fill:tdef.col,stroke:'#fff','stroke-width':baseStrokeW,opacity:0.95}));
+  // icono de escalera / mecánica: reducido y arriba cuando hay (o se puede poner) BIM
+  const _conBim = (it.kind==='stair' || it.kind==='escalator') && (it.bim || S.editMode);
+  const gi = (it.kind==='stair' || it.kind==='escalator')
+    ? el('g',{transform:`translate(0,${_conBim?(-bh*0.2).toFixed(1):0}) scale(${_conBim?0.42:0.6})`,'pointer-events':'none'}) : g;
+  if(gi!==g) g.appendChild(gi);
   if(it.kind.startsWith('asc-')){
     g.appendChild(el('path',{d:`M ${-R*0.55} ${-R*0.25} l ${R*0.18} ${-R*0.32} l ${R*0.18} ${R*0.32} Z`,fill:'#fff'}));
     g.appendChild(el('path',{d:`M ${-R*0.55} ${R*0.25} l ${R*0.18} ${R*0.32} l ${R*0.18} ${-R*0.32} Z`,fill:'#fff'}));
@@ -9775,8 +9962,8 @@ function renderStructMarker(it, tdef){
   } else if(it.kind === 'stair'){
     for(let i=0;i<5;i++){
       const yT = -R*0.6 + i*R*0.32, xR = -R*0.6 + i*R*0.32;
-      g.appendChild(el('line',{x1:-R*0.6,y1:yT,x2:xR,y2:yT,stroke:'#fff','stroke-width':Math.max(2,R*0.1),'stroke-linecap':'round'}));
-      g.appendChild(el('line',{x1:xR,y1:yT,x2:xR,y2:yT+R*0.32,stroke:'#fff','stroke-width':Math.max(2,R*0.1),'stroke-linecap':'round'}));
+      gi.appendChild(el('line',{x1:-R*0.6,y1:yT,x2:xR,y2:yT,stroke:tdef.col,'stroke-width':Math.max(2,R*0.12),'stroke-linecap':'round'}));
+      gi.appendChild(el('line',{x1:xR,y1:yT,x2:xR,y2:yT+R*0.32,stroke:tdef.col,'stroke-width':Math.max(2,R*0.12),'stroke-linecap':'round'}));
     }
     // número de la escalera (el mismo hueco lleva el mismo número en todos los pisos)
     if(it.etq){
@@ -9787,7 +9974,14 @@ function renderStructMarker(it, tdef){
       tn.textContent=it.etq; g.appendChild(tn);
     }
   } else if(it.kind === 'escalator'){
-    g.appendChild(el('path',{d:`M ${-R*0.55} ${R*0.55} L ${R*0.55} ${-R*0.55} M ${R*0.55} ${-R*0.55} L ${R*0.1} ${-R*0.55} M ${R*0.55} ${-R*0.55} L ${R*0.55} ${-R*0.1}`,stroke:'#fff','stroke-width':Math.max(3,R*0.14),fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}));
+    gi.appendChild(el('path',{d:`M ${-R*0.55} ${R*0.55} L ${R*0.55} ${-R*0.55} M ${R*0.55} ${-R*0.55} L ${R*0.1} ${-R*0.55} M ${R*0.55} ${-R*0.55} L ${R*0.55} ${-R*0.1}`,stroke:tdef.col,'stroke-width':Math.max(3,R*0.16),fill:'none','stroke-linecap':'round','stroke-linejoin':'round'}));
+  }
+  // BIM de la escalera / mecánica: es lo que la describe (clic en edición = panel para escribirlo)
+  if(_conBim){
+    const tb=it.bim?String(it.bim):'✎ BIM', fsb=Math.max(8, Math.min(bh*0.24, bw*0.9/Math.max(4,tb.length*0.62)));
+    const t=el('text',{class:'struct-bim',x:0,y:(bh*0.16).toFixed(1),'text-anchor':'middle','dominant-baseline':'middle','font-size':fsb.toFixed(1),'font-weight':800,
+      fill:it.bim?'#1e1b4b':'#94a3b8',stroke:'#fff','stroke-width':(fsb*0.22).toFixed(1),'paint-order':'stroke fill','font-family':'Courier New,monospace','pointer-events':'none'});
+    t.textContent=tb; g.appendChild(t);
   }
   // Salida(s): triángulo CLARO apuntando hacia afuera en el lado por donde se entra
   // y sale (n/s/e/w; doble = 'ns' / 'ew'). Vale para ascensores, escaleras y mecánicas.
@@ -9813,12 +10007,12 @@ function renderStructMarker(it, tdef){
     ? (tdef.label + (it.n?(' N°'+it.n):'') + (it.edificio?(' · '+it.edificio):'') + (it.acceso?(' · '+it.acceso):'') + (it.obs?(' · '+it.obs):'')
        + (it.origen?(' · '+it.origen+' (propuesta de los hospitales, pendiente de factibilidad)'):' · colocado a mano')
        + (S.editMode ? ' · arrastrar mueve · vértices escalan · × borra (en cualquier vista)' : ''))
-    : tdef.label + (it.etq?(' '+it.etq):'') + (sized&&mx ? ` · ${(bw*mx).toFixed(1)} × ${(bh*my).toFixed(1)} m` : '')
+    : tdef.label + (it.etq?(' '+it.etq):'') + (it.bim?(' · BIM '+it.bim):'') + (sized&&mx ? ` · ${(bw*mx).toFixed(1)} × ${(bh*my).toFixed(1)} m` : '')
     + (it.kind.startsWith('asc-') ? (' · puerta: '+(it.salida?_salidaTxt(it.salida):'sin dato')) : '')
     + (it.tam==='tipologia' ? ' · ⚠ ducto no leído en el plano: tamaño por tipología, revisar posición' : '')
-    + ((S.editMode&&S.level===1) ? ' · clic: panel (tipo · salida · tamaño) · arrastrar mueve · ⇧ mueve todo el piso · ⌥ sin espejo · vértices escalan (⇧ proporción) · × borra'+(it.kind.startsWith('asc-')?' · clic derecho rota la salida'+(_gemelaDe(it)?' · la gemela sigue en espejo':''):'') : '');
+    + (S.editMode ? ' · clic: panel (tipo · salida · tamaño) · arrastrar mueve · ⇧ mueve todo el piso · ⌥ sin espejo · vértices escalan (⇧ proporción) · × borra'+(it.kind.startsWith('asc-')?' · clic derecho rota la salida'+(_gemelaDe(it)?' · la gemela sigue en espejo':''):'') : '');
   g.appendChild(ttl);
-  const editable = S.editMode && (S.level===1 || !!tdef.marca);
+  const editable = S.editMode;   // 11-12-2026: en edición se ajustan en cualquier vista (también la 2)
   if(S.level>1 && !editable) g.setAttribute('pointer-events','none');
   g.addEventListener('click', e => { e.stopPropagation(); if(editable && !_structKind && !_stJustDragged) structSelect(it.id);
     else if(!editable && tdef.grupo==='cn' && typeof tbInfo!=='undefined' && tbInfo){ tbInfo.textContent=_cnTitulo(it); setTimeout(()=>{ if(tbInfo && tbInfo.textContent===_cnTitulo(it)) tbInfo.textContent=''; },9000); } });
@@ -9877,7 +10071,7 @@ function ciclarPuerta(id){
   if(typeof tbInfo!=='undefined'&&tbInfo){ tbInfo.textContent='🛗 '+(it.etq||'')+' puerta: '+(it.salida?_salidaTxt(it.salida):'sin dato'); setTimeout(()=>{ if(tbInfo) tbInfo.textContent=''; },2500); }
 }
 function _startStructDrag(e, it, mode, vertice){
-  if(!(S.editMode && (S.level===1 || _esMarca(it.kind))) || _structKind) return;
+  if(!S.editMode || _structKind) return;
   if(e.button!==0) return;
   e.preventDefault(); e.stopPropagation();
   const puntos = structsOf(S.floorId).filter(x=>STRUCT_TYPES[x.kind] && STRUCT_TYPES[x.kind].kind==='point' && !_esMarca(x.kind));
@@ -9970,6 +10164,7 @@ function structEditRender(){
   m.innerHTML=`<div class="se-t">${td.symbol||''} ${esc(td.label||it.kind)}${it.etq?(' · '+esc(it.etq)):''}<span class="x" onclick="structEditClose()">✕</span></div>
     <div class="se-row"><label>Etiqueta</label><input id="seEtq" value="${esc(it.etq||'')}" onchange="structEditApply('etq',this.value)" style="width:70px"></div>
     <div class="se-row"><label>Tipo · color</label><select id="seKind" onchange="structEditApply('kind',this.value)">${tipos}</select></div>
+    <div class="se-row"><label>BIM</label><input id="seBim" value="${esc(it.bim||'')}" placeholder="p. ej. H0123" onchange="structEditApply('bim',this.value)" style="width:110px;font-family:Courier New,monospace"></div>
     <div class="se-row"><label>Salida</label><div class="se-sal">${LADOS.map(([v,l])=>`<button class="${sal0.includes(v)?'on':''}" title="Encender o apagar la salida por el lado ${_SAL_NOM[v]}: se pueden combinar dos o más (doble salida)" onclick="structEditApply('salidaLado','${v}')">${l}</button>`).join('')}<button class="${sal0?'':'on'}" style="grid-column:span 4" onclick="structEditApply('salida','')">sin salida</button></div></div>
     <div class="se-row"><label></label><span style="color:var(--text-2);font-size:10.5px">${sal0.length>1?('Doble salida: '+_salidaTxt(sal0)):'Toca dos lados para una doble salida (opuestos o contiguos).'}</span></div>
     <div class="se-row"><label>Tamaño (m)</label><input type="number" step="0.05" min="0.3" id="seW" value="${(w*mpx).toFixed(2)}" onchange="structEditApply('w',this.value)"> × <input type="number" step="0.05" min="0.3" id="seH" value="${(h*mpx).toFixed(2)}" onchange="structEditApply('h',this.value)"></div>
@@ -9983,6 +10178,7 @@ function structEditApply(campo, val){
   const it=_structSelIt(); if(!it) return;
   const mpx=it.kind==='est'?_mPxEst():_mPx(), mirror=S.structMirror!==false;
   if(campo==='etq'){ it.etq=String(val||'').trim(); if(!it.etq) delete it.etq; }
+  else if(campo==='bim'){ it.bim=String(val||'').trim().toUpperCase().replace(/\s+/g,' '); if(!it.bim) delete it.bim; }
   else if(campo==='kind'){ if(STRUCT_TYPES[val]) it.kind=val; }
   else if(campo==='salida'){ if(val) it.salida=val; else delete it.salida; delete it.salida_fuente; }
   else if(campo==='salidaLado'){ const set=new Set(String(it.salida||'').split('')); if(set.has(val)) set.delete(val); else set.add(val);
@@ -10003,7 +10199,7 @@ function structEditApply(campo, val){
   else if(campo==='cnDir'){ ['dir','servicio','ubic'].forEach(k=>delete it[k]);
     const d=_cnDirectorio().find(x=>x.id===val);
     if(d){ it.dir=d.id; it.nombre=d.nombre; it.servicio=d.servicio; it.ubic=d.ubic; if(CN_SIS[d.sis]) it.sis=d.sis; } }
-  if(mirror && campo!=='etq' && campo!=='mirror') _espejaGemela(it);
+  if(mirror && campo!=='etq' && campo!=='bim' && campo!=='mirror') _espejaGemela(it);
   sStruct(); renderSVG(); structEditRender();
 }
 // ── Correo neumático ─────────────────────────────────────────────────────────
@@ -10515,7 +10711,7 @@ function _vertAjusteHint(){
 function importarVerticalesNav(sinConfirmar){
   const NV=window.NAV_VERTICALES; if(!NV||!NV.floors){ alert('No se encontró la siembra SHARED_DATA/nav_verticales.js.\nGenerarla con _DEV/importa_verticales_navegacion.py'); return; }
   const pisos=Object.keys(NV.floors), total=pisos.reduce((a,p)=>a+NV.floors[p].filter(x=>x.kind!=='est').length,0);
-  const actuales=Object.values(structuresState).flat().filter(x=>x.kind!=='circulation' && !_esMarca(x.kind)).length;
+  const actuales=Object.values(structuresState).flat().filter(x=>x.kind!=='circulation' && x.kind!=='puente' && !_esMarca(x.kind)).length;
   if(!sinConfirmar && !confirm('Importar '+total+' ascensores/escaleras desde Navegación ('+pisos.join(', ')+')?\n\n'
       +'Se REEMPLAZAN los '+actuales+' ascensores/escaleras que hay ahora en el Atlas (las líneas de circulación se conservan).\n'
       +'Vienen de Navegación con conversión exacta: cada uno queda en el mismo píxel que allá, con su tipología y lado de puerta. '
@@ -10523,8 +10719,12 @@ function importarVerticalesNav(sinConfirmar){
       +(Object.keys(_vertAjusteStore()).length?'\n\nEl ajuste hecho con 🎯 flechas en '+Object.keys(_vertAjusteStore()).join(', ')+' se vuelve a aplicar solo.':''))) return;
   const pisosTodos=new Set([...pisos, ...Object.keys(structuresState)]);
   pisosTodos.forEach(p=>{
-    const lineas=(structuresState[p]||[]).filter(x=>x.kind==='circulation' || _esMarca(x.kind));   // se conservan (líneas, relojes, correo neumático)
+    const lineas=(structuresState[p]||[]).filter(x=>x.kind==='circulation' || x.kind==='puente' || _esMarca(x.kind));   // se conservan (líneas, puentes, relojes, correo neumático: Navegación no los trae)
     const nuevos=(NV.floors[p]||[]).filter(x=>x.kind!=='est').map(x=>({...x}));   // las plazas tienen su propio importar
+    // el BIM se escribe en el Atlas (Navegación no lo trae): se conserva por id, o por tipo + etiqueta + cercanía
+    const conBim=(structuresState[p]||[]).filter(x=>x.bim);
+    nuevos.forEach(n=>{ const o=conBim.find(x=>x.id===n.id) || conBim.find(x=>x.kind===n.kind && String(x.etq||'')===String(n.etq||'') && Math.hypot(x.x-n.x,x.y-n.y)<300);
+      if(o && !n.bim) n.bim=o.bim; });
     structuresState[p]=lineas.concat(nuevos);
     if(!structuresState[p].length) delete structuresState[p];
   });
@@ -10565,7 +10765,9 @@ function _aplicaParchesVerticales(forzar){
   }
   return aplicados;
 }
-window.addEventListener('load',()=>setTimeout(()=>{ if(typeof _SELFTEST!=='undefined'&&_SELFTEST) return; try{ _aplicaParchesVerticales(); }catch(e){} }, 1200));
+// en consulta (🟡/🔵) NO: la foto publicada ya trae los parches que se aplicaron en el Atlas maestro;
+// re-aplicarlos sumaba duplicados (p. ej. 6 ascensores de P5 con ids que Matías ya había reemplazado)
+window.addEventListener('load',()=>setTimeout(()=>{ if((typeof _SELFTEST!=='undefined'&&_SELFTEST) || S.viewOnly) return; try{ _aplicaParchesVerticales(); }catch(e){} }, 1200));
 // ── Relojes control desde el ORD 5040029-145 (SHARED_DATA/relojes_control.js) ──
 // Reemplaza los relojes de TODOS los pisos con la siembra; ascensores, escaleras y
 // líneas no se tocan. Se generan con _DEV/build_relojes_control.py.
@@ -10979,6 +11181,7 @@ function editBoxName(){
   let procSel = null; // ← Sala de procedimiento (Auto / General / Específica)
   let imgSel = null;  // ← Imagen (ion / mag / noion)
   let labInp = null; // ← Laboratorio: nº de puestos de toma
+  let procCupInp = null; // ← Sala de procedimiento: nº de cupos (por defecto 1)
   let bimInp = null;    // ← Código BIM del recinto
   let senInp = null;    // ← Señalética (nombre de letrero) del recinto
   let senNumInp = null; // ← Numeración de señalética del recinto
@@ -11087,6 +11290,21 @@ function editBoxName(){
     const procHint=document.createElement('div');
     procHint.style.cssText='font-size:9px;color:#86198f;font-style:italic;';
     procHint.textContent='Específica = con equipamiento específico asignado. En Auto se clasifica por el equipamiento del recinto.';
+    procCupInp=document.createElement('input');
+    procCupInp.type='number'; procCupInp.min='1'; procCupInp.step='1';
+    procCupInp.value=rProcCupos(id);
+    procCupInp.title='N° de cupos de la sala (por defecto 1)';
+    procCupInp.style.cssText='background:#fff;border:1px solid #64748b;border-radius:4px;color:#334155;padding:5px 10px;font-size:14px;outline:none;width:100%;font-weight:700;text-align:center;';
+    const procCupLbl=document.createElement('div');
+    procCupLbl.style.cssText='font-size:10px;color:#334155;text-transform:uppercase;letter-spacing:.5px;font-weight:700;';
+    procCupLbl.innerHTML='⭕ N° de cupos';
+    const procCupHint=document.createElement('div');
+    procCupHint.style.cssText='font-size:9px;color:#475569;font-style:italic;';
+    procCupHint.textContent='Toda sala cuenta 1 cupo. Indica más si atiende a varios pacientes a la vez (p. ej. Medicina Transfusional).';
+    const cupWrap=document.createElement('div');
+    cupWrap.style.cssText='display:none;flex-direction:column;gap:3px;padding:8px;background:#f8fafc;border:1px dashed #64748b;border-radius:6px;margin-top:2px;';
+    cupWrap.append(procCupLbl,procCupInp,procCupHint);
+    box.append(cupWrap);
     procWrap.append(procLbl,procSel,procHint);
     box.append(procWrap);
 
@@ -11153,6 +11371,7 @@ function editBoxName(){
       recWrap.style.display=(selectedType==='recup')?'flex':'none';
       pabWrap.style.display=(selectedType==='pabellon')?'flex':'none';
       procWrap.style.display=(selectedType==='proced')?'flex':'none';
+      cupWrap.style.display=CUPO_TIPOS.has(selectedType)?'flex':'none';
       imgWrap.style.display=(selectedType==='imagen')?'flex':'none';
       cnRow.style.display=(selectedType==='box')?'flex':'none';
       labWrap.style.display=(selectedType==='lab')?'flex':'none';
@@ -11335,6 +11554,10 @@ function editBoxName(){
         if(!nameState.labtoma)nameState.labtoma={};
         const labVal=(selectedType==='lab' && labInp)?Math.max(0,parseInt(labInp.value,10)||0):0;
         if(labVal>0){ nameState.labtoma[id]=labVal; } else { delete nameState.labtoma[id]; }
+        // Sala de procedimiento: nº de cupos; 1 (o vacío) es el valor por defecto y no se guarda.
+        if(!nameState.procCupos)nameState.procCupos={};
+        const cupVal=(CUPO_TIPOS.has(selectedType) && procCupInp)?(parseInt(procCupInp.value,10)||1):1;
+        if(cupVal>1){ nameState.procCupos[id]=cupVal; } else { delete nameState.procCupos[id]; }
       }
       sNames();
     }
@@ -11628,7 +11851,7 @@ function delSelected(){
 function toggleEdit(){
   if(S.viewOnly){ if(typeof tbInfo!=='undefined'&&tbInfo){tbInfo.textContent='👁 Modo consulta: solo lectura';setTimeout(()=>{if(tbInfo)tbInfo.textContent='';},2000);} return; }
   S.editMode=!S.editMode;
-  if(!S.editMode){S.drawMode=false;S.moveMode=false;S.selIds.clear();viewer.classList.remove('move-mode'); if(S.vertAjuste) vertAjusteFin(); if(S.structSel) structEditClose(); _cierraModosColocar();}
+  if(!S.editMode){S.drawMode=false;S.moveMode=false;S.secDraw=null;S.selIds.clear();viewer.classList.remove('move-mode'); if(S.vertAjuste) vertAjusteFin(); if(S.structSel) structEditClose(); _cierraModosColocar();}
   btnEdit.classList.toggle('active',S.editMode);
   btnDraw.style.display=(S.editMode&&S.level<3)?'':'none';
   { const bu=document.getElementById('btnUndo'); if(bu) bu.style.display=S.editMode?'':'none'; }
@@ -12843,7 +13066,7 @@ function openFichaRecinto(roomId){
   const _instN=(typeof codeInstances==='function')?codeInstances(code):1;
   const _m2=roomM2Label(roomId);
   const _ty=rType(roomId);
-  const _subT=_ty==='box'?(esNombreConsulta(nm)?'':'⚠ nombre fuera de los 6 de consulta'):_ty==='pabellon'?('🔪 '+PABELLON_LBL[rPabellon(roomId)||'mayor']):_ty==='proced'?('💉 '+PROC_LBL[rProcKind(roomId)]):_ty==='imagen'?(IMAGEN_ICO[rImagen(roomId)||'ion']+' '+IMAGEN_LBL[rImagen(roomId)||'ion']):'';
+  const _subT=_ty==='box'?(esNombreConsulta(nm)?'':'⚠ nombre fuera de los 6 de consulta'):_ty==='pabellon'?('🔪 '+PABELLON_LBL[rPabellon(roomId)||'mayor']):_ty==='proced'?('💉 '+PROC_LBL[rProcKind(roomId)]+(rProcCupos(roomId)>1?(' · ⭕ '+rProcCupos(roomId)+' cupos'):'')):_ty==='imagen'?(IMAGEN_ICO[rImagen(roomId)||'ion']+' '+IMAGEN_LBL[rImagen(roomId)||'ion']):_ty==='clinic'?('⭕ '+rProcCupos(roomId)+' cupo'+(rProcCupos(roomId)>1?'s':'')):'';
   const sub=[code?('Código '+code):'', tp, _subT, _m2?('📐 '+_m2):'', ctx.area.name, (ctx.floor?ctx.floor.name:(curFloor()?curFloor().name:S.floorId)), _instN>1?('1 de '+_instN+' instancias del código'):''].filter(Boolean).join(' · ');
   const _pa=rPadre(roomId), _pts=rPartes(roomId);
   document.getElementById('fkSub').textContent=sub+(_pa?(' · parte del recinto '+rName(_pa)):'')+(_pts.length?(' · recinto compuesto con '+_pts.map(x=>rName(x.id)).join(', ')):'');
@@ -13796,12 +14019,13 @@ function renderRightPanel(){
     const bk=esNombreConsulta(rName(r.id))?_consultaNorm(rName(r.id)):'_'; boxSub[bk]=(boxSub[bk]||0)+1;
   }}}
   // Salas de procedimiento: genéricas vs de especialidad, con matriz piso × AA/AC
-  let procGen=0, procDed=0; const procMxG={}, procMxD={};
+  let procGen=0, procDed=0, procCup=0, clinCup=0; const procMxG={}, procMxD={};
+  for(const f of FLOORS){ for(const a of f.areas){ for(const r of a.rooms){ if(rType(r.id)==='clinic' && (boxState.rooms[r.id]||[]).length) clinCup+=rProcCupos(r.id); }}}
   for(const f of FLOORS){ for(const a of f.areas){ for(const r of a.rooms){
     if(rType(r.id)!=='proced') continue;
     if(!(boxState.rooms[r.id]||[]).length) continue;
     const ded=rProcKind(r.id)==='dedicada';
-    ded?procDed++:procGen++;
+    ded?procDed++:procGen++; procCup+=rProcCupos(r.id);
     const mx=ded?procMxD:procMxG;
     (mx[f.id]=mx[f.id]||{AA:0,AC:0,sd:0})[roomAAC(r.id)]++;
   }}}
@@ -13842,6 +14066,7 @@ function renderRightPanel(){
         +'<button class="proc-tab on" id="procTabG" onclick="procShowTab(\'g\',event)">Generales ('+procGen+')</button>'
         +'<button class="proc-tab" id="procTabD" onclick="procShowTab(\'d\',event)">Específicas ('+procDed+')</button>'
         +'</div>'
+        +'<div style="font-size:10px;color:#86198f;font-weight:700;margin:0 0 3px" title="Toda sala cuenta 1 cupo salvo que se indique otro número en su edición">⭕ '+procCup+' cupos en total</div>'
         +'<div id="procMxG">'+aacMatrixHtml(procMxG)+'</div>'
         +'<div id="procMxD" style="display:none">'+aacMatrixHtml(procMxD)+'</div>';
     }
@@ -13858,7 +14083,7 @@ function renderRightPanel(){
   const cont=document.getElementById('cntOtros');
   if(cont){
     cont.innerHTML = otros.length
-      ? otros.map(t=>{ const m=ROOM_TYPES[t]||ROOM_TYPES['']; const sub=(t==='imagen')?('<div class="rp-break">'+Object.keys(IMAGEN_LBL).filter(k=>imgSub[k]).map(k=>IMAGEN_ICO[k]+' '+IMAGEN_LBL[k]+': '+imgSub[k]).join(' · ')+'</div>'):''; return `<div class="rp-count" style="margin-top:6px"><span class="lbl"><span class="sw" style="background:${m.col}"></span>${m.label}</span><span class="num">${byType[t].total}</span></div><div class="rp-break">${brk(byType[t].byFloor)}</div>${sub}`; }).join('')
+      ? otros.map(t=>{ const m=ROOM_TYPES[t]||ROOM_TYPES['']; const sub=(t==='imagen')?('<div class="rp-break">'+Object.keys(IMAGEN_LBL).filter(k=>imgSub[k]).map(k=>IMAGEN_ICO[k]+' '+IMAGEN_LBL[k]+': '+imgSub[k]).join(' · ')+'</div>'):(t==='clinic')?('<div class="rp-break" id="cntClinCup" title="Toda sala cuenta 1 cupo salvo que se indique otro número en su edición">⭕ '+clinCup+' cupos en total</div>'):''; return `<div class="rp-count" style="margin-top:6px"><span class="lbl"><span class="sw" style="background:${m.col}"></span>${m.label}</span><span class="num">${byType[t].total}</span></div><div class="rp-break">${brk(byType[t].byFloor)}</div>${sub}`; }).join('')
       : '<div class="rp-break" style="padding:4px 0">Sin otros tipos dibujados.</div>';
     const ob=document.getElementById('otrosCount');
     if(ob){ const oTot=otros.reduce((s,t)=>s+byType[t].total,0); ob.textContent=oTot?oTot:''; }
@@ -16821,7 +17046,7 @@ function revDeleteRoom(rid){
   delete boxState.rooms[rid];
   if(wsState.dots[rid]) delete wsState.dots[rid];
   if(wsState.beds && wsState.beds[rid]) delete wsState.beds[rid];
-  ['rooms','codes','types','bim','senaletica','senalNum','capacity','recup','pabellon','procKind','imagen','labtoma','bimMultiRev','bimRepRev']
+  ['rooms','codes','types','bim','senaletica','senalNum','capacity','recup','pabellon','procKind','imagen','labtoma','procCupos','bimMultiRev','bimRepRev']
     .forEach(k=>{ if(nameState[k]) delete nameState[k][rid]; });
   _deltaRemoveRoom(rid);
   S.selIds.delete(rid);
@@ -20052,25 +20277,62 @@ async function runSelfTest(){
       && a.b4==='301-1' && a.b7==='301-4' && a.b8==='302' && a.b9==='303-1' && a.b10==='303-2'
       && a.b11==='401' && a.b12===undefined;
   });
-  T('Tipologías: Imagen con 3 blindajes + insignias de subtipo en el plano', ()=>{
+  T('Tipologías: Imagen con 3 blindajes + rótulo «tipo (clase)» centrado: tipo · nombre · PMA · BIM', ()=>{
     if(!ROOM_TYPES.imagen || ROOM_TYPES.imagen.col!=='#65A30D') return false;
     const nivel=S.level, aPrev=S.areaId, tPrev=nameState.types['st_r1'], pkPrev=nameState.procKind['st_r1'], imPrev=nameState.imagen['st_r1'];
     const badge=()=>[...svg.querySelectorAll('text')].map(t=>t.textContent).join('|');
     S.level=2; S.areaId='st_a';   // las insignias de subtipo se dibujan en la vista de área
     nameState.types['st_r1']='imagen'; delete nameState.imagen['st_r1']; renderSVG();
-    const defIon=badge().includes('Blindaje ionizante');
+    const defIon=badge().includes('Imagen (Blindaje ionizante)');
     nameState.imagen['st_r1']='mag'; renderSVG();
-    const mag=badge().includes('🧲 Blindaje magnético');
+    const mag=badge().includes('Imagen (Blindaje magnético)');
     nameState.imagen['st_r1']='noion'; renderSVG();
-    const noion=badge().includes('No ionizante');
+    const noion=badge().includes('Imagen (No ionizante)');
     nameState.types['st_r1']='proced'; nameState.procKind['st_r1']='generica'; renderSVG();
-    const gen=badge().includes('💉 General');
+    const gen=badge().includes('Procedimiento (General)');
     nameState.procKind['st_r1']='dedicada'; renderSVG();
-    const ded=badge().includes('💉 Específica');
+    const ded=badge().includes('Procedimiento (Específico)');
+    // orden y centrado: tipo arriba, luego nombre, PMA y BIM; el bloque al medio de la caja
+    const bPrev=nameState.bim['st_r1']; nameState.bim['st_r1']='Z0042'; renderSVG();
+    const yDe=q=>{ const t=[...svg.querySelectorAll(q)].find(x=>x.closest('svg')===svg && Math.abs(parseFloat(x.getAttribute('x'))-(bounds(boxState.rooms['st_r1']).x+bounds(boxState.rooms['st_r1']).w/2))<1); return t?parseFloat(t.getAttribute('y')):NaN; };
+    const yT=yDe('.room-tipo'), yN=yDe('.room-label'), yB=yDe('.room-bim'), bb=bounds(boxState.rooms['st_r1']);
+    const orden=yT<yN && yN<yB && Math.abs((yT+yB)/2-(bb.y+bb.h/2))<bb.h*0.25;
+    if(bPrev) nameState.bim['st_r1']=bPrev; else delete nameState.bim['st_r1'];
     nameState.types['st_r1']=tPrev; if(pkPrev)nameState.procKind['st_r1']=pkPrev; else delete nameState.procKind['st_r1'];
     if(imPrev)nameState.imagen['st_r1']=imPrev; else delete nameState.imagen['st_r1'];
     S.level=nivel; S.areaId=aPrev; renderSVG();
-    return defIon && mag && noion && gen && ded;
+    return defIon && mag && noion && gen && ded && orden;
+  });
+  T('Sala de procedimiento y Clínica: 1 cupo por defecto, N° de cupos editable, rótulo «⭕ N cupos» y total en Tipologías', ()=>{
+    const nivel=S.level, aPrev=S.areaId, tPrev=nameState.types['st_r1'], cPrev=nameState.procCupos['st_r1'];
+    const badge=()=>[...svg.querySelectorAll('text')].map(t=>t.textContent).join('|');
+    try{
+      S.level=2; S.areaId='st_a'; nameState.types['st_r1']='proced'; delete nameState.procCupos['st_r1']; renderSVG();
+      const def=rProcCupos('st_r1')===1 && !badge().includes('⭕');
+      renderRightPanel(); const tot0=(document.getElementById('cntProcBreak')||{}).textContent||'';
+      nameState.procCupos['st_r1']=4; renderSVG();
+      const tres=rProcCupos('st_r1')===4 && badge().includes('⭕ 4 cupos');
+      renderRightPanel(); const tot1=(document.getElementById('cntProcBreak')||{}).textContent||'';
+      const n=x=>parseInt((x.match(/⭕ (\d+) cupos en total/)||[])[1],10);
+      nameState.types['st_r1']='clinic'; renderSVG(); renderRightPanel();
+      const clin=badge().includes('⭕ 4 cupos') && /⭕ \d+ cupos en total/.test((document.getElementById('cntClinCup')||{}).textContent||'');
+      return def && tres && n(tot1)-n(tot0)===3 && clin;
+    } finally {
+      nameState.types['st_r1']=tPrev; if(cPrev)nameState.procCupos['st_r1']=cPrev; else delete nameState.procCupos['st_r1'];
+      S.level=nivel; S.areaId=aPrev; renderSVG(); renderRightPanel();
+    }
+  });
+  T('Rótulo en recinto en L/U: si el centro cae fuera de la geometría, va al rectángulo más grande', ()=>{
+    const nivel=S.level, aPrev=S.areaId, shPrev=JSON.parse(JSON.stringify(boxState.rooms['st_r1']));
+    try{
+      const b0=bounds(shPrev), X=b0.x, Y=b0.y;
+      // L invertida: barra alta a la izquierda (chica) y barra baja ancha; el centro del contorno queda en el hueco
+      boxState.rooms['st_r1']=[{x:X,y:Y,w:300,h:900},{x:X+300,y:Y+600,w:1500,h:300}];
+      S.level=2; S.areaId='st_a'; renderSVG();
+      const t=[...svg.querySelectorAll('.room-label')].find(x=>x.textContent && rName('st_r1').startsWith(x.textContent.slice(0,3)));
+      const x=t?parseFloat(t.getAttribute('x')):NaN, y=t?parseFloat(t.getAttribute('y')):NaN;
+      return Math.abs(x-(X+300+750))<2 && y>Y+600 && y<Y+900;
+    } finally { boxState.rooms['st_r1']=shPrev; S.level=nivel; S.areaId=aPrev; renderSVG(); }
   });
   T('Consultas: el nombre es 1 de 6, sugerencia (nombre / PMA-BIM / Kine / Entrevista) y revisión renombra', ()=>{
     const tPrev=nameState.types['st_r1'], nmPrev=nameState.rooms['st_r1'], bimPrev=nameState.bim['st_r1'], CSprev=window.CONSULTA_SUBTIPOS;
@@ -20968,6 +21230,56 @@ async function runSelfTest(){
     finally{ _entOn=prev; S.floorId=fP; S.level=lP; renderSVG(); }
     return n>20 && B && B.x<0 && B.y<0 && B.w>IMG_W;
   });
+  T('Sectores dibujados: mandan sobre los automáticos, recinto por centro, perímetro, ✕ por rectángulo y velo', ()=>{
+    const ids=['st_da','st_db'], rooms=[], prevN=nameState.areas.st_sec, prevS=S.sector, prevSec=(nameState.sectores||{}).st_sec, fA=S.areaId, fL=S.level, fE=S.editMode;
+    let L=[], per=0, xs=0, velo=0, bar='', borr=false;
+    try{
+      nameState.areas.st_sec='HOSPITALIZACION MQ 9'; nameState.sectores=nameState.sectores||{};
+      ids.forEach((p,i)=>{ for(let j=0;j<6;j++){ const id=p+j; rooms.push({id}); boxState.rooms[id]=[{x:j*120,y:i*1000,w:100,h:100}]; nameState.codes[id]=(31+i)+'.3.'+j; } });
+      // 3 sectores dibujados en una sola unidad PMA: A y B parten la fila 1, C toma la fila 2 con dos rectángulos
+      nameState.sectores.st_sec=[{k:'A',r:[{x:-10,y:-10,w:350,h:130}]},{k:'B',r:[{x:350,y:-10,w:400,h:130}]},{k:'C',r:[{x:-10,y:990,w:300,h:130},{x:290,y:990,w:460,h:130}]}];
+      const A={id:'st_sec',rooms};
+      L=_sectores(A);
+      S.level=2; S.areaId='st_sec'; S.editMode=true; S.sector={area:'st_sec',k:'C'};
+      _sectorLayer(A); per=svg.querySelectorAll('.sector-perim').length; xs=svg.querySelectorAll('.sector-x').length; _secSelRender(A); bar=document.getElementById('secSel').textContent;
+      svg.querySelectorAll('.sector-layer').forEach(g=>g.remove());
+      S.editMode=false; _sectorLayer(A); velo=svg.querySelectorAll('.sector-velo').length; svg.querySelectorAll('.sector-layer').forEach(g=>g.remove());
+      S.editMode=true; _secQuitarRect('st_sec','C',1); borr=_sectores(A).find(s=>s.k==='C').ids.size===3;
+    } finally {
+      rooms.forEach(r=>{ delete boxState.rooms[r.id]; delete nameState.codes[r.id]; });
+      if(prevN===undefined) delete nameState.areas.st_sec; else nameState.areas.st_sec=prevN;
+      if(prevSec===undefined) delete nameState.sectores.st_sec; else nameState.sectores.st_sec=prevSec;
+      S.sector=prevS; S.areaId=fA; S.level=fL; S.editMode=fE; renderSVG();
+    }
+    return L.map(s=>s.k+s.ids.size).join()==='A3,B3,C6' && L.every(s=>s.man) && per===3 && xs===2 && velo===1 && borr
+      && /＋ Sector/.test(bar) && /Dibujar/.test(bar) && /Automáticos/.test(bar);
+  });
+  T('Sectores: cambiar letra, imán a bordes y calce entre pisos por ascensores de igual letra', ()=>{
+    const prevSec=(nameState.sectores||{}).st_sec, prevN=nameState.areas.st_sec, fA=S.areaId, fL=S.level, fE=S.editMode, pS=S.sector, pP=window.prompt;
+    const sA=structuresState.ZZ1, sB=structuresState.ZZ2;
+    let letra=false, iman=false, calce=false, malo=false;
+    try{
+      nameState.areas.st_sec='HOSPITALIZACION MQ 9'; nameState.sectores=nameState.sectores||{};
+      nameState.sectores.st_sec=[{k:'A',r:[{x:0,y:0,w:300,h:300}]},{k:'B',r:[{x:400,y:0,w:300,h:300}]}];
+      const A={id:'st_sec',rooms:[]}, fl=curFloor(); fl.areas.push(A); S.level=2; S.areaId='st_sec'; S.editMode=true; S.sector={area:'st_sec',k:'A'};
+      try{ window.prompt=()=>'b'; secLetra(); const dup=nameState.sectores.st_sec.map(x=>x.k).join()==='A,B';   // B ya existe: no cambia
+           window.prompt=()=>'d'; secLetra(); letra=dup && nameState.sectores.st_sec.map(x=>x.k).join()==='D,B' && S.sector.k==='D'; }
+      finally{ const i=fl.areas.indexOf(A); if(i>=0) fl.areas.splice(i,1); }
+      iman=_secIman(103,[0,100,300],10)===100 && _secIman(150,[0,100,300],10)===150;
+      // piso ZZ2 = ZZ1 corrido 500,200 y escala 1,02; un ascensor desplazado (atípico) no debe torcer el calce
+      const asc=(e,x,y)=>({id:'zz'+e+x,kind:'asc-G',etq:e,x,y});
+      structuresState.ZZ1=[asc('A',0,0),asc('B',1000,0),asc('C',0,1000),asc('D',1000,1000),asc('E',500,500)];
+      structuresState.ZZ2=[asc('A',500,200),asc('B',1520,200),asc('C',500,1220),asc('D',1520,1220),asc('E',1900,1900)];
+      const T=_secTransf('ZZ1','ZZ2'); calce=!!T && Math.abs(T.k-1.02)<1e-3 && Math.abs(T.tx-500)<1 && Math.abs(T.ty-200)<1 && T.n===4;
+      malo=_secTransf('ZZ1','ZZ_nada')===null;
+    } finally {
+      window.prompt=pP; if(sA===undefined) delete structuresState.ZZ1; else structuresState.ZZ1=sA; if(sB===undefined) delete structuresState.ZZ2; else structuresState.ZZ2=sB;
+      if(prevN===undefined) delete nameState.areas.st_sec; else nameState.areas.st_sec=prevN;
+      if(prevSec===undefined) delete nameState.sectores.st_sec; else nameState.sectores.st_sec=prevSec;
+      S.areaId=fA; S.level=fL; S.editMode=fE; S.sector=pS; renderSVG();
+    }
+    return letra && iman && calce && malo;
+  });
   T('Sectores de Hospitalizados: unidades PMA → A·B·C, sin código al vecino; velo y selector en vista 2', ()=>{
     const ids=['st_sa','st_sb','st_sc','st_sx'], rooms=[], prevN=nameState.areas.st_sec, prevS=S.sector;
     const R=(i,u,x)=>{ for(let j=0;j<5;j++){ const id=ids[i]+j; rooms.push({id}); boxState.rooms[id]=[{x:x+j*120,y:0,w:100,h:100}]; if(u) nameState.codes[id]=u+'.3.'+j; } };
@@ -21496,6 +21808,20 @@ async function runSelfTest(){
       return e.etq==='7' && e.x===1500 && e.y===900 && num;
     } finally { window.VERTICALES_PARCHES=Lprev; S.level=nivel; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
   });
+  T('Puente AA ↔ AC: tipo del grupo de verticales, se dibuja con barandas y su etiqueta, e «Importar de Navegación» lo conserva', ()=>{
+    const snap=JSON.stringify(structuresState), nivel=S.level, NVp=window.NAV_VERTICALES;
+    try{
+      S.level=1; structuresState[fl.id]=[{id:'pu1',kind:'puente',x:1500,y:900,w:700,h:200,etq:'1'},{id:'s1',kind:'stair',x:3000,y:900,w:200,h:300}];
+      renderSVG();
+      const m=svg.querySelector('.struct-marker[data-k="puente"]');
+      const dib=!!m && m.querySelectorAll('.struct-baranda').length===2 && [...m.querySelectorAll('text')].some(x=>/🌉 1/.test(x.textContent)) && /Puente AA ↔ AC 1/.test(m.querySelector('title').textContent);
+      const enMenu=AGREGAR_MENU.some(g=>g.it.some(o=>o.k==='puente')) && !!document.querySelector('.struct-opt[data-kind="puente"]') && !_esMarca('puente');
+      window.NAV_VERTICALES={floors:{[fl.id]:[{id:'zz',kind:'stair',x:3005,y:900,w:200,h:300}]}};
+      importarVerticalesNav(true);
+      const L=structsOf(fl.id), queda=L.some(x=>x.id==='pu1'&&x.x===1500) && L.some(x=>x.id==='zz') && !L.some(x=>x.id==='s1');
+      return dib && enMenu && queda;
+    } finally { window.NAV_VERTICALES=NVp; S.level=nivel; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
+  });
   T('Verticales: doble salida en cualquier combinación de lados (opuestos o contiguos) desde el panel; dos flechas y la gemela copia', ()=>{
     const snap=JSON.stringify(structuresState), nivel=S.level, ed=S.editMode, sel=S.structSel, mir=S.structMirror;
     try{
@@ -22005,7 +22331,7 @@ async function runSelfTest(){
       { const pe=document.getElementById('structEdit'); if(pe) pe.style.display='none'; const b=document.getElementById('btnCorreoN'); if(b) b.classList.toggle('active',S.correoN!==false); }
       _rpFix(false); Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
   });
-  T('Relojes transversales: en vista 2 el reloj se edita (arrastrable) y el ascensor no captura clics; colocar no selecciona el recinto de abajo', ()=>{
+  T('Relojes y verticales en vista 2: con ✏ Editar el reloj y el ascensor se editan (tiradores); sin editar el ascensor no captura clics; colocar no selecciona el recinto de abajo', ()=>{
     const snap=JSON.stringify(structuresState), nivel=S.level, ed=S.editMode, a0=S.areaId; _rpFix(true);
     try{
       S.editMode=true; S.level=2; S.areaId='st_a';
@@ -22013,14 +22339,18 @@ async function runSelfTest(){
       renderSVG();
       const ms=[...svg.querySelectorAll('.struct-marker')]; const rel=ms.find(m=>m.querySelector('.struct-reloj')), asc=ms.find(m=>!m.querySelector('.struct-reloj'));
       const editable=!!rel && rel.getAttribute('pointer-events')!=='none' && rel.querySelectorAll('.struct-resize').length===4;
-      const inerte=!!asc && asc.getAttribute('pointer-events')==='none';
+      const ascEdit=!!asc && asc.getAttribute('pointer-events')!=='none' && asc.querySelectorAll('.struct-resize').length===4;
+      S.editMode=false; renderSVG();
+      const asc2=[...svg.querySelectorAll('.struct-marker')].find(m=>!m.querySelector('.struct-reloj'));
+      const inerte=!!asc2 && (asc2.getAttribute('pointer-events')==='none' || (asc2.closest('.structures-layer')||{getAttribute:()=>''}).getAttribute('pointer-events')==='none');
+      S.editMode=true; renderSVG();
       // colocar: el clic en captura se detiene en el svg (no llega al recinto)
       startStructMode('reloj'); const S0=structsOf(fl.id).length; didPan=false;   // (startStructMode redibuja: el recinto se busca después)
       let llegoAlRecinto=false; const room=svg.querySelector('rect.room-box')||svg.firstChild;
       const esp=ev=>{ llegoAlRecinto=true; }; room.addEventListener('click', esp);
       const r=svg.getBoundingClientRect(); room.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:r.left+r.width/2,clientY:r.top+r.height/2}));
       const puso=structsOf(fl.id).length===S0+1; closeStructMode(); room.removeEventListener('click', esp);
-      return editable && inerte && puso && !llegoAlRecinto;
+      return editable && ascEdit && inerte && puso && !llegoAlRecinto;
     } finally { S.level=nivel; S.editMode=ed; S.areaId=a0; _rpFix(false); Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
   });
   T('📐 Muros: rectángulo = 4 muros; forma en L = 6 muros con perímetro exacto; la puerta se asigna a su muro y se descuenta', ()=>{

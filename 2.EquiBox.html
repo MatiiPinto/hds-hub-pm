@@ -27,9 +27,13 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .header-title{font-size:22px;font-weight:800;color:#e8f4fd;letter-spacing:-.3px}
 .header-subtitle{font-size:10px;color:var(--cyan);letter-spacing:1.8px;text-transform:uppercase}
 .header-search{flex:1;max-width:420px;position:relative}
-.svc-atlas{display:flex;align-items:center;gap:6px;margin-left:12px}
-.svc-atlas select{max-width:300px;padding:8px 12px;border:1.5px solid rgba(255,255,255,.15);border-radius:24px;background:rgba(255,255,255,.08);color:#e8f4fd;font-size:13px;outline:none;cursor:pointer}
-.svc-atlas select.on{border-color:#4aadd6;background:rgba(74,173,214,.25);font-weight:700}
+.svc-atlas{display:flex;align-items:center;gap:8px;padding:10px 16px 0}
+.svc-atlas label{font-size:13px;font-weight:700;color:#1D2D5B}
+.svc-atlas select{min-width:320px;max-width:460px;padding:7px 12px;border:1.5px solid #cbd5e1;border-radius:20px;background:#fff;color:#1D2D5B;font-size:13px;outline:none;cursor:pointer}
+.svc-atlas select.on{border-color:#0e7490;background:#ecfeff;font-weight:700}
+.est-btn{padding:6px 12px;border:1.5px solid #cbd5e1;border-radius:20px;background:#fff;color:#1D2D5B;font-size:12.5px;font-weight:700;cursor:pointer}
+.est-btn.on{background:#0e7490;border-color:#0e7490;color:#fff}
+.est-btn span{font-size:11px;opacity:.8}
 .svc-atlas select option,.svc-atlas select optgroup{color:#1D2D5B;background:#fff}
 .svc-atlas-nota{display:none;margin:8px 16px 0;padding:7px 12px;border-radius:8px;background:#eff8fc;border:1px solid #bfe3f2;color:#1D2D5B;font-size:12px}
 .header-search input{width:100%;padding:9px 36px 9px 14px;border:1.5px solid rgba(255,255,255,.15);border-radius:24px;background:rgba(255,255,255,.08);color:#e8f4fd;font-size:14px;outline:none;transition:border .2s}
@@ -128,8 +132,9 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 .no-doc{color:var(--muted);font-size:12px;font-style:italic;padding:8px 0}
 
 /* ── FILTER BAR ─────────────────────── */
-.dim-bar { display:flex; align-items:center; gap:6px; padding:10px 20px 0; background:white; border-bottom: none; flex-wrap:wrap; }
-.dim-btn { display:inline-flex; align-items:center; gap:5px; padding:8px 20px; border-radius:8px 8px 0 0; font-size:13px; font-weight:700; border:1.5px solid #e2e8f0; border-bottom:none; background:#f8fafc; cursor:pointer; transition:all .15s; color:#64748b; position:relative; bottom:-1px; }
+.dim-bar { display:flex; align-items:flex-end; gap:4px; padding:10px 16px 0; background:white; border-bottom: none; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:thin; }
+.dim-sep { flex:0 0 1px; align-self:center; height:20px; background:#cbd5e1; margin:0 6px; }
+.dim-btn { display:inline-flex; align-items:center; gap:4px; padding:7px 11px; white-space:nowrap; flex:0 0 auto; border-radius:8px 8px 0 0; font-size:12.5px; font-weight:700; border:1.5px solid #e2e8f0; border-bottom:none; background:#f8fafc; cursor:pointer; transition:all .15s; color:#64748b; position:relative; bottom:-1px; }
 .dim-btn.active { background:white; border-bottom:2px solid white; }
 .dim-btn.dim-verde.active   { border-color:#16a34a; color:#16a34a; }
 .dim-btn.dim-azul.active    { border-color:#2563eb; color:#2563eb; }
@@ -414,9 +419,6 @@ table.excel-tbl tr:nth-child(even) td{background:#f8fafc}
     <input type="text" id="searchInput" placeholder="Buscar equipo, marca, modelo, proveedor, tipología, EETT…">
     <button class="search-clear" id="clearBtn" onclick="clearSearch()">×</button>
   </div>
-  <div class="svc-atlas" title="Servicios del Atlas (lista vigente: SHARED_DATA/servicios_atlas.js)">
-    <select id="svcAtlasSel" onchange="setSvcAtlas(this.value)"><option value="">Todos los servicios</option></select>
-  </div>
   <div class="header-stats">
     <div class="hstat"><div class="hstat-n" id="statVisible">524</div><div class="hstat-l">Tipologías</div></div>
     <div class="hstat"><div class="hstat-n" id="statMedico">…</div><div class="hstat-l">Equipos médicos y mobiliario</div></div>
@@ -435,15 +437,22 @@ table.excel-tbl tr:nth-child(even) td{background:#f8fafc}
   <button class="dim-btn dim-verde active" data-dim="categoria" data-color="verde" onclick="setDim('categoria',this)">Categoría</button>
   <button class="dim-btn dim-verde" data-dim="tecnologia" data-color="verde" onclick="setDim('tecnologia',this)">Tecnología</button>
   <button class="dim-btn dim-azul" data-dim="especialidad" data-color="azul" onclick="setDim('especialidad',this)">Especialidad</button>
-  <button class="dim-btn dim-naranja" data-dim="apoyo" data-color="naranja" onclick="setDim('apoyo',this)">Apoyo Diag. y Terapéutico</button>
-  <button class="dim-btn dim-violeta" data-dim="traslados" data-color="violeta" onclick="setDim('traslados',this)" title="Equipos propios del hospital actual que se trasladan: 4 estados, por subdirección (corte 16-09-2026)">🚚 Traslados <span id="traBadge" style="background:#7c3aed;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
-  <button class="dim-btn dim-rosa" data-dim="comodatos" data-color="rosa" onclick="setDim('comodatos',this)" title="Equipos de terceros en comodato: 4 estados, por subdirección (corte 16-09-2026)">🤝 Comodatos <span id="comBadge" style="background:#db2777;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
-  <button class="dim-btn dim-cian" data-dim="seguimiento" data-color="cian" onclick="setDim('seguimiento',this)" title="Hoja de ruta oficial del traslado de equipos médicos y casos de coordinación levantados del correo (visitas técnicas, factibilidades, requerimientos de instalación). Solo HUB local.">📬 Seguimiento <span id="segBadge" style="background:#0e7490;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
-  <button class="dim-btn dim-cafe" data-dim="mobiliario" data-color="cafe" onclick="setDim('mobiliario',this)" title="Consulta rápida del Mobiliario No Clínico: cómo es cada mueble (foto, medidas, materiales, ficha técnica), cuántos hay y dónde. Ej.: sofá, sillón clínico, silla de escritorio.">🪑 Mobiliario <span id="mncBadge" style="background:#92400e;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
-  <button class="dim-btn dim-ambar" data-dim="revision" data-color="ambar" onclick="setDim('revision',this)" title="Casos del cruce con el Excel de despliegue que requieren validación manual">⚠ Revisión <span id="revBadge" style="background:#d97706;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
-  <button class="dim-btn dim-rojo" data-dim="necesidades" data-color="rojo" onclick="setDim('necesidades',this)" title="ORD. SSMO N° 5040029-154: equipos que no pueden operar por falta de accesorios y/o componentes no considerados en la adquisición">🧩 Necesidades no consideradas <span id="necBadge" style="background:#b91c1c;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
-  <button class="dim-btn dim-verde" data-dim="costos" data-color="verde" onclick="setDim('costos',this)" title="Costos y compras por tipología: licitaciones de Mercado Público, insumos proyectados y convenios, con totales sin doble conteo. Solo HUB local.">💲 Costos</button>
-  <button class="dim-btn dim-azul" data-dim="documentacion" data-color="azul" onclick="setDim('documentacion',this)" title="Ficha por tipología: manuales faltantes, lo pedido a la SC el 12-10, diferencias con la OC y año de reposición">📄 Documentación</button>
+  <button class="dim-btn dim-naranja" data-dim="apoyo" data-color="naranja" onclick="setDim('apoyo',this)" title="Apoyo diagnóstico y terapéutico">Apoyo Dx/Tx</button>
+  <button class="dim-btn dim-cafe" data-dim="mobiliario" data-color="cafe" onclick="setDim('mobiliario',this)" title="Consulta rápida del Mobiliario No Clínico: cómo es cada mueble (foto, medidas, materiales, ficha técnica), cuántos hay y dónde. Ej.: sofá, sillón clínico, silla de escritorio.">Mobiliario <span id="mncBadge" style="background:#92400e;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
+  <span class="dim-sep"></span>
+  <button class="dim-btn dim-violeta" data-dim="traslados" data-color="violeta" onclick="setDim('traslados',this)" title="Equipos propios del hospital actual que se trasladan: 4 estados, por subdirección (corte 16-09-2026)">Traslados <span id="traBadge" style="background:#7c3aed;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
+  <button class="dim-btn dim-rosa" data-dim="comodatos" data-color="rosa" onclick="setDim('comodatos',this)" title="Equipos de terceros en comodato: 4 estados, por subdirección (corte 16-09-2026)">Comodatos <span id="comBadge" style="background:#db2777;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
+  <button class="dim-btn dim-cian" data-dim="seguimiento" data-color="cian" onclick="setDim('seguimiento',this)" title="Hoja de ruta oficial del traslado de equipos médicos y casos de coordinación levantados del correo (visitas técnicas, factibilidades, requerimientos de instalación). Solo HUB local.">Seguimiento <span id="segBadge" style="background:#0e7490;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
+  <span class="dim-sep"></span>
+  <button class="dim-btn dim-verde" data-dim="costos" data-color="verde" onclick="setDim('costos',this)" title="Costos y compras por tipología: licitaciones de Mercado Público, insumos proyectados y convenios, con totales sin doble conteo. Solo HUB local.">Costos</button>
+  <button class="dim-btn dim-azul" data-dim="documentacion" data-color="azul" onclick="setDim('documentacion',this)" title="Ficha por tipología: manuales faltantes, lo pedido a la SC el 12-10, diferencias con la OC y año de reposición">Documentación</button>
+  <button class="dim-btn dim-rojo" data-dim="necesidades" data-color="rojo" onclick="setDim('necesidades',this)" title="ORD. SSMO N° 5040029-154: equipos que no pueden operar por falta de accesorios y/o componentes no considerados en la adquisición">Necesidades <span id="necBadge" style="background:#b91c1c;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
+  <button class="dim-btn dim-ambar" data-dim="revision" data-color="ambar" onclick="setDim('revision',this)" title="Casos del cruce con el Excel de despliegue que requieren validación manual">Revisión <span id="revBadge" style="background:#d97706;color:#fff;border-radius:9px;padding:0 6px;font-size:10px;font-weight:800"></span></button>
+</div>
+<div class="svc-atlas" id="svcAtlasRow" title="Servicios del Atlas (lista vigente: SHARED_DATA/servicios_atlas.js)">
+  <label for="svcAtlasSel">🏥 Servicio</label>
+  <select id="svcAtlasSel" onchange="setSvcAtlas(this.value)"><option value="">Todos los servicios</option></select>
+  <button type="button" id="estBtn" class="est-btn" onclick="toggleEst()" title="Equipos con una parte que se reprocesa y guarda en Esterilización (piezas de mano, ópticas, baterías…). Lista definida a mano.">🧼 Parte en Esterilización <span id="estCount"></span></button>
 </div>
 <div class="subtab-bar" id="subtabBar"></div>
 <div class="cross-bar" id="crossBar"></div>
@@ -493,6 +502,7 @@ function _eettCargar(){
 <script src="SHARED_DATA/equibox_ficha.js"></script>
 <script src="SHARED_DATA/equibox_compras.js"></script>
 <script src="SHARED_DATA/servicios_atlas.js"></script>
+<script src="SHARED_DATA/equibox_esterilizacion.js"></script>
 <script src="SHARED_DATA/mnc_catalogo.js"></script>
 <!-- traslados y comodatos EMMC en 4 estados, por subdirección (corte 16-09-2026 · libro consolidado) -->
 <script src="SHARED_DATA/traslados_comodatos_2026.js"></script>
@@ -856,7 +866,7 @@ let crossEsp   = null;
 let crossTec   = null;
 let crossArea  = null;
 let crossSvc   = null;
-let svcAtlas = null, svcAtlasEmmc = null;   // filtro por servicio del Atlas (ver FILTRO POR SERVICIO DEL ATLAS)
+let svcAtlas = null, svcAtlasEmmc = null, soloEst = false;   // filtro por servicio del Atlas (ver FILTRO POR SERVICIO DEL ATLAS)
 let searchTerm = '';
 // ── ÍNDICE DE BÚSQUEDA INTEGRAL ───────────────────────────────
 // Un blob en minúsculas por equipo: identificación + clasificaciones + texto
@@ -949,6 +959,7 @@ function _effectiveKeysEB(b, dim) {
 function getField(box, dim) { return _effectiveKeysEB(box, dim); }
 function matchesDim(box, dim, val) {
   if(val==='all') return true;
+  if(typeof val==='string' && val.startsWith('g:')) return grupoSvc(box)===val.slice(2);
   const hidden = _hiddenGroupsEB[dim]||[];
   if(hidden.includes(val)) return false;
   return _effectiveKeysEB(box, dim).includes(val);
@@ -1005,10 +1016,24 @@ function buildSubtabs() {
     return;
   }
   var hidden       = new Set(_hiddenGroupsEB[activeDim]||[]);
-  var visibleBoxes = BOXES.filter(function(b){ return !_hiddenIds.has(b.id) && (!svcAtlasEmmc || enSvcAtlas(b)); });
+  var visibleBoxes = BOXES.filter(function(b){ return !_hiddenIds.has(b.id) && pasaSvc(b); });
   var color = DIM_COLOR[activeDim]||'verde';
   var tabClass = 'tab-'+color;
   var html = '';
+
+  // Servicio del Atlas elegido: grupos automáticos (tecnología o, si no tiene, categoría)
+  if (svcAtlasEmmc && activeDim === 'categoria') {
+    var gc = {};
+    visibleBoxes.forEach(function(b){ var g = grupoSvc(b); gc[g] = (gc[g]||0)+1; });
+    var gs = Object.keys(gc).sort(function(x,y){ return (x===GRUPO_OTROS)-(y===GRUPO_OTROS) || gc[y]-gc[x] || x.localeCompare(y); });
+    html = '<button class="filter-tab '+tabClass+(activeSub==='all'?' active':'')+'" onclick="setSub(\'all\',this)"><span class="tab-count">'+visibleBoxes.length+'</span>Todo el servicio</button>';
+    gs.forEach(function(g){
+      var k = 'g:'+g;
+      html += '<button class="filter-tab '+tabClass+(activeSub===k?' active':'')+'" onclick=\'setSub('+JSON.stringify(k)+',this)\'><span class="tab-count">'+gc[g]+'</span>'+g+'</button>';
+    });
+    document.getElementById('subtabBar').innerHTML = html;
+    return;
+  }
 
   if (ASSIGNABLE_DIMS.includes(activeDim)) {
     // Sub-tabs = clinical services assigned to this dim
@@ -1809,7 +1834,7 @@ function renderGrid(){
     if(crossArea && !matchesDim(b,'area',        crossArea)) return false;
     if(crossSvc  && !matchesDim(b,'servicio',    crossSvc))  return false;
     if(activeSvcFilter && !(b.servicios_clinicos||[]).includes(activeSvcFilter)) return false;
-    if(svcAtlasEmmc && !enSvcAtlas(b)) return false;
+    if(!pasaSvc(b)) return false;
     if(activeSubtype){ var st=SUBTYPES.find(function(t){ return t.key===activeSubtype; }); if(st && !st.cats.includes(b.category)) return false; }
     if(term){
       if(!window.EETT_DATA && !window._eettP) _eettCargar().then(function(){ _searchIdx=null; renderGrid(); });   // la búsqueda incluye el texto de la EETT
@@ -2657,7 +2682,7 @@ function renderCostosGeneral(){
   const svcs = [...new Set(L.flatMap(x => x.b.servicios_clinicos || []))].sort();
   if (_cxAmb) L = L.filter(x => x.t.lic.some(l => LIC[l.id].ambito === _cxAmb));
   if (_cxSvc) L = L.filter(x => (x.b.servicios_clinicos || []).includes(_cxSvc));
-  if (svcAtlasEmmc) L = L.filter(x => enSvcAtlas(x.b));
+  if (svcAtlasEmmc || soloEst) L = L.filter(x => pasaSvc(x.b));
   if (_cxQ) L = L.filter(x => (x.b.name + ' ' + x.b.code).toLowerCase().includes(_cxQ));
   const ids = new Set(); L.forEach(x => x.t.lic.forEach(l => { if (!_cxAmb || LIC[l.id].ambito === _cxAmb) ids.add(l.id); }));
   const vig = [...ids].map(i => LIC[i]).filter(l => CX_VIGENTE.includes(l.estado));
@@ -2817,6 +2842,29 @@ function applyUrlFilter(){
 const SVA = window.SERVICIOS_ATLAS || null;
 const SUBDIR_LBL = {SDM:'Subdirección Médica (SDM)', SDADT:'Subdirección de Apoyo Diagnóstico y Terapéutico (SDADT)', SDGC:'Subdirección de Gestión del Cuidado (SDGC)',
   SDGP:'Subdirección de Gestión de las Personas (SDGP)', SDA:'Subdirección Administrativa (SDA)', DIR:'Dirección'};
+const GRUPO_OTROS = 'Otros equipos médicos';
+function grupoSvc(b){
+  const t = (_effectiveKeysEB(b,'tecnologia')||[]).filter(k => k && k[0] !== '(');
+  if (t.length) return t[0];
+  return b.category === 'Equipo Médico' ? GRUPO_OTROS : (b.category || 'Sin categoría');
+}
+// ── PARTE EN ESTERILIZACIÓN (lista a mano: SHARED_DATA/equibox_esterilizacion.js) ──
+function estItem(b){ const E = window.EQUIBOX_ESTERILIZACION; return E && E.items ? E.items[b.id] : null; }
+function pasaSvc(b){ return (!svcAtlasEmmc || enSvcAtlas(b)) && (!soloEst || !!estItem(b)); }
+function toggleEst(){
+  soloEst = !soloEst;
+  const btn = document.getElementById('estBtn'); if (btn) btn.classList.toggle('on', soloEst);
+  let el = document.getElementById('estNota');
+  if (!el){ el = document.createElement('div'); el.id = 'estNota'; el.className = 'svc-atlas-nota'; const r = document.getElementById('svcAtlasRow'); r.parentNode.insertBefore(el, r.nextSibling); }
+  if (soloEst){
+    const E = window.EQUIBOX_ESTERILIZACION, lis = BOXES.filter(b => estItem(b) && (!svcAtlasEmmc || enSvcAtlas(b)));
+    const fila = b => `<li><b>${b.name}</b> — ${estItem(b).parte}${estItem(b).nivel === 'duda' ? ' <span style="color:#b45309">(en duda)</span>' : ''}</li>`;
+    el.innerHTML = `<b>🧼 Parte que se reprocesa y guarda en Esterilización</b> · ${E.estado} (${E.actualizado})<ul style="margin:4px 0 0 18px;columns:2">${lis.map(fila).join('')}</ul>`;
+    el.style.display = 'block';
+  } else el.style.display = 'none';
+  if (activeDim==='categoria') activeSub = 'all';
+  statsUnidades(); buildSubtabs(); renderGrid();
+}
 function enSvcAtlas(b){ return (b.servicios_clinicos || []).some(x => svcAtlasEmmc.has(x)); }
 function qtySvcAtlas(b){ return (b.locations || []).reduce((a, l) => a + (svcAtlasEmmc.has(l.service) ? (l.qty || 0) : 0), 0); }
 function buildSvcAtlasSel(){
@@ -2850,9 +2898,10 @@ function setSvcAtlas(v){
         + (otras.length ? ' · <span style="color:#b45309">el EMMC no separa este servicio de: ' + otras.join(', ') + '</span>' : '') + ' · cantidades planificadas en el servicio.'; } }
   const sel = document.getElementById('svcAtlasSel'); if (sel){ sel.value = v || ''; sel.classList.toggle('on', !!svcAtlas); }
   let el = document.getElementById('svcAtlasNota');
-  if (!el){ el = document.createElement('div'); el.id = 'svcAtlasNota'; el.className = 'svc-atlas-nota'; const bar = document.getElementById('dimBar'); bar.parentNode.insertBefore(el, bar.nextSibling); }
+  if (!el){ el = document.createElement('div'); el.id = 'svcAtlasNota'; el.className = 'svc-atlas-nota'; const bar = document.getElementById('svcAtlasRow'); bar.parentNode.insertBefore(el, bar.nextSibling); }
   el.innerHTML = nota + (SVA && nota ? ' <span style="color:#64748b">· lista del Atlas exportada ' + (SVA.fuente && SVA.fuente.atlas_exportado || SVA.generado || '') + '</span>' : '');
   el.style.display = nota ? 'block' : 'none';
+  if (activeDim==='categoria' || (typeof activeSub==='string' && activeSub.startsWith('g:'))) activeSub = 'all';
   statsUnidades(); buildSubtabs(); renderGrid();
 }
 
@@ -2866,12 +2915,14 @@ updateRevBadge();
 applyPublicMode();
 applyUrlFilter();
 buildSvcAtlasSel();
+{ const E = window.EQUIBOX_ESTERILIZACION, c = document.getElementById('estCount'), btn = document.getElementById('estBtn');
+  if (!E) { if (btn) btn.remove(); } else if (c) c.textContent = '(' + Object.keys(E.items).length + ')'; }
 // unidades separadas: equipo informático (computadores, notebooks y software) y el resto (equipos médicos, dispositivos menores y mobiliario clínico)
-function statsUnidades(){ const TI = ['Equipo Informático', 'Software'], por = {}; BOXES.forEach(b => { if (svcAtlasEmmc && !enSvcAtlas(b)) return; por[b.category] = (por[b.category] || 0) + ((svcAtlasEmmc ? qtySvcAtlas(b) : b.qty) || 0); });
+function statsUnidades(){ const TI = ['Equipo Informático', 'Software'], por = {}; BOXES.forEach(b => { if (!pasaSvc(b)) return; por[b.category] = (por[b.category] || 0) + ((svcAtlasEmmc ? qtySvcAtlas(b) : b.qty) || 0); });
   const n = x => x.toLocaleString('es-CL'), suma = c => c.reduce((a, k) => a + (por[k] || 0), 0), med = Object.keys(por).filter(k => !TI.includes(k)), tot = suma(Object.keys(por));
   const pon = (id, cats) => { const el = document.getElementById(id); if(!el) return; el.textContent = n(suma(cats)); el.parentElement.title = cats.map(k => `${k}: ${n(por[k] || 0)}`).join(' · ') + ` · Total de unidades: ${n(tot)}`; };
   pon('statMedico', med); pon('statInformatico', TI);
-  const tv = document.getElementById('statVisible'); if (tv) tv.textContent = BOXES.filter(b => !_hiddenIds.has(b.id) && (!svcAtlasEmmc || enSvcAtlas(b))).length; }
+  const tv = document.getElementById('statVisible'); if (tv) tv.textContent = BOXES.filter(b => !_hiddenIds.has(b.id) && pasaSvc(b)).length; }
 statsUnidades();
 window.addEventListener('storage', function(e){
   if(e.key===SVC_MAP_KEY||e.key===DIR_ASSIGN_KEY){

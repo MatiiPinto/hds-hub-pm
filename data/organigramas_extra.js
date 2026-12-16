@@ -10,64 +10,69 @@ window.ORG_EXTRA = {
     'María Elena Sepúlveda': 'QF', 'Matías Pinto': 'Ing.', 'Fernando Lacalle': 'Ing.',
     'Javiera Pacheco': 'Ps.', 'Isabel Rojas': 'Ps.', 'Loreto Pérez': 'Ps.',
     'Horacio Díaz': 'Dr.', 'Manuel Ramírez': 'Dr.', 'Jorge Zajjur Castro': 'Dr.',
-    'Allyson Davis': 'TM', 'Carolina Rivera': 'Arq.', 'Andrés Villarroel': 'Adm. Púb.'
+    'Allyson Davis': 'TM', 'Carolina Rivera': 'Arq.', 'Andrés Villarroel': 'Adm. Púb.',
+    // 12-12-2026 · organigrama V.12-12 de Rodrigo Hermosilla
+    'Costanza Poch': 'EU', 'Naifer Jaramillo': 'EU', 'Javiera Flores': 'EU', 'Soledad Carvajal': 'EU', 'Mariangel Melendo': 'EU',
+    'Edith Honores': 'EU', 'Angie Bernales': 'EU', 'Rodrigo Hermosilla': 'Ing.', 'Manuel Navarro': 'Ing.', 'Rodrigo Espinosa': 'Arq.'
   },
+  // 12-12-2026: reemplaza la organización del 27-10 por el organigrama V.12-12-2026 que compartió Rodrigo Hermosilla
+  // (ORG CT HDS V.12DIC26.pptx, lámina 1 «pre-traslado»; las 10 líneas son la lámina 3). El editor usa la clave v4: lo del 27-10 queda en v3.
   pm: {
-    titulo: 'Puesta en Marcha · Nuevo HDS',
-    sub: 'Organización acordada con el Director (reunión del equipo PM, 27-10-2026): cada rol con su persona · sobre la pizarra y el bosquejo en papel del 27-10',
+    titulo: 'Coordinación Técnica e Inspección Sanitaria · Proyecto Reposición HDS (pre-traslado)',
+    sub: 'Organigrama V.12-12-2026 (Rodrigo Hermosilla) · línea continua: dependencia · lateral punteada: coordinación sin dependencia · el orden no implica jerarquía',
+    fasesTit: 'Puesta en Marcha · 10 líneas de gestión posteriores a la PSP (Orientaciones Técnicas MINSAL)',
     fases: [
-      { n: 1, t: 'Pre-PSP', cuando: 'jun · jul · ago', c: 'azul', items: ['Planificación del Plan Piloto', 'Gestión documental (AS · ISP)', 'Capacitación general y específica (EMMC, mobiliario, servicios de apoyo)'] },
-      { n: 2, t: 'PSP · Marcha blanca', cuando: '4 semanas', c: 'verde', items: ['Piloto: casos de uso y paciente ficticio', 'Autorización Sanitaria ✓ · ISP ✓', 'Simulacro de traslado (estrés)', 'Inspección conjunta → subsanación → recepción'] },
-      { n: 3, t: 'Traslado', cuando: 'nov · 7 días', c: 'durazno', items: ['Modelo de Operación Dual Transitoria'] },
-      { n: 4, t: 'Operativo', cuando: '', c: 'lila', items: ['Red AP-GC-O · financiamiento Gestión del Cambio'] }
+      { n: 1, t: 'Gestión del Cambio y Comunicación', cuando: '', c: 'azul', items: [] },
+      { n: 2, t: 'Gestión de Recursos Humanos (dotación, inducción y capacitación)', cuando: '', c: 'azul', items: [] },
+      { n: 3, t: 'Gestión Clínica y Modelo de Atención (procesos y flujos)', cuando: '', c: 'verde', items: [] },
+      { n: 4, t: 'Habilitación y Puesta en Operación del Equipamiento Médico y Mobiliario', cuando: '', c: 'verde', items: [] },
+      { n: 5, t: 'Puesta en Operación de Tecnologías de la Información y Comunicaciones (TIC)', cuando: '', c: 'verde', items: [] },
+      { n: 6, t: 'Coordinación y Operación de Servicios de Apoyo No Clínicos (bata gris / Concesionaria)', cuando: '', c: 'durazno', items: [] },
+      { n: 7, t: 'Abastecimiento, Logística y Farmacia', cuando: '', c: 'durazno', items: [] },
+      { n: 8, t: 'Autorizaciones Sanitarias, Certificaciones y Seguridad Hospitalaria', cuando: '', c: 'durazno', items: [] },
+      { n: 9, t: 'Marcha Blanca Clínica y Simulaciones Operativas', cuando: '', c: 'lila', items: [] },
+      { n: 10, t: 'Plan de Traslado y Apertura Progresiva', cuando: '', c: 'lila', items: [] }
     ],
-    // árbol: cada nodo { t (rol), s (detalle), p (personas), c (color), q (por confirmar), h (hijos) }
-    // 27-10-2026 · reunión del equipo PM (Minutas/2026-10-27_reunion-diaria-pm.md): María Elena Sepúlveda
-    // coordinadora técnica de PM en espejo con Francisca Cid (SSMO); Catherine 100 % AS; TIC y Logística
-    // salen de PM (pedido de F. Lacalle); PM se divide en ámbito clínico y administrativo-logístico.
+    // árbol: cada nodo { t (rol), s (detalle), p (personas), c (color), q (por confirmar), h (hijos), lat (al costado, coordinación sin dependencia) }
     arbol: {
-      t: 'SSMO', s: 'Servicio de Salud Metropolitano Oriente · Dirección del Servicio', c: 'navy',
-      lado: { t: 'Coordinación Técnica SSMO', s: 'canal oficial: todo entra y sale por ella', c: 'azul', p: ['Francisca Cid'],
-              q: 'Cargo de origen por confirmar: jefa del departamento de Planificación y Proyectos, dependiente del Subdirector Administrativo del SSMO, encomendada como coordinadora técnica del Director' },
-      h: [
-        { t: 'Hospital del Salvador', s: 'Director', c: 'navy', z: 'M', p: ['Dr. Jorge Zajjur Castro'], h: [
-          { t: 'Coordinación Técnica de Puesta en Marcha', s: 'de director a director con la CT del SSMO', c: 'azul', z: 'M', p: ['María Elena Sepúlveda'], lat: true },
-          { t: 'Ámbito clínico', s: 'frentes clínicos', c: 'verde', h: [
-            { t: 'Autorización Sanitaria', s: 'SEREMI · ISP · cartera de prestaciones', c: 'verde', z: 'M', p: ['Catherine Sepúlveda (100 %)', 'Javiera Flores'] },
-            { t: 'Equipamiento médico (EMMC)', s: 'existencias · subsanaciones · traslado', c: 'verde', z: 'M', p: ['Matías Pinto', 'Meylin Canales'] },
-            { t: 'Plan Piloto (SCL)', s: 'enrolamiento y capacitación del piloto', c: 'verde', z: 'M', p: ['Javiera Pacheco', 'Horacio Díaz', 'Meylin Canales', 'Marisol Salvatierra'], q: 'Responsable único por definir (se trabaja en la presentación)' },
-            { t: 'Plan de Traslado y poblamiento', s: 'programa de traslado · despoblamiento', c: 'verde', z: 'M', p: ['Fernando Araya', 'Costanza Poch'] },
-            { t: 'Capacitación', s: 'general y específica', c: 'verde', z: 'M', p: ['C. Guerrero', 'Javi', 'Isabel Rojas', 'Matías Pinto'], q: 'Nombres de la pizarra: confirmar «Javi» y C. Guerrero' },
-            { t: 'Cabida', s: 'quién trabaja dónde en el NHDS', c: 'verde', z: 'M', p: ['Loreto Pérez', 'Matías Pinto'] }
-          ]},
-          { t: 'Ámbito administrativo y logístico', s: 'con la Subdirección Administrativa', c: 'durazno', z: 'M', p: ['Rodrigo Hermosilla', 'Fernando Lacalle', 'Marisol Salvatierra'], h: [
-            { t: 'Traslado de equipos propios y comodatos', s: 'con Mariana Bravo (SSMO)', c: 'durazno', z: 'M', p: ['Rodrigo Hermosilla', 'Matías Pinto'] },
-            { t: 'Logística en terreno', s: 'racks · bodegas · oficinas', c: 'durazno', z: 'M', p: ['Rodrigo Espinoza'] },
-            { t: 'Sociedad Concesionaria', s: 'servicios concesionados: seguridad, aseo, alimentación, ropería, esterilización', c: 'durazno', z: 'M', p: ['Marisol Salvatierra'], q: 'Responsable de los servicios concesionados por confirmar' }
-          ]},
-          { t: 'Subdirecciones', s: 'resuelven; PM facilita y coordina', c: 'lila', enFila: true, h: [
-            { t: 'SDM · Médica', c: 'lila', p: ['Dr. Manuel Ramírez'] },
-            { t: 'SDADT · Apoyo Dx y Terapéutico', c: 'lila', p: ['María Elena Sepúlveda'] },
-            { t: 'SDGC · Gestión del Cuidado', c: 'lila', p: ['Lorena Encina'] },
-            { t: 'SDGP · Gestión de Personas', c: 'lila', p: ['Andrés Villarroel'] },
-            { t: 'SDA · Administrativa', s: 'TIC y Logística (salen de PM)', c: 'lila', p: ['Fernando Lacalle'] }
-          ]}
+      t: 'Hospital del Salvador', s: 'Director HDS', c: 'navy', z: 'M', h: [
+        { t: 'Subdirecciones', s: 'el orden no implica jerarquía', c: 'lila', enFila: true, h: [
+          { t: 'SDM · Médica', c: 'lila', p: ['Dr. Manuel Ramírez'] },
+          { t: 'SDGC · Gestión del Cuidado', c: 'lila', p: ['Lorena Encina'] },
+          { t: 'SDADT · Apoyo Dx y Terapéutico', c: 'lila', p: ['María Elena Sepúlveda'] },
+          { t: 'SDA · Administrativa', c: 'lila', p: ['Fernando Lacalle'] },
+          { t: 'SDGP · Gestión de Personas', c: 'lila', p: ['Andrés Villarroel'] }
         ]},
-        { t: 'INGER', s: 'Instituto Nacional de Geriatría', c: 'navy' }
+        { t: 'Unidad de Coordinación Técnica del Proyecto HDS', s: 'Jefa de Unidad e Inspectora Sanitaria', c: 'azul', z: 'L', p: ['María Elena Sepúlveda'], h: [
+          { t: 'Coordinación sin dependencia · HDS y SSMO', c: 'lila', lat: true, z: 'M', p: ['Subdirecciones HDS', 'Deptos. Control de Gestión, TIC, Logística y Operaciones SDA (Equipos Médicos, Alimentación, Ropería, Aseo, Vectores, REAS, Seguridad, Estacionamientos y Mantención)', 'Unidades de Equipos Médicos, Arquitectura y Procesos de Proyectos SSMO (apoyo)'] },
+          { t: 'Coordinación sin dependencia · externa', c: 'lila', lat: true, z: 'M', p: ['Inspección Fiscal MOP', 'Subdirección de Concesiones INGER', 'Depto. Asociación Público-Privada · Div. Inversiones MINSAL'] },
+          { t: 'Gestión administrativa', c: 'azul', z: 'M', p: ['Loreto Pérez'] },
+          { t: 'Secretaría', c: 'azul', z: 'M', p: ['Katherine Arellano'] },
+          { t: 'Comunicaciones', c: 'azul', z: 'M', q: 'Sin persona nombrada en el organigrama V.12-12' },
+          { t: 'Coordinador de Servicios Concesionados', c: 'azul', z: 'M', p: ['Rodrigo Hermosilla'] },
+          { t: 'Plan Piloto', c: 'verde', z: 'M', p: ['Meylin Canales'] },
+          { t: 'Capacitación Equipamiento Médico', c: 'verde', z: 'M', p: ['Matías Pinto'] },
+          { t: 'Revisión EMMC', c: 'verde', z: 'M', p: ['Costanza Poch'] },
+          { t: 'Autorización Sanitaria', c: 'verde', z: 'M', p: ['Catherine Sepúlveda', 'Meylin Canales', 'Naifer Jaramillo', 'Javiera Flores'] },
+          { t: 'Simulación Clínico Logística', c: 'durazno', z: 'M', p: ['Horacio Díaz', 'Soledad Carvajal (22 h)', 'Mariangel Melendo (22 h)', 'Edith Honores (22 h)', 'Angie Bernales (22 h)'] },
+          { t: 'Prueba Equipamiento Médico y TIC', c: 'durazno', z: 'M', p: ['Matías Pinto', 'Manuel Navarro', 'Rodrigo Espinosa'] },
+          { t: 'Traslado', c: 'durazno', z: 'M', p: ['Fernando Araya', 'Costanza Poch'] },
+          { t: 'Gestión del Cambio', c: 'durazno', z: 'M', p: ['Javiera Pacheco'] }
+        ]}
       ]
     },
+    // frentes de la pizarra del 27-10 que no figuran en el organigrama V.12-12 (los que ahora están en la estructura salieron de aquí)
     transversales: [
-      { t: 'Comunicaciones', p: 'Martín Navarro · Javi', c: 'azul' },
       { t: 'Gestión documental', p: 'N. Jaramillo · T. Cataldo · V. Duque · K. Alfaro', c: 'azul', ok: 'Listo' },
       { t: 'Mesa de trabajo y manuales de uso', p: 'Javiera Pacheco · casilleros, residencia, auditorios', c: 'verde' },
       { t: 'Señalética', p: 'Catherine Sepúlveda', c: 'verde' },
-      { t: 'Simulación de flujo clínico (SCL)', p: 'por definir', c: 'durazno' },
-      { t: 'Revisión EMMC · MNC', p: 'Meylin Canales', c: 'durazno' },
       { t: 'Recepción instrumental quirúrgico', p: 'Matías Pinto', c: 'lila' },
       { t: 'Comité Estratégico de Gestión Clínica', p: 'Loreto Pérez', c: 'lila' }
     ],
-    agenda: ['L–J 08:00 · Reunión diaria PM', 'Mié 10:00 · Traslado (Dirección)', 'Jue 29-10 · Equipamiento con F. Cid', 'Vie · Comité Estratégico'],
-    notas: ['Lo oficial va de director a director: entra y sale por la Coordinación Técnica del SSMO (Francisca Cid) y la de Puesta en Marcha (María Elena Sepúlveda). Lo operativo sigue en el uno a uno (p. ej., con Felipe Rojas), siempre con copia a la coordinación técnica.', 'PM facilita y coordina; las decisiones las toman los subdirectores y el Director.']
+    agenda: ['L–J 08:00 · Reunión diaria PM', 'Mié 10:00 · Traslado (Dirección)', 'Vie · Comité Estratégico'],
+    notas: ['Desde la PSP (10-11-2026) lo formal va del Director a la Inspección Fiscal MOP (→ AIF → Concesionaria). El SSMO apoya con sus unidades de Equipos Médicos, Arquitectura y Procesos de Proyectos, sin dependencia.',
+            'Después del traslado de pacientes, la unidad pasa a Subdirección de Concesiones e Inspección Sanitaria (ver la pestaña «Hospital concesionado»).',
+            'Los frentes transversales son de la pizarra del 27-10 y no figuran en el organigrama V.12-12.']
   },
 
   // 01-12-2026: conducto post-PSP (el SSMO sale) + referente del hospital por servicio (mini organigrama de referentes del 30-11,
@@ -115,6 +120,34 @@ window.ORG_EXTRA = {
         { n: '14', t: 'Sistemas de Información e Infraestructura Tecnológica', sig: 'SIIT', dot: 'SC: 17 personas', ref: 'Cynthia Soto', cargo: 'Jefa Depto. de Informática', sub: 'Elías Becerra', subc: 'Encargado Infraestructura TI · Depto. de Informática', e: 'ok' }
       ] }
     ],
+    // 12-12-2026 · organigrama V.12-12 de Rodrigo Hermosilla, láminas 2, 4-5 y 6
+    post: {
+      t: 'Después del traslado · Subdirección de Concesiones e Inspección Sanitaria (SDC)',
+      jefe: { t: 'Subdirección de Concesiones (SDC)', s: 'depende del Director HDS', p: 'Subdirector e Inspector Sanitario', c: 'azul' },
+      dep: [ { t: 'Secretaría', c: 'azul' }, { t: 'Analista Documental, SIC y Proyectos', c: 'azul' }, { t: 'Analista de Gestión del Cambio', s: '2027', c: 'azul' } ],
+      coord: [ { t: 'Depto. TIC y Depto. de Operaciones SDA HDS', s: 'unidades de Equipos Médicos, Alimentación, Ropería, Aseo, Vectores, REAS, Seguridad, Estacionamientos y Mantención', c: 'verde', punt: true },
+               { t: 'Inspección Fiscal MOP', c: 'lila', punt: true }, { t: 'Subdirección de Concesiones INGER', c: 'lila', punt: true } ],
+      nota: 'Hasta que termine el traslado de pacientes, estas funciones y cargos dependen directamente de la Jefa de la Unidad de Coordinación Técnica e Inspectora Sanitaria del Proyecto HDS, QF María Elena Sepúlveda. Para la SDC se propone una organización muy reducida, que actúa en todos los servicios con los referentes y coordinadores de los Deptos. de Operaciones y TIC de la SDA.'
+    },
+    funciones: {
+      t: 'Funciones del Inspector Sanitario',
+      intro: 'Contraparte técnica y clínica del sector salud frente a la Inspección Fiscal del MOP y la Sociedad Concesionaria (creado por convenio MINSAL/Servicio de Salud–MOP; el contrato solo contempla al Inspector Fiscal).',
+      ambitos: [
+        { n: 1, t: 'Supervisión técnica y cumplimiento contractual', c: 'azul', items: ['Controlar el cumplimiento de las Bases de Licitación y los estándares sanitarios', 'Resguardar la pertinencia clínica (seguridad del paciente, IAAS, continuidad asistencial)'] },
+        { n: 2, t: 'Contraparte del Inspector Fiscal del MOP', c: 'azul', items: ['Articulación interministerial', 'Informar incumplimientos y respaldar multas (solo el Inspector Fiscal las cursa)', 'Participar en el Comité de Coordinación de Explotación y las mesas técnicas'] },
+        { n: 3, t: 'Servicios adicionales y contingencias', c: 'verde', items: ['Tramitar servicios no programados y adicionales', 'Coordinar los planes de continuidad ante fallas críticas'] },
+        { n: 4, t: 'Monitoreo de desempeño y calidad', c: 'verde', items: ['Evaluar los niveles de servicio', 'Recepción y control del equipamiento médico y mobiliario clínico'] },
+        { n: 5, t: 'Control presupuestario y gestión interna', c: 'durazno', items: ['Seguimiento financiero del contrato', 'Coordinación con la comunidad hospitalaria (jefes de servicio y unidades de apoyo)'] }
+      ]
+    },
+    inger: {
+      t: 'Referente · Subdirección de Concesiones e Inspección Sanitaria del INGER',
+      jefe: { t: 'Subdirección de Concesiones INGER', p: 'Subdirectora e Inspectora Sanitaria', c: 'verde' },
+      dep: [ { t: 'Unidad de operaciones · hard facilities', s: '4 personas: ingeniero biomédico, 2 ingenieros de ejecución y auxiliar de servicio', c: 'lila' },
+             { t: 'Unidad de apoyo asistencial · soft facilities', s: '5 personas: enfermera jefe, enfermera, prevencionista de riesgos y 2 nutricionistas', c: 'lila' },
+             { t: 'Unidad asesora de análisis estratégico y proyectos', s: '2 personas: ingeniero y arquitecto', c: 'lila' } ],
+      nota: 'Información entregada por la Subdirectora de Concesiones e Inspectora Sanitaria del INGER (14-11-2026).'
+    },
     fuentes: 'Referentes titular (A) y subrogante (B) definidos por Matías Pinto el 01-12-2026. Dotación de la Sociedad Concesionaria según los PAPS HDS 2026; cargos según la dotación y las firmas del correo institucional.'
   }
 };

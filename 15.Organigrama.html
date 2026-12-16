@@ -1426,7 +1426,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function tienePin(n){ const k = n.t + '|' + (n.p || []).join(); if(!PINES.has(k)){ try{ PINES.set(k, pendDe(n.t, n.p).n > 0); }catch(e){ return false; } } return PINES.get(k); }
   const GX = 22, GY = 46, GS = 12;           // separación horizontal, entre niveles y dentro de columnas
   const COLORES = { azul: 'Azul', verde: 'Verde', durazno: 'Durazno', lila: 'Lila', navy: 'Navy' };
-  const KEY = 'org15_pm_editor_v3';   // v3 (27-10 tarde): organización acordada en la reunión PM (rol → persona); v2 y v1 quedan guardados aparte
+  const KEY = 'org15_pm_editor_v4';   // v4 (12-12): organigrama V.12-12 de Rodrigo Hermosilla; v3 (organización del 27-10), v2 y v1 quedan guardados aparte
   let uid = 0;
   // ids únicos: el contador salta los que ya vienen guardados (si no, un bloque nuevo repetía el id de otro y quedaban fusionados)
   const conIds = n => { const visto = new Set();   // un id repetido (guardado con el error anterior) recibe uno nuevo
@@ -2124,12 +2124,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if(EMBED) return `<div class="ox"><div id="oeHost"></div></div>`;
     return `<div class="ox"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px"><div><h2>${esc(D.titulo)}</h2><div class="sub">${esc(D.sub)}</div></div>
       <a href="52.PresentacionPM.html" style="flex-shrink:0;background:#1F2A55;color:#fff;border-radius:10px;padding:9px 14px;font-weight:800;font-size:13px;text-decoration:none">📽 Presentación al Director</a></div>
-      <div class="sec">Fases</div><div class="fases">${D.fases.map(f=>`<div class="card fase c-${f.c}"><span class="n">${f.n}</span><span class="t">${esc(f.t)}</span>${f.cuando?`<div class="w">${esc(f.cuando)}</div>`:'<div class="w">&nbsp;</div>'}<ul>${f.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
+      <div class="sec">${esc(D.fasesTit || 'Fases')}</div><div class="fases">${D.fases.map(f=>`<div class="card fase c-${f.c}"><span class="n">${f.n}</span><span class="t">${esc(f.t)}</span>${f.cuando?`<div class="w">${esc(f.cuando)}</div>`:'<div class="w">&nbsp;</div>'}<ul>${f.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>
       <div class="sec">Estructura</div><div id="oeHost"></div>
       <div class="sec">Frentes transversales</div>
       <div class="grid">${D.transversales.map((t,i)=>{ const k=pendDe(t.t,personasTv(t)).n; return `<div class="card tv c-${t.c}" data-tv="${i}" title="Ver sus pendientes de la Bitácora"><div class="t">${esc(t.t)}${t.ok?`<span class="ok">${esc(t.ok)}</span>`:''}</div><div class="p">${pTv(t)}</div>${k?`<span class="bp">📌 ${k}</span>`:''}</div>`; }).join('')}</div>
       <div class="sec">Agenda del día</div><div class="agenda">${D.agenda.map(a=>`<span>${esc(a)}</span>`).join('')}</div>
-      <div class="nota">${D.notas.map(esc).join('<br>')} Las etiquetas «por confirmar» marcan lo que no se lee con certeza en la pizarra. Los cambios del editor quedan guardados en este navegador; «Exportar» descarga el organigrama para compartirlo.</div></div>`;
+      <div class="nota">${D.notas.map(esc).join('<br>')} Las etiquetas «por confirmar» marcan lo que falta confirmar. Los cambios del editor quedan guardados en este navegador; «Exportar» descarga el organigrama para compartirlo.</div></div>`;
   }
   function conc(){
     const D = E.concesionado, EST = { ok: ['Confirmado', '#0E7C66'], pc: ['Por confirmar', '#B45309'], no: ['Sin referente nombrado', '#B91C1C'] };
@@ -2150,6 +2150,11 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sec">Servicios de la Sociedad Concesionaria · 14 PAPS · referente del hospital</div>
       <div class="resumen">${[['ok','con titular y subrogante','#0E7C66'],['pc','por confirmar','#B45309'],['no','sin referente nombrado','#B91C1C']].filter(([k])=>cuenta(k)).map(([k,l,col])=>`<span style="color:${col}">● ${cuenta(k)} ${l}</span>`).join('')}<span class="corte">${esc(D.corte)}</span></div>
       ${D.categorias.map(c=>`<div class="card cat c-${c.c}"><div class="ct">${esc(c.t)} · ${c.s.length}</div><div class="serv2">${c.s.map(svc).join('')}</div></div>`).join('')}
+      ${D.post ? `<div class="sec">${esc(D.post.t)}</div><div class="coord">${card(D.post.jefe)}<div class="coord" style="margin-top:0">${D.post.dep.map(card).join('')}</div></div>
+        <div class="ramas">${D.post.coord.map(card).join('')}</div><div class="nota">${esc(D.post.nota)} Línea punteada: coordinación sin dependencia.</div>` : ''}
+      ${D.funciones ? `<div class="sec">${esc(D.funciones.t)}</div><div class="nota" style="margin-top:0;margin-bottom:8px">${esc(D.funciones.intro)}</div>
+        <div class="fases">${D.funciones.ambitos.map(f => `<div class="card fase c-${f.c}"><span class="n">${f.n}</span><span class="t">${esc(f.t)}</span><ul>${f.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+      ${D.inger ? `<div class="sec">${esc(D.inger.t)}</div><div class="coord">${card(D.inger.jefe)}<div></div></div><div class="ramas" style="grid-template-columns:1fr 1fr 1fr">${D.inger.dep.map(card).join('')}</div><div class="nota">${esc(D.inger.nota)}</div>` : ''}
       <div class="nota">${esc(D.fuentes)} Detalle de cada servicio en la plataforma <a href="13.PAPS.html">13 · PAPS</a>.</div></div>`;
   }
   const alt = document.getElementById('altView');
