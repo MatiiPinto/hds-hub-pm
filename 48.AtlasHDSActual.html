@@ -4392,7 +4392,7 @@ function _lineasPisoLayer(){
 // calidad: ok · compartida (sin separación en el plano: repartida por recorrido) · revisar (atípico) · sin_plano.
 const CIRC_TIPOS={general:['#0ea5e9','Circulación general'],acceso:['#22c55e','Hall / acceso'],personal:['#a855f7','Circulación de personal'],
   logistica:['#f59e0b','Logística'],quirurgica:['#14b8a6','Circulación quirúrgica'],critica:['#ef4444','Circulación de paciente crítico'],
-  esclusa:['#64748b','Esclusa'],nicho:['#94a3b8','Nicho en el pasillo (lavado, calentador, extintor…)']};
+  esclusa:['#64748b','Esclusa'],espera:['#eab308','Sala de espera (abierta al pasillo o cerrada)'],nicho:['#94a3b8','Nicho en el pasillo (lavado, calentador, extintor…)']};
 function _circD(){ const D=window.CIRCULACIONES_BIM; return (D&&D.floors)?D:null; }
 // pendientes de la pestaña Revisión: los BIM con calidad «revisar» (< 2 m² o hall compartido > 600 m²)
 function _circRevPend(){ const D=_circD(), out=[]; if(!D) return out;
