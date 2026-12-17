@@ -1233,6 +1233,7 @@ function _cargarJS(L){
       <button class="tb-btn tog" id="btnDotLista" onclick="toggleDotLista()" title="En recintos con 8 o más personas, los nombres van en un listado ordenado junto al recinto (por turno y estamento) y cada puesto lleva su número, en vez de tarjetas sobre el plano">≡ En lista</button>
       <button class="tb-btn tog" id="btnDotNames" onclick="toggleDotNames()" title="Mostrar u ocultar el nombre de las personas asignadas a los puestos en vista 3 (útil en recintos con muchos funcionarios)">👤 Nombres</button>
       <button class="tb-btn" id="btnPlanKind" onclick="togglePlanKind()" title="Alternar entre el plano de mobiliario y el plano a color (los recintos calzan en ambos)">🖌 Ver color</button>
+      <button class="tb-btn" id="btnNumFicha" onclick="toggleNumFicha()" title="N° de cada recinto en las Fichas Clínico-Técnicas (letrero de señalética; si no tiene, correlativo desde 27 dentro de la unidad), en un minicuadrado en la esquina del recinto (vista 2)">🔢 N° ficha</button>
       <button class="tb-btn" id="btnSen" onclick="toggleSenaletica()" title="Mostrar el nombre y N° de señalética de cada recinto bajo el código">🪧 Señalética</button>
       <button class="tb-btn" id="btnAudit" onclick="toggleAudit()" title="Colorear cada recinto según la completitud de sus datos: tipo, código, BIM y señalética">✅ Auditoría de datos</button>
       <button class="tb-btn" id="btnMetas" onclick="toggleMetas()" title="Metas oficiales de recintos (Resumen Ejecutivo HDS): asignados vs meta">🎯 Metas</button>
@@ -1836,6 +1837,7 @@ function _cargarJS(L){
 <script src="SHARED_DATA/verticales_parches.js"></script>
 <script>_lazyTag("SHARED_DATA/circulacion_red.js")</script>
 <script src="SHARED_DATA/circulaciones_bim.js"></script>
+<script src="SHARED_DATA/numeros_fichas.js"></script>
 <script src="SHARED_DATA/propuestos_plano.js"></script>
 <script src="SHARED_DATA/paisajismo.js"></script>
 <script src="SHARED_DATA/laminas_proyecto.js"></script>
@@ -2292,6 +2294,7 @@ let S = {
   viewOnly: true,   // versión web: siempre consulta
   editPM: _esEditorAtlas(),   // 🟡: asignar personas y corregir nombres
   showSen: (function(){try{return localStorage.getItem('cabida_show_sen')==='1';}catch(e){return false;}})(),
+  showNumFicha: (function(){try{return localStorage.getItem('cabida_show_numficha')!=='0';}catch(e){return true;}})(),
   showAsigN: (function(){try{return localStorage.getItem('cabida_show_asign')!=='0';}catch(e){return true;}})(),
   showTI: (function(){try{return localStorage.getItem('cabida_show_ti')==='1';}catch(e){return false;}})(),
   showPC: (function(){try{return localStorage.getItem('cabida_show_pc')==='1';}catch(e){return false;}})(),
@@ -2357,6 +2360,25 @@ function _oficinasLayer(){
     g.appendChild(c);
   });
   svg.appendChild(g);
+}
+// ── N° DE FICHA (16-12-2026, pedido de Matías) ─────────────────────────────────
+// El mismo N° que llevan los recintos en las Fichas Clínico-Técnicas (SHARED_DATA/numeros_fichas.js, por BIM; regla:
+// letrero de señalética y, si no hay, correlativo desde 27 en la unidad). Si un BIM tiene varias salas en la ficha
+// (recinto partido), se elige la del mismo código de recinto y, si no, la del mismo nombre.
+function _numFicha(roomId){
+  const P=((window.NUMEROS_FICHAS||{}).por_bim)||{}, cods=new Set(rCodeParts(roomId)), nm=norm(rName(roomId)||'');
+  const ns=[], us=new Set();
+  ((rBim(roomId)||'').match(/[A-Za-z]\d{3,5}/g)||[]).forEach(b=>{
+    const L=P[b]; if(!L||!L.length) return;
+    const e=L.find(x=>cods.has(x.c)&&norm(x.nm)===nm)||L.find(x=>cods.has(x.c))||L.find(x=>norm(x.nm)===nm)||L[0];
+    if(!ns.includes(e.n)) ns.push(e.n); us.add(e.u);
+  });
+  return {n:ns.join('·'), u:[...us].join(' / ')};
+}
+function toggleNumFicha(){
+  S.showNumFicha=!S.showNumFicha; _lsPref('cabida_show_numficha', S.showNumFicha?'1':'0');
+  const b=document.getElementById('btnNumFicha'); if(b) b.classList.toggle('active',!!S.showNumFicha);
+  renderSVG();
 }
 function toggleSenaletica(){
   S.showSen=!S.showSen;
@@ -6152,6 +6174,15 @@ function renderL2(){
     // persona (en cualquier recinto); 0 en ROJO sólo si el recinto tiene puestos
     // dibujados y ninguno está asignado. Sin puestos y sin nadie: nada (baños,
     // bodegas, shafts no se llenan de ceros).
+    // N° de ficha: minicuadrado en la esquina superior izquierda de la caja más alta del recinto
+    if(S.showNumFicha){ const nf=_numFicha(room.id);
+      if(nf.n){ const s0=sh.slice().sort((p,q)=>(p.y-q.y)||(p.x-q.x))[0], z=Math.max(22,Math.min(40,fs*1.0)),
+          w=Math.max(z, nf.n.length*z*.56+z*.45), gx=s0.x+z*.22, gy=s0.y+z*.22;
+        const g=el('g',{class:'num-ficha'});
+        g.appendChild(el('rect',{x:gx,y:gy,width:w,height:z,rx:z*.14,fill:'#073763',stroke:'#ffffff','stroke-width':z*.08}));
+        g.appendChild(txt(gx+w/2, gy+z*.54, nf.n, {fill:'#ffffff','font-size':z*.62,'font-weight':'800','font-family':'Segoe UI,sans-serif','pointer-events':'none'}));
+        const t=el('title'); t.textContent='N° '+nf.n+' en la Ficha Clínico-Técnica · '+nf.u; g.appendChild(t);
+        svg.appendChild(g); } }
     const _dd=(wsState.dots||{})[room.id]||[];
     const _na=_dd.filter(isDotAsignado).length;
     if(S.soloReemp){
@@ -8802,7 +8833,7 @@ function exportDEA(){
 // Barra de capas: [id del botón, rótulo corto]; '|' separa los grupos
 // (plano · personas · planta · equipos · instalaciones · revisión).
 const CAPAS_BARRA=[
-  ['btnBoxVis','Cajas'],['dkLabels','Etiquetas'],['btnSen','Señalética'],['btnPlanKind','Color'],'|',
+  ['btnBoxVis','Cajas'],['dkLabels','Etiquetas'],['btnSen','Señalética'],['btnNumFicha','N° ficha'],['btnPlanKind','Color'],'|',
   ['btnDotNames','Nombres'],['btnDotLista','En lista'],['btnAsigN','N° asig.'],['btnSoloReemp','Reemplazos'],'|',
   ['btnVert','Ascensores'],['btnReloj','Relojes'],['btnCorreoN','Correo N.'],['btnEstac','Estacion.'],['btnPuertasVis','Puertas'],['btnJardines','Jardines'],['btnLaminas','Láminas'],['btnOficinas','Oficinas'],'|',
   ['dkUbicCarro','Carros paro'],['dkUbicMed','MedStation'],['dkUbicAcc','Accesos'],['dkUbicEnt','Entorno'],['dkUbicDea','DEA'],['dkUbicTotem','Tótems'],['dkUbicVend','Vendomática'],['btnImpresoras','Impresoras'],['btnShowPC','PC'],'|',
@@ -19861,6 +19892,7 @@ function migrateBedsToArea(){
 function init(){
   migrateBedsToArea();
   if(S.showSen){ const b=document.getElementById('btnSen'); if(b)b.classList.add('active'); }
+  if(S.showNumFicha){ const b=document.getElementById('btnNumFicha'); if(b)b.classList.add('active'); }
   { const b=document.getElementById('btnAsigN'); if(b)b.classList.toggle('active',!!S.showAsigN); }
   { const b=document.getElementById('btnTiPrint'); if(b)b.classList.toggle('active',!!S.showTI); }
   { const b=document.getElementById('btnCcdd'); if(b)b.classList.toggle('active',!!S.showCcdd); }
