@@ -1185,6 +1185,7 @@ function _cargarJS(L){
         <div id="dmLegend" style="display:none"></div>
         <div id="estLegend" style="display:none"></div>
         <div id="accLegend" style="display:none"></div>
+        <div id="vanLegend" style="display:none"></div>
         <div id="entLegend" style="display:none"></div>
       </div>
     </div>
@@ -1223,6 +1224,7 @@ function _cargarJS(L){
       <button class="tb-btn" id="btnServPuestos" onclick="openServPuestos()" style="display:none" title="Ver todos los puestos asignados del servicio: en cantidad o con el nombre de cada funcionario">👥 Puestos del servicio</button>
       <button class="tb-btn tog" id="btnBoxVis" onclick="cycleBoxVis()" title="Ver u ocultar las cajas dibujadas y su información (para ver el plano de fondo)">👁 Cajas</button>
       <button class="tb-btn tog" id="btnJardines" onclick="toggleJardines()" title="Mostrar u ocultar los jardines y las esculturas del piso 1 (lámina de Paisajismo PAI-PL-GEN-X-P-E-081, calibrada contra el plano). Pasa el mouse por una 🗿 para ver su ficha y fechas de traslado.">🌳 Jardines</button>
+      <button class="tb-btn" id="btnVanos" onclick="toggleVanos()" title="Vanos y patios del piso: patios, jardines interiores y cubiertas del piso de abajo a la vista (rótulos «Patio», «Jardín», «CUB» de los planos de Circulaciones 2026, sobre el blanco encerrado del plano). Verde = patio, azul = cubierta, ámbar = vano sin rótulo (revisar). Sólo lectura.">▢ Vanos</button>
       <button class="tb-btn tog" id="btnPlanJun" onclick="togglePlanJun()" title="Planos de circulación jun-2026: zonas de cambio (magenta, con su N°), recintos nuevos aún sin dibujar, accesos y núcleos verticales, calibrados contra el plano del Atlas (no cambia el plano de fondo).">🧭 Planos jun</button>
       <button class="tb-btn tog" id="btnDwgObj" onclick="toggleDwgObj()" title="Objetos de los DWG de coordinación (may-2026): equipamiento clínico, mobiliario, mobiliario adosado, correo neumático y ascensores en su posición (punto de inserción Revit). Referencia: el catálogo EMMC/MNC manda. Se ve dentro de un servicio.">📦 Objetos DWG</button>
       <button class="tb-btn tog" id="btnLaminas" onclick="toggleLaminas()" title="Mostrar u ocultar las láminas de proyecto del piso (Droguería ISP en el P-1), calibradas contra el plano.">📄 Láminas</button>
@@ -1851,6 +1853,7 @@ function _cargarJS(L){
 <script src="SHARED_DATA/dispensadores_medicamentos.js"></script>
 <script src="SHARED_DATA/accesos_hds.js"></script>
 <script src="SHARED_DATA/numeros_acceso.js"></script>
+<script src="SHARED_DATA/vanos_hds.js"></script>
 <script src="SHARED_DATA/entorno_hds.js"></script>
 <script src="SHARED_DATA/planos_meta.js"></script>
 <script src="SHARED_DATA/recinto_mnc2.js"></script>
@@ -4344,6 +4347,31 @@ function _lineasPisoLayer(){
       +todos.filter(d=>aqui.has(d)).map(d=>'<label title="'+esc(_lpInfo(d))+'" style="cursor:pointer;display:block"><input type="checkbox" '+(S.lpOff[d]?'':'checked')+' onchange="lpFiltro(\''+d.replace(/'/g,"\\'")+'\')"> <span class="lp-sw" style="background:'+C[d]+'"></span>'+esc(_lpNom(d))+'</label>').join('')
       +'<div style="color:var(--text-2);margin-top:3px">Cintas de vinilo · señalética 17-11-2026</div>'; }
 }
+// ── ▢ Vanos y patios (18-12-2026) ─────────────────────────────────────────────
+// SHARED_DATA/vanos_hds.js (_DEV/build_vanos.py): blanco encerrado del plano del Atlas sin recinto encima + zona del
+// rótulo en los PDF de Circulaciones 2026 (calibrados contra las cajas). tipo: patio (Patio, Jardín) · cubierta (CUB-n:
+// techo del piso de abajo a la vista) · sin_rotulo (≥ 100 m², revisar). Se dibuja bajo las cajas. Sólo lectura.
+const VAN_TIPO={patio:['#16a34a','Patio / jardín'],cubierta:['#2563eb','Cubierta del piso de abajo'],sin_rotulo:['#d97706','Vano sin rótulo (revisar)']};
+function toggleVanos(){ S.showVanos=!S.showVanos; _lsPref('cabida_vanos', S.showVanos?'1':'0');
+  const b=document.getElementById('btnVanos'); if(b) b.classList.toggle('active',!!S.showVanos); renderSVG(); }
+function _vanosLayer(){
+  const lg=document.getElementById('vanLegend'), D=window.VANOS_HDS;
+  if(S.showVanos===undefined){ let v=null; try{ v=localStorage.getItem('cabida_vanos'); }catch(e){} S.showVanos=(v==='1'); const b=document.getElementById('btnVanos'); if(b) b.classList.toggle('active',!!S.showVanos); }
+  if(!S.showVanos || !D){ if(lg) lg.style.display='none'; return; }
+  const L=D.pisos[S.floorId]||[], g=el('g',{class:'van-layer'}), w=2/Math.max(S.zoom,0.001), c={};
+  L.forEach(v=>{ const T=VAN_TIPO[v.tipo]||VAN_TIPO.sin_rotulo; c[v.tipo]=(c[v.tipo]||0)+1;
+    const p=el('polygon',{points:v.poly.map(q=>q[0]+','+q[1]).join(' '),fill:T[0],'fill-opacity':0.22,stroke:T[0],'stroke-width':w,'stroke-dasharray':(4*w)+' '+(3*w),'stroke-linejoin':'round'});
+    const t=el('title'); t.textContent='▢ '+T[1]+(v.rotulo?' · '+v.rotulo:'')+'\n'+Math.round(v.m2).toLocaleString('es-CL')+' m² aprox.'; p.appendChild(t);
+    g.appendChild(p); });
+  const im=svg.querySelector(':scope > image');
+  if(im) svg.insertBefore(g, im.nextSibling); else svg.insertBefore(g, svg.firstChild);
+  if(lg){ lg.style.display='block';
+    const m2=L.reduce((a,v)=>a+v.m2,0);
+    lg.innerHTML='<b>▢ Vanos y patios · '+esc(curFloor()?curFloor().label:S.floorId)+'</b><br>'
+      +(L.length?Object.keys(VAN_TIPO).filter(t=>c[t]).map(t=>'<span style="display:block"><span class="lp-sw" style="background:'+VAN_TIPO[t][0]+'"></span>'+VAN_TIPO[t][1]+' <b>'+c[t]+'</b></span>').join('')
+        +'<div style="color:var(--text-2);margin-top:3px">'+Math.round(m2).toLocaleString('es-CL')+' m² aprox. · Circulaciones 2026</div>'
+        :'<span style="color:#b45309">Sin vanos detectados en este piso</span>'); }
+}
 // ── 🚶 Circulaciones por BIM (15-12-2026) ─────────────────────────────────────
 // SHARED_DATA/circulaciones_bim.js (_DEV/build_circulaciones_bim.py): por cada BIM de circulación del catálogo PMA,
 // el área de pasillo que le corresponde, cerrada por muros, puertas y separaciones de los PDF de Coordinación Mobiliario.
@@ -5809,6 +5837,7 @@ function renderSVG(){
   if(S.level===1) renderL1(fl);
   else if(S.level===2) renderL2();
   else { renderL3(); _stampLayer(); }
+  try{ _vanosLayer(); }catch(e){ console.warn('vanos',e); }
   if(S.level>1) _puertasLayer();
   if(S.level>1) _propLayer();
   // Capa de Estructura (ascensores, escaleras, circulaciones): visible en
@@ -8861,7 +8890,7 @@ function exportDEA(){
 const CAPAS_BARRA=[
   ['btnBoxVis','Cajas'],['dkLabels','Etiquetas'],['btnSen','Señalética'],['btnNumFicha','N° ficha'],['btnPlanKind','Color'],'|',
   ['btnDotNames','Nombres'],['btnDotLista','En lista'],['btnAsigN','N° asig.'],['btnSoloReemp','Reemplazos'],'|',
-  ['btnVert','Ascensores'],['btnReloj','Relojes'],['btnCorreoN','Correo N.'],['btnEstac','Estacion.'],['btnPuertasVis','Puertas'],['btnJardines','Jardines'],['btnLaminas','Láminas'],['btnOficinas','Oficinas'],'|',
+  ['btnVert','Ascensores'],['btnReloj','Relojes'],['btnCorreoN','Correo N.'],['btnEstac','Estacion.'],['btnPuertasVis','Puertas'],['btnJardines','Jardines'],['btnVanos','Vanos'],['btnLaminas','Láminas'],['btnOficinas','Oficinas'],'|',
   ['dkUbicCarro','Carros paro'],['dkUbicMed','MedStation'],['dkUbicAcc','Accesos'],['dkUbicEnt','Entorno'],['dkUbicDea','DEA'],['dkUbicTotem','Tótems'],['dkUbicVend','Vendomática'],['btnImpresoras','Impresoras'],['btnShowPC','PC'],'|',
   ['btnShowTomas','Tomas'],['btnShowGases','Gases'],['btnCcdd','C. débiles'],['btnPP','PINS'],['btnLineas','Líneas piso'],['btnCirc','Circulac.'],['btnPlanJun','Planos jun'],['btnDwgObj','Objetos DWG']
 ];
@@ -19981,7 +20010,7 @@ async function runSelfTest(){
   // Testigo: al terminar, NINGUNA preferencia del usuario puede haber cambiado.
   const _PREFS=['cabida_room_labels','cabida_show_dotnames','cabida_box_vis','cabida_plan_kind',
                 'cabida_show_asign','cabida_show_sen','cabida_scenario','cabida_rp_collapsed',
-                'cabida_dock_open','cabida_dotname_side','cabida_bed_alt_view','cabida_cad_structures','cabida_ubic','cabida_jardines','cabida_verticales','cabida_relojes','cabida_correo_n','cabida_cn_siembra','cabida_show_tomas','cabida_show_gases','cabida_show_puertas','cabida_fk_cerradas','cabida_estac','cabida_senalnum_siembra','cabida_dg_turno','cabida_show_ccdd','cabida_solo_reemp','cabida_show_pc'];
+                'cabida_dock_open','cabida_dotname_side','cabida_bed_alt_view','cabida_cad_structures','cabida_ubic','cabida_jardines','cabida_vanos','cabida_verticales','cabida_relojes','cabida_correo_n','cabida_cn_siembra','cabida_show_tomas','cabida_show_gases','cabida_show_puertas','cabida_fk_cerradas','cabida_estac','cabida_senalnum_siembra','cabida_dg_turno','cabida_show_ccdd','cabida_solo_reemp','cabida_show_pc'];
   const _PREV={}; _PREFS.forEach(k=>{ try{ _PREV[k]=localStorage.getItem(k); }catch(e){ _PREV[k]=null; } });
   // r==='omitir' ⇒ la prueba necesita recintos dibujados y este navegador no tiene ninguno (p. ej. un preview con
   // almacenamiento vacío): se informa como ⚪ omitida, ni verde ni roja. Con dibujo, la prueba corre completa.
