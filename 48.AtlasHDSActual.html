@@ -1847,6 +1847,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 <script src="SHARED_DATA/dwg_objetos_may2026.js"></script>
 <script src="SHARED_DATA/dispensadores_medicamentos.js"></script>
 <script src="SHARED_DATA/accesos_hds.js"></script>
+<script src="SHARED_DATA/numeros_acceso.js"></script>
 <script src="SHARED_DATA/entorno_hds.js"></script>
 <script src="SHARED_DATA/recinto_mnc2.js"></script>
 <script src="SHARED_DATA/estar_residencias_atlas.js"></script>
@@ -7803,6 +7804,7 @@ function _accRampaCss(sen,piso){   // muestra para leyenda y lista
   return 'linear-gradient(180deg,'+_accTono(sen,piso)+','+_accTono(sen,piso,1)+')';
 }
 function _accD(){ return window.ACCESOS_HDS||{pisos:{}}; }
+function _accNum(p){ return ((window.NUMEROS_ACCESO||{})[p])||[]; }   // 🔢 N° de acceso (lámina PAI-046, sólo P1)
 function _accLayer(){
   const D=_accD(), fl=curFloor(), L=(fl&&D.pisos[fl.id])||[], g=el('g',{class:'acc-layer'}), k=_cpK();
   const defs=el('defs'); g.appendChild(defs);
@@ -7823,12 +7825,30 @@ function _accLayer(){
     mk.addEventListener('mousedown',e=>e.stopPropagation());
     g.appendChild(mk);
   });
+  // 18-12-2026 (Matías): N° de acceso de la lámina de Paisajismo PAI-046 (SHARED_DATA/numeros_acceso.js). La pastilla va
+  // donde está el rótulo en la lámina: grande = acceso desde la calle (en el deslinde), chica = puerta de la fachada poniente.
+  const NA=_accNum(fl&&fl.id);
+  NA.forEach(a=>{
+    const ch=a.nivel==='fachada', cort=a.leido==='cortado', r=ch?9:12, w=Math.max(2*r,10+(ch?6:7.5)*a.n.length);
+    const pegada=L.some(m=>Math.hypot(m.x-a.x,m.y-a.y)<40*k);   // si cae sobre una marca 🚪 (7 y 8), se sube
+    const mk=el('g',{class:'acc-num', transform:`translate(${a.x},${a.y-(pegada?48*k:0)}) scale(${k})`});
+    const at={x:-w/2,y:-r,width:w,height:2*r,rx:r,fill:cort?'#fff':'#073763',stroke:cort?'#073763':'#fff','stroke-width':2};
+    if(cort) at['stroke-dasharray']='3 2';
+    mk.appendChild(el('rect',at));
+    mk.appendChild(txt(0,1,a.n,{'font-size':ch?9.5:12.5,'font-weight':800,fill:cort?'#073763':'#fff','pointer-events':'none'}));
+    const t=el('title'); t.textContent='🔢 Acceso N° '+a.n+' · '+(ch?'puerta de la fachada':'acceso desde la calle')
+      +'\n'+({ocr:'Número leído en la lámina',zoom:'Número leído en la lámina (revisado con zoom)',secuencia:'La lámina corta el número: se deduce por el orden',cortado:'La lámina corta el número: no se puede leer'})[a.leido]
+      +'\nFuente: '+(window.NUMEROS_ACCESO||{}).fuente; mk.appendChild(t);
+    mk.addEventListener('mousedown',e=>e.stopPropagation());
+    g.appendChild(mk);
+  });
   svg.appendChild(g);
   const lg=document.getElementById('accLegend');
   if(lg){ const c={}, cr={}; L.forEach(a=>{ c[a.tipo]=(c[a.tipo]||0)+1; if(a.tipo==='rampa'){ const r=_accRampaSen(a); cr[r]=(cr[r]||0)+1; } });
     const fid=fl&&fl.id, item=t=>t==='rampa'?Object.keys(ACC_RAMPA).filter(r=>cr[r]).map(r=>'<span><i class="cp-pt" style="background:'+_accRampaCss(r,fid)+'"></i>'+ACC_RAMPA[r].ic+' '+ACC_RAMPA[r].lbl+' <b>'+cr[r]+'</b></span>').join('')
       :'<span><i class="cp-pt" style="background:'+ACC_TIPO[t].col+'"></i>'+ACC_TIPO[t].lbl+' <b>'+c[t]+'</b></span>';
     lg.innerHTML='<span>🚪 <b>'+esc(fl?fl.label:'')+'</b></span>'+(L.length?Object.keys(ACC_TIPO).filter(t=>c[t]).map(item).join(''):'<span style="color:#64748b">sin accesos registrados en este piso</span>')
+      +(NA.length?'<span><i class="cp-pt" style="background:#073763"></i>🔢 N° de acceso <b>'+NA.length+'</b></span>':'')
       +'<button type="button" onclick="accLista()">📋 Lista</button>';
     lg.style.display=''; }
 }
@@ -7841,7 +7861,13 @@ function accLista(){
     +'<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:17px;font-weight:800">🚪 Accesos, rampas y estacionamientos de superficie</div><button class="tb-btn" onclick="document.getElementById(\'accModal\').classList.remove(\'show\')">✕</button></div>'
     +'<div style="font-size:12.5px;color:#475569;margin:4px 0 10px">'+esc(D.fuente||'')+'. Accesos vehiculares a los estacionamientos (PAPS): Av. Salvador '+esc((D.regla_calles||{})['Av. Salvador']||'')+'; J. M. Infante '+esc((D.regla_calles||{})['J. M. Infante']||'')+'; Alessandri '+esc((D.regla_calles||{})['Alessandri']||'')+'.</div>'
     +'<table style="width:100%;border-collapse:collapse;font-size:12.5px"><thead><tr style="text-align:left;border-bottom:2px solid #1d5fa0"><th>Piso</th><th>Tipo</th><th>Acceso</th><th>Calle</th></tr></thead><tbody>'
-    +pisos.map(p=>(D.pisos[p]||[]).map(a=>fila(p,a)).join('')).join('')+'</tbody></table></div>';
+    +pisos.map(p=>(D.pisos[p]||[]).map(a=>fila(p,a)).join('')).join('')+'</tbody></table>'
+    +(()=>{ const N=window.NUMEROS_ACCESO, NA=_accNum('P1'); if(!NA.length) return '';   // 🔢 18-12-2026
+      const lis=niv=>NA.filter(a=>a.nivel===niv).map(a=>'<b>'+esc(a.n)+'</b>'+(a.leido==='secuencia'?'*':'')).join(' · ');
+      return '<div style="margin-top:14px;font-size:12.5px"><div style="font-weight:800;color:#073763">🔢 N° de acceso · Primer Piso</div>'
+        +'<div>Desde la calle: '+lis('calle')+'</div><div>Puertas de la fachada poniente: '+lis('fachada')+'</div>'
+        +'<div style="color:#64748b;margin-top:4px">'+esc(N.fuente)+'. '+esc(N.nota)+' * = deducido por el orden.</div></div>'; })()
+    +'</div>';
   m.classList.add('show');
 }
 // ═══ 🛣 ENTORNO URBANO (10-12-2026) ══════════════════════════════════════════════════════════════════
@@ -13693,6 +13719,7 @@ function _avMarcaSet(nom,t,nota){
 }
 function avMarcar(nom,t){
   if(S.viewOnly) return;
+  if(t==='hds'){ _avMarcaSet(nom,'hds',''); sNames(); renderAvance(); return; }   // 🏛 18-12-2026 (Matías): solo marcar, sin pedir lugar ni nota
   if(t){
     const act=(nameState.avMarcas||{})[norm(nom)], D=AV_MARCA[t];
     const nota=prompt(D.ico+' '+D.lbl+'\n'+nom+'\n\n'+(t==='elim'?'Motivo para RRHH (egreso, duplicado, no corresponde…):':('Observación'+(t==='obs'?':':' (opcional):'))), act?act.nota:'');
@@ -13771,7 +13798,7 @@ function _avPersonas(sd,sv,u,asg){
       +'<span style="flex:1;min-width:0;overflow-wrap:anywhere">'+esc(g.nombre)+(g.cargo?(' <span style="color:#94a3b8">· '+esc(g.cargo)+'</span>'):'')
       +(D?('<div style="font-weight:600">'+D.lbl+(M.nota?(' · <span style="font-weight:400">'+esc(M.nota)+'</span>'):'')+'</div>'):'')+'</span>'
       +(puede&&!ok?(D?boton(g.nombre,null,'✕','Quitar la marca')
-        :boton(g.nombre,'hds','🏛','Se queda en el HDS actual: cuenta como virtual')+boton(g.nombre,'obs','📝','Virtual con observación')
+        :boton(g.nombre,'hds','🏛','Se queda en el HDS actual (un clic): suma al avance como virtual')+boton(g.nombre,'obs','📝','Virtual con observación')
          +boton(g.nombre,'elim','🗑','Eliminar: no corresponde a la dotación. Sale del avance y se suma al listado para RRHH (Rodrigo Quijada)')):'')+'</div>';
   }).join('')+'</div>';
 }

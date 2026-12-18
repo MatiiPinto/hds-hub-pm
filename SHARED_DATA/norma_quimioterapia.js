@@ -222,7 +222,7 @@ window.SHARED_NORMA_QM = {
             },
             {
               "n": "30",
-              "text": "Cuenta con Autorización Sanitaria de botiquín. (Art. 5o, inc. 3 del DS. 4/2009) 2.",
+              "text": "Cuenta con Autorización Sanitaria de botiquín. (Art. 5°, inc. 3 del DS. 4/2009)",
               "notes": [],
               "ref_norma": "DS. 466/84 Art. 75"
             }
@@ -268,7 +268,7 @@ window.SHARED_NORMA_QM = {
             },
             {
               "n": "35",
-              "text": "El centro cuenta con Técnico de Enfermería o Auxiliar de Enfermería registrado en la Superintendencia de Salud 3.",
+              "text": "El centro cuenta con Técnico de Enfermería o Auxiliar de Enfermería registrado en la Superintendencia de Salud",
               "notes": [],
               "ref_norma": "Art. 8"
             }
@@ -559,7 +559,7 @@ window.SHARED_NORMA_QM = {
             },
             {
               "n": "71",
-              "text": "Los módulos de administración de quimioterapia están separados entre sí por tabiques o biombos",
+              "text": "Existencia de a lo menos 6 renovaciones de aire/hora. Los módulos de administración de quimioterapia están separados entre sí por tabiques o biombos",
               "notes": [],
               "ref_norma": "DA. 74/2015 Art. 10 inc. 3 letra a punto IV",
               "grupo": "Sala de administración de quimioterapia que considere:",

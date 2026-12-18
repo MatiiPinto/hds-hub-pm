@@ -1,7 +1,7 @@
 // SHARED_DATA/bitacora_pendientes.js — versión publicada en el HUB-PM (saneada por deploy_web_pm.py)
 window.BITACORA = {
  "version": "2026-10-05 · Bitácora y huddle de Puesta en Marcha",
- "generado": "2026-12-11",
+ "generado": "2026-12-17",
  "proposito": "Reunir en un solo lugar los pendientes que hoy viven dispersos en correos, ORD, cartas CS-IF, actas de mesas de trabajo y sesiones de trabajo.",
  "ambitos": [
   "Comunicaciones",
@@ -2974,7 +2974,7 @@ window.BITACORA = {
   {
    "id": "P126",
    "titulo": "Integración RIS-PACS ↔ TrakCare: el HDS debe confirmar el CU02 y el código de orden para que ISC emita la v5 del DTFI",
-   "detalle": "DTFI TrakCare–RIS-PACS (ECM) v4.0 de InterSystems (26-11-2026), aún sin firmar (sección 9 en blanco). 30-11: la UTD (C. Hinojosa) validó todas las respuestas de ISC salvo la observación N.º 11. El DTFI se contradice sobre el código de la prestación: las págs. 26, 41 y 73 hablan de un ID externo (ORC.4.1), mientras que el punto 8.2 dice que viaja solo el ítem de orden del catálogo. La UTD pidió confirmar el 8.2 (sin código externo). Sigue pendiente que el Proyecto Reposición HDS-INGER/ECM diga si Centricity homologa códigos y glosas. 07-12 (ISC, S. Torres): las preguntas y respuestas de la orden viajan por la lista de espera de procedimientos diagnósticos solo si la indicación nace en un episodio ambulatorio («A»). Desde Urgencia u Hospitalización se crea una orden nueva sin vínculo, e ISC propone dejarlo como regla de alcance. Eso resuelve el CU02, pero no el CU03 (angiografía, lista de espera quirúrgica): pidió una mejora a Producto, pendiente de factibilidad, que se suma al JIRA TC-531326. ISC da por definido enviar «solo código de orden». Lo que falta: (1) el HDS confirma la modificación del CU02, con Imagenología definiendo cómo recoge las respuestas de los pacientes de Urgencia y Hospitalización; (2) confirmar por escrito el código de orden y que la v5 elimine el ORC.4.1; (3) respuesta de ECM sobre la homologación; (4) decidir si se firma la v5 antes de las pruebas. Resumen: 13.INFRAESTRUCTURA Y SISTEMAS/RIS-PACS/2026-12-07 · Respuesta ISC … resumen.md. Relacionado: P433.",
+   "detalle": "Al 11-12-2026 el HDS no ha respondido en el hilo la confirmación del CU02 que ISC pidió el 07-12 (preguntas y respuestas de la orden solo para episodios ambulatorios; CU03 angiografía pendiente de Producto). El 11-12 ISC (S. Torres) reiteró que espera esa confirmación y la definición sobre «No atendido» (P433) para cerrar el documento y emitir la v5 del DTFI. Sigue abierta la homologación de códigos en Centricity (ECM). DTFI v4 sin firmar.",
    "ambito": "TI",
    "origen_tipo": "Correo",
    "origen_ref": "Revisión casos de uso - RIS PAC - HSG (Julia Ordenes, InterSystems, 06-10-2026)",
@@ -2984,7 +2984,7 @@ window.BITACORA = {
    "prioridad": "Alta",
    "estado": "En curso",
    "compromiso": "Entregar las definiciones de CU8 y CU13 y validar el set de casos de uso antes de la próxima sesión (fecha no consta en el correo).",
-   "plazo": "2026-12-11",
+   "plazo": "2026-12-18",
    "responsable": "UTD HDS (C. Hinojosa) · Imagenología · seguimiento Matías Pinto",
    "creado": "2026-10-06",
    "actualizado": "2026-10-06",
@@ -7522,15 +7522,15 @@ window.BITACORA = {
   },
   {
    "id": "P433",
-   "estado": "En curso",
+   "estado": "Esperando terceros",
    "prioridad": "Alta",
    "origen": "Correo",
    "creado": "2026-11-26",
    "titulo": "TrakCare ↔ RIS-PACS · InterSystems debe aclarar el estado de los ítems ante una cita «No atendido» o «Cancelado»",
-   "detalle": "Validación funcional de la Unidad de Transformación Digital (Camila Hinojosa, 25-11-2026), en el hilo «Revisión casos de uso - RIS PAC - HSG»: al cambiar a «No atendido» o «Cancelado» una cita con más de una prestación, TrakCare deja un ítem en «Solicitado» y los demás en «Agendado». El DTFI TrakCare–RIS-PACS v3.0 (InterSystems, 23-11-2026, aún sin firmar) dice que todos deben volver a «Solicitado». Se pidió a ISC (Sara Torres, Julia Ordenes) confirmar si es la lógica definida o si requiere ajuste. Impacto: exámenes que quedan «Agendados» sin cita no se reagendan y la producción por prestación queda mal contada. Documentos: 13.INFRAESTRUCTURA Y SISTEMAS/RIS-PACS/ (PDF de la prueba y DTFI v3.0 con sus resúmenes). Relacionado: P126. · 26-11 (16:54): InterSystems responde que no pudo replicar el comportamiento: probó un flujo similar, con cada prestación agendada por separado, y cada orden volvió a «Solicitado». A la prueba de la UTD le faltan las pantallas del agendamiento. Lo considera un comportamiento de TrakCare y no de la integración, y propone una reunión aparte el lunes 30-11 a las 10:00 o 14:00. El mismo día envió el DTFI v4: el CU7 suma pantallas de «Llegó» → «No atendido» con motivo, y «No atendido» deja la cita tomada en la agenda; la regla de fondo no cambia y la v4 sigue sin firmar (sección 9 en blanco). Siguiente paso: la UTD confirma la reunión y lleva el flujo completo con pantallas (agendamiento de una cita con varias prestaciones y cambio a «No atendido» o «Cancelado»), y pide que el DTFI deje escrito cómo se reagendan los ítems que quedan en «Agendado».",
-   "responsable": "UTD HDS (Camila Hinojosa) confirma la reunión y lleva el flujo con pantallas · InterSystems (Sara Torres · Julia Ordenes) · seguimiento Matías Pinto",
+   "detalle": "Reunión del 04-12-2026 confirmó que, en una cita con varias prestaciones, al pasar a «No atendido» 1 ítem vuelve a «Solicitado» y los demás quedan «Agendado». 11-12: la UTD (C. Hinojosa) pidió a ISC formalizar si es lógica de TrakCare o requiere ajuste. 11-12: ISC (S. Torres) pide levantar incidencia por TRC con Soporte, sostiene que no afecta la integración (la mensajería sale con «Llegó», no con el estado de la orden) y propone sacar el punto del DTFI. Pendiente: número de TRC; decidir si se acepta sacarlo y con qué redacción en el DTFI; verificar en pruebas si el RIS recibe un «No atendido» por cada prestación (el DTFI v4 lo exige); probar junto con el CU-2 de Tótems. Resumen: 13.INFRAESTRUCTURA Y SISTEMAS/RIS-PACS/2026-12-11 · No atendido · ISC propone sacarlo del DTFI y seguirlo por TRC · resumen.md",
+   "responsable": "UTD HDS (Camila Hinojosa) levanta el TRC y decide si el punto sale del DTFI · InterSystems (Sara Torres) · seguimiento Matías Pinto",
    "ambito": "TI",
-   "plazo": "2026-11-30",
+   "plazo": "2026-12-18",
    "actualizado": "2026-11-26"
   },
   {
