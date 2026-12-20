@@ -1369,6 +1369,7 @@ function _cargarJS(L){
         <button class="dk-btn prop" id="dkPrinter" onclick="setPropMode('printer')" title="Impresora (dispositivo TI). Clic coloca · clic derecho rota 90° · arrastrar mueve · doble clic elimina"><span class="ic">🖨</span><span class="lb">Impresora</span><span class="n" id="dkPrinterN"></span></button>
         <button class="dk-btn" id="dkDeaRev" onclick="abrirRevisionDEA()" title="Revisión de DEA: cada equipo del Anexo Ib (42) con su posición en el plano. Confirmar = posición final; avisa repetidos, faltantes y sobrantes"><span class="ic">📋</span><span class="lb">Revisión DEA</span><span class="n" id="dkDeaRevN"></span></button>
         <button class="dk-btn" id="dkPropImp" onclick="importarPropuestosPlano()" title="Traer los puestos de trabajo que el proyectista marcó en MAGENTA en el plano de Coordinación Mobiliario. Reemplaza los que ya se importaron antes; lo que colocaste a mano no se toca."><span class="ic">⬇</span><span class="lb">Importar del plano</span><span class="n" id="dkPropImpN"></span></button>
+        <button class="dk-btn" id="dkPtSiembra" onclick="sembrarPisoTecnico()" title="Piso 5 · Piso Técnico: trae las áreas PT AA, PT HDS y PT INGER y sus salas técnicas (tableros, subestaciones, chillers, central térmica, salas fotovoltaicas, UPS…) desde la lámina ARQ-PL-GEN-PT-035 R11. Solo suma lo que falta: no toca lo que ya dibujaste ni otros pisos."><span class="ic">🏗</span><span class="lb">Sembrar Piso Técnico</span><span class="n" id="dkPtSiembraN"></span></button>
         <button class="dk-btn" id="dkPropDel" onclick="propBorrarCtx()" title="Borrar TODO lo propuesto del contexto en que estás trabajando (el recinto en vista 3, el área en vista 2, el piso en vista 1)"><span class="ic">🗑</span><span class="lb">Borrar propuestos de aquí</span></button>
         </div>
         <div class="dk-sep"></div><div class="dk-h">Exportar</div><div id="dkExp"></div>
@@ -1854,6 +1855,7 @@ function _cargarJS(L){
 <script src="SHARED_DATA/accesos_hds.js"></script>
 <script src="SHARED_DATA/numeros_acceso.js"></script>
 <script src="SHARED_DATA/vanos_hds.js"></script>
+<script src="SHARED_DATA/piso_tecnico.js"></script>
 <script src="SHARED_DATA/entorno_hds.js"></script>
 <script src="SHARED_DATA/planos_meta.js"></script>
 <script src="SHARED_DATA/recinto_mnc2.js"></script>
@@ -1866,7 +1868,7 @@ function _cargarJS(L){
 <script>
 // ═══ DATA ═══════════════════════════════════════════════════════════════════
 const FLOORS=[
-  {id:'P5', label:'Piso 5',       name:'Piso 5', areas:[]},
+  {id:'P5', label:'Piso Técnico', name:'Piso Técnico', areas:[]},   // 20-12-2026: P5 = Piso Técnico (lámina PT-035)
   {id:'P4', label:'Piso 4',       name:'Piso 4', areas:[]},
   {id:'P3', label:'Piso 3',       name:'Piso 3', areas:[]},
   {id:'P2', label:'Piso 2',       name:'Piso 2', areas:[]},
@@ -4388,17 +4390,29 @@ function _circRevPend(){ const D=_circD(), out=[]; if(!D) return out;
   return out; }
 function _circGo(p){ if(!S.showCirc) toggleCirc();
   const P=(p.poly||[]).flat(); if(!P.length){ _pjGo(p.fid,p.x,p.y); return; }
+  // las circulaciones se ven en vista 2 (20-12-2026): se entra al servicio que la contiene
+  const fl=FLOORS.find(f=>f.id===p.fid), ar=fl&&fl.areas.find(a=>_circDeArea(p,a));
+  if(ar){ if(S.floorId!==p.fid) goFloor(p.fid); setTimeout(()=>{ goArea(ar.id); setTimeout(()=>{
+    const xs=P.map(q=>q[0]), ys=P.map(q=>q[1]), x0=Math.min(...xs), y0=Math.min(...ys), w=Math.max(...xs)-x0, h=Math.max(...ys)-y0, m=Math.max(220,Math.max(w,h)*0.25);
+    zoomTo({x:x0-m,y:y0-m,w:w+2*m,h:h+2*m},60); },450); },p.fid===S.floorId?0:500); return; }
   const xs=P.map(q=>q[0]), ys=P.map(q=>q[1]), x0=Math.min(...xs), y0=Math.min(...ys), w=Math.max(...xs)-x0, h=Math.max(...ys)-y0, m=Math.max(220,Math.max(w,h)*0.25);
   if(S.floorId!==p.fid) goFloor(p.fid); setTimeout(()=>zoomTo({x:x0-m,y:y0-m,w:w+2*m,h:h+2*m},60),p.fid===S.floorId?0:500); }
 function toggleCirc(){ S.showCirc=!S.showCirc; _lsPref('cabida_show_circ', S.showCirc?'1':'0');
   const b=document.getElementById('btnCirc'); if(b) b.classList.toggle('active',!!S.showCirc); renderSVG(); }
 function circFiltro(t){ S.circOff=S.circOff||{}; S.circOff[t]=!S.circOff[t]; renderSVG(); }
+// 20-12-2026 (Matías): las circulaciones se muestran en VISTA 2, solo las del servicio que se mira (el Atlas
+// queda más ordenado). Una circulación es del servicio si el build la asignó a esa área o su rótulo cae dentro.
+function _circDeArea(a,area){ if(!area) return false; if(a.area===area.id) return true;
+  return a.x!=null && aShapes(area).some(r=>a.x>=r.x && a.x<=r.x+r.w && a.y>=r.y && a.y<=r.y+r.h); }
 function _circLayer(){
   const lg=document.getElementById('circLegend'), D=_circD();
   if(S.showCirc===undefined){ let v=null; try{ v=localStorage.getItem('cabida_show_circ'); }catch(e){} S.showCirc=(v==='1'); const b=document.getElementById('btnCirc'); if(b) b.classList.toggle('active',!!S.showCirc); }
   if(!S.showCirc || !D){ if(lg) lg.style.display='none'; return; }
   S.circOff=S.circOff||{};
-  const L=(D.floors[S.floorId]||[]), w=1.5/Math.max(S.zoom,0.001);
+  if(S.level!==2){ if(lg){ lg.style.display='block';
+      lg.innerHTML='<b>🚶 Circulaciones</b><br><span style="color:var(--text-2)">Entra a un servicio (vista 2) para ver sus circulaciones.</span>'; }
+    return; }
+  const ar=curArea(), L=(D.floors[S.floorId]||[]).filter(a=>_circDeArea(a,ar)), w=1.5/Math.max(S.zoom,0.001);
   const g=el('g',{class:'circ-layer'});
   const m2={}, n={};
   L.forEach(a=>{ if(!a.poly||!a.poly.length) return; const t=CIRC_TIPOS[a.tipo]?a.tipo:'general';
@@ -4414,8 +4428,8 @@ function _circLayer(){
   svg.appendChild(g);
   if(lg){ lg.style.display='block';
     const f=v=>Math.round(v).toLocaleString('es-CL');
-    lg.innerHTML='<b>🚶 Circulaciones · '+esc(curFloor()?curFloor().label:S.floorId)+'</b><br>'
-      +(L.length?'':'<span style="color:#b45309">Sin plano de coordinación para este piso</span><br>')
+    lg.innerHTML='<b>🚶 Circulaciones · '+esc(ar?(aName(ar.id)||ar.name):(curFloor()?curFloor().label:S.floorId))+'</b><br>'
+      +(L.length?'':'<span style="color:#b45309">'+((D.floors[S.floorId]||[]).length?'Este servicio no tiene circulaciones con BIM':'Sin plano de coordinación para este piso')+'</span><br>')
       +Object.keys(CIRC_TIPOS).filter(t=>n[t]).map(t=>'<label style="cursor:pointer;display:block" title="'+n[t]+' BIM · '+f(m2[t])+' m²"><input type="checkbox" '+(S.circOff[t]?'':'checked')+' onchange="circFiltro(\''+t+'\')"> <span class="lp-sw" style="background:'+CIRC_TIPOS[t][0]+'"></span>'+CIRC_TIPOS[t][1]+' ('+n[t]+')</label>').join('')
       +'<div style="color:var(--text-2);margin-top:3px">Punteado = sin separación en el plano · magenta = por revisar</div>'; }
 }
@@ -8901,6 +8915,46 @@ const DOCK_MAPA=[
   ['dkAdd',   ['btnPuertas','puertaTipoSel','btnPuertaDel','btnPuertaDelAll','btnPuertasAuto','btnDupMueble','btnStruct']],
   ['dkExp',   ['btnExpServ','btnJefServ','btnHojaServ','btnMapaServ','btnMurosServ','btnDotServ']]
 ];
+// ═══ 🏗 PISO TÉCNICO (20-12-2026) ═════════════════════════════════════════════════════════════════
+// SHARED_DATA/piso_tecnico.js (_DEV/build_piso_tecnico.py): lámina ARQ-PL-GEN-PT-035 R11 calibrada contra el plano de P5.
+// La matriz separa «Piso Técnico_AA» y «Piso Técnico» (HDS) y la lámina trae además el INGER: tres áreas. Solo SUMA:
+// un área existente con el mismo nombre se reutiliza y un recinto se salta si ya hay uno con el mismo código cerca
+// (el helipuerto que ya estaba dibujado queda igual).
+function _ptFaltan(){
+  const D=window.PISO_TECNICO, fl=FLOORS.find(f=>f.id==='P5'); if(!D||!fl) return null;
+  const hay=[]; fl.areas.forEach(a=>a.rooms.forEach(r=>{ const sh=(boxState.rooms[r.id]||[])[0]; if(sh) hay.push({c:rCode(r.id),x:sh.x+sh.w/2,y:sh.y+sh.h/2}); }));
+  const rec=D.recintos.filter(q=>!hay.some(h=>h.c===q.codigo && Math.hypot(h.x-(q.box.x+q.box.w/2),h.y-(q.box.y+q.box.h/2))<600));
+  return {D, fl, rec};
+}
+function sembrarPisoTecnico(){
+  if(S.viewOnly) return;
+  const F=_ptFaltan(); if(!F){ alert(FLOORS.some(f=>f.id==='P5')?'No se encontró SHARED_DATA/piso_tecnico.js.\nGenerarlo con _DEV/build_piso_tecnico.py':'🏗 El Piso Técnico es del Atlas del Nuevo HDS (Piso 5).'); return; }
+  const {D, fl, rec}=F;
+  if(!rec.length){ alert('🏗 El Piso Técnico ya está sembrado: las '+D.recintos.length+' salas de la lámina están en el Piso 5.'); return; }
+  const ap=rec.filter(q=>q.aprox).length, por={}; rec.forEach(q=>por[q.area]=(por[q.area]||0)+1);
+  if(!confirm('🏗 Sembrar el Piso Técnico en el Piso 5\n\n'
+    +D.areas.map(a=>'· '+a.nombre+': '+(por[a.id]||0)+' salas').join('\n')
+    +'\n\nTotal '+rec.length+' salas'+(ap?(' ('+ap+' con contorno aproximado: la lámina no lo cierra; se dibujan como un cuadrado de sus m²)'):'')
+    +'.\nFuente: '+D.fuente+'.\n\nSolo se suma lo que falta; lo ya dibujado no se toca. Se puede deshacer.')) return;
+  const nombreA=a=>(aName(a.id)||'').trim().toUpperCase(), t0=Date.now(); let k=0;
+  if(!floorsDelta.added_areas) floorsDelta.added_areas={}; if(!floorsDelta.added_rooms) floorsDelta.added_rooms={};
+  const area={};
+  D.areas.forEach(A=>{
+    let a=fl.areas.find(x=>nombreA(x)===A.nombre);
+    if(!a && !rec.some(q=>q.area===A.id)) return;
+    if(!a){ const nid='P5-M'+(t0+(k++)); a={id:nid,name:A.nombre,total_ws:0,rooms:[],box:A.boxes[0]}; fl.areas.push(a);
+      boxState.areas[nid]=A.boxes.map(b=>({...b})); (floorsDelta.added_areas.P5=floorsDelta.added_areas.P5||[]).push(a); nameState.areas[nid]=A.nombre; }
+    area[A.id]=a; });
+  nameState.codes=nameState.codes||{};
+  rec.forEach(q=>{ const a=area[q.area]; if(!a) return;
+    const rid=a.id+'-M'+(t0+(k++)), nr={id:rid,name:q.nombre,workstation_count:0,box:{...q.box},code:q.codigo};
+    a.rooms.push(nr); boxState.rooms[rid]=[{...q.box}];
+    (floorsDelta.added_rooms[a.id]=floorsDelta.added_rooms[a.id]||[]).push(nr);
+    nameState.rooms[rid]=q.nombre; if(q.codigo) nameState.codes[rid]=q.codigo; if(q.bim){ nameState.bim=nameState.bim||{}; nameState.bim[rid]=q.bim; } });
+  sNames(); sDelta(); sBox();
+  if(S.floorId!=='P5') goFloor('P5'); else renderSVG();
+  try{ _agAviso('🏗 Piso Técnico: '+rec.length+' salas sembradas en el Piso 5'); }catch(e){}
+}
 // ═══ ➕ AGREGAR (22-10-2026) ════════════════════════════════════════════════
 // Un solo botón junto a ✏️ Editar con TODO lo que se coloca en el plano, agrupado. Cada opción
 // enciende la edición si hace falta y abre la herramienta que ya existía (no hay lógica nueva de colocar).
@@ -8909,7 +8963,8 @@ const AGREGAR_MENU=[
     {ic:'⬛', lb:'Recinto · dibujar', c:'#475569', f:()=>{ if(S.level>=3){ _agAviso('⬛ Para dibujar un recinto vuelve a la vista del servicio o del piso'); return; } if(!S.drawMode) toggleDraw(); }},
     {ic:'🚪', lb:'Puerta normal · 90 cm', c:PUERTA_DEF.n.col, f:()=>_agPuerta('n')},
     {ic:'🚪', lb:'Puerta camilla · 120 cm', c:PUERTA_DEF.c.col, f:()=>_agPuerta('c')},
-    {ic:'🚪', lb:'Puerta pabellón · 200 cm', c:PUERTA_DEF.p.col, f:()=>_agPuerta('p')}]},
+    {ic:'🚪', lb:'Puerta pabellón · 200 cm', c:PUERTA_DEF.p.col, f:()=>_agPuerta('p')},
+    {ic:'🏗', lb:'Piso Técnico · sembrar salas (P5)', c:'#0f766e', f:()=>sembrarPisoTecnico()}]},
   {g:'Ascensores y escaleras', it:[
     {ic:'🛗', lb:'Ascensor público', c:'#7AC143', k:'asc-G'}, {ic:'🛗', lb:'Ascensor de servicio', c:'#FBB000', k:'asc-S'},
     {ic:'🛗', lb:'Montacamas', c:'#29ABE2', k:'asc-P'}, {ic:'🛗', lb:'Montacamas mayor', c:'#0B2A6B', k:'asc-Pplus'},
@@ -9165,6 +9220,7 @@ function _dockSync(){
   { try{ _tiBadge(); const C=_tiCuenta(); setN('dkPrinterN', C.faltan?('faltan '+C.faltan):c.printer); }catch(e){}
     const h=document.getElementById('propHint'); if(h && S.propMode==='printer') h.textContent=_propHintTxt('printer'); }
   setN('dkPropImpN', ((window.PROPUESTOS_PLANO||{}).total)||0);
+  try{ const F=_ptFaltan(); setN('dkPtSiembraN', F?F.rec.length:0); }catch(e){}
   { const b=document.getElementById('sbBimN'); const e=document.getElementById('railBimN'); if(b&&e){ e.textContent=b.textContent||''; e.classList.toggle('done',b.classList.contains('done')); } }
   let tot=0; Object.values(propState).forEach(a=>{ tot+=(a||[]).length; }); setN('dkReportN',tot);
 }
@@ -21927,19 +21983,24 @@ async function runSelfTest(){
       return dib && enMenu && queda;
     } finally { window.NAV_VERTICALES=NVp; S.level=nivel; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
   });
-  T('🚶 Circulaciones: el botón dibuja los polígonos del piso con tooltip BIM y m², la leyenda filtra por tipo y se apaga', ()=>{
+  T('🚶 Circulaciones: solo en vista 2 y del servicio; polígonos con tooltip BIM y m², la leyenda filtra por tipo y se apaga', ()=>{
     const Dp=window.CIRCULACIONES_BIM, on=S.showCirc, off=S.circOff, fid=S.floorId;
     try{
       window.CIRCULACIONES_BIM={floors:{[fid]:[{bim:'ZZ1',n:'Circulación',tipo:'general',calidad:'ok',m2:12.5,poly:[[[100,100],[400,100],[400,160],[100,160]]]},
         {bim:'ZZ2',n:'Lavado Quirúrgico',tipo:'nicho',calidad:'compartida',m2:1.4,poly:[[[500,100],[540,100],[540,140],[500,140]]]}]}};
-      S.showCirc=true; S.circOff={}; renderSVG();
+      const ar0=(curFloor().areas||[]).find(a=>aShapes(a).length), lv0=S.level, aid0=S.areaId;
+      if(ar0) window.CIRCULACIONES_BIM.floors[fid].forEach(a=>a.area=ar0.id);
+      S.showCirc=true; S.circOff={}; S.level=1; renderSVG();
+      const v1=!svg.querySelector('.circ-layer path') && /vista 2/.test(document.getElementById('circLegend').textContent);
+      if(ar0){ S.level=2; S.areaId=ar0.id; } renderSVG();
       const P=[...svg.querySelectorAll('.circ-layer path')], lg=document.getElementById('circLegend');
       const dib=P.length===2 && /ZZ1 · Circulación[\s\S]*12,5 m²/.test(P[0].querySelector('title').textContent) && P[1].getAttribute('stroke-dasharray')!=='none' && lg.style.display==='block' && /\(2\)|\(1\)/.test(lg.textContent);
       const enRev=_circRevPend().length===0 && REV_CHECKS.circ_rev.label.includes('Circulaciones');
       circFiltro('nicho'); const filtra=svg.querySelectorAll('.circ-layer path').length===1;
       S.showCirc=false; renderSVG(); const apaga=!svg.querySelector('.circ-layer') && lg.style.display==='none';
       window.CIRCULACIONES_BIM.floors[fid][0].calidad='revisar'; const n1=_circRevPend().length===1;
-      return dib && filtra && apaga && enRev && n1;
+      S.level=lv0; S.areaId=aid0;
+      return (ar0?dib && filtra:true) && v1 && apaga && enRev && n1;
     } finally { window.CIRCULACIONES_BIM=Dp; S.showCirc=on; S.circOff=off; renderSVG(); }
   });
   T('Verticales: doble salida en cualquier combinación de lados (opuestos o contiguos) desde el panel; dos flechas y la gemela copia', ()=>{
