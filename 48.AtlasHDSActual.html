@@ -607,6 +607,9 @@ svg.ubic-mode > :not(.ubic-layer):not(.nav-layer){display:none !important}
 .bim-undo:hover{background:var(--accent-600);color:#fff}
 /* jardines (imagen entre el plano y las cajas) y esculturas (marcador + ficha flotante) */
 #jardinImg{position:absolute;pointer-events:none;user-select:none;image-rendering:auto}
+/* predio: blanco hasta la reja BAJO el plano en todos los pisos (z-index −1 en #imgWrap); 🛣 P1: pavimentos SOBRE el plano */
+#predioBase{position:absolute;z-index:-1;pointer-events:none;overflow:visible}
+#extImg{position:absolute;pointer-events:none;user-select:none;image-rendering:auto}
 .laminaImg{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none;max-width:none}
 #lamFichaBody .lf-opc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:var(--fs-xs);color:var(--text-2)}
 #lamFichaBody .lf-opc button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:var(--fs-xs)}
@@ -1854,6 +1857,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 <script src="SHARED_DATA/vanos_hds.js"></script>
 <script src="SHARED_DATA/piso_tecnico.js"></script>
 <script src="SHARED_DATA/entorno_hds.js"></script>
+<script src="SHARED_DATA/entorno_p1.js"></script>
 <script src="SHARED_DATA/recinto_mnc2.js"></script>
 <script src="SHARED_DATA/estar_residencias_atlas.js"></script>
 <script src="SHARED_DATA/fichas_tecnicas_mnc.js"></script>
@@ -4869,6 +4873,8 @@ function fitView(){
   // background) el zoom saldría 0 o negativo y el plano se espeja.
   const B=(typeof _entCaja==='function')?_entCaja():null;   // 🛣 entorno encendido: encuadre hasta las calles
   if(B){ const z=Math.max(0.01, Math.min(vW/B.w,vH/B.h)*.96); return{zoom:z,ox:(vW-B.w*z)/2-B.x*z,oy:(vH-B.h*z)/2-B.y*z}; }
+  const Hh=(typeof _predioHoja==='function'&&S.floorId)?_predioHoja(S.floorId):null;   // hoja con margen alrededor de la reja
+  if(Hh){ const z=Math.max(0.01, Math.min(vW/Hh.w,vH/Hh.h)*.96); return{zoom:z,ox:(vW-Hh.w*z)/2-Hh.x*z,oy:(vH-Hh.h*z)/2-Hh.y*z}; }
   const z=Math.max(0.01, Math.min(vW/IMG_W,vH/IMG_H)*.96);
   return{zoom:z,ox:(vW-IMG_W*z)/2,oy:(vH-IMG_H*z)/2};
 }
@@ -5914,7 +5920,9 @@ function renderSVG(){
   svg.classList.add('interactive');
   const fl=curFloor(); if(!fl)return;
   { const lg=document.getElementById('entLegend');   // 🛣 entorno urbano: debajo de todas las capas
-    if(_entOn){ try{ _entLayer(fl); }catch(e){ console.warn('entorno',e); } } else if(lg) lg.style.display='none'; }
+    if(_entOn){ try{ _entLayer(fl); }catch(e){ console.warn('entorno',e); } } else if(lg) lg.style.display='none';
+    try{ _extSync(); }catch(e){ console.warn('entorno P1',e); }
+    try{ _predioLinea(fl); }catch(e){ console.warn('reja base',e); } }
   if(S.level===1) renderL1(fl);
   else if(S.level===2) renderL2();
   else { renderL3(); _stampLayer(); }
@@ -7935,7 +7943,14 @@ function _entLayer(fl){
   const E=window.ENTORNO_HDS, lg=document.getElementById('entLegend'), M=E&&_entM(fl.id);
   if(!E||!M){ if(lg){ lg.innerHTML='<span>🛣 <b>'+esc(fl.label)+'</b></span><span style="color:#64748b">sin entorno para este piso</span>'; lg.style.display=''; } return; }
   const m=1/E.mpx, k=_cpK(), P=a=>a.map(p=>p[0]+','+p[1]).join(' ');
-  const g=el('g',{class:'ent-layer', transform:`matrix(${M[0]},0,0,${M[1]},${M[2]},${M[3]})`, opacity:fl.id==='P1'?1:.4, 'pointer-events':'none'});
+  const g0=el('g',{class:'ent-layer', transform:`matrix(${M[0]},0,0,${M[1]},${M[2]},${M[3]})`, opacity:fl.id==='P1'?1:.4, 'pointer-events':'none'});
+  // dentro del predio manda la lámina de paisajismo: lo de OpenStreetMap (calles, vías internas, veredas) se recorta
+  const EP=window.ENTORNO_P1, conPredio=!!(EP&&EP.predio&&EP.predio.length);
+  let g=g0;
+  if(conPredio){ const df=el('defs'), mk=el('mask',{id:'entMaskPredio',maskUnits:'userSpaceOnUse',x:-1e5,y:-1e5,width:2e5,height:2e5});
+    mk.appendChild(el('rect',{x:-1e5,y:-1e5,width:2e5,height:2e5,fill:'#fff'})); mk.appendChild(el('polygon',{points:P(EP.predio),fill:'#000'}));
+    df.appendChild(mk); g0.appendChild(df);
+    g=el('g',{mask:'url(#entMaskPredio)'}); g0.appendChild(g); }
   const pl=(pts,a)=>g.appendChild(el('polyline',Object.assign({points:P(pts),fill:'none','stroke-linejoin':'round','stroke-linecap':'round'},a)));
   E.vecinos.forEach(v=>g.appendChild(el('polygon',{points:P(v),fill:'#e7e5e4',stroke:'#a8a29e','stroke-width':.25*m})));
   E.senderos.forEach(v=>pl(v,{stroke:'#e7dcc8','stroke-width':1.5*m}));
@@ -7948,19 +7963,95 @@ function _entLayer(fl){
   E.rotulos.forEach(r=>g.appendChild(txt(r.x,r.y,r.txt,{'font-size':2*m,'font-weight':800,fill:'#fff',transform:`rotate(${r.ang} ${r.x} ${r.y})`,'letter-spacing':'.02em'})));
   E.servicios.filter(c=>c.nombre).forEach(c=>{ const a=c.p[Math.floor(c.p.length/2)-(c.p.length%2?0:1)], b=c.p[Math.floor(c.p.length/2)]||a;
     g.appendChild(txt((a[0]+b[0])/2,(a[1]+b[1])/2,c.nombre+(c.obra?' (en obra)':''),{'font-size':1.6*m,'font-weight':700,fill:'#334155',stroke:'#fff','stroke-width':.35*m,'paint-order':'stroke fill'})); });
+  if(conPredio) g=g0;
+  _entPredioLayer(g0, fl, m, k, M);
   E.puntos.forEach(p=>{ const T=ENT_PT[p.t]; if(!T) return;
     const mk=el('g',{transform:`translate(${p.x},${p.y}) scale(${k/Math.max(M[0],.01)})`});
     mk.appendChild(el('circle',{r:11,fill:'#fff',stroke:T.col,'stroke-width':2}));
     mk.appendChild(txt(0,1,T.ic,{'font-size':13}));
     const t=el('title'); t.textContent=T.ic+' '+p.nombre+'\nFuente: OpenStreetMap'; mk.appendChild(t); g.appendChild(mk); });
-  svg.appendChild(g);
+  svg.appendChild(g0);
   if(lg){ const c={}; E.puntos.forEach(p=>c[p.t]=(c[p.t]||0)+1);
     const sw=(col,l)=>'<span><i class="cp-pt" style="background:'+col+'"></i>'+l+'</span>';
     lg.innerHTML='<span>🛣 <b>Entorno</b>'+(fl.id==='P1'?'':' <span style="color:#64748b">(referencia del piso 1)</span>')+'</span>'
       +sw('#4b5563','Calzada')+sw('#c4bcae','Vereda')+sw('#a1a1aa','Acceso / vía interna')
+      +(conPredio?'<span title="'+esc(EP.fuente)+'"><i class="cp-pt" style="background:'+(fl.id==='P1'?'#1f2937':'#c3cad3')+';border-radius:0;height:3px"></i>Reja del predio</span>'
+        +(fl.id==='P1'?'<span title="Rótulos L / salva / P del plano de circulación P1 de la PAPS"><i class="cp-pt" style="background:#2563eb"></i>Rampa peatonal <b>'+EP.rampas.filter(r=>r.tipo==='peatonal').length+'</b></span>'
+          +'<span><i class="cp-pt" style="background:#ea580c"></i>Rampa vehicular <b>'+EP.rampas.filter(r=>r.tipo==='vehicular').length+'</b></span>'
+          +'<span style="color:#64748b">Pavimentos, escaleras y jardines: lámina PAI-002</span>':''):'')
       +Object.keys(ENT_PT).filter(t=>c[t]).map(t=>'<span>'+ENT_PT[t].ic+' '+ENT_PT[t].lbl+' <b>'+c[t]+'</b></span>').join('')
       +'<span style="color:#94a3b8;font-size:10.5px" title="'+esc(E.calibracion)+'">© OpenStreetMap · ±2 m</span>';
     lg.style.display=''; }
+}
+// ═══ 🛣 ENTORNO DEL P1 · predio, reja, pavimentos y rampas (21-12-2026) ══════════════════════════════
+// SHARED_DATA/entorno_p1.js (_DEV/build_entorno_p1.py): la reja es la envolvente del deslinde (azul) y la «línea de
+// cierro oficial» (roja) del plano de circulación P1 de la PAPS; los pavimentos (avenida hospitalaria, patios
+// vehiculares, rampas, escaleras, plazas) son la lámina de Paisajismo PAI-PL-GEN-X-P-E-002 calibrada, recortada al
+// predio y fuera de la huella del edificio. Con 🛣 encendido en el piso 1: blanco del predio BAJO el plano (amplía el
+// límite blanco hasta la reja), pavimentos SOBRE el plano (bajo los jardines), y en el SVG la reja, las rampas
+// (rótulos L / salva / P de la PAPS) y el nombre de la avenida. Sólo lectura.
+// REJA BASE (21-12-2026): la misma reja en TODOS los pisos, siempre (no depende de 🛣). ENTORNO_P1.pisos trae la afín
+// P1 px → px de cada piso (grilla de ejes; ver PISOS en el builder). Blanco del predio BAJO el plano (amplía el borde
+// blanco de la lámina hasta la reja) y línea punteada gris clara SOBRE el plano, debajo de cajas y recintos.
+function _predioM(fid){ const EP=window.ENTORNO_P1; if(!EP||!EP.predio||!EP.predio.length) return null;
+  if(fid==='P1') return [1,0,0,1,0,0];
+  const M=(EP.pisos||{})[fid]; return M?[M[0][0],M[1][0],M[0][1],M[1][1],M[0][2],M[1][2]]:null; }
+function _predioPts(fid){ const m=_predioM(fid); if(!m) return null;
+  return window.ENTORNO_P1.predio.map(p=>[m[0]*p[0]+m[2]*p[1]+m[4], m[1]*p[0]+m[3]*p[1]+m[5]]); }
+// HOJA: rectángulo blanco con el MISMO margen por los 4 lados alrededor de la reja (6 m), el mismo terreno en todos
+// los pisos; lo que la lámina trae fuera de él (márgenes, números de ejes) se recorta con clip-path del plano.
+const PREDIO_MARGEN_M=6;
+function _predioHoja(fid){ const m=_predioM(fid); if(!m) return null;
+  const P=window.ENTORNO_P1.predio, mg=PREDIO_MARGEN_M/0.016105, xs=P.map(p=>p[0]), ys=P.map(p=>p[1]);
+  const x0=Math.min(...xs)-mg, x1=Math.max(...xs)+mg, y0=Math.min(...ys)-mg, y1=Math.max(...ys)+mg;
+  const C=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].map(p=>[m[0]*p[0]+m[2]*p[1]+m[4], m[1]*p[0]+m[3]*p[1]+m[5]]);
+  const X=C.map(p=>p[0]), Y=C.map(p=>p[1]), x=Math.min(...X), y=Math.min(...Y);
+  return {x, y, w:Math.max(...X)-x, h:Math.max(...Y)-y}; }
+function _predioLinea(fl){
+  const Q=_predioPts(fl.id); if(!Q) return;
+  const m=_predioM(fl.id), k=_cpK()/Math.sqrt(Math.abs(m[0]*m[3]-m[1]*m[2])||1);
+  svg.appendChild(el('polygon',{class:'predio-linea',points:Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',
+    stroke:'#8f99a6','stroke-width':2.2*k,'stroke-dasharray':(10*k)+' '+(6*k),'stroke-linejoin':'round','pointer-events':'none'}));
+}
+function _extSync(){
+  const EP=window.ENTORNO_P1, on=!!(EP && _entOn && S.floorId==='P1');
+  const fi=document.getElementById('floorImg'); if(!fi) return;
+  let b=document.getElementById('predioBase'), im=document.getElementById('extImg');
+  const Hh=_predioHoja(S.floorId), D=FLOOR_DIMS[S.floorId];
+  if(!Hh){ if(b) b.style.display='none'; fi.style.clipPath=''; }
+  else { const x=Math.floor(Hh.x), y=Math.floor(Hh.y), w=Math.ceil(Hh.w), h=Math.ceil(Hh.h);
+    if(!b){ b=document.createElementNS('http://www.w3.org/2000/svg','svg'); b.id='predioBase'; b.appendChild(el('rect',{fill:'#ffffff'})); }
+    if(b.nextSibling!==fi) fi.parentNode.insertBefore(b, fi);
+    b.setAttribute('viewBox','0 0 '+w+' '+h); b.firstChild.setAttribute('width',w); b.firstChild.setAttribute('height',h);
+    b.style.left=x+'px'; b.style.top=y+'px'; b.style.width=w+'px'; b.style.height=h+'px'; b.style.display='';
+    fi.style.clipPath=D?('inset('+Math.max(0,y)+'px '+Math.max(0,D.w-x-w)+'px '+Math.max(0,D.h-y-h)+'px '+Math.max(0,x)+'px)'):''; }
+  if(!on){ if(im) im.style.display='none'; return; }
+  const I=EP.img;
+  if(!im){ im=document.createElement('img'); im.id='extImg'; im.alt=''; im.draggable=false; }
+  if(im.previousSibling!==fi) fi.parentNode.insertBefore(im, fi.nextSibling);      // justo sobre el plano…
+  const jim=document.getElementById('jardinImg'); if(jim && im.nextSibling!==jim) fi.parentNode.insertBefore(jim, im.nextSibling);   // …y bajo los jardines
+  const _jt=_planTier||_planBase(); const src=(_jt!=='full')?String(I.src).replace(/(^|\/)(exterior_[^\/]+)$/,'$1'+_jt+'/$2'):I.src;
+  if(im.dataset.src!==src){ im.dataset.src=src; im.src=src; }
+  im.style.left=I.x+'px'; im.style.top=I.y+'px'; im.style.width=I.w+'px'; im.style.height=I.h+'px'; im.style.display='';
+}
+function _entPredioLayer(g, fl, m, k, M){
+  const EP=window.ENTORNO_P1; if(!EP||!EP.predio) return;
+  if(fl.id!=='P1') return;      // en los otros pisos la reja ya está en la base (_predioLinea, calibrada por piso)
+  const P=a=>a.map(p=>p[0]+','+p[1]).join(' ');
+  // reja: línea continua + postes cada 2,5 m
+  g.appendChild(el('polygon',{points:P(EP.predio),fill:'none',stroke:'#1f2937','stroke-width':.22*m,'stroke-linejoin':'round'}));
+  g.appendChild(el('polygon',{points:P(EP.predio),fill:'none',stroke:'#1f2937','stroke-width':.55*m,'stroke-dasharray':(.18*m)+' '+(2.5*m),'stroke-linecap':'butt'}));
+  const av=EP.avenida;
+  if(av){ const [a,b]=av.p; [.3,.7].forEach(f=>{ const x=a[0]+(b[0]-a[0])*f, y=a[1]+(b[1]-a[1])*f;
+    g.appendChild(txt(x,y,'AVENIDA HOSPITALARIA',{'font-size':1.7*m,'font-weight':800,fill:'#fff','letter-spacing':'.08em',opacity:.95})); }); }
+  const nf=v=>String(v).replace('.',',');
+  (EP.rampas||[]).forEach(r=>{
+    const veh=r.tipo==='vehicular', col=veh?'#ea580c':'#2563eb';
+    const mk=el('g',{class:'ent-rampa',transform:`translate(${r.x},${r.y}) scale(${k/Math.max(M[0],.01)})`,'pointer-events':'all',style:'cursor:help'});
+    mk.appendChild(el('circle',{r:6.5,fill:'#fff',stroke:col,'stroke-width':1.6}));
+    mk.appendChild(el('path',{d:'M-4 2.5 L4 -2.5 L4 2.5 Z',fill:col}));
+    const t=el('title'); t.textContent=(veh?'Rampa vehicular':'Rampa peatonal')+' · largo '+nf(r.largo)+' m · salva '+nf(r.salva)+' m · pendiente '+nf(r.pend)+' %'
+      +'\nFuente: plano de circulación P1 de la PAPS de Estacionamiento'; mk.appendChild(t); g.appendChild(mk); });
 }
 function exportCarrosParo(){
   const hoy=new Date().toISOString().slice(0,10);
@@ -21163,7 +21254,8 @@ async function runSelfTest(){
       S.floorId='P1'; S.level=1; S.areaId=null; S.roomId=null; S.jardines=true; renderSVG();
       const im=document.getElementById('jardinImg');
       const img=!!im && im.style.display!=='none' && im.style.left===P.x+'px' && im.style.width===P.w+'px'
-        && im.previousElementSibling && im.previousElementSibling.id==='floorImg';       // entre el plano y el SVG
+        && im.previousElementSibling && (im.previousElementSibling.id==='floorImg'       // entre el plano y el SVG
+          || (im.previousElementSibling.id==='extImg' && im.previousElementSibling.previousElementSibling.id==='floorImg'));   // (o sobre los pavimentos 🛣)
       const mks=[...svg.querySelectorAll('.esc-layer .esc-mk')];
       S.zoom=0.1; _escRescale(); const k1=/scale\(10\)/.test(mks[0].getAttribute('transform'));
       S.zoom=0.5; _escRescale(); const k2=/scale\(2\)/.test(mks[0].getAttribute('transform'));
@@ -21482,6 +21574,35 @@ async function runSelfTest(){
     try{ _entOn=true; S.floorId='P1'; S.level=1; renderSVG(); n=svg.querySelectorAll('.ent-layer polyline').length; B=_entCaja(); }
     finally{ _entOn=prev; S.floorId=fP; S.level=lP; renderSVG(); }
     return n>20 && B && B.x<0 && B.y<0 && B.w>IMG_W;
+  });
+  T('🛣 Entorno P1: predio con reja, blanco bajo el plano, pavimentos sobre el plano, rampas de la PAPS y OSM recortado', ()=>{
+    const EP=window.ENTORNO_P1; if(!EP||!EP.predio||EP.predio.length<20) return false;
+    if(!(EP.area_m2>30000 && EP.area_m2<70000) || (EP.rampas||[]).length<20 || !EP.avenida) return false;
+    const prev=_entOn, fP=S.floorId, lP=S.level; let ok=false;
+    try{ _entOn=true; S.floorId='P1'; S.level=1; renderSVG();
+      const b=document.getElementById('predioBase'), im=document.getElementById('extImg'), fi=document.getElementById('floorImg');
+      ok=!!b && b.style.display!=='none' && b.nextSibling===fi && getComputedStyle(b).zIndex==='-1'
+        && !!im && im.style.display!=='none' && im.previousSibling===fi
+        && svg.querySelectorAll('.ent-rampa').length===EP.rampas.length && !!svg.querySelector('#entMaskPredio');
+      _entOn=false; renderSVG(); ok=ok && b.style.display!=='none' && im.style.display==='none'; }   // el blanco del predio queda: es base
+    finally{ _entOn=prev; S.floorId=fP; S.level=lP; renderSVG(); }
+    return ok;
+  });
+  T('Reja base: hoja blanca con margen parejo, plano recortado y línea punteada en los 8 pisos, sin 🛣, calibrada por piso', ()=>{
+    const EP=window.ENTORNO_P1; if(!EP||!EP.pisos) return false;
+    const ids=['P-3','P-2','P-1','P1','P2','P3','P4','P5'].filter(id=>FLOORS.some(f=>f.id===id));
+    const prev=_entOn, fP=S.floorId, lP=S.level; let ok=ids.length===8;
+    try{ _entOn=false; S.level=1;
+      ids.forEach(id=>{ S.floorId=id; renderSVG();
+        const b=document.getElementById('predioBase'), fi=document.getElementById('floorImg'), Q=_predioPts(id), D=FLOOR_DIMS[id];
+        const xs=Q.map(p=>p[0]), ys=Q.map(p=>p[1]);
+        // la reja rodea casi todo el plano (±10 % de holgura) y nunca queda corrida fuera de él
+        const rodea=D && Math.min(...xs)<D.w*.1 && Math.max(...xs)>D.w*.9 && Math.min(...ys)<D.h*.1 && Math.max(...ys)>D.h*.9 && Math.min(...xs)>-D.w*.1;
+        // hoja: contiene la reja con el mismo margen y el plano se recorta a ella
+        const Hh=_predioHoja(id), hoja=!!Hh && Hh.x<Math.min(...xs) && Hh.y<Math.min(...ys) && Hh.x+Hh.w>Math.max(...xs) && Hh.y+Hh.h>Math.max(...ys);
+        ok=ok && !!b && b.style.display!=='none' && b.nextSibling===fi && !!svg.querySelector('polygon.predio-linea') && rodea && hoja && /inset/.test(fi.style.clipPath); }); }
+    finally{ _entOn=prev; S.floorId=fP; S.level=lP; renderSVG(); }
+    return ok;
   });
   T('Sectores dibujados: mandan sobre los automáticos, recinto por centro, perímetro, ✕ por rectángulo y velo', ()=>{
     const ids=['st_da','st_db'], rooms=[], prevN=nameState.areas.st_sec, prevS=S.sector, prevSec=(nameState.sectores||{}).st_sec, fA=S.areaId, fL=S.level, fE=S.editMode;
