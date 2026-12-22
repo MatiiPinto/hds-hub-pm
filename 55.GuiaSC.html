@@ -23,7 +23,7 @@ header{background:var(--navy);color:#fff;padding:10px 12px 8px;display:flex;flex
 .fila{display:flex;align-items:center;gap:8px}
 .tit{font-weight:800;font-size:17px;letter-spacing:.2px;flex:1}
 .tit small{display:block;font-weight:500;font-size:11px;opacity:.75}
-#perfilBtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+#perfilBtn,#docBtn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
 #q{flex:1;border:none;border-radius:12px;padding:12px 14px;font-size:16px;outline:none;min-width:0}
 #qx{background:transparent;border:none;color:#fff;font-size:22px;padding:0 4px;display:none}
 #pisos{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#fff;border-bottom:1px solid var(--brd);flex-shrink:0;scrollbar-width:none}
@@ -96,7 +96,7 @@ header{background:var(--navy);color:#fff;padding:10px 12px 8px;display:flex;flex
 <body>
 <div id="app">
   <header>
-    <div class="fila"><div class="tit">Guía NHDS<small>Nuevo Hospital del Salvador · recintos y cómo llegar</small></div><button id="perfilBtn" onclick="elegirPerfil()"></button></div>
+    <div class="fila"><div class="tit">Guía NHDS<small>Nuevo Hospital del Salvador · recintos y cómo llegar</small></div><button id="docBtn" onclick="docVer()" style="display:none">Presentación</button><button id="perfilBtn" onclick="elegirPerfil()"></button></div>
     <div class="fila"><input id="q" type="search" placeholder="Buscar recinto, servicio, código, BIM o cama" autocomplete="off" enterkeyhint="search"><button id="qx" onclick="limpiar()">×</button></div>
   </header>
   <div id="pisos"></div>
@@ -113,6 +113,7 @@ header{background:var(--navy);color:#fff;padding:10px 12px 8px;display:flex;flex
   <label for="sgTxt">¿Qué necesitas?</label><textarea id="sgTxt" rows="4" maxlength="1200" placeholder="Ejemplo: mostrar los baños accesibles de este piso, corregir un nombre, sumar una ruta."></textarea>
   <div class="acc" style="margin-top:0"><button class="sec" onclick="sgCerrar()">Cancelar</button><button class="prim" id="sgEnv" onclick="sgEnviar()">Enviar</button></div>
   <div id="sgMsg"></div></div></div>
+<script src="SHARED_DATA/accesos_pm.js"></script>
 <script src="SHARED_DATA/guia_sc.js"></script>
 <script src="SHARED_DATA/circulacion_red.js"></script>
 <script src="SHARED_DATA/guia_circulacion.js"></script>
@@ -365,6 +366,10 @@ function sgEnviar(){ const nom=$('sgNom').value.trim(), tx=$('sgTxt').value.trim
     .then(()=>{ m.style.color='#15803d'; m.textContent='Solicitud enviada. ¡Gracias!'; $('sgTxt').value=''; setTimeout(sgCerrar,1600); })
     .catch(()=>{ m.style.color='#b91c1c'; m.textContent='No se pudo enviar. Revisa la conexión e intenta de nuevo.'; })
     .finally(()=>{ b.disabled=false; }); }
+// ── presentaciones del HUB para esta persona (SHARED_DATA/accesos_pm.js) ──
+const docs=()=>{ const s=sesion(); return s&&window.ACCESOS?ACCESOS.de(s.u).filter(x=>x.g==='Presentaciones'):[]; };
+function docAbre(i,baja){ const x=docs()[i]; pmLog('documento','acceso:'+x.n); window.open(baja?ACCESOS.baja(x):ACCESOS.ver(x),'_blank','noopener'); }
+function docVer(){ hoja(docs().map((x,i)=>'<div class="ficha"><h2>'+esc(x.n)+'</h2><div class="meta">'+esc(x.d)+' · '+esc(x.f)+'</div></div><div class="acc"><button class="prim" onclick="docAbre('+i+')">Abrir</button><button class="sec" onclick="docAbre('+i+',1)">Descargar</button><button class="sec" onclick="limpiar()">Volver</button></div>').join('')); }
 // ── perfil y arranque ────────────────────────────────────────────────────────
 function elegirPerfil(){ const b=$('bienv'); b.style.display='flex';
   b.innerHTML='<h1>Guía NHDS</h1><p>Encuentra cualquier recinto del Nuevo Hospital del Salvador y cómo llegar desde donde estás.</p>'
@@ -379,6 +384,7 @@ function porCodigo(v){ const t=norm(v); return Object.values(REC).find(r=>(r.b&&
   // perfil fijo por usuario del HUB (PM_CONFIG.GUIA_PERFIL): sin elección, y el botón pasa a ser la salida
   const ses=sesion(), fijo=((window.PM_CONFIG||{}).GUIA_PERFIL||{})[ses&&ses.u];
   if(PERFILES[fijo]) S.perfil=fijo;
+  if(docs().length) $('docBtn').style.display='';
   if(sgHay()){ $('sgBtn').style.display='block'; $('aviso').style.right='190px'; }
   const og=u.get('desde')?porCodigo(u.get('desde')):REC[lsGet('guia_sc_origen')||''];
   if(og){ S.origen=og; lsSet('guia_sc_origen',og.id); }
