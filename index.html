@@ -7,7 +7,7 @@
 <title>HUB Puesta en Marcha · HDS</title>
 <!-- Generado por _DEV/deploy_web_pm.py desde _DEV/hub_v2/HUB_PM_v2.html. No editar a mano. -->
 <link rel="icon" href="Logos%20HUB-HDS/favicon-nhds-amarillo-64.png"><link rel="apple-touch-icon" href="Logos%20HUB-HDS/favicon-nhds-amarillo-512.png"><meta name="theme-color" content="#1D2D5B">
-<link rel="stylesheet" href="assets/hub/v2.css?v=362a5e34"><link rel="stylesheet" href="assets/hub/hub.css?v=4733101e">
+<link rel="stylesheet" href="assets/hub/v2.css?v=362a5e34"><link rel="stylesheet" href="assets/hub/hub.css?v=92e08f31">
 <style>:root{--acento:#f2b705;--acento-t:#8a6200;--luz:rgba(242,183,5,.16);--luz2:rgba(242,183,5,.42)}</style>
 </head>
 <body>
@@ -28,7 +28,7 @@
     </div>
   </section>
   <section class="vista" id="v-docs" data-pm>
-    <div class="cab"><div><h2>Fichas y pautas</h2><p>Por subdirección, edificio y piso. Los documentos se abren en Drive.</p></div><div class="tabs" id="fEd"></div></div>
+    <div class="cab"><div><h2 id="lTit"></h2><p id="lSub"></p></div><div class="tabs" id="fLi"></div><div class="tabs" id="fEd"></div></div>
     <div id="arbol"></div>
   </section>
   <section class="vista" id="v-as" data-pm>
@@ -47,7 +47,7 @@
 <script src="pm_config.js?v=55cc036b"></script>
 <script>const RAIZ = '';</script>
 <script src="SHARED_DATA/documentos_unidades.js?v=0d729e7b"></script>
-<script src="assets/hub/v2.js?v=805adb79"></script><script src="assets/hub/hub.js?v=d40d3eb6"></script><script src="assets/hub/documentos.js?v=1b953cf0"></script>
+<script src="assets/hub/v2.js?v=805adb79"></script><script src="assets/hub/hub.js?v=d40d3eb6"></script><script src="assets/hub/documentos.js?v=41207850"></script>
 <script>
 const LG = RAIZ + 'Logos%20HUB-HDS/';
 const PLAT = [
@@ -96,9 +96,10 @@ function abre() {
   $('#todas').innerHTML = [...new Set(P.map(p => p.g).filter(Boolean))].map(g => `<h3 class="gt">${g}</h3><div class="apps">${P.filter(p => p.g === g).map(HUB.tile).join('')}</div>`).join('');
 
   const X = DOCS.U, conP = X.filter(x => x.pq), nr = suma(X, x => x.rec.length), sinP = X.filter(x => !x.pq).map(x => x.nom);
-  $('#hero').innerHTML = pm ? `<div><h2>Encuentra la ficha <em>o la pauta que necesitas</em></h2><p>Escribe el servicio, su sigla o el nombre de la jefatura. También sirve un recinto: «ucih 07».</p></div>
-      <div class="ej">${['UCIH', 'Dra. Molina', 'Paciente crítico', 'Pabellones', 'Piso 2 HDS'].map(t => `<button data-ej="${t}">${t}</button>`).join('')}</div>
-      <div class="cifras"><div><b>${X.length}</b><span>fichas de unidad</span></div><div><b>${conP.length}</b><span>unidades con pautas</span></div><div><b>${nf(nr)}</b><span>pautas por recinto</span></div><button class="cta" onclick="V2.ir('docs')">Ver todas</button></div>`
+  $('#hero').innerHTML = pm ? `<div><h2>Fichas clínicas y pautas <em>para ver y descargar</em></h2><p>Elige una lista, o escribe arriba el servicio, su sigla o el nombre de la jefatura.</p></div>
+      <div class="puertas"><button data-lista="f"><svg ${TRAZO}>${ICO.docs}</svg><span><b>Fichas clínicas</b><small>${X.length} unidades, una ficha por unidad</small></span><i>Ver fichas →</i></button><button data-lista="p"><svg ${TRAZO}>${ICO.sello}</svg><span><b>Pautas de Autorización Sanitaria</b><small>${conP.length} unidades, ${nf(nr)} pautas por recinto</small></span><i>Ver pautas →</i></button></div>
+      <div class="ej"><span>Búsquedas de ejemplo</span>${['UCIH', 'Dra. Molina', 'Paciente crítico', 'Pabellones', 'Piso 2 HDS'].map(t => `<button data-ej="${t}">${t}</button>`).join('')}</div>
+      <p class="drive">Los archivos están en Drive. Si te pide permiso, entra con tu correo @hsalvador.cl.</p>`
     : `<div><h2>Plataformas <em>del Nuevo HDS</em></h2><p>Equipamiento, planos, esterilización y seguimiento de la puesta en marcha.</p></div><div class="cifras"><div><b>${P.length}</b><span>plataformas disponibles</span></div></div>`;
 
   // Búsqueda: documentos primero, después plataformas
@@ -124,9 +125,12 @@ function abre() {
   recientes();
 
   // Fichas y pautas: Subdirección → edificio → piso
-  const ED = [['', 'Todas'], ['AA', 'AA'], ['HDS', 'HDS']]; let ed = '';
-  const arbol = () => { $('#fEd').innerHTML = ED.map(([k, t]) => `<button class="${k === ed ? 'on' : ''}" data-ed="${k}">${t} <b>${k ? X.filter(x => x.ed === k).length : X.length}</b></button>`).join(''); let sd, pi;
-    $('#arbol').innerHTML = X.filter(x => !ed || x.ed === ed).map(x => { let t = ''; if (x.sd !== sd) { t += `</div><h3 class="sub-t">${DOCS.SD[x.sd]}</h3><div class="docs">`; sd = x.sd; pi = ''; } if (x.lugar !== pi) { t += `</div><h4 class="piso">${x.lugar}</h4><div class="docs">`; pi = x.lugar; } return t + DOCS.fila(x); }).join('') + '</div>'; };
+  const ED = [['', 'Todas'], ['AA', 'AA'], ['HDS', 'HDS']]; let ed = '', li = 'f';
+  const arbol = () => { $('#lTit').textContent = li === 'f' ? 'Fichas clínicas' : 'Pautas de Autorización Sanitaria';
+    $('#lSub').innerHTML = 'Por subdirección, edificio y piso. La flecha descarga el PDF.' + (li === 'p' ? ' <button class="cta2" onclick="V2.ir(\'as\')">Pautas de un piso completo →</button>' : '');
+    $('#fLi').innerHTML = [['f', 'Fichas', X.length], ['p', 'Pautas', conP.length]].map(([k, t, n]) => `<button class="${k === li ? 'on' : ''}" data-lista="${k}">${t} <b>${n}</b></button>`).join(''); $('#fEd').innerHTML = ED.map(([k, t]) => `<button class="${k === ed ? 'on' : ''}" data-ed="${k}">${t} <b>${k ? X.filter(x => x.ed === k).length : X.length}</b></button>`).join(''); let sd, pi;
+    $('#arbol').innerHTML = X.filter(x => !ed || x.ed === ed).map(x => { let t = ''; if (x.sd !== sd) { t += `</div><h3 class="sub-t">${DOCS.SD[x.sd]}</h3><div class="docs">`; sd = x.sd; pi = ''; } if (x.lugar !== pi) { t += `</div><h4 class="piso">${x.lugar}</h4><div class="docs">`; pi = x.lugar; } return t + DOCS.fila(x, { pide: li === 'p' }); }).join('') + '</div>'; };
+  document.addEventListener('click', e => { const b = e.target.closest?.('[data-lista]'); if (b) { li = b.dataset.lista; arbol(); V2.ir('docs'); } });
   $('#fEd').onclick = e => { const b = e.target.closest('[data-ed]'); if (b) { ed = b.dataset.ed; arbol(); } }; arbol();
 
   // Autorización Sanitaria

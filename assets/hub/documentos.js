@@ -1,7 +1,7 @@
 // Buscador de fichas clínico-técnicas y pautas de Autorización Sanitaria (solo 🟡). Usa v2.js, hub.js y documentos_unidades.js.
 // Los PDF viven en Drive: aquí solo hay enlaces, y Drive decide quién los abre.
 const DOCS = (() => {
-  const D = window.DOCUMENTOS_UNIDADES, pdf = id => `https://drive.google.com/file/d/${id}/view`, dir = id => `https://drive.google.com/drive/folders/${id}`;
+  const D = window.DOCUMENTOS_UNIDADES, pdf = id => `https://drive.google.com/file/d/${id}/view`, baja = id => `https://drive.google.com/uc?export=download&id=${id}`, dir = id => `https://drive.google.com/drive/folders/${id}`;
   const P = HUB.palabras, SD = { SDM: 'Subdirección Médica', SDADT: 'Subdirección de Apoyo Diagnóstico y Terapéutico' };
   const U = D.unidades.map((x, i) => { const [a, b] = x.n.includes(' · ') ? x.n.split(' · ') : ['', x.n];
     // Orden de los campos = importancia: 0 nombre o sigla · 1 jefatura · 2 subrogante o coordinación · 3 departamento, edificio o piso · 4 recinto
@@ -37,7 +37,7 @@ const DOCS = (() => {
     const hay = s => P(s).some(w => T.some(t => !/^\d+$/.test(t) && w.startsWith(t))), l = [];
     const je = u.je.filter(e => hay(e.join(' '))); l.push(`<span>Jefatura</span> ${u.j ? M(u.j, T) : 'por confirmar'}`);
     je.forEach(e => l.push(`<span>${M(e[0], T)}</span> ${M(e[1], T)}`)); if (hay(u.s)) l.push(`<span>Subrogante</span> ${M(u.s, T)}`); if (hay(u.c)) l.push(`<span>Coordinación</span> ${M(u.c, T)}`); return l.map(x => `<small>${x}</small>`).join(''); };
-  const bot = (u, k, txt, pri) => { const id = k === 'f' ? u.f[0] : u.pq; return id ? `<a class="bt${pri ? ' pri' : ''}" href="${pdf(id)}" target="_blank" rel="noopener" data-doc="${k}" data-u="${u.i}">${txt}</a>` : `<span class="bt no" data-g="Esta unidad aún no tiene pautas publicadas en Drive">Sin pautas</span>`; };
+  const bot = (u, k, txt, pri) => { const id = k === 'f' ? u.f[0] : u.pq; return id ? `<a class="bt${pri ? ' pri' : ''}" href="${pdf(id)}" target="_blank" rel="noopener" data-doc="${k}" data-u="${u.i}">${txt}</a><a class="bt baja${pri ? ' pri2' : ''}" href="${baja(id)}" target="_blank" rel="noopener" data-doc="${k}" data-u="${u.i}" aria-label="Descargar ${k === 'f' ? 'la ficha' : 'las pautas'} de ${esc(u.n)}" title="Descargar PDF"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg></a>` : `<span class="bt no" data-g="Esta unidad aún no tiene pautas publicadas en Drive">Sin pautas</span>`; };
   const fila = (u, { T = [], rec = [], pide = false } = {}) => `<article class="doc"><button class="abre" data-det="${u.i}" aria-label="Ver detalle de ${esc(u.n)}"><b>${u.sig ? `<i>${M(u.sig, T)}</i> ` : ''}${M(u.nom, T)}</b><small class="lug">${u.lugar}${u.dep ? ' · ' + M(u.dep, T) : ''} · Ficha ${u.f[2] ? 'en revisión' : 'del'} ${u.f[1]}</small>${porque(u, T)}</button>
     <div class="acc">${pide ? bot(u, 'p', 'Pautas', 1) + bot(u, 'f', 'Ficha') : bot(u, 'f', 'Ficha', 1) + bot(u, 'p', 'Pautas')}</div>
     ${rec.length ? `<div class="recs">${rec.slice(0, 8).map(r => chip(u, r, T)).join('')}${rec.length > 8 ? `<button class="rc" data-det="${u.i}">y ${rec.length - 8} más</button>` : ''}</div>` : ''}</article>`;
@@ -58,5 +58,5 @@ const DOCS = (() => {
     const fr = $('.pf2 .fr'); if (!fr) return; const pinta = () => { const T = P(fr.value), a = u.rec.filter(r => T.every(t => calza(r, t)));
       $('.pf2 .rl').innerHTML = a.map(r => `<a href="${pdf(r.id)}" target="_blank" rel="noopener" data-doc="r" data-u="${i}" data-r="${esc(r.n)}"><b>${esc(r.n)}</b><span>${M(r.nom, T)}</span><small>${esc(r.bim)}</small></a>`).join('') || '<p class="nota">Ningún recinto calza.</p>'; }; fr.oninput = pinta; pinta(); }
 
-  return { D, U, SD, pdf, dir, busca, resultados, fila, detalle };
+  return { D, U, SD, pdf, baja, dir, busca, resultados, fila, detalle };
 })();
