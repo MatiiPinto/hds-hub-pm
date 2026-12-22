@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Guía NHDS">
 <link rel="manifest" href="guia_sc.webmanifest">
 <link rel="apple-touch-icon" href="CABIDA_DATA/logos/guia_sc_192.png">
-<title>Guía NHDS · Aseo y Seguridad</title>
+<title>Guía NHDS</title>
 <!-- 55 · Guía NHDS para personal de la Sociedad Concesionaria (aseo y seguridad). Spec: _DOCS/SPEC_55_GuiaSC.md
      Sólo recintos, camas y circulación: sin personas, equipamiento ni instalaciones. Datos: _DEV/build_guia_sc.py -->
 <style>
@@ -78,7 +78,19 @@ header{background:var(--navy);color:#fff;padding:10px 12px 8px;display:flex;flex
 #bienv button span{font-size:28px}
 #bienv small{font-size:11.5px;opacity:.6;line-height:1.4}
 .lbl-area{font-weight:800;fill:#334155;paint-order:stroke;stroke:#fff;stroke-linejoin:round;pointer-events:none}
-@media (min-width:900px){ #app{flex-direction:row;flex-wrap:wrap} header{width:100%} #pisos{width:100%} #vp{flex:1;height:calc(100% - 150px)} #hoja{width:390px;max-height:none;height:calc(100% - 150px);border-radius:0;box-shadow:none;border-left:1px solid var(--brd)} }
+@media (min-width:900px){ #app{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 390px} header,#pisos{grid-column:1/-1} header{flex-direction:row;align-items:center} header .fila:first-child{flex:1} header .fila:last-child{flex:1.3}
+  #hoja,#hoja.min{max-height:none;border-radius:0;box-shadow:none;border-left:1px solid var(--brd);min-height:0;overflow-y:auto} .asa{display:none} .chips{flex-wrap:wrap} }
+/* perfil Circulación y ventana de sugerencias */
+#leyH{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:#334155;padding:2px 2px 4px}
+#leyH i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#sgBtn{position:absolute;right:10px;bottom:12px;display:none;border:none;border-radius:999px;background:#f59e0b;color:#1e2433;font-weight:800;font-size:14px;padding:11px 16px;box-shadow:0 3px 12px rgba(0,0,0,.22);z-index:4}
+#sgOv{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+#sgCaja{background:#fff;border-radius:16px;width:100%;max-width:440px;padding:18px}
+#sgCaja h2{font-size:18px;margin-bottom:10px}
+#sgCtx{background:#f1f5f9;border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:12px}
+#sgCaja label{display:block;font-size:12.5px;font-weight:700;color:var(--mut);margin-bottom:4px}
+#sgCaja input,#sgCaja textarea{width:100%;border:1.5px solid var(--brd);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;margin-bottom:12px}
+#sgMsg{font-size:13.5px;font-weight:700;min-height:18px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -90,12 +102,20 @@ header{background:var(--navy);color:#fff;padding:10px 12px 8px;display:flex;flex
   <div id="pisos"></div>
   <div id="vp"><div id="lienzo"><img id="img" alt=""><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
     <div class="zbtns"><button onclick="zoomBtn(1.6)" aria-label="Acercar">+</button><button onclick="zoomBtn(1/1.6)" aria-label="Alejar">−</button><button onclick="encuadrar()" aria-label="Ver todo">⤢</button></div>
-    <div id="aviso"></div></div>
+    <div id="aviso"></div><button id="sgBtn" onclick="sgAbrir()">💡 Pedir un cambio</button></div>
   <div id="hoja"></div>
 </div>
 <div id="bienv" style="display:none"></div>
+<div id="sgOv" onclick="if(event.target===this)sgCerrar()"><div id="sgCaja" role="dialog" aria-label="Pedir un cambio en el plano">
+  <h2>💡 Pedir un cambio en el plano</h2>
+  <div id="sgCtx"></div>
+  <label for="sgNom">Tu nombre</label><input id="sgNom" maxlength="60">
+  <label for="sgTxt">¿Qué necesitas?</label><textarea id="sgTxt" rows="4" maxlength="1200" placeholder="Ejemplo: mostrar los baños accesibles de este piso, corregir un nombre, sumar una ruta."></textarea>
+  <div class="acc" style="margin-top:0"><button class="sec" onclick="sgCerrar()">Cancelar</button><button class="prim" id="sgEnv" onclick="sgEnviar()">Enviar</button></div>
+  <div id="sgMsg"></div></div></div>
 <script src="SHARED_DATA/guia_sc.js"></script>
 <script src="SHARED_DATA/circulacion_red.js"></script>
+<script src="SHARED_DATA/guia_circulacion.js"></script>
 <script>
 'use strict';
 const G=window.GUIA_SC||{pisos:[]}, M_PX=0.0161;
@@ -107,7 +127,21 @@ const PERFILES={
   seguridad:{ico:'🛡',lbl:'Seguridad',ruta:'clinico',
     chips:[['Accesos',r=>/acceso|hall/i.test(r.n)],['Porterías',r=>/porter[ií]a|guardia|vigilancia|seguridad|control/i.test(r.n)],
            ['Escaleras',r=>/escalera/i.test(r.n)],['Esperas',r=>r.t==='Área de Espera'||/espera/i.test(r.n)],
-           ['Estacionamientos',r=>/estacionamiento/i.test(r.n)],['Jefaturas',r=>/jef[ea]|supervis/i.test(r.n)]]}};
+           ['Estacionamientos',r=>/estacionamiento/i.test(r.n)],['Jefaturas',r=>/jef[ea]|supervis/i.test(r.n)]]},
+  // Difusión (trípticos de gestión del cambio, 22-12-2026): solo planos, circulación y puntos de interés
+  circulacion:{ico:'🗺',lbl:'Circulación',ruta:'clinico',
+    chips:[['Accesos',r=>/^acc-/.test(r.k)],['Ascensores de público',r=>r.k==='asc-G'],['Ascensores de servicio',r=>/^asc-[SP]/.test(r.k)],
+           ['Escaleras',r=>r.k==='stair'],['Escalera mecánica',r=>r.k==='escalator'],
+           ['Baños de pacientes y público',r=>r.t==='Baño'&&/paciente|p[uú]blic/i.test(r.n)&&!NO_BANO.test(r.n)],
+           ['Baños de funcionarios',r=>r.t==='Baño'&&/funcionari|personal/i.test(r.n)&&!NO_BANO.test(r.n)],
+           ['Salas de espera',r=>r.t==='Área de Espera'||/espera/i.test(r.n)],
+           ['Farmacia',r=>r.k==='area'&&/farmacia/i.test(r.n)],['Casino y comercio',r=>r.k==='area'&&/casino|comercio|cafeter/i.test(r.n)],
+           ['Vestidores y casilleros',r=>/vestidor|vestuario|casillero|^vest /i.test(r.n)&&r.k!=='area'||r.k==='area'&&/casillero/i.test(r.n)],
+           ['Residencias',r=>r.k==='area'&&/residencia/i.test(r.n)||!r.k&&/^resi\b/i.test(r.n)],['Reloj control',r=>r.k==='reloj']]}};
+const NO_BANO=/degrad|lavach|lavapelo|lavaman|vest|ducha/i;
+const ICO_K={'asc-G':'🛗','asc-S':'🛗','asc-P':'🛏','asc-Pplus':'🛏',stair:'🪜',escalator:'↗️',reloj:'🕘',area:'🏥'};
+const ZONA={general:['#5b9fc4','Pasillo general'],acceso:['#6fae84','Hall o acceso'],espera:['#d3b04f','Sala de espera'],interna:['#9a86b8','Interna (personal, clínica y logística)']};
+const esCirc=()=>S.perfil==='circulacion';
 const RUTA_PERFILES={
   clinico:  {vel:1.3, pen:{},             vert:['asc-G','asc-S','asc-P','asc-Pplus'], esc:true},
   // aseo (con carro): prefiere ascensores de servicio y montacamas; usa los de público si no queda otra; sin escaleras
@@ -126,10 +160,17 @@ G.pisos.forEach(p=>{ PISO[p.id]=p; p.areas.forEach(a=>{ AREA[a.id]=Object.assign
     BUSCA.push({k:norm([r.n,r.c,r.b,r.s,r.sn,an].join(' ')), tipo:'rec', r});
     (r.cam||[]).forEach(c=>BUSCA.push({k:norm('cama '+c.n), tipo:'cama', r, cama:c})); });
   p.areas.forEach(a=>BUSCA.push({k:norm(a.n), tipo:'area', a})); });
+const C=(window.GUIA_CIRC||{}).pisos||{};
+G.pisos.forEach(p=>{ p.ext=((C[p.id]||{}).pts||[]).map((q,i)=>({id:p.id+'-pt'+i,k:q.k,n:q.n+(q.e?' '+(q.k==='reloj'?'N° ':'')+q.e:''),d:q.d||'',fid:p.id,x:q.x,y:q.y,r:[[q.x-q.w/2,q.y-q.h/2,q.w,q.h]]}))
+    .concat(p.areas.map(a=>{ const b=bbox(a.r.map(q=>({x:q[0],y:q[1],w:q[2],h:q[3]}))); return {id:'ar|'+a.id,k:'area',n:a.n,d:'Servicio',fid:p.id,x:b.x+b.w/2,y:b.y+b.h/2,r:a.r}; }));
+  p.ext.forEach(r=>{ REC[r.id]=r; if(r.k!=='area') BUSCA.push({k:norm(r.n+' '+r.d), tipo:'rec', r, circ:true}); }); });
+const recsDe=p=>esCirc()?p.ext.concat(p.rec):p.rec;
+const nomR=r=>esCirc()&&r.t==='Baño'&&!/ba[ñn]o/i.test(r.n)&&!NO_BANO.test(r.n)?'Baño · '+r.n:r.n;   // en el plano dicen solo «Pacientes» o «Funcionarios»
+const icoDe=r=>r.t==='Baño'&&esCirc()?'🚻':r.k?(ICO_K[r.k]||'🚪'):PERFILES[S.perfil].ico;
 const nomPiso=fid=>(PISO[fid]||{}).n||fid;
 function buscar(q){ const t=norm(q).trim(); if(t.length<2) return [];
   const pal=t.split(/\s+/), exacto=[], resto=[];
-  BUSCA.forEach(e=>{ if(!pal.every(p=>e.k.includes(p))) return; const r=e.r||{};
+  BUSCA.forEach(e=>{ if(esCirc()?e.tipo==='cama':e.circ) return; if(!pal.every(p=>e.k.includes(p))) return; const r=e.r||{};
     ((r.b&&norm(r.b).split(' / ').includes(t))||(r.c&&norm(r.c)===t)||(e.cama&&norm(e.cama.n)===t.replace(/^cama\s+/,''))?exacto:resto).push(e); });
   const ord=e=>e.tipo==='area'?0:(e.r&&e.r.fid===S.piso?1:2);
   return exacto.concat(resto.sort((a,b)=>ord(a)-ord(b))).slice(0,40); }
@@ -143,30 +184,41 @@ function encuadrar(rect){ const p=PISO[S.piso]; if(!p) return; const W=vp.client
 function zoomEn(f,cx,cy){ const z=Math.max(0.02,Math.min(1.2,S.z*f)); f=z/S.z; S.ox=cx-(cx-S.ox)*f; S.oy=cy-(cy-S.oy)*f; S.z=z; aplicar(); }
 function zoomBtn(f){ zoomEn(f,vp.clientWidth/2,vp.clientHeight/2); }
 { const pts=new Map(); let base=null;
-  vp.addEventListener('pointerdown',e=>{ vp.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); base=null; });
+  vp.addEventListener('pointerdown',e=>{ if(e.target.closest('button')) return; vp.setPointerCapture(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); base=null; });
   vp.addEventListener('pointermove',e=>{ if(!pts.has(e.pointerId)) return; const prev=pts.get(e.pointerId); pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pts.size===1){ S.ox+=e.clientX-prev.x; S.oy+=e.clientY-prev.y; aplicar(); }
     else if(pts.size===2){ const [a,b]=[...pts.values()], d=Math.hypot(a.x-b.x,a.y-b.y), r=vp.getBoundingClientRect(), cx=(a.x+b.x)/2-r.left, cy=(a.y+b.y)/2-r.top;
       if(base) zoomEn(d/base,cx,cy); base=d; } });
+  let ini=null; vp.addEventListener('pointerdown',e=>{ ini=pts.size===1&&!e.target.closest('button')?{x:e.clientX,y:e.clientY}:null; });
+  vp.addEventListener('pointerup',e=>{ if(ini&&Math.hypot(e.clientX-ini.x,e.clientY-ini.y)<6){ const b=vp.getBoundingClientRect(); tocar((e.clientX-b.left-S.ox)/S.z,(e.clientY-b.top-S.oy)/S.z); } ini=null; });
   const fin=e=>{ pts.delete(e.pointerId); base=null; };
   vp.addEventListener('pointerup',fin); vp.addEventListener('pointercancel',fin);
   vp.addEventListener('wheel',e=>{ e.preventDefault(); const r=vp.getBoundingClientRect(); zoomEn(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top); },{passive:false}); }
+function tocar(x,y){ const p=PISO[S.piso]; if(!p||!S.perfil) return; const m=14/S.z;
+  const ptoC=esCirc()?p.ext.filter(r=>r.k!=='area'&&Math.abs(r.x-x)<=Math.max(m,r.r[0][2]/2)&&Math.abs(r.y-y)<=Math.max(m,r.r[0][3]/2)).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0]:null;
+  const r=ptoC||p.rec.filter(r=>r.r.some(q=>x>=q[0]&&x<=q[0]+q[2]&&y>=q[1]&&y<=q[1]+q[3])).sort((a,b)=>a.r[0][2]*a.r[0][3]-b.r[0][2]*b.r[0][3])[0];
+  if(r){ ver(r.id,null,true); return; }
+  if(!esCirc()||x<0||y<0||x>p.w||y>p.h) return;
+  S.sel=null; S.ruta=null; S.pto={fid:S.piso,x:Math.round(x),y:Math.round(y)}; dibujar();
+  hoja('<div class="ficha"><h2>Punto marcado</h2><div class="meta">'+esc([areaEn(x,y),nomPiso(S.piso)].filter(Boolean).join(' · '))+'</div><div class="acc">'+(sgHay()?'<button class="prim" onclick="sgAbrir()">💡 Pedir un cambio aquí</button>':'')+'<button class="sec" onclick="limpiar()">Quitar</button></div></div>'); }
+function areaEn(x,y){ const a=PISO[S.piso].areas.find(a=>a.r.some(q=>x>=q[0]&&x<=q[0]+q[2]&&y>=q[1]&&y<=q[1]+q[3])); return a?a.n:''; }
 function el(t,a){ const n=document.createElementNS('http://www.w3.org/2000/svg',t); for(const k in a) n.setAttribute(k,a[k]); return n; }
 function irPiso(fid, sinEncuadre){ const p=PISO[fid]; if(!p) return; S.piso=fid; lsSet('guia_sc_piso',fid);
   img.src=p.img; img.style.width=p.w+'px'; img.style.height=p.h+'px'; svg.setAttribute('width',p.w); svg.setAttribute('height',p.h); svg.setAttribute('viewBox','0 0 '+p.w+' '+p.h);
   pintarPisos(); dibujar(); if(!sinEncuadre) encuadrar(); }
 function pintarPisos(){ const enRuta=new Set(S.ruta?S.ruta.segs.map(s=>s.fid):[]);
-  $('pisos').innerHTML=G.pisos.filter(p=>p.rec.length).map(p=>'<button class="piso'+(p.id===S.piso?' on':'')+'" onclick="irPiso(\''+p.id+'\')">'+esc(p.n.replace('Subterráneo','Sub.'))+(enRuta.has(p.id)?'<span class="pt"></span>':'')+'</button>').join(''); }
+  $('pisos').innerHTML=G.pisos.filter(p=>p.rec.length||(esCirc()&&p.ext.length)).map(p=>'<button class="piso'+(p.id===S.piso?' on':'')+'" onclick="irPiso(\''+p.id+'\')">'+esc(p.n.replace('Subterráneo','Sub.'))+(enRuta.has(p.id)?'<span class="pt"></span>':'')+'</button>').join(''); }
 function rectsDe(r){ return r.r.map(q=>({x:q[0],y:q[1],w:q[2],h:q[3]})); }
 function bbox(L){ const x0=Math.min(...L.map(q=>q.x)), y0=Math.min(...L.map(q=>q.y)); return {x:x0,y:y0,w:Math.max(...L.map(q=>q.x+q.w))-x0,h:Math.max(...L.map(q=>q.y+q.h))-y0}; }
 function dibujar(){ svg.innerHTML=''; const p=PISO[S.piso]; if(!p) return;
   const g=el('g',{});
-  p.areas.forEach(a=>{ a.r.forEach(q=>g.appendChild(el('rect',{x:q[0],y:q[1],width:q[2],height:q[3],fill:'#0ea5e9','fill-opacity':.05,stroke:'none'}))); });
+  if(esCirc()) capaCirc(g);
+  p.areas.forEach(a=>{ a.r.forEach(q=>g.appendChild(el('rect',{x:q[0],y:q[1],width:q[2],height:q[3],fill:'#0ea5e9','fill-opacity':esCirc()?0:.05,stroke:esCirc()?'#94a3b8':'none','stroke-width':6}))); });
   // nombres de servicio (tamaño fijo en pantalla: se reescalan al hacer zoom)
-  p.areas.forEach(a=>{ const b=bbox(a.r.map(q=>({x:q[0],y:q[1],w:q[2],h:q[3]}))); const t=el('text',{x:b.x+b.w/2,y:b.y+b.h/2,'text-anchor':'middle','class':'lbl-area','data-fs':13}); t.textContent=a.n; g.appendChild(t); });
+  p.areas.forEach(a=>{ const b=bbox(a.r.map(q=>({x:q[0],y:q[1],w:q[2],h:q[3]}))); const t=el('text',{x:b.x+b.w/2,y:b.y+b.h/2,'text-anchor':'middle','class':'lbl-area','data-fs':13,'data-m':b.w*b.h}); t.textContent=a.n; g.appendChild(t); });
   // resaltado por accesos rápidos
   if(S.chip){ const fn=PERFILES[S.perfil].chips.find(c=>c[0]===S.chip)[1];
-    p.rec.filter(fn).forEach(r=>{ rectsDe(r).forEach(q=>g.appendChild(el('rect',{x:q.x,y:q.y,width:q.w,height:q.h,fill:'#00A1DF','fill-opacity':.28,stroke:'#0284c7','stroke-width':6}))); }); }
+    recsDe(p).filter(fn).forEach(r=>{ if(r.k||esCirc()) marca(g,r); rectsDe(r).forEach(q=>g.appendChild(el('rect',{x:q.x,y:q.y,width:q.w,height:q.h,fill:'#00A1DF','fill-opacity':.28,stroke:'#0284c7','stroke-width':6}))); }); }
   // ruta
   if(S.ruta){ S.ruta.segs.filter(s=>s.fid===S.piso&&s.pts).forEach(s=>{ g.appendChild(el('polyline',{points:s.pts.map(q=>q.join(',')).join(' '),fill:'none',stroke:'#e11d48','stroke-width':22,'stroke-linecap':'round','stroke-linejoin':'round','stroke-opacity':.85})); });
     S.ruta.segs.filter(s=>s.tipo==='vertical'&&s.fidDe===S.piso&&s.xy).forEach(s=>{ const m=el('g',{'class':'mk','data-x':s.xy[0],'data-y':s.xy[1]}); m.appendChild(el('circle',{r:16,fill:'#00A1DF',stroke:'#fff','stroke-width':3})); const t=el('text',{y:6,'text-anchor':'middle','font-size':16,fill:'#fff','font-weight':800}); t.textContent='⇅'; m.appendChild(t); g.appendChild(m); }); }
@@ -175,9 +227,25 @@ function dibujar(){ svg.innerHTML=''; const p=PISO[S.piso]; if(!p) return;
     const m=el('g',{'class':'mk','data-x':r.x,'data-y':r.y}); m.appendChild(el('circle',{r:15,fill:col,stroke:'#fff','stroke-width':3})); const t=el('text',{y:5,'text-anchor':'middle','font-size':14,fill:'#fff','font-weight':800}); t.textContent=txt; m.appendChild(t); g.appendChild(m); };
   pin(S.origen,'#16a34a','A'); pin(S.sel,'#f59e0b','B');
   if(S.sel && S.sel.fid===S.piso && S.selCama){ const m=el('g',{'class':'mk','data-x':S.selCama.x,'data-y':S.selCama.y}); m.appendChild(el('circle',{r:11,fill:'#e11d48',stroke:'#fff','stroke-width':3})); g.appendChild(m); }
-  svg.appendChild(g); reescalar(); }
+  if(S.pto&&S.pto.fid===S.piso) pin({fid:S.piso,x:S.pto.x,y:S.pto.y,r:[]},'#f59e0b','?');
+  svg.appendChild(g); reescalar(); leyenda(); }
+// pasillos, patios y estacionamientos bajo los rótulos; los colores son los de la leyenda
+function capaCirc(g){ const c=C[S.piso]||{};
+  (c.patios||[]).forEach(pl=>g.appendChild(el('polygon',{points:pl.map(q=>q.join(',')).join(' '),fill:'#a9c9a4','fill-opacity':.45})));
+  (c.zonas||[]).forEach(z=>g.appendChild(el('path',{d:z.p.map(pl=>'M'+pl.map(q=>q.join(' ')).join('L')+'Z').join(''),fill:ZONA[z.t][0],'fill-opacity':.42,'fill-rule':'evenodd'})));
+  (c.est||[]).forEach(q=>g.appendChild(el('rect',{x:q[0]-q[2]/2,y:q[1]-q[3]/2,width:q[2],height:q[3],fill:q[5]?'#2563eb':q[4]==='v'?'#5b9fc4':'#9a86b8','fill-opacity':q[5]?.6:.4})));
+  (c.pts||[]).filter(q=>/^(asc|stair|escalator)/.test(q.k)).forEach(q=>g.appendChild(el('rect',{x:q.x-q.w/2,y:q.y-q.h/2,width:q.w,height:q.h,fill:q.k==='asc-G'?'#222944':'#64748b','fill-opacity':q.k==='stair'?.45:.8}))); }
+function leyenda(){ const L=$('leyH'); if(!L) return;      // va en la hoja, nunca sobre el plano
+  const c=C[S.piso]||{}, h=new Set((c.zonas||[]).map(z=>z.t)), e=c.est||[], f=(col,t)=>'<span><i style="background:'+col+'"></i>'+t+'</span>';
+  L.innerHTML=Object.keys(ZONA).filter(k=>h.has(k)).map(k=>f(ZONA[k][0],ZONA[k][1])).join('')+((c.patios||[]).length?f('#a9c9a4','Patio'):'')
+    +(e.some(q=>q[4]==='v'&&!q[5])?f('#5b9fc4','Estacionamiento de visitas'):'')+(e.some(q=>q[4]==='f'&&!q[5])?f('#9a86b8','Estacionamiento de funcionarios'):'')+(e.some(q=>q[5])?f('#2563eb','Estacionamiento accesible'):'')
+    +f('#222944','Ascensor de público')+f('#8c97a6','Ascensor de servicio y escaleras'); }
+function marca(g,r){ const m=el('g',{'class':'mk','data-x':r.x,'data-y':r.y}); m.appendChild(el('circle',{r:7,fill:'#0284c7',stroke:'#fff','stroke-width':2.5})); g.appendChild(m); }
 function reescalar(){ const k=1/S.z;
-  svg.querySelectorAll('.lbl-area').forEach(t=>{ const fs=+t.getAttribute('data-fs')*k; t.setAttribute('font-size',fs); t.setAttribute('stroke-width',fs*.3); t.style.display=S.z<0.03?'none':''; });
+  svg.querySelectorAll('.lbl-area').forEach(t=>{ const fs=+t.getAttribute('data-fs')*k; t.setAttribute('font-size',fs); t.setAttribute('stroke-width',fs*.3); t.style.display=S.z<(esCirc()?.02:.03)?'none':''; });
+  if(esCirc()){ const v=[]; [...svg.querySelectorAll('.lbl-area')].sort((a,b)=>b.dataset.m-a.dataset.m).forEach(t=>{ if(t.style.display) return;
+    const w=t.textContent.length*4.3, x=+t.getAttribute('x')*S.z, y=+t.getAttribute('y')*S.z;
+    if(v.some(q=>Math.abs(q[0]-x)<q[2]+w&&Math.abs(q[1]-y)<14)) t.style.display='none'; else v.push([x,y,w]); }); }
   svg.querySelectorAll('.mk').forEach(m=>m.setAttribute('transform','translate('+m.getAttribute('data-x')+','+m.getAttribute('data-y')+') scale('+k+')')); }
 // ── ruta (mismo motor que la «ruta animada» del Atlas) ────────────────────────
 let _G=null;
@@ -237,29 +305,30 @@ function calcRuta(o,d,punto){ const Gr=grafo(); if(!Gr) return {err:'No está ca
   return {segs,pasos,m:Math.round(mTot),min:Math.max(1,Math.round(seg/60))}; }
 // ── hoja inferior ────────────────────────────────────────────────────────────
 function hoja(h){ const H=$('hoja'); H.classList.remove('min'); H.innerHTML=h?('<div class="asa" onclick="$(\'hoja\').classList.toggle(\'min\')" title="Minimizar / ampliar"></div>'+h):''; }
-function inicio(){ S.chip=null; const P=PERFILES[S.perfil];
+function inicio(){ $('q').placeholder=PH(); S.chip=null; S.pto=null; const P=PERFILES[S.perfil];
   hoja('<div class="chips">'+P.chips.map(c=>'<button class="chip" onclick="chip(\''+c[0]+'\')">'+esc(c[0])+'</button>').join('')+'</div>'
     +(S.origen?('<div class="vacio">📍 Estás en <b>'+esc(S.origen.n)+'</b> · '+esc(nomPiso(S.origen.fid))+' <button class="chip" style="padding:4px 10px" onclick="S.origen=null;dibujar();inicio()">cambiar</button></div>')
-      :'<div class="vacio">Busca un recinto arriba o toca un acceso rápido. Para «cómo llegar», primero marca dónde estás.</div>')); dibujar(); }
-function chip(nom){ S.chip=nom; const fn=PERFILES[S.perfil].chips.find(c=>c[0]===nom)[1];
+      :(esCirc()?'<div id="leyH"></div>':'')+'<div class="vacio">Busca un recinto arriba'+(esCirc()?', tócalo en el plano':'')+' o elige un acceso rápido. Para «cómo llegar», primero marca dónde estás.</div>')); dibujar(); }
+function chip(nom){ S.chip=nom; S.sel=null; S.ruta=null; S.pto=null; const fn=PERFILES[S.perfil].chips.find(c=>c[0]===nom)[1];
   const ref=S.origen||{fid:S.piso,x:(PISO[S.piso].w/2),y:(PISO[S.piso].h/2)};
-  const L=G.pisos.flatMap(p=>p.rec.filter(fn)).sort((a,b)=>(a.fid===ref.fid?0:1)-(b.fid===ref.fid?0:1)||Math.abs(NAV_ORDEN.indexOf(a.fid)-NAV_ORDEN.indexOf(ref.fid))-Math.abs(NAV_ORDEN.indexOf(b.fid)-NAV_ORDEN.indexOf(ref.fid))||Math.hypot(a.x-ref.x,a.y-ref.y)-Math.hypot(b.x-ref.x,b.y-ref.y)).slice(0,30);
+  const L=G.pisos.flatMap(p=>recsDe(p).filter(fn)).sort((a,b)=>(a.fid===ref.fid?0:1)-(b.fid===ref.fid?0:1)||Math.abs(NAV_ORDEN.indexOf(a.fid)-NAV_ORDEN.indexOf(ref.fid))-Math.abs(NAV_ORDEN.indexOf(b.fid)-NAV_ORDEN.indexOf(ref.fid))||Math.hypot(a.x-ref.x,a.y-ref.y)-Math.hypot(b.x-ref.x,b.y-ref.y)).slice(0,esCirc()?200:30);
   hoja('<div class="chips">'+PERFILES[S.perfil].chips.map(c=>'<button class="chip'+(c[0]===nom?' on':'')+'" onclick="chip(\''+c[0]+'\')">'+esc(c[0])+'</button>').join('')+'</div>'
-    +(L.length?('<ul class="lst">'+L.map(r=>'<li onclick="ver(\''+r.id+'\')"><span class="ic">'+PERFILES[S.perfil].ico+'</span><span class="tx"><b>'+esc(r.n)+'</b><span>'+esc((AREA[r.a]||{}).n||'')+(r.c?' · '+esc(r.c):'')+'</span></span><span class="pp">'+esc(nomPiso(r.fid).replace('Subterráneo','Sub.'))+'</span></li>').join('')+'</ul>'):'<div class="vacio">No hay recintos de este tipo dibujados.</div>'));
+    +(esCirc()&&innerWidth>=900?'<div id="leyH"></div>':'')+(L.length?('<ul class="lst">'+L.map(r=>'<li onclick="ver(\''+r.id+'\')"><span class="ic">'+icoDe(r)+'</span><span class="tx"><b>'+esc(nomR(r))+'</b><span>'+esc(r.d||(AREA[r.a]||{}).n||'')+(r.c?' · '+esc(r.c):'')+'</span></span><span class="pp">'+esc(nomPiso(r.fid).replace('Subterráneo','Sub.'))+'</span></li>').join('')+'</ul>'):'<div class="vacio">No hay recintos de este tipo dibujados.</div>'));
   dibujar(); }
-function ver(rid, cama){ const r=REC[rid]; if(!r) return; S.sel=r; S.selCama=cama||null; S.ruta=null; if(r.fid!==S.piso) irPiso(r.fid,true); else pintarPisos();
-  dibujar(); encuadrar(bbox(rectsDe(r)));
-  const a=AREA[r.a]||{}, cm=(r.cam||[]).map(c=>c.n);
-  hoja('<div class="ficha"><h2>'+esc(r.n)+(cama?' · cama '+esc(cama.n):'')+'</h2><div class="meta">'+(a.n?'<b>'+esc(a.n)+'</b> · ':'')+esc(nomPiso(r.fid))
+function ver(rid, cama, quieto){ const r=REC[rid]; if(!r) return; S.pto=null; S.sel=r; S.selCama=cama||null; S.ruta=null; if(r.fid!==S.piso) irPiso(r.fid,true); else pintarPisos();
+  dibujar(); if(!quieto) encuadrar(bbox(rectsDe(r)));
+  const a=AREA[r.a]||{}, cm=esCirc()?[]:(r.cam||[]).map(c=>c.n);
+  hoja('<div class="ficha"><h2>'+esc(nomR(r))+(cama?' · cama '+esc(cama.n):'')+'</h2><div class="meta">'+(a.n?'<b>'+esc(a.n)+'</b> · ':'')+(r.d?esc(r.d)+' · ':'')+esc(nomPiso(r.fid))
     +(r.c?'<br>Código <b>'+esc(r.c)+'</b>':'')+(r.b?' · BIM <b>'+esc(r.b)+'</b>':'')+(r.t?'<br>'+esc(r.t):'')
     +((r.s||r.sn)?'<br>🪧 Letrero: <b>'+esc([r.s,r.sn?('N° '+r.sn):''].filter(Boolean).join(' · '))+'</b>':'')
     +(cm.length?'<br>🛏 '+cm.length+' cama'+(cm.length>1?'s':'')+': '+esc(cm.slice(0,12).join(', '))+(cm.length>12?'…':''):'')+'</div>'
     +'<div class="acc">'+(S.origen&&S.origen.id!==r.id?'<button class="prim" onclick="comoLlegar()">🧭 Cómo llegar</button>':'<button class="prim" onclick="pedirOrigen()">🧭 Cómo llegar</button>')
-    +'<button class="sec" onclick="fijarOrigen(\''+r.id+'\')">📍 Estoy aquí</button></div></div>'); }
+    +'<button class="sec" onclick="fijarOrigen(\''+r.id+'\')">📍 Estoy aquí</button></div>'+(esCirc()&&sgHay()?'<div class="acc" style="margin-top:8px"><button class="sec" onclick="sgAbrir()">💡 Pedir un cambio aquí</button></div>':'')+'</div>'); }
 function fijarOrigen(rid){ S.origen=REC[rid]; lsSet('guia_sc_origen',rid); S.ruta=null; dibujar(); if(S.sel&&S.sel.id!==rid) ver(S.sel.id,S.selCama); else inicio(); }
 let _pidiendo=false;
+const PH=()=>esCirc()?'Buscar servicio, recinto, acceso o ascensor':'Buscar recinto, servicio, código, BIM o cama';
 function pedirOrigen(){ _pidiendo=true; $('q').value=''; $('q').placeholder='¿Dónde estás? Busca el recinto más cercano'; $('q').focus();
-  hoja('<div class="vacio">Escribe arriba el recinto donde estás (o escanea el código QR del pasillo).</div><div class="acc"><button class="sec" onclick="_pidiendo=false;$(\'q\').placeholder=\'Buscar recinto, servicio, código, BIM o cama\';ver(S.sel.id,S.selCama)">Cancelar</button></div>'); }
+  hoja('<div class="vacio">Escribe arriba el recinto donde estás (o escanea el código QR del pasillo).</div><div class="acc"><button class="sec" onclick="_pidiendo=false;$(\'q\').placeholder=PH();ver(S.sel.id,S.selCama)">Cancelar</button></div>'); }
 function comoLlegar(){ const o=S.origen, d=S.sel; if(!o||!d) return; const R=calcRuta(o,d,S.selCama);
   if(R.err){ hoja('<div class="ficha"><h2>'+esc(d.n)+'</h2></div><div class="err">'+esc(R.err)+'</div><div class="acc"><button class="sec" onclick="ver(\''+d.id+'\')">Volver</button></div>'); return; }
   S.ruta=R; irPiso(o.fid,true); dibujar(); const segsP=R.segs.filter(s=>s.fid===o.fid&&s.pts); if(segsP.length){ const pts=segsP.flatMap(s=>s.pts); const xs=pts.map(p=>p[0]), ys=pts.map(p=>p[1]); encuadrar({x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs)+1,h:Math.max(...ys)-Math.min(...ys)+1}); }
@@ -275,27 +344,47 @@ $('q').addEventListener('input',()=>{ const v=$('q').value; $('qx').style.displa
     :'<div class="vacio">Sin resultados para «'+esc(v)+'».</div>');
   window._res=L; });
 function elegir(i){ const e=window._res[i]; $('q').blur();
-  if(_pidiendo){ _pidiendo=false; $('q').value=''; $('qx').style.display='none'; $('q').placeholder='Buscar recinto, servicio, código, BIM o cama'; fijarOrigen(e.r.id); if(S.sel) comoLlegar(); return; }
+  if(_pidiendo){ _pidiendo=false; $('q').value=''; $('qx').style.display='none'; $('q').placeholder=PH(); fijarOrigen(e.r.id); if(S.sel) comoLlegar(); return; }
   ver(e.r.id, e.cama||null); }
 function verArea(aid){ const a=AREA[aid]; $('q').blur(); if(a.fid!==S.piso) irPiso(a.fid,true); S.sel=null; S.ruta=null; dibujar(); encuadrar(bbox(a.r.map(q=>({x:q[0],y:q[1],w:q[2],h:q[3]}))));
   const L=PISO[a.fid].rec.filter(r=>r.a===aid).sort((x,y)=>String(x.n).localeCompare(String(y.n),'es'));
   hoja('<div class="ficha"><h2>'+esc(a.n)+'</h2><div class="meta">'+esc(nomPiso(a.fid))+' · '+L.length+' recintos</div></div><ul class="lst">'+L.map(r=>'<li onclick="ver(\''+r.id+'\')"><span class="ic">📍</span><span class="tx"><b>'+esc(r.n)+'</b><span>'+esc(r.c||'')+(r.b?' · BIM '+esc(r.b):'')+'</span></span></li>').join('')+'</ul>'); }
 function limpiar(){ $('q').value=''; $('qx').style.display='none'; _pidiendo=false; S.sel=null; S.ruta=null; inicio(); }
+// ── ventana de sugerencias (solo publicada: necesita la dirección de registro del HUB) ──
+const sesion=()=>{ try{ return pmSession(); }catch(e){ return null; } };
+function sgHay(){ return !!(window.PM_CONFIG&&PM_CONFIG.LOG_URL); }
+function sgCtx(){ const r=S.sel; return [nomPiso(S.piso), r?((AREA[r.a]||{}).n||''):S.pto?areaEn(S.pto.x,S.pto.y):'', r?nomR(r)+(r.c?' '+r.c:'')+(r.b?' BIM '+r.b:''):S.pto?'punto '+S.pto.x+','+S.pto.y:'', !r&&!S.pto&&S.chip?S.chip:''].filter(Boolean).join(' · '); }
+function sgAbrir(){ $('sgMsg').textContent=''; if(!$('sgNom').value){ const s=sesion(); $('sgNom').value=((window.PM_CONFIG||{}).NOMBRES||{})[s&&s.u]||''; }
+  $('sgCtx').textContent='📍 '+sgCtx(); $('sgOv').style.display='flex'; $('sgTxt').focus(); }
+function sgCerrar(){ $('sgOv').style.display='none'; }
+function sgEnviar(){ const nom=$('sgNom').value.trim(), tx=$('sgTxt').value.trim(), m=$('sgMsg'), b=$('sgEnv');
+  if(!nom||tx.length<5){ m.style.color='#b91c1c'; m.textContent='Falta tu nombre o el detalle del cambio.'; return; }
+  b.disabled=true; m.textContent='';
+  fetch(PM_CONFIG.LOG_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams({tipo:'sugerencia',nombre:nom,sugerencia:'[Guía · '+sgCtx()+'] '+tx,origen:'guia-nhds'}).toString()})
+    .then(()=>{ m.style.color='#15803d'; m.textContent='Solicitud enviada. ¡Gracias!'; $('sgTxt').value=''; setTimeout(sgCerrar,1600); })
+    .catch(()=>{ m.style.color='#b91c1c'; m.textContent='No se pudo enviar. Revisa la conexión e intenta de nuevo.'; })
+    .finally(()=>{ b.disabled=false; }); }
 // ── perfil y arranque ────────────────────────────────────────────────────────
 function elegirPerfil(){ const b=$('bienv'); b.style.display='flex';
   b.innerHTML='<h1>Guía NHDS</h1><p>Encuentra cualquier recinto del Nuevo Hospital del Salvador y cómo llegar desde donde estás.</p>'
     +Object.entries(PERFILES).map(([k,p])=>'<button onclick="setPerfil(\''+k+'\')"><span>'+p.ico+'</span>'+esc(p.lbl)+'</button>').join('')
     +'<small>'+esc(G.aviso||'')+' Versión de datos: '+esc(G.version||'')+'.</small>'; }
-function setPerfil(k){ S.perfil=k; lsSet('guia_sc_perfil',k); $('bienv').style.display='none'; $('perfilBtn').textContent=PERFILES[k].ico+' '+PERFILES[k].lbl; if(S.ruta) comoLlegar(); else inicio(); }
+function setPerfil(k){ S.perfil=k; lsSet('guia_sc_perfil',k); $('bienv').style.display='none'; $('perfilBtn').textContent=PERFILES[k].ico+' '+PERFILES[k].lbl; pintarPisos(); if(S.ruta) comoLlegar(); else inicio(); }
 function porCodigo(v){ const t=norm(v); return Object.values(REC).find(r=>(r.b&&norm(r.b).split(' / ').includes(t))||norm(r.c)===t||r.id===v)||null; }
 (function arrancar(){
   $('aviso').textContent=G.aviso||''; setTimeout(()=>{ $('aviso').style.display='none'; },7000);
   const u=new URLSearchParams(location.search);
   if(u.get('perfil')&&PERFILES[u.get('perfil')]){ S.perfil=u.get('perfil'); lsSet('guia_sc_perfil',S.perfil); }
+  // perfil fijo por usuario del HUB (PM_CONFIG.GUIA_PERFIL): sin elección, y el botón pasa a ser la salida
+  const ses=sesion(), fijo=((window.PM_CONFIG||{}).GUIA_PERFIL||{})[ses&&ses.u];
+  if(PERFILES[fijo]) S.perfil=fijo;
+  if(sgHay()){ $('sgBtn').style.display='block'; $('aviso').style.right='190px'; }
   const og=u.get('desde')?porCodigo(u.get('desde')):REC[lsGet('guia_sc_origen')||''];
   if(og){ S.origen=og; lsSet('guia_sc_origen',og.id); }
   const p0=(og&&og.fid)||lsGet('guia_sc_piso')||'P1'; irPiso(PISO[p0]?p0:'P1');
   if(!S.perfil||!PERFILES[S.perfil]){ elegirPerfil(); } else { $('perfilBtn').textContent=PERFILES[S.perfil].ico+' '+PERFILES[S.perfil].lbl; inicio(); }
+  if(PERFILES[fijo]){ $('perfilBtn').textContent='Salir'; $('perfilBtn').onclick=()=>pmLogout(); }
   const ir=u.get('ir')?porCodigo(u.get('ir')):null; if(ir&&S.perfil) ver(ir.id);
   window.addEventListener('resize',()=>{ if(!S.sel) encuadrar(); });
 })();

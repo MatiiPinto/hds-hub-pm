@@ -70,7 +70,13 @@ window.PM_CONFIG = {
   },
   // ── ACCESOS DE PRUEBA ─────────────────────────────────────────────────────
   // SOLO: usuario → únicas plataformas que puede abrir (al entrar va directo a la primera).
-  SOLO: { 'invitado': ['55.GuiaSC.html'] },
+  SOLO: { 'invitado': ['55.GuiaSC.html'],
+          // Comunicaciones · trípticos de gestión del cambio: solo los planos con su circulación (22-12-2026)
+          'mopazo': ['55.GuiaSC.html'], 'nalvarez': ['55.GuiaSC.html'] },
+  // GUIA_PERFIL: usuario → perfil fijo de la 55 · Guía NHDS (sin pantalla de elección).
+  GUIA_PERFIL: { 'mopazo': 'circulacion', 'nalvarez': 'circulacion' },
+  // NOMBRES: usuario → nombre con que se firma la ventana «Pedir un cambio» de la Guía.
+  NOMBRES: { 'mopazo': 'María Graciela Opazo', 'nalvarez': 'Nai Álvarez' },
   // SESION_MIN: duración de la sesión en minutos para ese usuario (el resto, SESSION_HOURS).
   SESION_MIN: { 'invitado': 60 },
   // UNA_VEZ: el acceso dura esos minutos desde el PRIMER ingreso en ese equipo; volver a
@@ -97,11 +103,14 @@ window.PM_CONFIG = {
   // La portada oculta la tarjeta y este archivo lo verifica al abrir.
   BLOQUEADAS: {
     // Marisol Salvatierra: sin Autorización Sanitaria (las fichas y pautas de la portada son solo de PM_EQUIPO)
-    'msalvatierra': ['16.AutorizacionSanitaria.html', '39.ASTerreno.html', '41.Catymey.html', '50.AutorizacionSanitaria.html']
+    'msalvatierra': ['16.AutorizacionSanitaria.html', '39.ASTerreno.html', '41.Catymey.html', '50.AutorizacionSanitaria.html'],
+    // La 39 y la 50 no llevan la puerta que aplica SOLO: se bloquean también acá
+    'mopazo':   ['16.AutorizacionSanitaria.html', '39.ASTerreno.html', '41.Catymey.html', '50.AutorizacionSanitaria.html'],
+    'nalvarez': ['16.AutorizacionSanitaria.html', '39.ASTerreno.html', '41.Catymey.html', '50.AutorizacionSanitaria.html']
   },
   // SIN_PERSONAL: usuarios que ven los planos pero no el personal ni la dotación. pm_gate.js
   // vacía esos datos antes de que la plataforma los lea (Atlas, Atlas HDS Actual y Organigramas).
-  SIN_PERSONAL: ['msalvatierra'],
+  SIN_PERSONAL: ['msalvatierra', 'mopazo', 'nalvarez'],
   SESSION_HOURS: 12,
   USERS: {
     // usuario : sha256("usuario:clave")
@@ -168,6 +177,11 @@ window.PM_CONFIG = {
     // Marisol Salvatierra Palma · Jefatura del Departamento de Operaciones (22-12-2026).
     // Clave inicial: primeros 4 dígitos del RUT. Con recortes: ver BLOQUEADAS y SIN_PERSONAL
     'msalvatierra': 'ee3eb426cb2d5ccaed9e357c06556c04c1e55f9d1c1e7e7b7c2784f4db433313',
+    // María Graciela Opazo · periodista, Departamento de Comunicaciones del SSMO, y Nai Álvarez · diseño
+    // de los trípticos (22-12-2026). Externas al HDS. Clave inicial: primeros 4 dígitos del RUT.
+    // Solo la 55 · Guía NHDS en su perfil Circulación: ver SOLO, GUIA_PERFIL y BLOQUEADAS
+    'mopazo':     '2059a7fae877dcb9840328008535c5bf461a9f1cf83cc86f3e366192474dc01b',
+    'nalvarez':   '131ff2ba4ec9bcc4aff0f32d7a4695e286f293698ef763a423eab373d100688c',
     // invitado · acceso de prueba para el supervisor de guardias (23-11-2026): solo la
     // 55 · Guía NHDS, 1 hora desde el primer ingreso, tope el 24-11-2026 23:59
     'invitado':   '693a6f3579dadef5a9a3ef3545145cb2688c0f8ed23888e4d5004aa11e0115c7'
