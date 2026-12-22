@@ -92,6 +92,16 @@ window.PM_CONFIG = {
     '14.Bitacora.html': PM_EQUIPO,
     '52.PresentacionPM.html': PM_EQUIPO
   },
+  // ── ACCESOS CON RECORTES POR PERSONA (22-12-2026) ─────────────────────────
+  // BLOQUEADAS: usuario → plataformas que NO puede abrir (el resto, según RESTRINGIDAS).
+  // La portada oculta la tarjeta y este archivo lo verifica al abrir.
+  BLOQUEADAS: {
+    // Marisol Salvatierra: sin Autorización Sanitaria (las fichas y pautas de la portada son solo de PM_EQUIPO)
+    'msalvatierra': ['16.AutorizacionSanitaria.html', '39.ASTerreno.html', '41.Catymey.html', '50.AutorizacionSanitaria.html']
+  },
+  // SIN_PERSONAL: usuarios que ven los planos pero no el personal ni la dotación. pm_gate.js
+  // vacía esos datos antes de que la plataforma los lea (Atlas, Atlas HDS Actual y Organigramas).
+  SIN_PERSONAL: ['msalvatierra'],
   SESSION_HOURS: 12,
   USERS: {
     // usuario : sha256("usuario:clave")
@@ -155,6 +165,9 @@ window.PM_CONFIG = {
     // María Elena Sepúlveda · Subdirectora SDADT y Coordinadora Técnica de Puesta en Marcha
     // (27-10-2026). Clave inicial: primeros 4 dígitos del RUT.
     'msepulveda': '10a0b7229c8dfee90e0e92c4a0f6b0c8e3641d70c3af00d431ce854196bf0b27',
+    // Marisol Salvatierra Palma · Jefatura del Departamento de Operaciones (22-12-2026).
+    // Clave inicial: primeros 4 dígitos del RUT. Con recortes: ver BLOQUEADAS y SIN_PERSONAL
+    'msalvatierra': 'ee3eb426cb2d5ccaed9e357c06556c04c1e55f9d1c1e7e7b7c2784f4db433313',
     // invitado · acceso de prueba para el supervisor de guardias (23-11-2026): solo la
     // 55 · Guía NHDS, 1 hora desde el primer ingreso, tope el 24-11-2026 23:59
     'invitado':   '693a6f3579dadef5a9a3ef3545145cb2688c0f8ed23888e4d5004aa11e0115c7'
@@ -210,6 +223,20 @@ function pmLogout(){
   localStorage.removeItem('pm_session');
   location.href = 'index.html';
 }
+
+// ── Plataformas bloqueadas para una persona (BLOQUEADAS) ────────────────────
+// Va acá y no en pm_gate.js porque la 39 y la 50 no llevan la puerta del HUB
+// (tienen su propio ingreso por correo), pero sí cargan este archivo.
+(function(){
+  var here = location.pathname.split('/').pop() || 'index.html', s = pmSession();
+  if (!s || ((window.PM_CONFIG.BLOQUEADAS || {})[s.u] || []).indexOf(here) === -1) return;
+  window.PM_BLOQUEADA = true;
+  document.documentElement.style.display = 'none';
+  pmLog('denegado', here);
+  alert('Esta plataforma no está incluida en tu acceso.\n\n'
+      + 'Si necesitas entrar, escríbele a Matías Pinto (mpinto@hsalvador.cl).');
+  location.replace('index.html');
+})();
 
 // ── Hash SHA-256 "usuario:clave" (crypto.subtle) ────────────────────────────
 async function pmHash(user, pass){

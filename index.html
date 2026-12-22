@@ -44,7 +44,7 @@
   <label>Usuario<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Clave<input name="p" type="password" autocomplete="current-password" required></label>
   <button class="bt pri">Ingresar</button><p>Acceso para el equipo de Puesta en Marcha. Cada ingreso queda registrado con usuario, fecha, hora e IP.</p></form></div>
 
-<script src="pm_config.js?v=55cc036b"></script>
+<script src="pm_config.js?v=3830219f"></script>
 <script>const RAIZ = '';</script>
 <script src="SHARED_DATA/documentos_unidades.js?v=0d729e7b"></script>
 <script src="assets/hub/v2.js?v=805adb79"></script><script src="assets/hub/hub.js?v=d40d3eb6"></script><script src="assets/hub/documentos.js?v=41207850"></script>
@@ -81,7 +81,7 @@ const PLAT = [
 const VE_PAPEL = ['mpinto', 'mcanales', 'csepulveda'], VE_GANTT = [...VE_PAPEL, 'msepulveda', 'cpoch'];
 
 function abre() {
-  const u = pmSession().u, pm = PM_EQUIPO.includes(u), papel = VE_PAPEL.includes(u), R = PM_CONFIG.RESTRINGIDAS || {}, P = PLAT.filter(p => !R[p.h] || R[p.h].includes(u));
+  const u = pmSession().u, pm = PM_EQUIPO.includes(u), papel = VE_PAPEL.includes(u), R = PM_CONFIG.RESTRINGIDAS || {}, B = (PM_CONFIG.BLOQUEADAS || {})[u] || [], P = PLAT.filter(p => (!R[p.h] || R[p.h].includes(u)) && !B.includes(p.h));
   $('.ingreso').hidden = true; $('main').hidden = false; $('#yo').textContent = u;
   if (!pm) { $$('[data-pm]').forEach(e => e.remove()); $('#cPpal').className = 'card s12'; }
   const q = $('.buscar input'); q.placeholder = pm ? 'Busca por servicio, sigla o jefatura' : 'Busca una plataforma'; q.setAttribute('aria-label', q.placeholder);
