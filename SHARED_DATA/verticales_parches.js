@@ -1242,5 +1242,68 @@ window.VERTICALES_PARCHES = [
     }
    }
   ]
+ },
+ {
+  "id": "puente-P1-bim-2026-12-21",
+  "piso": "P1",
+  "motivo": "Puente AA ↔ AC colocado por Matías el 21-12-2026: BIM A0616 (Circulaciones Generales) leído del plano. Solo escribe el BIM; no se mueve.",
+  "completar": [
+   {
+    "id": "P1-st-1797901842745",
+    "campos": {
+     "bim": "A0616"
+    }
+   }
+  ]
+ },
+ {
+  "id": "puente-P2-bim-2026-12-21",
+  "piso": "P2",
+  "motivo": "Puente AA ↔ AC colocado por Matías el 21-12-2026: BIM A0836 (Circulaciones Generales) leído del plano. Solo escribe el BIM; no se mueve.",
+  "completar": [
+   {
+    "id": "P2-st-1797901925122",
+    "campos": {
+     "bim": "A0836"
+    }
+   }
+  ]
+ },
+ {
+  "id": "puente-P3-bim-2026-12-21",
+  "piso": "P3",
+  "motivo": "Puente AA ↔ AC colocado por Matías el 21-12-2026: BIM A0617 (Circulaciones Generales) leído del plano. Solo escribe el BIM; no se mueve.",
+  "completar": [
+   {
+    "id": "P3-st-1797901985356",
+    "campos": {
+     "bim": "A0617"
+    }
+   }
+  ]
+ },
+ {
+  "id": "puente-P4-bim-2026-12-21",
+  "piso": "P4",
+  "motivo": "Puente AA ↔ AC colocado por Matías el 21-12-2026: BIM A0618 (Circulaciones Generales) leído del plano. Solo escribe el BIM; no se mueve.",
+  "completar": [
+   {
+    "id": "P4-st-1797902022136",
+    "campos": {
+     "bim": "A0618"
+    }
+   }
+  ]
+ },
+ {
+  "id": "rampa-P1-2026-12-22",
+  "piso": "P1",
+  "motivo": "Rampa vehicular dibujada por Matías el 22-12-2026 en dos tramos que se cruzaban en el quiebre: se unen en uno, bajada por la derecha y subida por la izquierda desde Av. Salvador hacia el edificio.",
+  "unir": [
+   [
+    "P1-tr-1797939157326-91",
+    "P1-tr-1797939194137-92"
+   ]
+  ]
  }
 ];

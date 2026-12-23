@@ -1120,6 +1120,7 @@ function _cargarJS(L){
       <div class="exp-menu-lbl">Personas y puestos</div>
       <button onclick="exportPuestosTrabajo();closeExpMenu()" title="¿Calzan las personas asignadas con los puestos de trabajo? Puestos del plano (escritorio + computador) + escritorios nuevos fucsia vs. personas, contando el 4º turno como un solo puesto. Por servicio y por recinto">💼 Puestos de trabajo vs personas</button>
       <button onclick="exportAsignacionesDialogo();closeExpMenu()" title="Dotación completa o filtrada por subdirección, servicio o ambos">👥 Dotación en recinto · completa o filtrada</button>
+      <button onclick="exportInformeDot();closeExpMenu()" title="PDF carta para presentar (gremios, comités): resumen del hospital, perfil, una página por subdirección y espacios del personal. Solo cifras: sin nombres ni RUT, y los grupos de menos de 5 personas van juntos o tapados">📊 Informe de dotación · solo cifras (PDF)</button>
       <button onclick="exportCamas();closeExpMenu()">🛏 Camas, sillones y cupos numerados</button>
       <div class="exp-menu-lbl">Equipamiento</div>
       <button onclick="exportEquipamiento();closeExpMenu()">🔧 Equipamiento en recinto (EquiBox)</button>
@@ -1188,7 +1189,6 @@ function _cargarJS(L){
         <div id="dmLegend" style="display:none"></div>
         <div id="estLegend" style="display:none"></div>
         <div id="accLegend" style="display:none"></div>
-        <div id="vanLegend" style="display:none"></div>
         <div id="entLegend" style="display:none"></div>
       </div>
     </div>
@@ -1227,7 +1227,6 @@ function _cargarJS(L){
       <button class="tb-btn" id="btnServPuestos" onclick="openServPuestos()" style="display:none" title="Ver todos los puestos asignados del servicio: en cantidad o con el nombre de cada funcionario">👥 Puestos del servicio</button>
       <button class="tb-btn tog" id="btnBoxVis" onclick="cycleBoxVis()" title="Ver u ocultar las cajas dibujadas y su información (para ver el plano de fondo)">👁 Cajas</button>
       <button class="tb-btn tog" id="btnJardines" onclick="toggleJardines()" title="Mostrar u ocultar los jardines y las esculturas del piso 1 (lámina de Paisajismo PAI-PL-GEN-X-P-E-081, calibrada contra el plano). Pasa el mouse por una 🗿 para ver su ficha y fechas de traslado.">🌳 Jardines</button>
-      <button class="tb-btn" id="btnVanos" onclick="toggleVanos()" title="Vanos y patios del piso: patios, jardines interiores y cubiertas del piso de abajo a la vista (rótulos «Patio», «Jardín», «CUB» de los planos de Circulaciones 2026, sobre el blanco encerrado del plano). Verde = patio, azul = cubierta, ámbar = vano sin rótulo (revisar). Sólo lectura.">▢ Vanos</button>
       <button class="tb-btn tog" id="btnPlanJun" onclick="togglePlanJun()" title="Planos de circulación jun-2026: zonas de cambio (magenta, con su N°), recintos nuevos aún sin dibujar, accesos y núcleos verticales, calibrados contra el plano del Atlas (no cambia el plano de fondo).">🧭 Planos jun</button>
       <button class="tb-btn tog" id="btnDwgObj" onclick="toggleDwgObj()" title="Objetos de los DWG de coordinación (may-2026): equipamiento clínico, mobiliario, mobiliario adosado, correo neumático y ascensores en su posición (punto de inserción Revit). Referencia: el catálogo EMMC/MNC manda. Se ve dentro de un servicio.">📦 Objetos DWG</button>
       <button class="tb-btn tog" id="btnLaminas" onclick="toggleLaminas()" title="Mostrar u ocultar las láminas de proyecto del piso (Droguería ISP en el P-1), calibradas contra el plano.">📄 Láminas</button>
@@ -1857,7 +1856,6 @@ function _cargarJS(L){
 <script src="SHARED_DATA/dispensadores_medicamentos.js"></script>
 <script src="SHARED_DATA/accesos_hds.js"></script>
 <script src="SHARED_DATA/numeros_acceso.js"></script>
-<script src="SHARED_DATA/vanos_hds.js"></script>
 <script src="SHARED_DATA/piso_tecnico.js"></script>
 <script src="SHARED_DATA/entorno_hds.js"></script>
 <script src="SHARED_DATA/entorno_p1.js"></script>
@@ -4353,31 +4351,6 @@ function _lineasPisoLayer(){
       +todos.filter(d=>aqui.has(d)).map(d=>'<label title="'+esc(_lpInfo(d))+'" style="cursor:pointer;display:block"><input type="checkbox" '+(S.lpOff[d]?'':'checked')+' onchange="lpFiltro(\''+d.replace(/'/g,"\\'")+'\')"> <span class="lp-sw" style="background:'+C[d]+'"></span>'+esc(_lpNom(d))+'</label>').join('')
       +'<div style="color:var(--text-2);margin-top:3px">Cintas de vinilo · señalética 17-11-2026</div>'; }
 }
-// ── ▢ Vanos y patios (18-12-2026) ─────────────────────────────────────────────
-// SHARED_DATA/vanos_hds.js (_DEV/build_vanos.py): blanco encerrado del plano del Atlas sin recinto encima + zona del
-// rótulo en los PDF de Circulaciones 2026 (calibrados contra las cajas). tipo: patio (Patio, Jardín) · cubierta (CUB-n:
-// techo del piso de abajo a la vista) · sin_rotulo (≥ 100 m², revisar). Se dibuja bajo las cajas. Sólo lectura.
-const VAN_TIPO={patio:['#16a34a','Patio / jardín'],cubierta:['#2563eb','Cubierta del piso de abajo'],sin_rotulo:['#d97706','Vano sin rótulo (revisar)']};
-function toggleVanos(){ S.showVanos=!S.showVanos; _lsPref('cabida_vanos', S.showVanos?'1':'0');
-  const b=document.getElementById('btnVanos'); if(b) b.classList.toggle('active',!!S.showVanos); renderSVG(); }
-function _vanosLayer(){
-  const lg=document.getElementById('vanLegend'), D=window.VANOS_HDS;
-  if(S.showVanos===undefined){ let v=null; try{ v=localStorage.getItem('cabida_vanos'); }catch(e){} S.showVanos=(v==='1'); const b=document.getElementById('btnVanos'); if(b) b.classList.toggle('active',!!S.showVanos); }
-  if(!S.showVanos || !D){ if(lg) lg.style.display='none'; return; }
-  const L=D.pisos[S.floorId]||[], g=el('g',{class:'van-layer'}), w=2/Math.max(S.zoom,0.001), c={};
-  L.forEach(v=>{ const T=VAN_TIPO[v.tipo]||VAN_TIPO.sin_rotulo; c[v.tipo]=(c[v.tipo]||0)+1;
-    const p=el('polygon',{points:v.poly.map(q=>q[0]+','+q[1]).join(' '),fill:T[0],'fill-opacity':0.22,stroke:T[0],'stroke-width':w,'stroke-dasharray':(4*w)+' '+(3*w),'stroke-linejoin':'round'});
-    const t=el('title'); t.textContent='▢ '+T[1]+(v.rotulo?' · '+v.rotulo:'')+'\n'+Math.round(v.m2).toLocaleString('es-CL')+' m² aprox.'; p.appendChild(t);
-    g.appendChild(p); });
-  const im=svg.querySelector(':scope > image');
-  if(im) svg.insertBefore(g, im.nextSibling); else svg.insertBefore(g, svg.firstChild);
-  if(lg){ lg.style.display='block';
-    const m2=L.reduce((a,v)=>a+v.m2,0);
-    lg.innerHTML='<b>▢ Vanos y patios · '+esc(curFloor()?curFloor().label:S.floorId)+'</b><br>'
-      +(L.length?Object.keys(VAN_TIPO).filter(t=>c[t]).map(t=>'<span style="display:block"><span class="lp-sw" style="background:'+VAN_TIPO[t][0]+'"></span>'+VAN_TIPO[t][1]+' <b>'+c[t]+'</b></span>').join('')
-        +'<div style="color:var(--text-2);margin-top:3px">'+Math.round(m2).toLocaleString('es-CL')+' m² aprox. · Circulaciones 2026</div>'
-        :'<span style="color:#b45309">Sin vanos detectados en este piso</span>'); }
-}
 // ── 🚶 Circulaciones por BIM (15-12-2026) ─────────────────────────────────────
 // SHARED_DATA/circulaciones_bim.js (_DEV/build_circulaciones_bim.py): por cada BIM de circulación del catálogo PMA,
 // el área de pasillo que le corresponde, cerrada por muros, puertas y separaciones de los PDF de Coordinación Mobiliario.
@@ -5859,7 +5832,6 @@ function renderSVG(){
   if(S.level===1) renderL1(fl);
   else if(S.level===2) renderL2();
   else { renderL3(); _stampLayer(); }
-  try{ _vanosLayer(); }catch(e){ console.warn('vanos',e); }
   if(S.level>1) _puertasLayer();
   if(S.level>1) _propLayer();
   // Capa de Estructura (ascensores, escaleras, circulaciones): visible en
@@ -5903,14 +5875,15 @@ function renderSVG(){
   try{ _dockSync(); }catch(e){}
 }
 // Orden de capas, de arriba hacia abajo (05-10-2026): 1) nombre de la unidad (siempre
-// visible), 2) escaleras y ascensores, 3) todo lo demás (plazas, relojes, correo, carros…).
+// visible), 2) vanos, caminos, rampas y puentes (21-12-2026), 3) escaleras y ascensores, 4) todo lo demás.
 // Se MUEVEN los nodos al final del SVG (no se clonan): conservan sus eventos.
 function _capasArriba(){
   const lay=svg.querySelector('.structures-layer');
   if(lay){
-    const v=[...lay.children].filter(g=>g.classList.contains('struct-marker') && /^(asc-|stair$|escalator$|puente$)/.test(g.getAttribute('data-k')||''));
+    const v=[...lay.children].filter(g=>g.classList.contains('struct-marker') && /^(asc-|stair$|escalator$)/.test(g.getAttribute('data-k')||''));
     if(v.length){ const top=lay.cloneNode(false); top.setAttribute('class','structures-layer structures-top'); v.forEach(g=>top.appendChild(g)); svg.appendChild(top); if(!lay.children.length) lay.remove(); }
   }
+  _trazosLayer();
   if(S.level===1) (_areaLabels||[]).forEach(a=>[a.lbl,a.sub,a.sub2].forEach(n=>{ if(n) svg.appendChild(n); }));
   const nav=svg.querySelector('.nav-layer'); if(nav) svg.appendChild(nav);      // 🧭 la ruta y su marcador quedan sobre toda otra capa
 }
@@ -7893,7 +7866,7 @@ function _entLayer(fl){
     lg.style.display=''; }
 }
 // ═══ 🛣 ENTORNO DEL P1 · predio, reja, pavimentos y rampas (21-12-2026) ══════════════════════════════
-// SHARED_DATA/entorno_p1.js (_DEV/build_entorno_p1.py): la reja es la envolvente del deslinde (azul) y la «línea de
+// SHARED_DATA/entorno_p1.js (_DEV/build_entorno_p1.py): la reja sigue el deslinde (azul) y, donde va más afuera, la «línea de
 // cierro oficial» (roja) del plano de circulación P1 de la PAPS; los pavimentos (avenida hospitalaria, patios
 // vehiculares, rampas, escaleras, plazas) son la lámina de Paisajismo PAI-PL-GEN-X-P-E-002 calibrada, recortada al
 // predio y fuera de la huella del edificio. Con 🛣 encendido en el piso 1: blanco del predio BAJO el plano (amplía el
@@ -7919,8 +7892,15 @@ function _predioHoja(fid){ const m=_predioM(fid); if(!m) return null;
 function _predioLinea(fl){
   const Q=_predioPts(fl.id); if(!Q) return;
   const m=_predioM(fl.id), k=_cpK()/Math.sqrt(Math.abs(m[0]*m[3]-m[1]*m[2])||1);
-  svg.appendChild(el('polygon',{class:'predio-linea',points:Q.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '),fill:'none',
-    stroke:'#8f99a6','stroke-width':2.2*k,'stroke-dasharray':(10*k)+' '+(6*k),'stroke-linejoin':'round','pointer-events':'none'}));
+  // trazos repartidos por lado (22-12-2026): cada lado lleva un número entero de trazos y cada esquina una L pareja,
+  // así ningún vértice cae en un hueco ni queda cojo
+  const g=el('g',{class:'predio-linea',fill:'none',stroke:'#8f99a6','stroke-width':2.2*k,'pointer-events':'none'}), n=Q.length;
+  const L=Q.map((a,i)=>{ const b=Q[(i+1)%n], w=b[0]-a[0], h=b[1]-a[1], l=Math.hypot(w,h), paso=l/Math.max(1,Math.round(l/(16*k))); return {u:[w/l,h/l], l, d:paso*10/16, h:paso*6/16}; });
+  const en=(p,u,s)=>(p[0]+u[0]*s).toFixed(1)+','+(p[1]+u[1]*s).toFixed(1);
+  Q.forEach((a,i)=>{ const s=L[i], p=L[(i+n-1)%n], b=Q[(i+1)%n];
+    g.appendChild(el('polyline',{class:'predio-esq',points:en(a,p.u,-p.d/2)+' '+en(a,s.u,0)+' '+en(a,s.u,s.d/2)}));
+    g.appendChild(el('path',{d:'M'+en(a,s.u,s.d/2)+' L'+en(b,s.u,-s.d/2),'stroke-dasharray':s.d+' '+s.h,'stroke-dashoffset':s.d})); });
+  svg.appendChild(g);
 }
 function _extSync(){
   const EP=window.ENTORNO_P1, on=!!(EP && _entOn && S.floorId==='P1');
@@ -8995,7 +8975,7 @@ function exportDEA(){
 const CAPAS_BARRA=[
   ['btnBoxVis','Cajas'],['dkLabels','Etiquetas'],['btnSen','Señalética'],['btnNumFicha','N° ficha'],['btnPlanKind','Color'],'|',
   ['btnDotNames','Nombres'],['btnDotLista','En lista'],['btnAsigN','N° asig.'],['btnSoloReemp','Reemplazos'],'|',
-  ['btnVert','Ascensores'],['btnReloj','Relojes'],['btnCorreoN','Correo N.'],['btnEstac','Estacion.'],['btnPuertasVis','Puertas'],['btnJardines','Jardines'],['btnVanos','Vanos'],['btnLaminas','Láminas'],['btnOficinas','Oficinas'],'|',
+  ['btnVert','Ascensores'],['btnReloj','Relojes'],['btnCorreoN','Correo N.'],['btnEstac','Estacion.'],['btnPuertasVis','Puertas'],['btnJardines','Jardines'],['btnLaminas','Láminas'],['btnOficinas','Oficinas'],'|',
   ['dkUbicCarro','Carros paro'],['dkUbicMed','MedStation'],['dkUbicAcc','Accesos'],['dkUbicEnt','Entorno'],['dkUbicDea','DEA'],['dkUbicTotem','Tótems'],['dkUbicVend','Vendomática'],['btnImpresoras','Impresoras'],['btnShowPC','PC'],'|',
   ['btnShowTomas','Tomas'],['btnShowGases','Gases'],['btnCcdd','C. débiles'],['btnPP','PINS'],['btnLineas','Líneas piso'],['btnCirc','Circulac.'],['btnPlanJun','Planos jun'],['btnDwgObj','Objetos DWG']
 ];
@@ -9056,6 +9036,12 @@ const AGREGAR_MENU=[
     {ic:'🚪', lb:'Puerta camilla · 120 cm', c:PUERTA_DEF.c.col, f:()=>_agPuerta('c')},
     {ic:'🚪', lb:'Puerta pabellón · 200 cm', c:PUERTA_DEF.p.col, f:()=>_agPuerta('p')},
     {ic:'🏗', lb:'Piso Técnico · sembrar salas (P5)', c:'#0f766e', f:()=>sembrarPisoTecnico()}]},
+  {g:'Caminos, escaleras, rampas y vanos', it:[
+    {ic:'🚶', lb:'Camino peatonal', c:'#9ca3af', k:'camino'}, {ic:'🪜', lb:'Escalera exterior', c:'#6b7280', k:'esc_ext'}, {ic:'♿', lb:'Rampa peatonal', c:'#9ca3af', k:'rampa_p'},
+    {ic:'🟢', lb:'Rampa vehicular · bajada (entrada)', c:'#a9dcb9', k:'rampa_v', x:{sent:'entrada'}},
+    {ic:'🔴', lb:'Rampa vehicular · subida (salida)', c:'#f4b8b5', k:'rampa_v', x:{sent:'salida'}},
+    {ic:'🟢🔴', lb:'Rampa vehicular · ambas', c:'#ca8a04', k:'rampa_v', x:{sent:'doble',ancho:7}},
+    {ic:'☒', lb:'Vano (patio · luz natural)', c:'#ffe27a', k:'vano'}]},
   {g:'Ascensores y escaleras', it:[
     {ic:'🛗', lb:'Ascensor público', c:'#7AC143', k:'asc-G'}, {ic:'🛗', lb:'Ascensor de servicio', c:'#FBB000', k:'asc-S'},
     {ic:'🛗', lb:'Montacamas', c:'#29ABE2', k:'asc-P'}, {ic:'🛗', lb:'Montacamas mayor', c:'#0B2A6B', k:'asc-Pplus'},
@@ -9069,8 +9055,12 @@ const AGREGAR_MENU=[
     {ic:'🛏', lb:'Camilla o sillón numerado', c:'#0e7490', f:()=>{ if(!S.bedMode) toggleBedMode(); }},
     {ic:'🪑', lb:'Duplicar mueble del plano', c:'#a16207', f:()=>{ if(!S.stampMode) toggleStampMode(); }}]},
   {g:'Instalaciones', it:[
-    {ic:'⏱', lb:'Reloj control', c:'#C026D3', k:'reloj'}, {ic:'📮', lb:'Correo neumático', c:'#DB2777', k:'cn'},
-    {ic:'🅿', lb:'Estacionamiento', c:'#38bdf8', k:'est'}]}
+    {ic:'⏱', lb:'Reloj control', c:'#C026D3', k:'reloj'}, {ic:'📮', lb:'Correo neumático', c:'#DB2777', k:'cn'}]},
+  {g:'Estacionamientos', it:[
+    {ic:'🅿', lb:'Público general', c:'#38bdf8', k:'est', x:{cat:'pub'}}, {ic:'♿', lb:'Discapacitados', c:'#2563eb', k:'est', x:{cat:'disc'}},
+    {ic:'🚑', lb:'Ambulancias', c:'#ef4444', k:'est', x:{cat:'amb'}}, {ic:'★', lb:'Directivos', c:'#f59e0b', k:'est', x:{cat:'dir'}},
+    {ic:'👥', lb:'Funcionarios', c:'#14b8a6', k:'est', x:{cat:'func'}}, {ic:'⚱️', lb:'Funerarias', c:'#57534e', k:'est', x:{cat:'fun'}},
+    {ic:'🚚', lb:'Suministro (camiones)', c:'#a16207', k:'est', x:{cat:'sum'}}, {ic:'🚓', lb:'Policía', c:'#166534', k:'est', x:{cat:'pol'}}]}
 ];
 function _agAviso(t){ if(typeof tbInfo!=='undefined'&&tbInfo){ tbInfo.textContent=t; setTimeout(()=>{ if(tbInfo&&tbInfo.textContent===t) tbInfo.textContent=''; },3500); } }
 function _agPuerta(t){ if(S.level<2){ _agAviso('🚪 Entra a un servicio o recinto para colocar puertas'); return; } if(!S.puertaMode) togglePuertaMode(); setPuertaTipo(t); }
@@ -9079,7 +9069,7 @@ function agregarElegir(gi,ii){
   cerrarAgregarMenu();
   if(!S.editMode) toggleEdit();
   try{ _cierraModosColocar(); if(typeof closeStructMode==='function' && (o.k||o.p||o.f)) closeStructMode(); }catch(e){}
-  if(o.k) startStructMode(o.k);
+  if(o.k) startStructMode(o.k, o.x);
   else if(o.p){ if(S.propMode!==o.p) setPropMode(o.p); }
   else if(o.f) o.f();
 }
@@ -9875,21 +9865,34 @@ const STRUCT_TYPES = {
   // herramientas de ascensores/escaleras.
   'est':         {label:'Estacionamiento', short:'P', col:'#38bdf8', symbol:'🅿', kind:'point', grupo:'est', marca:true},
   'cn':          {label:'Estación de correo neumático', short:'CN', col:'#2563EB', symbol:'📮', kind:'point', grupo:'cn', marca:true},
-  'circulation': {label:'Circulación',          short:'',    col:'#475569', symbol:'〰', kind:'line'}
+  'circulation': {label:'Circulación',          short:'',    col:'#475569', symbol:'〰', kind:'line'},
+  // Trazos a mano (21-12-2026): polilínea con ancho real en metros (camino, rampas) o polígono (vano).
+  // Con los puentes forman la capa de más arriba (_trazosLayer): siempre a la vista, en todas las vistas.
+  'camino':      {label:'Camino peatonal',      short:'',    col:'#d8dce1', op:0.8, borde:'#9ca3af', symbol:'🚶', kind:'line', trazo:true, ancho:1.5},
+  'esc_ext':     {label:'Escalera exterior',    short:'',    col:'#6b7280', symbol:'🪜', kind:'line', trazo:true, ancho:2, peldanos:true},   // acceso al edificio; la interior es 'stair'
+  'rampa_p':     {label:'Rampa peatonal',       short:'',    col:'#d8dce1', op:0.8, borde:'#9ca3af', flecha:'#374151', symbol:'♿', kind:'line', trazo:true, ancho:1.5, flechas:true},
+  'rampa_v':     {label:'Rampa vehicular',      short:'',    col:'#a9dcb9', op:0.8, symbol:'🚗', kind:'line', trazo:true, ancho:3.5, flechas:true},
+  'vano':        {label:'Vano (patio · luz natural)', short:'', col:'#ffe27a', symbol:'☒', kind:'line', trazo:true, area:true}
 };
+// Rampa vehicular: verde = entrada, rojo = salida, ambas = doble sentido (entrada por la derecha)
+const RAMPA_V={entrada:['Bajada (entrada)','#a9dcb9','#3f8f5f'],salida:['Subida (salida)','#f4b8b5','#c0605b'],doble:['Bajada y subida','#a9dcb9','#3f8f5f']};   // nombre, relleno pastel, flechas
+function _esTrazo(kind){ return !!(STRUCT_TYPES[kind]||{}).trazo; }
 function _esMarca(kind){ return !!(STRUCT_TYPES[kind]||{}).marca; }
 // Correo neumático: sistemas (color del plano de tuberías CNE, lámina de simbología) y tipos de estación
 const CN_SIS={T1:{n:'T1 · Atención Ambulatoria',col:'#2563EB'},T2:{n:'T2 · Hospital 1',col:'#DB2777'},T3:{n:'T3 · Hospital 2',col:'#D97706'},LAB:{n:'Línea Laboratorio',col:'#16A34A'}};
 const CN_TIPO={paso:['P','Estación de paso'],final:['F','Estación final'],masivo:['M','Estación de envío masivo'],recepcion_masiva:['R','Recepción masiva horizontal'],central:['C','Equipo central · transfer y bombas']};
 // Categorías de plaza = las de 8.Navegacion (EST_CIRC), medidas del estándar chileno en metros
 const EST_CAT={pub:{n:'Público general',col:'#38bdf8',ic:'🅿',w:2.5,h:5.0},disc:{n:'Discapacitados',col:'#2563eb',ic:'♿',w:3.6,h:5.0},
-  amb:{n:'Ambulancias',col:'#ef4444',ic:'🚑',w:3.5,h:7.0},dir:{n:'Directivos',col:'#f59e0b',ic:'★',w:2.5,h:5.0},func:{n:'Funcionarios',col:'#14b8a6',ic:'👥',w:2.5,h:5.0}};
+  amb:{n:'Ambulancias',col:'#ef4444',ic:'🚑',w:3.5,h:7.0},dir:{n:'Directivos',col:'#f59e0b',ic:'★',w:2.5,h:5.0},func:{n:'Funcionarios',col:'#14b8a6',ic:'👥',w:2.5,h:5.0},
+  // 22-12-2026 (Matías): plazas de servicio de P1 y P-1. Medida inicial de referencia, holgada: camión = el simple más largo (≈ 11 m, sin semirremolque) y carroza más larga que un auto. Se ajusta en el panel
+  fun:{n:'Funerarias',col:'#57534e',ic:'⚱️',w:3.0,h:8.0},sum:{n:'Suministro (camiones)',col:'#a16207',ic:'🚚',w:3.5,h:12.0},pol:{n:'Policía (Carabineros, PDI, Gendarmería)',col:'#166534',ic:'🚓',w:3.0,h:6.0}};
+const EST_SERV=['fun','sum','pol'];   // cada una es su propio grupo en el filtro; no se asignan a HDS o INGER
 function _estCat(it){ return EST_CAT[it.cat]||EST_CAT.pub; }
 // ── Plaza TIPO por categoría (05-10-2026): una plaza marcada estTipo, de otro color, fija
 // el tamaño de todas las de su categoría en todos los pisos (en metros: cada plano tiene su
 // escala). Se respeta la orientación de cada plaza (batería ↔ cordón) y se escala desde su
 // centro, así las que comparten pasillo de transferencia se superponen igual en todas.
-const EST_TIPO_COL={disc:'#c026d3',amb:'#f97316',pub:'#0d9488',dir:'#7c3aed',func:'#be123c'};
+const EST_TIPO_COL={disc:'#c026d3',amb:'#f97316',pub:'#0d9488',dir:'#7c3aed',func:'#be123c',fun:'#a8a29e',sum:'#eab308',pol:'#65a30d'};
 // metros por px para plazas: la calibración de planos (la misma de Navegación) manda;
 // _mPx cae a 0,0161 en los subterráneos (sin DXF) y daría plazas de 1,9 m en P-3
 function _mPxEst(fid){ const m=(typeof _calibM==='function')?_calibM(fid||S.floorId):null; return m?1/Math.hypot(m[0],m[1]):_mPx(fid); }
@@ -9982,7 +9985,10 @@ function structsOf(floorId){ return structuresState[floorId] || []; }
 
 // Estado del modo activo (qué tipo de elemento se está colocando)
 let _structKind = null;   // tipo que se está colocando
+let _structExtra = null;  // campos iniciales del trazo que se coloca (sentido y ancho de la rampa vehicular)
 let _structLine = null;   // {points:[{x,y}]} mientras se está dibujando una línea
+let _rectDib = null;      // rectángulo que se está arrastrando: {a:{x,y}, b:{x,y}} en px del plano
+let _rectHecho = false;   // recién se soltó un rectángulo: el clic que sigue no coloca otra cosa
 
 function toggleStructMenu(){
   const m = document.getElementById('structMenu');
@@ -10016,14 +10022,18 @@ function _structOutsideClick(e){
   if(m && !m.contains(e.target) && e.target !== btnStruct) closeStructMenu();
 }
 
-function startStructMode(kind){
+function startStructMode(kind, extra){
   closeStructMode(); // limpiar cualquier modo previo
+  if(S.structSel) structEditClose();
+  _structExtra = extra||null;
   if(typeof closeStructMenu==='function') try{ closeStructMenu(); }catch(e){}   // el menú no tapa el plano mientras se coloca
   _structKind = kind;
   document.querySelectorAll('.struct-opt').forEach(b => b.classList.toggle('active', b.dataset.kind === kind));
   viewer.style.cursor = 'crosshair';
-  svg.addEventListener('click', _structClickHandler, true);   // captura: el recinto de abajo no recibe el clic
-  svg.addEventListener('dblclick', _structDblClickHandler);
+  // en el visor y no en el svg: la franja entre la lámina y la reja queda fuera del svg y ahí van rampas, accesos y plazas
+  viewer.addEventListener('click', _structClickHandler, true);   // captura: el recinto de abajo no recibe el clic
+  viewer.addEventListener('dblclick', _structDblClickHandler);
+  viewer.addEventListener('mousedown', _rectInicia, true);       // captura: arrastrar dibuja en vez de mover el plano
   document.addEventListener('keydown', _structKeyHandler);
   showStructBanner(kind);
 }
@@ -10031,17 +10041,20 @@ function closeStructMode(){
   _structKind = null;
   _structLine = null;
   viewer.style.cursor = '';
-  svg.removeEventListener('click', _structClickHandler, true);
-  svg.removeEventListener('dblclick', _structDblClickHandler);
+  viewer.removeEventListener('click', _structClickHandler, true);
+  viewer.removeEventListener('dblclick', _structDblClickHandler);
+  viewer.removeEventListener('mousedown', _rectInicia, true); _rectDib = null;
   document.removeEventListener('keydown', _structKeyHandler);
   document.querySelectorAll('.struct-opt').forEach(b => b.classList.remove('active'));
   hideStructBanner();
   renderSVG();
 }
+// plano o margen; no los paneles y avisos que flotan dentro del visor
+function _enPlano(e){ return !e.target || e.target===viewer || !!document.getElementById('imgWrap').contains(e.target); }
 function _structClickHandler(e){
-  if(!_structKind) return;
+  if(!_structKind || !_enPlano(e)) return;
   e.stopPropagation(); e.preventDefault();      // mientras se coloca, ningún clic selecciona el recinto de abajo
-  if(didPan) return;
+  if(didPan || _rectHecho) return;
   const p = s2i(e.clientX, e.clientY);
   const tdef = STRUCT_TYPES[_structKind];
   if(!tdef) return;
@@ -10049,10 +10062,11 @@ function _structClickHandler(e){
     const nuevo={ id: S.floorId+'-st-'+Date.now(), kind: _structKind, x: p.x, y: p.y };
     if(_structKind==='puente'){ const k=_mPx(); nuevo.w=Math.round(12/k); nuevo.h=Math.round(3.5/k); }
     if(_structKind==='cn'){ nuevo.sis=S.cnSisDef||'T2'; nuevo.tipo='paso'; if(S.correoN===false) toggleCorreoN(); }
-    if(_structKind==='est'){ const c=EST_CAT[S.estCatDef]||EST_CAT.pub, k=_mPxEst(); nuevo.cat=S.estCatDef||'pub'; nuevo.w=Math.round(c.w/k); nuevo.h=Math.round(c.h/k); const mt=_estTipoMedida(nuevo.cat); if(mt) _estAjustaATipo(nuevo, mt); if(S.estac===false) toggleEstac(); }
+    if(_structKind==='est'){ if(_structExtra&&_structExtra.cat) S.estCatDef=_structExtra.cat; const c=EST_CAT[S.estCatDef]||EST_CAT.pub, k=_mPxEst(); nuevo.cat=S.estCatDef||'pub'; nuevo.w=Math.round(c.w/k); nuevo.h=Math.round(c.h/k); const mt=_estTipoMedida(nuevo.cat); if(mt) _estAjustaATipo(nuevo, mt); if(S.estac===false) toggleEstac(); }
     addStruct(nuevo);
     // Mantener modo activo para colocar varios; pulsar Esc para salir
   } else if(tdef.kind === 'line'){
+    if(tdef.trazo) return;      // caminos, rampas y vanos sólo se arrastran
     if(!_structLine){
       _structLine = { id: S.floorId+'-st-'+Date.now(), kind: _structKind, points: [{x:p.x,y:p.y}] };
     } else {
@@ -10062,6 +10076,8 @@ function _structClickHandler(e){
   }
 }
 function _structDblClickHandler(e){
+  if(!_enPlano(e)) return;
+  if(_seDibujaRect(_structKind)){ e.preventDefault(); e.stopPropagation(); return; }
   if(_structKind !== 'circulation' || !_structLine) return;
   e.preventDefault();
   if(_structLine.points.length >= 2){
@@ -10071,6 +10087,7 @@ function _structDblClickHandler(e){
   closeStructMode();
 }
 function _structKeyHandler(e){
+  if(_seDibujaRect(_structKind)){ if(e.key==='Escape'){ e.stopPropagation(); closeStructMode(); } return; }   // sale de la herramienta, no de la edición
   if(e.key === 'Escape'){
     if(_structLine && _structLine.points.length >= 2){
       addStruct(_structLine);
@@ -10088,10 +10105,12 @@ function showStructBanner(kind){
   }
   const t = STRUCT_TYPES[kind];
   b.style.setProperty('--c', t.col);
-  const hint = t.kind === 'line'
+  const hint = t.trazo ? 'Arrastra de esquina a esquina para dibujar el rectángulo'+(_structExtra&&_structExtra.sent==='doble'?' · desde Av. Salvador: bajada por la derecha, subida por la izquierda':t.flechas?' · las flechas siguen el arrastre':t.peldanos?' · parte abajo y termina arriba: la flecha marca la subida':'')+' · Esc sale'
+    : _seDibujaRect(kind) ? 'Arrastra para dibujar el rectángulo · un clic coloca la medida estándar · Esc sale'
+    : t.kind === 'line'
     ? 'Click para puntos, doble click o Esc para terminar'
     : 'Click para colocar · Esc para salir';
-  b.innerHTML = `<span style="font-size:20px">${t.symbol}</span><div><div style="font-weight:700">Colocando: ${t.label}</div><div style="opacity:.85;font-weight:400;font-size:12px">${hint}</div></div><button onclick="closeStructMode()" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:600;font-size:12px">Cancelar</button>`;
+  b.innerHTML = `<span style="font-size:20px">${t.symbol}</span><div><div style="font-weight:700">Colocando: ${t.label}${_structExtra&&_structExtra.sent?' · '+RAMPA_V[_structExtra.sent][0].toLowerCase():''}${_structExtra&&_structExtra.cat?' · '+EST_CAT[_structExtra.cat].n:''}</div><div style="opacity:.85;font-weight:400;font-size:12px">${hint}</div></div><button onclick="closeStructMode()" style="background:#dc2626;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:600;font-size:12px">Cancelar</button>`;
   b.style.display = 'flex';
 }
 function hideStructBanner(){ const b = document.getElementById('_structBanner'); if(b) b.style.display='none'; }
@@ -10109,9 +10128,10 @@ function deleteStruct(id){
 
 function paintStructures(){
   if(S.vertAjuste && typeof _vertAjusteHint==='function') _vertAjusteHint();
-  const items = structsOf(S.floorId).filter(it=>{ const t=STRUCT_TYPES[it.kind]; if(!t || t.kind!=='point') return true;
+  const items = structsOf(S.floorId).filter(it=>{ const t=STRUCT_TYPES[it.kind]; if(t&&t.trazo) return false; if(!t || t.kind!=='point' || it.kind==='puente') return true;
     return t.grupo==='reloj' ? S.relojes!==false : (t.grupo==='cn' ? S.correoN!==false : (t.grupo==='est' ? (S.estac!==false && _estVisible(it)) : S.verticales!==false)); });
-  if(!items.length && !_structLine) return;
+  const enCurso=!!_structLine;
+  if(!items.length && !enCurso) return;
   const relojEditable = S.editMode && items.some(it=>_esMarca(it.kind));
   const g = el('g', {class:'structures-layer',
     ...(S.level>1 && !relojEditable && !S.editMode ?{'pointer-events':'none'}:{})});
@@ -10129,7 +10149,7 @@ function paintStructures(){
     }
   });
   // Renderizar la línea en progreso
-  if(_structLine && _structLine.points.length){
+  if(enCurso && _structLine.points.length){
     const tdef = STRUCT_TYPES[_structLine.kind];
     const pts = _structLine.points.map(p => `${p.x},${p.y}`).join(' ');
     const preview = el('polyline', {
@@ -10185,7 +10205,7 @@ function renderStructMarker(it, tdef){
     else { [-1,1].forEach(sg=>g.appendChild(el('line',{class:'struct-baranda',x1:sg*(bw/2-ins),y1:-bh/2+ins,x2:sg*(bw/2-ins),y2:bh/2-ins,stroke:tdef.col,'stroke-width':sw,'stroke-linecap':'round','pointer-events':'none'}))); }
     const fs=Math.max(10, Math.min(bw,bh)*0.42);
     const t=el('text',{x:0,y:0,'text-anchor':'middle','dominant-baseline':'central','font-size':fs.toFixed(1),'font-weight':900,fill:tdef.col,stroke:'#fff','stroke-width':(fs*0.12).toFixed(1),'paint-order':'stroke fill','pointer-events':'none','font-family':'system-ui,-apple-system,sans-serif'});
-    t.textContent='🌉'+(it.etq?(' '+it.etq):''); g.appendChild(t);
+    t.textContent='🌉'+(it.etq?(' '+it.etq):'')+(it.bim?((it.etq?' · ':' ')+it.bim):''); g.appendChild(t);
   } else if(it.kind==='stair' || it.kind==='escalator'){
     // 11-12-2026: escalera y mecánica translúcidas, icono chico arriba y el BIM al centro
     g.appendChild(el('rect',{x:-bw/2,y:-bh/2,width:bw,height:bh,rx:Math.min(14,R*0.25),fill:tdef.col,'fill-opacity':0.22,stroke:tdef.col,'stroke-width':baseStrokeW}));
@@ -10401,6 +10421,7 @@ function structEditRender(){
   if(!it){ m.style.display='none'; return; }
   if(it.kind==='cn'){ _cnEditRender(m, it); return; }
   if(it.kind==='est'){ _estEditRender(m, it); return; }
+  if(_esTrazo(it.kind)){ _trazoEditRender(m, it); return; }
   const td=STRUCT_TYPES[it.kind]||{}, mpx=_mPx(), w=it.w||95, h=it.h||95, gem=_gemelaDe(it);
   const tipos=Object.entries(STRUCT_TYPES).filter(([k,t])=>t.kind==='point').map(([k,t])=>`<option value="${k}"${k===it.kind?' selected':''}>${esc(t.label)}</option>`).join('');
   const LADOS=[['n','▲ N'],['e','► E'],['s','▼ S'],['w','◄ O']], sal0=String(it.salida||'');
@@ -10534,7 +10555,7 @@ function _estEditRender(m, it){
     <div class="se-row"><label>Tamaño (m)</label><input type="number" step="0.1" min="0.5" value="${(w*mpx).toFixed(2)}" onchange="structEditApply('w',this.value)"> × <input type="number" step="0.1" min="0.5" value="${(h*mpx).toFixed(2)}" onchange="structEditApply('h',this.value)"></div>
     <div class="se-row"><label></label><button onclick="structEditApply('estGira')" title="Plaza en batería ↔ en cordón">⟲ Girar 90°</button><button onclick="structEditApply('estStd')" title="Medida estándar de la categoría (${c.w} × ${c.h} m)">Medida estándar</button></div>
     ${_estTipoPanel(it)}
-    <div class="se-note">Arrastrar o flechas mueven la plaza (⌘ 5 px · ⇧ 20 px). Los vértices cambian el tamaño; los tiradores de los lados, sólo el ancho o sólo el largo.</div>
+    <div class="se-note" style="max-width:300px;white-space:normal">Arrastrar o flechas mueven la plaza (⌘ 5 px · ⇧ 20 px). Los vértices cambian el tamaño; los tiradores de los lados, sólo el ancho o sólo el largo.</div>
     <div class="se-btns"><button class="danger" onclick="const id=S.structSel; structEditClose(); deleteStruct(id);">⌫ Borrar</button><button onclick="structEditClose()">Cerrar</button></div>`;
   m.style.display='block'; m.style.right='16px'; m.style.top='14px'; m.style.left='auto';
 }
@@ -10561,19 +10582,23 @@ function toggleEstac(){
 // + 166, sectores A–J) y 494 de visitas. Las PAPS NO dicen qué plaza del S2 es de cada institución: se asigna
 // aquí (it.inst = 'hds'|'inger'; directivo = cat 'dir') con el rectángulo de asignación en ✏️ Editar.
 const EST_GRP={hds:{n:'HDS',col:'#1d5fa0'}, dir_hds:{n:'★ Directivos HDS',col:'#7c3aed'}, inger:{n:'INGER',col:'#0d9488'}, dir_inger:{n:'★ Directivos INGER',col:'#db2777'},
-  visita:{n:'Visitas',col:'#f26722'}, sinasig:{n:'Funcionarios S2 sin asignar',col:'#94a3b8'}, otro:{n:'🚑 Emergencia',col:'#ef4444'}};
+  visita:{n:'Visitas',col:'#f26722'}, sinasig:{n:'Funcionarios S2 sin asignar',col:'#94a3b8'}, otro:{n:'🚑 Emergencia',col:'#ef4444'},
+  fun:{n:'⚱️ Funerarias',col:EST_CAT.fun.col}, sum:{n:'🚚 Suministro',col:EST_CAT.sum.col}, pol:{n:'🚓 Policía',col:EST_CAT.pol.col}};
 const EST_CUPO={'P-3':{hds:673}, 'P-2':{hds:118, dir_hds:12, inger:166, dir_inger:11, visita:494}};
 function _estGrupo(it, fid){
   if(it.cat==='amb') return 'otro';
+  if(EST_SERV.includes(it.cat)) return it.cat;
   if(it.inst==='hds') return it.cat==='dir'?'dir_hds':'hds';
   if(it.inst==='inger') return it.cat==='dir'?'dir_inger':'inger';
   const p=fid||_estPisoDe(it);
   if(p==='P-3') return 'hds';                         // S3: todas de funcionarios HDS (PAPS 0960)
-  if(it.zona==='visita') return 'visita';
+  if(it.zona==='visita' || (p!=='P-2' && ['pub','disc'].includes(_estCatId(it)))) return 'visita';   // en superficie y P-1, público = visitas
   return 'sinasig';
 }
 function _estPisoDe(it){ for(const [p,arr] of Object.entries(structuresState)) if((arr||[]).includes(it)) return p; return S.floorId; }
-function _estFil(){ if(!S.estFil){ let v=null; try{ v=JSON.parse(localStorage.getItem('cabida_est_fil')||'null'); }catch(e){} S.estFil=new Set(Array.isArray(v)?v:Object.keys(EST_GRP)); } return S.estFil; }
+function _estFil(){ if(!S.estFil){ let v=null; try{ v=JSON.parse(localStorage.getItem('cabida_est_fil')||'null'); }catch(e){} S.estFil=new Set(Array.isArray(v)?v:Object.keys(EST_GRP));
+  let n=null; try{ n=localStorage.getItem('cabida_est_fil_serv'); }catch(e){}   // un filtro guardado antes de estos grupos no los conoce: parten visibles
+  if(!n){ EST_SERV.forEach(k=>S.estFil.add(k)); _lsPref('cabida_est_fil_serv','1'); if(Array.isArray(v)) _lsPref('cabida_est_fil', JSON.stringify([...S.estFil])); } } return S.estFil; }
 if(S.estInstCol===undefined){ let v=null; try{ v=localStorage.getItem('cabida_est_instcol'); }catch(e){} S.estInstCol=(v!=='0'); }
 function _estVisible(it){ return it.kind!=='est' || _estFil().has(_estGrupo(it, S.floorId)); }
 function estFiltro(k){ const F=_estFil(); if(F.has(k)) F.delete(k); else F.add(k); _lsPref('cabida_est_fil', JSON.stringify([...F])); renderSVG(); }
@@ -10598,7 +10623,7 @@ function _estLegendRender(){
 }
 function _estAsignar(L){
   const k=S.estAsig; let n=0;
-  L.forEach(it=>{ if(it.kind!=='est' || it.cat==='amb') return;
+  L.forEach(it=>{ if(it.kind!=='est' || it.cat==='amb' || EST_SERV.includes(it.cat)) return;
     if(k==='limpiar'){ delete it.inst; if(it.cat==='dir') it.cat='pub'; }
     else { it.inst=k.indexOf('inger')>=0?'inger':'hds';
       if(k.startsWith('dir_')){ if(it.cat==='pub'||it.cat==='func') it.cat='dir'; } else if(it.cat==='dir') it.cat='pub'; }
@@ -10853,7 +10878,8 @@ function _structSelTecla(e){
   const D={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key]; if(!D) return false;
   const paso=(e.metaKey||e.ctrlKey)?5:(e.shiftKey?20:1);
   if(e.preventDefault) e.preventDefault(); if(e.stopPropagation) e.stopPropagation();
-  it.x=Math.round(it.x+D[0]*paso); it.y=Math.round(it.y+D[1]*paso);
+  if(_esTrazo(it.kind)) it.points.forEach(q=>{ q.x+=D[0]*paso; q.y+=D[1]*paso; });
+  else { it.x=Math.round(it.x+D[0]*paso); it.y=Math.round(it.y+D[1]*paso); }
   if(S.structMirror!==false) _espejaGemela(it);
   sStruct(); renderSVGThrottled();
   return true;
@@ -10865,7 +10891,7 @@ function aplicarSalidasSiembra(sinAviso){
   Object.keys(structuresState).forEach(p=>{
     const semilla=(NV.floors[p]||[]).filter(x=>x.salida);
     (structuresState[p]||[]).forEach(it=>{
-      if(it.kind==='circulation' || _esMarca(it.kind) || !STRUCT_TYPES[it.kind]) return;
+      if((STRUCT_TYPES[it.kind]||{}).kind!=='point' || _esMarca(it.kind)) return;
       let s=semilla.find(x=>x.id===it.id);
       if(!s){ const fam=k=>String(k).startsWith('asc-')?'asc':k;
         const cand=semilla.filter(x=>fam(x.kind)===fam(it.kind) && String(x.etq||'')===String(it.etq||'') && Math.hypot(x.x-it.x, x.y-it.y)<120);
@@ -10951,10 +10977,11 @@ function _vertAjusteHint(){
 // cada caja cae en el mismo píxel que en Navegación. Se importa TAL CUAL: ya no se
 // «espejan» las gemelas (pegaba X2 contra X1 y la sacaba de su puerta) ni se aplican
 // las correcciones de _DEV/calibra_verticales.py, que corrían los ascensores.
+function _noNav(k){ return k==='circulation' || k==='puente' || _esMarca(k) || _esTrazo(k); }   // lo que Navegación no trae: se conserva y no se corre
 function importarVerticalesNav(sinConfirmar){
   const NV=window.NAV_VERTICALES; if(!NV||!NV.floors){ alert('No se encontró la siembra SHARED_DATA/nav_verticales.js.\nGenerarla con _DEV/importa_verticales_navegacion.py'); return; }
   const pisos=Object.keys(NV.floors), total=pisos.reduce((a,p)=>a+NV.floors[p].filter(x=>x.kind!=='est').length,0);
-  const actuales=Object.values(structuresState).flat().filter(x=>x.kind!=='circulation' && x.kind!=='puente' && !_esMarca(x.kind)).length;
+  const actuales=Object.values(structuresState).flat().filter(x=>!_noNav(x.kind)).length;
   if(!sinConfirmar && !confirm('Importar '+total+' ascensores/escaleras desde Navegación ('+pisos.join(', ')+')?\n\n'
       +'Se REEMPLAZAN los '+actuales+' ascensores/escaleras que hay ahora en el Atlas (las líneas de circulación se conservan).\n'
       +'Vienen de Navegación con conversión exacta: cada uno queda en el mismo píxel que allá, con su tipología y lado de puerta. '
@@ -10962,7 +10989,7 @@ function importarVerticalesNav(sinConfirmar){
       +(Object.keys(_vertAjusteStore()).length?'\n\nEl ajuste hecho con 🎯 flechas en '+Object.keys(_vertAjusteStore()).join(', ')+' se vuelve a aplicar solo.':''))) return;
   const pisosTodos=new Set([...pisos, ...Object.keys(structuresState)]);
   pisosTodos.forEach(p=>{
-    const lineas=(structuresState[p]||[]).filter(x=>x.kind==='circulation' || x.kind==='puente' || _esMarca(x.kind));   // se conservan (líneas, puentes, relojes, correo neumático: Navegación no los trae)
+    const lineas=(structuresState[p]||[]).filter(x=>_noNav(x.kind));   // se conservan (líneas, puentes, caminos, rampas, vanos, relojes, correo neumático: Navegación no los trae)
     const nuevos=(NV.floors[p]||[]).filter(x=>x.kind!=='est').map(x=>({...x}));   // las plazas tienen su propio importar
     // el BIM se escribe en el Atlas (Navegación no lo trae): se conserva por id, o por tipo + etiqueta + cercanía
     const conBim=(structuresState[p]||[]).filter(x=>x.bim);
@@ -10974,7 +11001,7 @@ function importarVerticalesNav(sinConfirmar){
   // ajuste manual por piso (🎯 flechas / ⇧+arrastrar): se vuelve a aplicar a lo importado
   const AJ=_vertAjusteStore(); let reap=0;
   Object.keys(AJ).forEach(p=>{ const a=AJ[p]; if(!NV.floors[p] || !a || (!a.dx && !a.dy)) return;
-    (structuresState[p]||[]).filter(x=>x.kind!=='circulation' && !_esMarca(x.kind)).forEach(x=>{ x.x=Math.round(x.x+a.dx); x.y=Math.round(x.y+a.dy); }); reap++; });
+    (structuresState[p]||[]).filter(x=>!_noNav(x.kind)).forEach(x=>{ x.x=Math.round(x.x+a.dx); x.y=Math.round(x.y+a.dy); }); reap++; });
   sStruct(); renderSVG();
   if(typeof closeStructMenu==='function') try{ closeStructMenu(); }catch(e){}
   const rev=pisos.reduce((a,p)=>a+(NV.floors[p]||[]).filter(x=>x.tam==='tipologia').length,0);
@@ -10999,12 +11026,14 @@ function _aplicaParchesVerticales(forzar){
     (pz.agregar||[]).forEach(it=>{ if(!arr.some(x=>x.id===it.id)){ arr.push({...it}); a++; } });
     // completar: suma datos a un elemento existente por id, sin moverlo ni cambiar su tamaño
     (pz.completar||[]).forEach(c=>{ const x=arr.find(y=>y.id===c.id); if(x){ const k={...(c.campos||{})}; delete k.x; delete k.y; delete k.w; delete k.h; Object.assign(x,k); a++; } });
+    // unir: dos rampas que se tocan, con la geometría que tengan en ese momento
+    (pz.unir||[]).forEach(([x,y])=>{ const A=arr.find(s=>s.id===x), B=arr.find(s=>s.id===y); if(A&&B&&_rampaUne(A,B,arr)) q++; });
     hechos.push(pz.id); aplicados.push({id:pz.id,piso:pz.piso,quitados:q,agregados:a});
   });
   if(aplicados.length){
     _lsPref('cabida_parches_vert', JSON.stringify([...new Set(hechos)]));
     sStruct(); try{ renderSVG(); }catch(e){}
-    if(typeof tbInfo!=='undefined'&&tbInfo){ tbInfo.textContent='🛗 '+aplicados.map(x=>x.piso+': +'+x.agregados+(x.quitados?(' −'+x.quitados):'')).join(' · ')+' (parche de ascensores aplicado)'; setTimeout(()=>{if(tbInfo)tbInfo.textContent='';},8000); }
+    if(typeof tbInfo!=='undefined'&&tbInfo){ tbInfo.textContent='🛗 '+aplicados.map(x=>x.piso+': +'+x.agregados+(x.quitados?(' −'+x.quitados):'')).join(' · ')+' (parche aplicado)'; setTimeout(()=>{if(tbInfo)tbInfo.textContent='';},8000); }
   }
   return aplicados;
 }
@@ -11059,6 +11088,261 @@ function renderStructLine(it, tdef){
     g.appendChild(del);
   }
   return g;
+}
+
+// ═══ 🚶 TRAZOS A MANO: caminos, rampas y vanos (21-12-2026) ══════════════════════
+// Item: {id, kind, points:[{x,y}], w (ancho en px), etq?, bim?, sent? (rampa_v: entrada|salida|doble)}.
+// Se dibujan desde ➕ Agregar arrastrando un rectángulo; en edición, clic selecciona y ahí se mueven vértices, se arrastra o se abre el panel.
+function _trazoRecto(a,p){   // ⇧: horizontal, vertical o 45° respecto del punto anterior
+  const dx=p.x-a.x, dy=p.y-a.y, k=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*Math.PI/4, d=dx*Math.cos(k)+dy*Math.sin(k);
+  return {x:a.x+d*Math.cos(k), y:a.y+d*Math.sin(k)};
+}
+// ▭ DIBUJO POR RECTÁNGULO (22-12-2026, Matías): caminos, rampas, vanos, puentes, plazas, ascensores y escaleras se dibujan
+// arrastrando de esquina a esquina. En los que tienen medida estándar (no los trazos) un clic simple la coloca.
+function _seDibujaRect(k){ const t=STRUCT_TYPES[k]; return !!t && (t.trazo || (t.kind==='point' && (!t.marca || t.grupo==='est'))); }
+function _rectItem(a,b){   // elemento nuevo a partir de dos esquinas opuestas
+  const k=_structKind, t=STRUCT_TYPES[k], ex=_structExtra||{}, x0=Math.min(a.x,b.x), y0=Math.min(a.y,b.y), w=Math.abs(b.x-a.x), h=Math.abs(b.y-a.y), R=Math.round;
+  const id=S.floorId+(t.trazo?'-tr-':'-st-')+Date.now()+'-'+structsOf(S.floorId).length;
+  if(t.area) return {id, kind:k, points:[[x0,y0],[x0+w,y0],[x0+w,y0+h],[x0,y0+h]].map(q=>({x:R(q[0]),y:R(q[1])}))};
+  if(t.trazo){   // el eje va por el lado largo, en el sentido del arrastre
+    const P=w>=h ? [{x:a.x,y:y0+h/2},{x:b.x,y:y0+h/2}] : [{x:x0+w/2,y:a.y},{x:x0+w/2,y:b.y}];
+    return {id, kind:k, points:P.map(q=>({x:R(q.x),y:R(q.y)})), w:R(Math.min(w,h)), ...(ex.sent?{sent:ex.sent}:{})}; }
+  const it={id, kind:k, x:x0+w/2, y:y0+h/2, w:R(w), h:R(h)};
+  if(k==='est') it.cat=EST_CAT[ex.cat]?ex.cat:(S.estCatDef||'pub');
+  return it;
+}
+function _rectInicia(e){
+  if(e.button!==0 || !_seDibujaRect(_structKind) || !_enPlano(e)) return;
+  e.preventDefault(); e.stopImmediatePropagation(); didPan=false;
+  const sx=e.clientX, sy=e.clientY, a=s2i(sx,sy); let mov=false;
+  const mm=ev=>{ if(!_structKind || (!mov && Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)) return; mov=true; _rectDib={a, b:s2i(ev.clientX,ev.clientY)}; _rectGuia(); };
+  const mu=()=>{ window.removeEventListener('mousemove',mm); window.removeEventListener('mouseup',mu); const D=_rectDib; _rectDib=null; _rectGuia();
+    if(!mov) return;                                       // clic simple: lo atiende _structClickHandler
+    _rectHecho=true; setTimeout(()=>{ _rectHecho=false; },0);
+    if(!D || !_structKind) return;                         // Esc a mitad del arrastre
+    if(Math.min(Math.abs(D.b.x-D.a.x),Math.abs(D.b.y-D.a.y))*_mPxEst()<0.2) return;   // sin ancho no es un rectángulo
+    const it=_rectItem(D.a,D.b); if(it.kind==='est'){ S.estCatDef=it.cat; if(S.estac===false) toggleEstac(); }
+    const L=structsOf(S.floorId), v=_rampaVecina(it,L); if(it.kind==='rampa_v') _rampaOrienta(it);
+    if(v){ _rampaUne(v,it,L); sStruct(); renderSVG(); return; }      // toca la punta de otra igual: quedan como una sola, con quiebre
+    addStruct(it); };
+  window.addEventListener('mousemove',mm); window.addEventListener('mouseup',mu);
+}
+function _rectGuia(){   // vista previa con la medida, sin redibujar el plano
+  const v=svg.querySelector('.rect-guia'); if(v) v.remove(); if(!_rectDib) return;
+  const {a,b}=_rectDib, t=STRUCT_TYPES[_structKind], z=Math.max(S.zoom,0.001), m=_mPxEst(), w=Math.abs(b.x-a.x), h=Math.abs(b.y-a.y), x=Math.min(a.x,b.x), y=Math.min(a.y,b.y);
+  const g=el('g',{class:'rect-guia','pointer-events':'none'}), it=_rectItem(a,b), col=it.kind==='est'?_estCat(it).col:t.col;
+  if(t.trazo && w>1 && h>1){ const n=_renderTrazo(it); n.setAttribute('opacity',0.75); g.appendChild(n); }
+  g.appendChild(el('rect',{x,y,width:w,height:h,fill:t.trazo?'none':col,'fill-opacity':0.4,stroke:'#0f172a','stroke-width':1.6/z,'stroke-dasharray':(7/z)+' '+(4/z)}));
+  const f=v=>(v*m).toFixed(1).replace('.',','), tx=el('text',{x:x+w/2,y:y-8/z,'text-anchor':'middle','font-size':13/z,'font-weight':700,fill:'#0f172a',stroke:'#fff','stroke-width':3/z,'paint-order':'stroke fill','font-family':'system-ui,-apple-system,sans-serif'});
+  tx.textContent=f(w)+' × '+f(h)+' m'; g.appendChild(tx); svg.appendChild(g);
+}
+// Trazo rectangular (recto de dos puntos o vano de 4 a escuadra, con cualquier giro): centro, eje, largo y ancho.
+function _trazoRect(it){
+  const P=it.points, L=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y);
+  if(!STRUCT_TYPES[it.kind].area){ if(P.length!==2) return null; const a=L(P[0],P[1]); if(!a) return null;
+    return {x:(P[0].x+P[1].x)/2, y:(P[0].y+P[1].y)/2, u:[(P[1].x-P[0].x)/a,(P[1].y-P[0].y)/a], a, b:it.w||Math.round(STRUCT_TYPES[it.kind].ancho/_mPxEst())}; }
+  if(P.length!==4) return null; const a=L(P[0],P[1]), b=L(P[1],P[2]); if(!a||!b) return null;
+  if(Math.hypot(P[0].x+P[2].x-P[1].x-P[3].x,P[0].y+P[2].y-P[1].y-P[3].y)>4 || Math.abs(L(P[0],P[2])-L(P[1],P[3]))>4) return null;   // diagonales que se cortan al medio e iguales
+  return {x:(P[0].x+P[2].x)/2, y:(P[0].y+P[2].y)/2, u:[(P[1].x-P[0].x)/a,(P[1].y-P[0].y)/a], a, b};
+}
+function _trazoPoneRect(it, R){
+  const [ux,uy]=R.u, q=(s,v)=>({x:Math.round(R.x+ux*s*R.a/2-uy*v*R.b/2), y:Math.round(R.y+uy*s*R.a/2+ux*v*R.b/2)});
+  if(STRUCT_TYPES[it.kind].area) it.points=[q(-1,-1),q(1,-1),q(1,1),q(-1,1)]; else { it.points=[q(-1,0),q(1,0)]; it.w=Math.round(R.b); }
+}
+// Rampas (22-12-2026, Matías): no se cruzan. Dos tramos que se tocan en L se unen en uno solo con su quiebre, y la doble
+// va siempre con la bajada por la derecha y la subida por la izquierda mirando desde Av. Salvador (poniente) al edificio.
+function _rampaOrienta(it){ const P=it.points, a=P[0], z=P[P.length-1];
+  if(it.kind==='rampa_v' && it.sent==='doble' && a.x-z.x>(it.w||0)/2) P.reverse(); return it; }
+function _rampaUnion(a,b){   // puntos del tramo unido, o null si no se tocan por la punta
+  if(a===b || a.kind!==b.kind || !(STRUCT_TYPES[a.kind]||{}).flechas || (a.sent||'')!==(b.sent||'')) return null;
+  const lim=((a.w||0)+(b.w||0))*0.6; let mejor=null;
+  [0,1].forEach(i=>[0,1].forEach(j=>{ const A=i?a.points.slice():a.points.slice().reverse(), B=j?b.points.slice().reverse():b.points.slice();   // A termina y B empieza en la unión
+    const p=A[A.length-2], q=A[A.length-1], u=B[0], v=B[1], dx=q.x-p.x, dy=q.y-p.y, ex=v.x-u.x, ey=v.y-u.y, cr=dx*ey-dy*ex; if(Math.abs(cr)<0.5*Math.hypot(dx,dy)*Math.hypot(ex,ey)) return;
+    const s=((u.x-p.x)*ey-(u.y-p.y)*ex)/cr, X={x:Math.round(p.x+dx*s),y:Math.round(p.y+dy*s)}, da=Math.hypot(X.x-q.x,X.y-q.y), db=Math.hypot(X.x-u.x,X.y-u.y);
+    if(da<=lim && db<=lim && (!mejor || da+db<mejor.d)) mejor={d:da+db, P:[...A.slice(0,-1),X,...B.slice(1)]}; }));
+  return mejor && mejor.P;
+}
+function _rampaVecina(it,L){ return (STRUCT_TYPES[it.kind]||{}).flechas ? L.find(x=>_rampaUnion(it,x)) : null; }
+function _rampaUne(a,b,arr){   // b se funde en a; las flechas de las de un sentido siguen a la que se conserva
+  const P=_rampaUnion(a,b); if(!P) return false; const o=a.points[0], z=a.points[a.points.length-1], i=P.findIndex(p=>p.x===o.x&&p.y===o.y), k=P.findIndex(p=>p.x===z.x&&p.y===z.y);
+  if(i>0 || k===0) P.reverse();
+  a.points=P; a.w=Math.round(((a.w||0)+(b.w||0))/2); ['etq','bim'].forEach(c=>{ if(!a[c]&&b[c]) a[c]=b[c]; }); _rampaOrienta(a);
+  const n=arr.indexOf(b); if(n>=0) arr.splice(n,1); return true;
+}
+function _trazoParalela(P,d){   // polilínea paralela a d px (positivo = derecha del avance)
+  const n=P.length, N=P.slice(1).map((q,i)=>{ const dx=q.x-P[i].x, dy=q.y-P[i].y, h=Math.hypot(dx,dy)||1; return [-dy/h,dx/h]; });
+  return P.map((p,i)=>{ const a=N[Math.max(0,i-1)], b=N[Math.min(n-2,i)], mx=a[0]+b[0], my=a[1]+b[1], k=2/Math.max(0.5,mx*mx+my*my); return {x:p.x+mx*k*d, y:p.y+my*k*d}; });
+}
+function _trazoPeldanos(g,P,w,linea){   // escalera en planta: una línea cada 30 cm (huella de referencia) y flecha de subida
+  const huella=0.3/_mPxEst(), osc='#374151'; let d='';
+  linea(P,osc,w); linea(P,'#eef0f3',w*0.94);
+  for(let i=1;i<P.length;i++){ const o=P[i-1], q=P[i], L=Math.hypot(q.x-o.x,q.y-o.y); if(!L) continue;
+    const ux=(q.x-o.x)/L, uy=(q.y-o.y)/L, n=Math.max(1,Math.round(L/huella));
+    for(let k=0;k<=n;k++){ const x=o.x+ux*L*k/n, y=o.y+uy*L*k/n; d+=`M${(x-uy*w/2).toFixed(1)} ${(y+ux*w/2).toFixed(1)}L${(x+uy*w/2).toFixed(1)} ${(y-ux*w/2).toFixed(1)}`; } }
+  g.appendChild(el('path',{class:'trazo-peldanos',d,fill:'none',stroke:osc,'stroke-width':Math.max(2,huella*0.14),'pointer-events':'none'}));
+  const a=P[0], z=P[P.length-1], y=P[P.length-2], L=Math.hypot(z.x-y.x,z.y-y.y)||1, ux=(z.x-y.x)/L, uy=(z.y-y.y)/L, c=Math.min(w*0.22,L*0.3), gr=Math.max(3,Math.min(w,L)*0.045);
+  g.appendChild(el('path',{class:'trazo-sube',d:'M'+P.map(p=>p.x+' '+p.y).join('L')+`M${(z.x-ux*c-uy*c).toFixed(1)} ${(z.y-uy*c+ux*c).toFixed(1)}L${z.x} ${z.y}L${(z.x-ux*c+uy*c).toFixed(1)} ${(z.y-uy*c-ux*c).toFixed(1)}`,fill:'none',stroke:'#111827','stroke-width':gr,'stroke-linejoin':'round','pointer-events':'none'}));
+  g.appendChild(el('circle',{cx:a.x,cy:a.y,r:gr*2,fill:'#111827','pointer-events':'none'}));
+}
+function _trazoFlechas(P,w){   // galones a lo largo del eje, en el sentido del trazo
+  let d='';   // repartidos por tramo: ninguno cortado en la punta ni montado en el quiebre
+  for(let i=1;i<P.length;i++){ const o=P[i-1], q=P[i], L=Math.hypot(q.x-o.x,q.y-o.y); if(!L) continue;
+    const ux=(q.x-o.x)/L, uy=(q.y-o.y)/L, n=Math.max(1,Math.round(L/(w*2.2))), a=Math.min(w,L*.9)*0.26;
+    for(let k=0;k<n;k++){ const s=L*(k+.5)/n, x=o.x+ux*s, y=o.y+uy*s;
+      d+=`M${(x-ux*a-uy*a).toFixed(1)} ${(y-uy*a+ux*a).toFixed(1)}L${(x+ux*a).toFixed(1)} ${(y+uy*a).toFixed(1)}L${(x-ux*a+uy*a).toFixed(1)} ${(y-uy*a-ux*a).toFixed(1)}`; } }
+  return d;
+}
+function _trazoCentro(it){
+  const P=it.points;
+  if(STRUCT_TYPES[it.kind].area){ const X=P.map(p=>p.x), Y=P.map(p=>p.y); return {x:(Math.min(...X)+Math.max(...X))/2, y:(Math.min(...Y)+Math.max(...Y))/2}; }
+  const tot=P.slice(1).reduce((t,q,i)=>t+Math.hypot(q.x-P[i].x,q.y-P[i].y),0); let r=tot/2;
+  for(let i=1;i<P.length;i++){ const L=Math.hypot(P[i].x-P[i-1].x,P[i].y-P[i-1].y); if(r<=L&&L) return {x:P[i-1].x+(P[i].x-P[i-1].x)*r/L, y:P[i-1].y+(P[i].y-P[i-1].y)*r/L}; r-=L; }
+  return P[0];
+}
+function _trazoMedida(it){
+  const m=_mPxEst(), P=it.points, R=_trazoRect(it), f=v=>(v*m).toFixed(1).replace('.',',');
+  if(R) return f(R.a)+' × '+f(R.b)+' m'+(STRUCT_TYPES[it.kind].area?' · '+(R.a*R.b*m*m).toFixed(1).replace('.',',')+' m²':'');
+  if(STRUCT_TYPES[it.kind].area){ let a=0; P.forEach((p,i)=>{ const q=P[(i+1)%P.length]; a+=p.x*q.y-q.x*p.y; }); return (Math.abs(a)/2*m*m).toFixed(1).replace('.',',')+' m²'; }
+  return (P.slice(1).reduce((t,q,i)=>t+Math.hypot(q.x-P[i].x,q.y-P[i].y),0)*m).toFixed(1).replace('.',',')+' m de largo';
+}
+function _vanoSol(g, it){   // ☀ al centro del vano: patio o entrada de luz natural
+  const P=it.points, R=_trazoRect(it), X=P.map(p=>p.x), Y=P.map(p=>p.y), c=_trazoCentro(it);
+  const r=Math.max(20,Math.min(320,(R?Math.min(R.a,R.b):Math.min(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y)))*0.45)), y=c.y-(it.etq||it.bim?r+34:0);   // con nombre, el sol sube
+  const s=el('g',{class:'vano-sol','pointer-events':'none'}); let d='';
+  for(let i=0;i<8;i++){ const a=i*Math.PI/4, k=Math.cos(a), n=Math.sin(a); d+=`M${(c.x+k*r*0.6).toFixed(1)} ${(y+n*r*0.6).toFixed(1)}L${(c.x+k*r*0.82).toFixed(1)} ${(y+n*r*0.82).toFixed(1)}`; }
+  s.appendChild(el('circle',{cx:c.x,cy:y,r,fill:'#fffbea',stroke:'#c79a1e','stroke-opacity':0.6,'stroke-width':r*0.05}));
+  s.appendChild(el('circle',{cx:c.x,cy:y,r:r*0.42,fill:'#f5b90f'}));
+  s.appendChild(el('path',{d,fill:'none',stroke:'#dd9a06','stroke-width':r*0.15,'stroke-linecap':'round'}));
+  g.appendChild(s);
+}
+function _renderTrazo(it, sinBorde){
+  const t=STRUCT_TYPES[it.kind], P=it.points, pts=L=>L.map(p=>p.x+','+p.y).join(' '), g=el('g',{class:'struct-trazo','data-k':it.kind,'data-id':it.id});
+  if(t.area){
+    const fino=Math.max(3, 1.2/Math.max(S.zoom,0.001));
+    g.appendChild(el('polygon',{points:pts(P),fill:t.col,'fill-opacity':0.5,stroke:'#c79a1e','stroke-width':fino,'stroke-linejoin':'round'}));
+    let d;
+    if(P.length===4) d=`M${P[0].x} ${P[0].y}L${P[2].x} ${P[2].y}M${P[1].x} ${P[1].y}L${P[3].x} ${P[3].y}`;
+    else { const X=P.map(p=>p.x), Y=P.map(p=>p.y), x0=Math.min(...X), x1=Math.max(...X), y0=Math.min(...Y), y1=Math.max(...Y);
+      const cid='vx-'+it.id.replace(/[^\w-]/g,''), cp=el('clipPath',{id:cid}); cp.appendChild(el('polygon',{points:pts(P)})); g.appendChild(cp);
+      d=`M${x0} ${y0}L${x1} ${y1}M${x1} ${y0}L${x0} ${y1}`; g._clip=cid; }
+    const x=el('path',{class:'trazo-x',d,fill:'none',stroke:'#c79a1e','stroke-opacity':0.6,'stroke-width':fino,'pointer-events':'none'}); if(g._clip) x.setAttribute('clip-path','url(#'+g._clip+')'); g.appendChild(x);
+    _vanoSol(g, it);
+  } else {
+    const w=Math.max(6, it.w||Math.round(t.ancho/_mPxEst())), doble=it.kind==='rampa_v'&&it.sent==='doble';
+    const col=it.kind==='rampa_v'?(RAMPA_V[it.sent]||RAMPA_V.entrada)[1]:t.col, linea=(L,c,an)=>g.appendChild(el('polyline',{points:pts(L),fill:'none',stroke:c,'stroke-width':an,'stroke-linejoin':'miter'}));
+    const fle=k=>(RAMPA_V[k]||RAMPA_V.entrada)[2], galon=(L,an,c)=>g.appendChild(el('path',{class:'trazo-flecha',d:_trazoFlechas(L,an),fill:'none',stroke:c,'stroke-width':Math.max(2,an*0.1),'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'}));
+    if(!sinBorde) linea(P,t.borde||'#fff',w*1.08);
+    if(doble){ const e=_trazoParalela(P,w/4), s=_trazoParalela(P,-w/4); linea(e,RAMPA_V.entrada[1],w/2); linea(s,RAMPA_V.salida[1],w/2); linea(P,'#fff',Math.max(2,w*0.03)); galon(e,w/2,fle('entrada')); galon(s.slice().reverse(),w/2,fle('salida')); }
+    else if(t.peldanos) _trazoPeldanos(g,P,w,linea);
+    else { linea(P,col,w); if(t.flechas) galon(P,w,t.flecha||fle(it.sent)); }
+  }
+  const txt=[it.etq,it.bim].filter(Boolean).join(' · ');
+  if(txt){ const c=_trazoCentro(it), fs=t.area?60:Math.max(24,Math.min(70,(it.w||90)*0.5));
+    const x=el('text',{x:c.x,y:c.y,'text-anchor':'middle','dominant-baseline':'central','font-size':fs,'font-weight':800,fill:'#111827',stroke:'#fff','stroke-width':fs*0.2,'paint-order':'stroke fill','pointer-events':'none','font-family':'system-ui,-apple-system,sans-serif'}); x.textContent=txt; g.appendChild(x); }
+  return g;
+}
+// Capa de más arriba (sólo los nombres de unidad y la ruta 🧭 van encima): vanos, caminos, rampas y, al final, puentes.
+const TRAZO_ORDEN=['vano','camino','esc_ext','rampa_p','rampa_v'];
+function _trazosLayer(){
+  const L=structsOf(S.floorId).filter(it=>_esTrazo(it.kind) && it.points && it.points.length>1).sort((a,b)=>TRAZO_ORDEN.indexOf(a.kind)-TRAZO_ORDEN.indexOf(b.kind));
+  const pu=[...svg.querySelectorAll('.struct-marker[data-k="puente"]')];
+  if(!L.length && !pu.length) return;
+  const ed=S.editMode && !_structKind, g=el('g',{class:'trazos-layer'}); let sel=null;
+  let gk=g;   // un grupo por tipo: la transparencia es del conjunto y los que se tocan siguen unidos
+  const bordes=k=>L.filter(it=>it.kind===k && !STRUCT_TYPES[k].area).forEach(it=>gk.appendChild(el('polyline',{class:'trazo-borde',points:it.points.map(p=>p.x+','+p.y).join(' '),fill:'none',stroke:STRUCT_TYPES[k].borde||'#fff',
+    'stroke-width':Math.max(6,it.w||Math.round(STRUCT_TYPES[k].ancho/_mPxEst()))*1.08,'stroke-linejoin':'miter','pointer-events':'none'})));   // debajo de todos los de su tipo: dos rectángulos que se tocan quedan unidos
+  L.forEach((it,i)=>{ if(!i || L[i-1].kind!==it.kind){ gk=el('g',{opacity:STRUCT_TYPES[it.kind].op||1}); g.appendChild(gk); bordes(it.kind); } const n=_renderTrazo(it, true);
+    if(!ed) n.setAttribute('pointer-events','none');   // en consulta no tapa los clics al recinto de abajo
+    else { n.style.cursor=S.structSel===it.id?'grab':'pointer';
+      n.addEventListener('click',e=>{ e.stopPropagation(); if(!didPan && !_stJustDragged) structSelect(it.id); });
+      n.addEventListener('dblclick',e=>e.stopPropagation());
+      if(S.structSel===it.id){ sel=it; n.addEventListener('mousedown',e=>_trazoArrastra(e,it,-1)); } }
+    const t=STRUCT_TYPES[it.kind], ti=el('title'); ti.textContent=t.symbol+' '+t.label+(it.sent?' · '+RAMPA_V[it.sent][0].toLowerCase():'')+' · '+_trazoMedida(it)+(ed?' · clic: panel · arrastra vértices o aristas':''); n.appendChild(ti);
+    gk.appendChild(n); });
+  pu.forEach(n=>g.appendChild(n));
+  if(ed) L.forEach(it=>{ if(it!==sel && STRUCT_TYPES[it.kind].area) _trazoTiradores(g, it); });   // los vanos se ajustan sin elegirlos antes
+  if(sel) _trazoTiradores(g, sel);
+  svg.appendChild(g);
+}
+function _trazoTiradores(g, it){   // ● vértice: arrastrar mueve, clic derecho quita · ○ medio de tramo: arrastrar agrega un vértice
+  const P=it.points, z=Math.max(S.zoom,0.001), area=STRUCT_TYPES[it.kind].area, n=P.length, R=_trazoRect(it), X=P.map(p=>p.x), Y=P.map(p=>p.y);
+  const chico=R?Math.min(R.a,R.b):Math.min(Math.max(...X)-Math.min(...X),Math.max(...Y)-Math.min(...Y)), r=area?Math.min(6/z,Math.max(3/z,chico*0.12)):6/z;
+  const elige=e=>{ e.stopPropagation(); if(!_stJustDragged && S.structSel!==it.id) structSelect(it.id); };
+  // arista: se toma de cualquier punto del lado, no sólo del tirador del medio
+  const arista=(a,b,cur,fn)=>{ const c=el('line',{class:'trazo-arista','data-id':it.id,x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#2563eb','stroke-opacity':0,'stroke-width':9/z,'pointer-events':'stroke'}); c.style.cursor=cur;
+    c.addEventListener('mouseenter',()=>c.setAttribute('stroke-opacity',0.35)); c.addEventListener('mouseleave',()=>c.setAttribute('stroke-opacity',0));
+    c.addEventListener('mousedown',fn); c.addEventListener('click',elige); g.appendChild(c); };
+  const cursor=(dx,dy)=>['ew-resize','nwse-resize','ns-resize','nesw-resize'][Math.round(Math.atan2(dy,dx)*4/Math.PI+8)%4];
+  if(R){   // rectángulo: 4 esquinas y 4 lados, con el opuesto fijo (como puentes y plazas)
+    const giro=Math.atan2(R.u[1],R.u[0])*180/Math.PI, en=(s,v)=>({x:R.x+R.u[0]*s*R.a/2-R.u[1]*v*R.b/2, y:R.y+R.u[1]*s*R.a/2+R.u[0]*v*R.b/2}), cur=(s,v)=>cursor(R.u[0]*s-R.u[1]*v, R.u[1]*s+R.u[0]*v);
+    [[0,-1],[1,0],[0,1],[-1,0]].forEach(([s,v])=>arista(s?en(s,-1):en(-1,v), s?en(s,1):en(1,v), cur(s,v), e=>_trazoEscala(e,it,s,v)));
+    [[0,-1],[1,0],[0,1],[-1,0],[-1,-1],[1,-1],[1,1],[-1,1]].forEach(([s,v])=>{ const {x,y}=en(s,v), w=s&&v?r*1.7:(s?r:r*2.6), h=s&&v?r*1.7:(s?r*2.6:r);
+      const c=el('rect',{class:'trazo-rect','data-id':it.id,'data-v':s+','+v,x:x-w/2,y:y-h/2,width:w,height:h,rx:r*0.3,transform:`rotate(${giro} ${x} ${y})`,fill:'#fff',stroke:'#2563eb','stroke-width':r*0.35});
+      c.style.cursor=cur(s,v); c.addEventListener('click',elige);
+      c.addEventListener('mousedown',e=>{ if(area && s && v && e.altKey){ let m=0; P.forEach((p,i)=>{ if(Math.hypot(p.x-x,p.y-y)<Math.hypot(P[m].x-x,P[m].y-y)) m=i; }); _trazoArrastra(e,it,m); }   // ⌥: esa esquina sola
+        else _trazoEscala(e,it,s,v); });
+      g.appendChild(c); });
+    return; }
+  if(area) P.forEach((a,i)=>{ const b=P[(i+1)%n]; arista(a,b,cursor(a.y-b.y,b.x-a.x),e=>_trazoArrastra(e,it,i,(i+1)%n)); });
+  for(let i=0;i<(area?n:n-1);i++){ const a=P[i], b=P[(i+1)%n];
+    const c=el('circle',{class:'trazo-medio',cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,r:r*0.65,fill:'#fff',stroke:'#2563eb','stroke-width':r*0.25}); c.style.cursor='copy';
+    c.addEventListener('mousedown',e=>{ if(e.button!==0) return; P.splice(i+1,0,{x:Math.round((a.x+b.x)/2),y:Math.round((a.y+b.y)/2)}); _trazoArrastra(e,it,i+1,undefined,true); }); c.addEventListener('click',e=>e.stopPropagation()); g.appendChild(c); }
+  P.forEach((p,i)=>{ const c=el('circle',{class:'trazo-vertice','data-id':it.id,cx:p.x,cy:p.y,r,fill:'#2563eb',stroke:'#fff','stroke-width':r*0.35}); c.style.cursor='move';
+    c.addEventListener('mousedown',e=>_trazoArrastra(e,it,i)); c.addEventListener('click',elige);
+    c.addEventListener('contextmenu',e=>{ e.preventDefault(); e.stopPropagation(); if(P.length>(area?3:2)){ P.splice(i,1); sStruct(); renderSVG(); structEditRender(); } }); g.appendChild(c); });
+}
+function _trazoEscala(e, it, s, v){
+  if(e.button!==0) return; e.preventDefault(); e.stopPropagation(); didPan=false;
+  const R=_trazoRect(it), [ux,uy]=R.u, sx=e.clientX, sy=e.clientY, min=0.2/_mPxEst(); let mov=false;
+  const mm=ev=>{ if(!mov && Math.hypot(ev.clientX-sx,ev.clientY-sy)<3) return; mov=true;
+    const dx=(ev.clientX-sx)/S.zoom, dy=(ev.clientY-sy)/S.zoom, a=s?Math.max(min,R.a+(dx*ux+dy*uy)*s):R.a, b=v?Math.max(min,R.b+(dy*ux-dx*uy)*v):R.b, da=(a-R.a)*s/2, db=(b-R.b)*v/2;
+    _trazoPoneRect(it,{u:R.u, a, b, x:R.x+ux*da-uy*db, y:R.y+uy*da+ux*db}); renderSVGThrottled(); };
+  const mu=()=>{ window.removeEventListener('mousemove',mm); window.removeEventListener('mouseup',mu); if(!mov) return; _stJustDragged=true; setTimeout(()=>{ _stJustDragged=false; },0); sStruct(); renderSVG(); structEditRender(); };
+  window.addEventListener('mousemove',mm); window.addEventListener('mouseup',mu);
+}
+function _trazoArrastra(e, it, i, j, libre){   // i = vértice; −1 = el trazo completo; i y j = la arista entre los dos, en paralelo
+  if(e.button!==0) return; e.preventDefault(); e.stopPropagation(); didPan=false;
+  const o=it.points.map(p=>({...p})), sx=e.clientX, sy=e.clientY; let mov=false;
+  const plano=(p,q)=>Math.abs(p.y-q.y)<2, recto=(p,q)=>Math.abs(p.x-q.x)<2, escuadra=!libre && !STRUCT_TYPES[it.kind].area && o.length>2 && o.slice(1).every((p,k)=>plano(p,o[k])||recto(p,o[k]));
+  const mm=ev=>{ const dx=(ev.clientX-sx)/S.zoom, dy=(ev.clientY-sy)/S.zoom; if(!mov && Math.hypot(ev.clientX-sx,ev.clientY-sy)<3) return; mov=true;
+    if(i<0) it.points.forEach((p,k)=>{ p.x=Math.round(o[k].x+dx); p.y=Math.round(o[k].y+dy); });
+    else if(j!==undefined){ const ex=o[j].x-o[i].x, ey=o[j].y-o[i].y, l=Math.hypot(ex,ey)||1, s=(dy*ex-dx*ey)/l; [i,j].forEach(k=>{ it.points[k].x=Math.round(o[k].x-ey/l*s); it.points[k].y=Math.round(o[k].y+ex/l*s); }); }
+    else { let q={x:o[i].x+dx,y:o[i].y+dy}; const v=o[i-1]||o[i+1]; if(ev.shiftKey&&v) q=_trazoRecto(v,q); it.points[i].x=Math.round(q.x); it.points[i].y=Math.round(q.y);
+      if(escuadra) [i-1,i+1].forEach(k=>{ if(!o[k]) return; it.points[k]={...o[k]}; if(!ev.altKey){ if(plano(o[k],o[i])) it.points[k].y=it.points[i].y; else it.points[k].x=it.points[i].x; } }); }   // ⌥: en diagonal
+    renderSVGThrottled(); };
+  const mu=()=>{ window.removeEventListener('mousemove',mm); window.removeEventListener('mouseup',mu);
+    if(mov){ _stJustDragged=true; setTimeout(()=>{ _stJustDragged=false; },0); } sStruct(); renderSVG(); structEditRender(); };
+  window.addEventListener('mousemove',mm); window.addEventListener('mouseup',mu);
+}
+function _trazoEditRender(m, it){
+  const t=STRUCT_TYPES[it.kind], lin=!t.area, R=_trazoRect(it), tipos=TRAZO_ORDEN.filter(k=>!STRUCT_TYPES[k].area===lin);
+  m.innerHTML=`<div class="se-t">${t.symbol} ${esc(t.label)}${it.etq?(' · '+esc(it.etq)):''}<span class="x" onclick="structEditClose()">✕</span></div>
+    ${lin?`<div class="se-row"><label>Tipo</label><select id="trKind" onchange="trazoAplicar('kind',this.value)">${tipos.map(k=>`<option value="${k}"${k===it.kind?' selected':''}>${esc(STRUCT_TYPES[k].label)}</option>`).join('')}</select></div>`:''}
+    ${it.kind==='rampa_v'?`<div class="se-row"><label>Color</label><select id="trSent" onchange="trazoAplicar('sent',this.value)">${[['entrada','🟢 Verde · bajada (entrada)'],['salida','🔴 Roja · subida (salida)'],['doble','🟢🔴 Ambas']].map(([k,l])=>`<option value="${k}"${k===(it.sent||'entrada')?' selected':''}>${l}</option>`).join('')}</select></div>`:''}
+    ${R?`<div class="se-row"><label>Largo (m)</label><input type="number" step="0.1" min="0.3" id="trL" value="${(R.a*_mPxEst()).toFixed(2)}" onchange="trazoAplicar('largo',this.value)" style="width:70px"></div>
+    <div class="se-row"><label>Ancho (m)</label><input type="number" step="0.1" min="0.3" id="trW" value="${(R.b*_mPxEst()).toFixed(2)}" onchange="trazoAplicar('ancho',this.value)" style="width:70px"></div>
+    <div class="se-row"><label>Giro (°)</label><input type="number" step="1" id="trG" value="${Math.round(Math.atan2(R.u[1],R.u[0])*1800/Math.PI)/10}" onchange="trazoAplicar('giro',this.value)" style="width:70px"></div>`
+    :lin?`<div class="se-row"><label>Ancho (m)</label><input type="number" step="0.1" min="0.3" id="trW" value="${((it.w||0)*_mPxEst()).toFixed(2)}" onchange="trazoAplicar('w',this.value)" style="width:70px"></div>`:''}
+    <div class="se-row"><label>Etiqueta</label><input id="trEtq" value="${esc(it.etq||'')}" onchange="trazoAplicar('etq',this.value)" style="width:130px"></div>
+    <div class="se-row"><label>BIM</label><input id="trBim" value="${esc(it.bim||'')}" placeholder="p. ej. H0123" onchange="trazoAplicar('bim',this.value)" style="width:110px;font-family:Courier New,monospace"></div>
+    <div class="se-row"><label>Medida</label><span style="color:var(--text-2)">${_trazoMedida(it)}</span></div>
+    <div class="se-note" style="max-width:270px;white-space:normal">${R?'Esquinas y aristas cambian el tamaño'+(t.area?' · ⌥ + esquina mueve solo esa':''):'● arrastra un vértice'+(t.area?' o una arista':' (⌥ en diagonal)')+' · ○ agrega uno · clic derecho en ● lo quita'} · arrastra el cuerpo o usa las flechas para moverlo</div>
+    <div class="se-btns">${t.flechas||t.peldanos?`<button onclick="trazoAplicar('invertir')">⇄ ${t.peldanos?'Invertir subida':'Invertir flechas'}</button>${_rampaVecina(it,structsOf(S.floorId))?`<button onclick="trazoAplicar('unir')">⌐ Unir con la que toca</button>`:''}${R?`<button onclick="trazoAplicar('cruzar')">↻ ${t.peldanos?'Peldaños':'Flechas'} a 90°</button>`:''}`:''}<button class="danger" onclick="const id=S.structSel; structEditClose(); deleteStruct(id);">⌫ Borrar</button><button onclick="structEditClose()">Cerrar</button></div>`;
+  m.style.display='block'; m.style.right='16px'; m.style.top='14px'; m.style.left='auto';
+}
+function trazoAplicar(campo, val){
+  const it=_structSelIt(); if(!it || !_esTrazo(it.kind)) return;
+  if(campo==='etq'||campo==='bim'){ val=String(val||'').trim(); if(campo==='bim') val=val.toUpperCase(); if(val) it[campo]=val; else delete it[campo]; }
+  else if(campo==='w'){ const px=Math.round(parseFloat(val)/_mPxEst()); if(px>0) it.w=px; }
+  else if(campo==='kind' && _esTrazo(val)){ it.kind=val; if(val==='rampa_v') it.sent=it.sent||'entrada'; else delete it.sent; }
+  else if(campo==='sent' && RAMPA_V[val]){ const era=it.sent==='doble', es=val==='doble'; if(era!==es) it.w=Math.round(it.w*(es?2:0.5)); it.sent=val; }   // el ancho por pista se mantiene
+  else if(campo==='invertir') it.points.reverse();
+  else if(campo==='unir'){ const L=structsOf(S.floorId), v=_rampaVecina(it,L); if(v) _rampaUne(it,v,L); }
+  else if(['largo','ancho','giro','cruzar'].includes(campo)){ const R=_trazoRect(it), n=parseFloat(val); if(!R || (campo!=='cruzar' && !(campo==='giro'?isFinite(n):n>0))) return;
+    if(campo==='largo') R.a=n/_mPxEst(); else if(campo==='ancho') R.b=n/_mPxEst(); else if(campo==='giro') R.u=[Math.cos(n*Math.PI/180),Math.sin(n*Math.PI/180)];
+    else { [R.a,R.b]=[R.b,R.a]; R.u=[-R.u[1],R.u[0]]; }   // mismo rectángulo, flechas por el otro lado
+    _trazoPoneRect(it,R); }
+  sStruct(); renderSVG(); structEditRender();
 }
 
 // ═══ DRAW ════════════════════════════════════════════════════════════════════
@@ -17582,6 +17866,7 @@ function loadDotDB(){
         subdireccion: p.sd, unidad: p.u,
         turno: p.t, ley: p.ley || '',
         horas: p.horas_cto || p.horas_sum || '',
+        hsum: p.horas_sum || '', genero: p.genero || '',   // sólo para cifras agregadas (_idPerfil)
         // Comisión de servicio: INFORMATIVO. Toda la dotación activa queda
         // disponible para selección, esté o no en comisión (decisión 2026-09-01).
         comision: String(p.comision_servicio||'').trim().toUpperCase().startsWith('SI'),
@@ -19316,6 +19601,174 @@ function exportDotServicio(fmt){
   if(w){ w.document.open(); w.document.write(html); w.document.close(); w.onload=()=>setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} },400); }
   else if(typeof tbInfo!=='undefined'&&tbInfo){ tbInfo.textContent='👥 Dotación guardada en Servicios/'+base+'.html — el navegador bloqueó la ventana: ábrelo y usa Imprimir → Guardar PDF'; setTimeout(()=>{ if(tbInfo) tbInfo.textContent=''; },9000); }
 }
+// ═══ INFORME DE DOTACIÓN · SOLO CIFRAS (22-12-2026, pedido de Matías: presentar a los gremios) ═══
+// PDF carta: resumen del hospital, perfil, una página por subdirección y espacios del personal.
+// ⛔ Sin nombres, RUT, cargos individuales ni motivos: sólo cuentas. Los grupos de menos de ID_MIN
+// personas se juntan o se tapan (•), y se tapa además otra celda para que no salgan por resta.
+const ID_MIN=5;
+const ID_EST=[['Médicos',/^MEDICOS$/],['Profesionales',/^PROFESIONALES$/],['Técnicos',/^TECNICOS$/],['Administrativos',/^ADMINISTRATIVOS$/],['Auxiliares',/^AUXILIARES$/],['Otros',/./]];
+const _idEst=s=>ID_EST.findIndex(e=>e[1].test(String(s.estamento||'-').trim().toUpperCase()));
+const ID_EST_G={MEDICOS:'Médicos',PROFESIONALES:'Profesionales',TECNICOS:'Técnicos',ADMINISTRATIVOS:'Administrativos',AUXILIARES:'Auxiliares',QUIMICOS:'Químicos farmacéuticos',BIOQUIMICOS:'Bioquímicos',ODONTOLOGOS:'Odontólogos',DIRECTIVOS:'Directivos','CARGO EN EXTINCION':'Cargos en extinción'};
+const _idEstG=s=>ID_EST_G[String(s.estamento||'').trim().toUpperCase()]||'Sin registro';
+// Perfil contractual agregado. En la web la dotación viaja sin estos campos: usa el agregado del snapshot.
+const ID_PERFIL={
+  calidad:s=>{ const q=String(s.calidad||'').toUpperCase(); return /^TITULAR/.test(q)?'Titulares':/^CONTRATAD/.test(q)?'A contrata':/SUPLEN|REEMPLAZ/.test(q)?'Suplencias y reemplazos':/HONORARIO|DOCENTE/.test(q)?'Honorarios y docentes':'Sin registro'; },
+  turno:s=>{ const t=String(s.turno||'').toUpperCase(); return /^4TO/.test(t)?'Cuarto turno':/^3ER/.test(t)?'Tercer turno':/^DIURNO/.test(t)?'Diurno':/^TURNO /.test(t)?'Otros turnos':'Sin registro'; },
+  jornada:s=>{ const h=String(s.hsum||'').trim(); return /^(44|33|28|22|11)$/.test(h)?h+' horas':'Sin registro'; },
+  genero:s=>({F:'Mujeres',M:'Hombres'})[String(s.genero||'').toUpperCase()]||'Sin registro',
+  ley:s=>{ const l=String(s.ley||'').match(/18\.834|19\.664|15\.076/); return l?({'18.834':'Ley 18.834','19.664':'Ley 19.664','15.076':'Ley 15.076'})[l[0]]:'Honorarios, docentes y otros'; }};
+const ID_ORDEN={calidad:['Titulares','A contrata','Suplencias y reemplazos','Honorarios y docentes'],turno:['Diurno','Cuarto turno','Tercer turno','Otros turnos'],jornada:['44 horas','33 horas','28 horas','22 horas','11 horas'],genero:['Mujeres','Hombres'],ley:['Ley 18.834','Ley 19.664','Ley 15.076']};
+const _idBase=()=>{ const asg=_dpAsignados(); return {asg, L:_avStaff().filter(s=>!(!asg[norm(s.nombre)]&&_avElim(s,asg)))}; };
+function _idPerfil(L){
+  const W=(typeof _WD!=='undefined'&&_WD&&_WD._informe)||(window.ATLAS_WEB_DATA||{})._informe;
+  if(!L.some(s=>s.calidad)) return W||null;
+  const P={_n:L.length};
+  L.forEach(s=>['',String(s.subdireccion||'')].forEach(sd=>{ const o=P[sd]=P[sd]||{}; Object.keys(ID_PERFIL).forEach(k=>{ const c=o[k]=o[k]||{}, v=ID_PERFIL[k](s); c[v]=(c[v]||0)+1; }); }));
+  P._x={}; ['calidad','turno','genero'].forEach(k=>{ const o=P._x[k]={}; L.forEach(s=>{ const e=_idEstG(s), c=o[e]=o[e]||{}, v=ID_PERFIL[k](s); c[v]=(c[v]||0)+1; }); });
+  return P;
+}
+// Tapa celdas chicas: cada fila y columna con tapadas queda con 2 o más, que suman ID_MIN o más.
+function _idTapa(M, colOculta){
+  const X=M.map(r=>r.map(v=>v>0&&v<ID_MIN)), nr=M.length, nc=nr?M[0].length:0; let sigue=true;
+  // columna cuyo total va tapado: al menos una celda suya se tapa, o el total saldría sumando
+  (colOculta||[]).forEach((o,j)=>{ if(!o || M.some((r,i)=>X[i][j])) return; let m=-1; M.forEach((r,i)=>{ if(r[j]>0 && (m<0||r[j]<M[m][j])) m=i; }); if(m>=0) X[m][j]=true; });
+  const lineas=[...M.map((r,i)=>r.map((_,j)=>[i,j])), ...Array.from({length:nc},(_,j)=>M.map((_,i)=>[i,j]))];
+  while(sigue){ sigue=false; lineas.forEach(L=>{ const t=L.filter(([i,j])=>X[i][j]); if(!t.length) return;
+    if(t.length>1 && t.reduce((a,[i,j])=>a+M[i][j],0)>=ID_MIN) return;
+    const c=L.filter(([i,j])=>!X[i][j]&&M[i][j]>0).sort((a,b)=>M[a[0]][a[1]]-M[b[0]][b[1]])[0]; if(c){ X[c[0]][c[1]]=true; sigue=true; } }); }
+  return X;
+}
+// [[etiqueta,n]…] → junta los grupos chicos en una sola fila de al menos ID_MIN
+function _idJunta(L, lbl, nom){
+  const g=L.filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]), ch=[];
+  while(g.length && (g[g.length-1][1]<ID_MIN || (ch.length && ch.reduce((a,x)=>a+x[1],0)<ID_MIN))) ch.push(g.pop());
+  if(ch.length===1 && g.length && ch[0][1]<ID_MIN) ch.push(g.pop());
+  const gr=ch.filter(x=>x[1]>=ID_MIN);
+  return ch.length?g.concat([[ch.length>1&&gr.length===1?((nom||String)(gr[0][0])+' y otros'):ch.length===1?(nom||String)(ch[0][0]):typeof lbl==='function'?lbl(ch):lbl, ch.reduce((a,x)=>a+x[1],0), ch.map(x=>x[0])]]):g;
+}
+const _ID_TIL={MEDICOS:'Médicos',QUIRURGICOS:'Quirúrgicos',PREQUIRURGICO:'Prequirúrgico',HEMATOLOGICO:'Hematológico',AREA:'Área',TECNICA:'Técnica',TECNICOS:'Técnicos',QUIMICA:'Química',CITOMETRIA:'Citometría',BIOLOGIA:'Biología',MICROBIOLOGIA:'Microbiología',CITOGENETICA:'Citogenética',INMUNOLOGIA:'Inmunología',TRANSFUSION:'Transfusión',QUIMIOTERAPIA:'Quimioterapia',COMITE:'Comité',GESTION:'Gestión',MEDICA:'Médica',MEDICO:'Médico',CRITICO:'Crítico',CIRUGIA:'Cirugía',CLINICO:'Clínico',CLINICA:'Clínica',DIAGNOSTICO:'Diagnóstico',TERAPEUTICO:'Terapéutico',DIRECCION:'Dirección',SUBDIRECCION:'Subdirección',ANATOMIA:'Anatomía',PATOLOGICA:'Patológica',PABELLON:'Pabellón',IMAGENOLOGIA:'Imagenología',DIALISIS:'Diálisis',PSIQUIATRIA:'Psiquiatría',INFORMACION:'Información',INFORMATICA:'Informática',LOGISTICA:'Logística',ATENCION:'Atención',JURIDICA:'Jurídica',ASESORIA:'Asesoría',PLANIFICACION:'Planificación',AUDITORIA:'Auditoría',DOTACION:'Dotación',RELACION:'Relación',INNOVACION:'Innovación',ODONTOLOGIA:'Odontología',OFTALMOLOGIA:'Oftalmología',UROLOGIA:'Urología',TRAUMATOLOGIA:'Traumatología',HOSPITALIZACION:'Hospitalización',NEUROLOGIA:'Neurología',DERMATOLOGIA:'Dermatología',CARDIOLOGIA:'Cardiología',FARMACIA:'Farmacia',RECUPERACION:'Recuperación',INVESTIGACION:'Investigación',ORGANOS:'Órganos',DIA:'Día',ESTERILIZACION:'Esterilización',REHABILITACION:'Rehabilitación',FISICA:'Física',INFECTOLOGIA:'Infectología',ENFERMERIA:'Enfermería',QUIRURGICO:'Quirúrgico',QUIRURGICA:'Quirúrgica',QUIRURGICAS:'Quirúrgicas',MEDICAS:'Médicas',PUBLICO:'Público',ADMINISTRACION:'Administración',CLINICAS:'Clínicas',TECNICO:'Técnico',CAPACITACION:'Capacitación',MOVILIZACION:'Movilización',PORTERIA:'Portería',ROPERIA:'Ropería',MANTENCION:'Mantención',OTORRINOLARINGOLOGIA:'Otorrinolaringología',DROGUERIA:'Droguería',HISTORICO:'Histórico',INSPECCION:'Inspección',ALIMENTACION:'Alimentación',ESTADISTICA:'Estadística',ADMISION:'Admisión',RECAUDACION:'Recaudación',TESORERIA:'Tesorería',NUTRICION:'Nutrición',HEMATOLOGIA:'Hematología',ONCOLOGIA:'Oncología',NEFROLOGIA:'Nefrología',GASTROENTEROLOGIA:'Gastroenterología',ENDOCRINOLOGIA:'Endocrinología',REUMATOLOGIA:'Reumatología',NEUROCIRUGIA:'Neurocirugía',GERIATRIA:'Geriatría',ENDOSCOPIA:'Endoscopia',SELECCION:'Selección',REMUNERACION:'Remuneración',COORDINACION:'Coordinación',HOSPITALIZADOS:'Hospitalizados'};
+const _ID_SIG=/^(IAAS|UCI|UTI|UCIH|UTIH|UPC|UMT|UTO|OIRS|SOME|RRHH|REAS|TENS|GES|DAN|SC|MQ|IV|UHCIP|TI|HDS|INGER|UEH|PAD|UGP|AA|EMMC|UGC|CMA|SEDILE|SENDA|SIGGES|GRD|\d.*)$/;
+function _idNom(t){ return String(t||'').trim().split(/(\s+|\/|\(|\)|,|-)/).map((w,i)=>{ const u=w.toUpperCase(); if(!/[A-ZÁÉÍÓÚÑ]/.test(u)) return w;
+  if(_ID_SIG.test(u)) return u; if(_ID_TIL[u]) return _ID_TIL[u]; if(i && /^(DE|DEL|LA|LAS|LOS|EL|Y|E|EN|A|AL|CON|POR|PARA)$/.test(u)) return w.toLowerCase(); return u[0]+u.slice(1).toLowerCase(); }).join('')
+  .replace(/^Departamento (de |del )?/,'Depto. $1').replace('Gestión del Cuidado Paciente','Gestión del Cuidado · Paciente'); }
+const ID_SD=['DIRECCION','SUBDIRECCION MEDICA','SUBDIRECCION GESTION DEL CUIDADO','SUBDIRECCION APOYO DIAGNOSTICO Y TERAPEUTICO','SUBDIRECCION ADMINISTRATIVA','SUBDIRECCION DE PERSONAS'];
+const _idSdNom=k=>({'SUBDIRECCION GESTION DEL CUIDADO':'Subdirección de Gestión del Cuidado','SUBDIRECCION APOYO DIAGNOSTICO Y TERAPEUTICO':'Subdirección de Apoyo Diagnóstico y Terapéutico'})[k]||_idNom(k);
+function _idDatos(){
+  const {asg,L}=_idBase(), loc={}, cta=(A,f)=>{ const c={}; A.forEach(s=>{ const k=f(s); if(k!=null) c[k]=(c[k]||0)+1; }); return c; };
+  FLOORS.forEach(f=>f.areas.forEach(a=>(a.rooms||[]).forEach(r=>{ loc[r.id]={fid:f.id, area:a.id, ed:_edifServicio(f,a)}; })));
+  const con=s=>!!asg[norm(s.nombre)], donde=s=>loc[asg[norm(s.nombre)]]||null;
+  const nodo=A=>({n:A.length, a:A.filter(con).length, est:ID_EST.map((_,i)=>A.filter(s=>_idEst(s)===i).length)});
+  const pisos=FLOORS.filter(f=>f.areas.length).map(f=>f.id), sitio=A=>{ const M=pisos.map(()=>[0,0]); A.forEach(s=>{ const d=donde(s); if(d) M[pisos.indexOf(d.fid)][d.ed==='AA'?0:1]++; }); return M; };
+  const lugN=k=>{ const [a,f]=k.split('§'); return _idNom(aName(a))+' · '+(f.startsWith('P-')?'S'+f.slice(2):'P'+f.slice(1)); };
+  const lugares=A=>_idJunta(Object.entries(cta(A,s=>{ const d=donde(s); return d?d.area+'§'+d.fid:null; })), ch=>'Otros '+ch.length+' lugares', lugN).map(x=>[x[2]?x[0]:lugN(x[0]),x[1]]);
+  const orden=k=>{ const i=ID_SD.indexOf(k); return i<0?99:i; }, sds=[...new Set(L.map(s=>String(s.subdireccion||'')))].sort((x,y)=>orden(x)-orden(y)||x.localeCompare(y,'es'));
+  const SD=sds.map(sd=>{ const A=L.filter(s=>String(s.subdireccion||'')===sd), sv=cta(A,s=>String(s.servicio||'(sin departamento)'));
+    const filas=_idJunta(Object.entries(sv), ch=>'Otras dependencias pequeñas ('+ch.length+')', _idNom).map(x=>{ const set=new Set(x[2]||[x[0]]), B=A.filter(s=>set.has(String(s.servicio||'(sin departamento)')));
+      const us=x[2]?[]:_idJunta(Object.entries(cta(B,s=>String(s.unidad||'(sin unidad)'))), ch=>'Otras unidades pequeñas ('+ch.length+')', _idNom).map(u=>{ const z=new Set(u[2]||[u[0]]), C=B.filter(s=>z.has(String(s.unidad||'(sin unidad)'))); return {t:u[2]?u[0]:_idNom(u[0]), n:C.length, a:C.filter(con).length}; });
+      return {t:x[2]?x[0]:_idNom(x[0]), ...nodo(B), us}; });
+    const lug=lugares(A);
+    return {k:sd, t:_idSdNom(sd), ...nodo(A), filas, sitio:sitio(A), lug}; });
+  const R=_recintosDibujados(), esp=[], suma=(t,rs,nota)=>{ if(!rs.length) return; const pp=pisos.map(p=>rs.filter(x=>x.fl.id===p).length); esp.push({t, aa:rs.filter(x=>_edifServicio(x.fl,x.area)==='AA').length, n:rs.length, pp, nota}); };
+  const est=R.filter(x=>rType(x.rid)==='kitchen'), resi=x=>/\bresi/i.test(rName(x.rid)||'');
+  suma('Estares de personal',est.filter(x=>!resi(x)),'Salas de estar de los equipos, por servicio');
+  suma('Estares y recintos de residencia',est.filter(resi),'Descanso de turnos y residencias');
+  suma('Salas de reunión',R.filter(x=>rType(x.rid)==='reunion'),'Uso compartido por servicio');
+  const pj={}; est.concat(R.filter(x=>rType(x.rid)==='reunion')).forEach(x=>{ const k=x.area.id, o=pj[k]=pj[k]||{t:lugN(k+'§'+x.fl.id),ed:_edifServicio(x.fl,x.area),v:[0,0,0]}; o.v[rType(x.rid)==='reunion'?2:resi(x)?1:0]++; });
+  const m2=re=>{ let t=0; const pl=[]; FLOORS.forEach(f=>f.areas.forEach(a=>{ if(re.test(aName(a.id)) && aShapes(a).length){ t+=_areaM2(f.id,a); if(!pl.includes(f.id)) pl.push(f.id); } })); return t?{m2:t,pl}:null; };
+  const zonas=[['Casino de funcionarios',m2(/^CASINO FUNCIONARIOS/i)],['Casino general',m2(/^CASINO GENERAL/i)],['Casilleros del personal',m2(/^CASILLEROS/i)],['Residencias',m2(/^RESIDENCIAS/i)],['Ropería',m2(/^ROPERIA/i)]].filter(z=>z[1]);
+  const vin=cta(L,s=>{ const v=String(s.vinculo||'').toUpperCase(); return /REEMPLAZO/.test(v)?'Reemplazos vigentes':/HONORARIO|DOCENTE/.test(v)?'Honorarios y docentes':/COMPRA/.test(v)?'Compra de servicio con nombre':'Cargos del hospital'; });
+  const T=nodo(L);
+  return {fecha:new Date().toLocaleDateString('es-CL',{day:'2-digit',month:'2-digit',year:'numeric'}), corte:(String((dotDB||{}).version||'').match(/\d{4}-\d\d-\d\d/)||[''])[0].split('-').reverse().join('-'),
+    ...T, personas:new Set(L.map(s=>norm(s.nombre))).size, servs:new Set(L.map(s=>s.servicio)).size, unis:new Set(L.map(s=>s.servicio+'|'+s.unidad)).size,
+    estG:_idJunta(Object.entries(cta(L,_idEstG)),'Sin registro y otros').map(x=>[x[0],x[1]]),
+    vin:_idJunta(Object.entries(vin),'Otros vínculos').map(x=>[x[0],x[1]]), pisos, sitio:sitio(L), SD, lug:lugares(L), perfil:_idPerfil(L), esp, espServ:Object.values(pj), zonas,
+    deptos:SD.flatMap(s=>s.filas).filter(r=>!/^Otras dep/.test(r.t)).sort((x,y)=>y.n-x.n).slice(0,12),
+    becados:_dpStaffAll().filter(s=>s.beca).length, externos:_dpStaffAll().filter(s=>s.externo&&!s.beca).length, est:T.est};
+}
+function _idHTML(D, logo){
+  const e=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;'), f=x=>Number(x).toLocaleString('es-CL'), pc=(a,n)=>n?Math.round(a*100/n):0;
+  const barras=(L,tot,max)=>{ const m=max||Math.max(1,...L.map(x=>x[1])); return '<div class="bs">'+L.map(x=>'<div class="b"><span class="bl">'+e(x[0])+'</span><span class="bt"><i style="width:'+Math.max(1,x[1]*100/m).toFixed(1)+'%"></i></span><span class="bn">'+f(x[1])+(tot?' <small>'+pc(x[1],tot)+'%</small>':'')+'</span></div>').join('')+'</div>'; };
+  const avance=(a,n)=>'<span class="av"><i style="width:'+pc(a,n)+'%"></i></span><b>'+pc(a,n)+'%</b>';
+  const kpi=L=>'<div class="ks">'+L.map(k=>'<div class="k"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join('')+'</div>';
+  const perfil=(sd,k,n)=>{ const c=D.perfil&&D.perfil[sd]&&D.perfil[sd][k]; if(!c) return ''; const o=ID_ORDEN[k], J=_idJunta(Object.entries(c),'Otros grupos').map(x=>[x[0],x[1]]), i=x=>{ const z=o.indexOf(x[0].replace(/ y otros$/,'')); return z<0?(x[0]==='Sin registro'?99:50):z; };
+    return barras(J.sort((x,y)=>i(x)-i(y)), n); };
+  const caja=(t,h,cls)=>h?'<div class="c '+(cls||'')+'"><h3>'+t+'</h3>'+h+'</div>':'';
+  const pisoN=p=>({P5:'Piso técnico'})[p]||(p.startsWith('P-')?'Subterráneo '+p.slice(2):'Piso '+p.slice(1));
+  const mapa=M0=>{ const K=_idJunta(M0.map((r,i)=>[String(i),r[0]+r[1]]),'x'), fil=[]; K.forEach(k=>{ const z=(k[2]||[k[0]]).map(Number).sort((x,y)=>x-y); fil.push({i:z[0], t:z.map(i=>pisoN(D.pisos[i])).join(', ').replace(/, ([^,]*)$/,' y $1'), v:[0,1].map(j=>z.reduce((a,i)=>a+M0[i][j],0))}); }); fil.sort((x,y)=>x.i-y.i);
+    if(fil.length<2){ const i=M0.map((r,i)=>[r[0]+r[1],i]).sort((a,b)=>b[0]-a[0])[0][1]; return '<p class="n1">Casi todo el personal con recinto asignado está en el '+pisoN(D.pisos[i]).toLowerCase()+'. El resto se reparte en grupos muy pequeños.</p>'; }
+    const M=fil.map(x=>x.v), tc=[0,1].map(j=>M.reduce((a,r)=>a+r[j],0)), X=_idTapa(M), mx=Math.max(1,...M.flat()), cel=(v,x)=>'<td class="n" style="background:rgba(0,161,223,'+(v&&!x?(.08+.5*v/mx).toFixed(2):0)+')">'+(x?'•':v?f(v):'–')+'</td>', tt=tc.some(v=>v>0&&v<ID_MIN);
+    return '<table class="m"><thead><tr><th>Piso</th><th class="n">Ambulatoria (AA)</th><th class="n">Hospitalizados (HDS)</th><th class="n">Total</th></tr></thead><tbody>'+fil.map((r,i)=>'<tr><td>'+r.t+'</td>'+cel(r.v[0],X[i][0])+cel(r.v[1],X[i][1])+'<td class="n"><b>'+f(r.v[0]+r.v[1])+'</b></td></tr>').join('')
+      +'<tr class="t"><td>Total</td>'+tc.map(v=>'<td class="n">'+(tt?'•':f(v))+'</td>').join('')+'<td class="n">'+f(tc[0]+tc[1])+'</td></tr></tbody></table>'; };
+  const thE=ID_EST.map(x=>'<th class="n">'+({Administrativos:'Administ.',Profesionales:'Profes.'}[x[0]]||x[0])+'</th>').join('');
+  const XSD=_idTapa(D.SD.map(s=>s.est));
+  const tabla=(cab,F,T,max,oc)=>{ const X=_idTapa(F.map(r=>r.est), oc); let libre=Math.max(0,(max||0)-F.length); const h=F.map((r,i)=>{
+      let u=''; const us=r.us&&r.us.length>1?r.us:[]; if(us.length && libre>=us.length){ libre-=us.length; u=us.map(x=>'<tr class="u"><td>'+e(x.t)+'</td><td class="n">'+f(x.n)+'</td><td colspan="'+ID_EST.length+'"></td><td class="n">'+f(x.a)+'</td><td class="n">'+f(x.n-x.a)+'</td><td>'+avance(x.a,x.n)+'</td></tr>').join(''); }
+      return '<tr class="'+(us.length&&u?'s':'')+'"><td>'+e(r.t)+'</td><td class="n"><b>'+f(r.n)+'</b></td>'+r.est.map((v,j)=>'<td class="n">'+(X[i][j]?'•':v?f(v):'–')+'</td>').join('')+'<td class="n">'+f(r.a)+'</td><td class="n">'+f(r.n-r.a)+'</td><td>'+avance(r.a,r.n)+'</td></tr>'+u; }).join('');
+    return '<table class="d"><colgroup><col style="width:31%"><col style="width:6.5%">'+ID_EST.map(()=>'<col style="width:6.6%">').join('')+'<col style="width:6.5%"><col style="width:6.5%"><col style="width:10.5%"></colgroup><thead><tr><th>'+cab+'</th><th class="n">Cargos</th>'+thE+'<th class="n">Con recinto</th><th class="n">Por definir</th><th>Avance</th></tr></thead><tbody>'+h
+      +'<tr class="t"><td>Total</td><td class="n">'+f(T.n)+'</td>'+T.est.map((v,j)=>'<td class="n">'+((oc&&oc[j])||(v>0&&v<ID_MIN)?'•':v?f(v):'–')+'</td>').join('')+'<td class="n">'+f(T.a)+'</td><td class="n">'+f(T.n-T.a)+'</td><td>'+avance(T.a,T.n)+'</td></tr></tbody></table>'; };
+  // estamento × característica, con las celdas chicas tapadas; los estamentos menores van juntos
+  const cruce=(k,t)=>{ const C=D.perfil._x[k], cols=ID_ORDEN[k].concat('Sin registro').filter(c=>Object.values(C).some(o=>o[c])), G=['Médicos','Profesionales','Técnicos','Administrativos','Auxiliares','Otros estamentos'], M=G.map(()=>cols.map(()=>0));
+    Object.entries(C).forEach(([es,o])=>{ const i=G.indexOf(es), r=M[i<0?5:i]; cols.forEach((c,j)=>r[j]+=o[c]||0); }); const X=_idTapa(M);
+    return '<div class="c'+(cols.length>5?' an':'')+'"><h3>'+t+'</h3><table class="d"><thead><tr><th>Estamento</th>'+cols.map(c=>'<th class="n">'+c.replace('Suplencias y reemplazos','Supl. y reempl.').replace('Honorarios y docentes','Honor. y doc.').replace('Sin registro','Sin reg.')+'</th>').join('')+'</tr></thead><tbody>'
+      +M.map((r,i)=>'<tr><td>'+G[i]+'</td>'+r.map((v,j)=>'<td class="n">'+(X[i][j]?'•':v?f(v):'–')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'; };
+  let np=0; const tot=3+D.SD.length;
+  const pag=(t,sub,h)=>'<section><header>'+(logo?'<img src="'+logo+'" alt="Hospital del Salvador">':'<b>Hospital del Salvador</b>')+'<div><h1>'+t+'</h1><p>'+sub+'</p></div></header><main>'+h+'</main><footer><span>Dotación del Nuevo Hospital del Salvador · solo cifras, sin datos personales</span><span>'+(D.corte?'Dotación al '+D.corte+' · ':'')+'Emitido el '+D.fecha+' · '+(++np)+' de '+tot+'</span></footer></section>';
+  const P=[];
+  P.push(pag('Dotación del Nuevo Hospital del Salvador','Informe general por subdirección',
+    kpi([[f(D.n),'cargos en la dotación'],[f(D.personas),'personas distintas'],[f(D.a)+' <small>'+pc(D.a,D.n)+'%</small>','con recinto asignado en el plano'],[f(D.n-D.a),'con recinto por definir']])
+    +caja('Subdirecciones',tabla('Subdirección',D.SD,D))
+    +'<div class="g2">'+caja('Estamento',barras(D.estG,D.n))+caja('Dónde trabajará la dotación con recinto asignado',mapa(D.sitio))+'</div>'
+    +'<div class="g2">'+caja('Dependencias con más cargos',barras(D.deptos.map(r=>[r.t,r.n]),D.n))+caja('Lugares con más personal asignado',barras(D.lug.filter(x=>!/^Otros \d/.test(x[0])).slice(0,12),D.a))+'</div>'
+    +'<p class="n1"><b>Cómo leerlo.</b> Se cuentan cargos: una persona con dos cargos aparece dos veces. «Con recinto» significa que ya tiene su lugar dibujado en el plano del nuevo hospital. «Por definir» es el avance de esta planificación y no una decisión sobre el cargo. En los lugares, P es piso y S es subterráneo. En la composición del personal, el punto (•) reemplaza cifras de grupos de menos de '+ID_MIN+' personas, y otras que permitirían deducirlas.</p>'));
+  P.push(pag('Perfil de la dotación','Todo el hospital · '+f(D.n)+' cargos',
+    '<div class="g2">'+caja('Calidad jurídica',perfil('','calidad',D.n))+caja('Régimen legal',perfil('','ley',D.n))+caja('Sistema de turno',perfil('','turno',D.n))+caja('Jornada semanal contratada',perfil('','jornada',D.n))+caja('Género',perfil('','genero',D.n))+caja('Origen de los cargos contados',barras(D.vin,D.n))+'</div>'
+    +(D.perfil?caja('Comparación entre subdirecciones',(()=>{ const col=[['calidad','Titulares'],['calidad','A contrata'],['turno','Diurno'],['turno','Cuarto turno'],['jornada','44 horas'],['genero','Mujeres']];
+      return '<table class="d"><thead><tr><th style="width:34%">Subdirección</th><th class="n">Cargos</th>'+col.map(c=>'<th class="n">'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+D.SD.map(s=>'<tr><td>'+e(s.t)+'</td><td class="n"><b>'+f(s.n)+'</b></td>'+col.map(c=>{ const v=((D.perfil[s.k]||{})[c[0]]||{})[c[1]]||0; return '<td class="n">'+(v&&v<ID_MIN?'•':v?pc(v,s.n)+'%':'–')+'</td>'; }).join('')+'</tr>').join('')+'</tbody></table>'; })()):'')
+    +(D.perfil&&D.perfil._x?'<div class="g2">'+[['turno','Sistema de turno por estamento'],['genero','Género por estamento'],['calidad','Calidad jurídica por estamento']].map(q=>cruce(q[0],q[1])).join('')+'<div class="c"><h3>Cómo leerlo</h3><p class="n1"><b>Sin registro:</b> la base de personal no trae el dato. En sistema de turno se concentra en el estamento médico.</p><p class="n1"><b>Jornada:</b> los cargos con más de un contrato se cuentan por la suma de sus horas.</p><p class="n1"><b>Régimen legal:</b> 18.834 es el Estatuto Administrativo; 19.664 y 15.076 rigen a los profesionales funcionarios de la salud.</p><p class="n1"><b>Punto (•):</b> grupo de menos de '+ID_MIN+' personas, o cifra que permitiría deducirlo.</p></div></div>':'')
+    ));
+  D.SD.forEach(s=>P.push(pag(e(s.t),'Dotación, avance de asignación y ubicación en el nuevo hospital',
+    kpi([[f(s.n),'cargos · '+pc(s.n,D.n)+'% del hospital'],[f(s.a)+' <small>'+pc(s.a,s.n)+'%</small>','con recinto asignado'],[f(s.n-s.a),'con recinto por definir'],[f(s.filas.length),'departamentos, servicios o grupos']])
+    +caja('Departamentos, servicios y unidades',tabla('Dependencia',s.filas,s,s.filas.length>14?8:22,XSD[D.SD.indexOf(s)]))
+    +'<div class="g3">'+caja('Calidad jurídica',perfil(s.k,'calidad',s.n))+caja('Sistema de turno',perfil(s.k,'turno',s.n))+caja('Jornada semanal',perfil(s.k,'jornada',s.n))+'</div>'
+    +(s.filas.length<=8&&D.perfil?'<div class="g2">'+caja('Género',perfil(s.k,'genero',s.n))+caja('Régimen legal',perfil(s.k,'ley',s.n))+'</div>':'')
+    +'<div class="g2">'+caja('Ubicación por edificio y piso',mapa(s.sitio))+caja('Principales lugares de trabajo',barras(s.lug.length>9?s.lug.slice(0,8).concat([['Otros lugares',s.lug.slice(8).reduce((a,x)=>a+x[1],0)]]):s.lug,s.a))+'</div>')));
+  const pv=D.pisos.map((p,i)=>i).filter(i=>D.esp.some(x=>x.pp[i])), ord2=D.espServ.slice().sort((x,y)=>(x.ed==='AA'?0:1)-(y.ed==='AA'?0:1)||x.t.localeCompare(y.t,'es')), mit=Math.ceil(ord2.length/2);
+  const tEsp=L=>'<table class="d"><thead><tr><th>Servicio · piso</th><th>Edificio</th><th class="n">Estares</th><th class="n">Residencia</th><th class="n">Reunión</th></tr></thead><tbody>'+L.map(x=>'<tr class="k2"><td>'+e(x.t)+'</td><td>'+x.ed+'</td>'+x.v.map(v=>'<td class="n">'+(v||'–')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  P.push(pag('Espacios para el personal y notas','Lo que está dibujado hoy en el plano del nuevo hospital',
+    caja('Recintos de uso del personal','<table class="d"><thead><tr><th style="width:27%">Espacio</th><th class="n">Total</th><th class="n">Ambulatoria (AA)</th><th class="n">Hospitalizados (HDS)</th>'+pv.map(i=>'<th class="n">'+pisoN(D.pisos[i]).replace('Subterráneo ','S')+'</th>').join('')+'</tr></thead><tbody>'
+      +D.esp.map(x=>'<tr><td><b>'+x.t+'</b><br><small>'+x.nota+'</small></td><td class="n"><b>'+f(x.n)+'</b></td><td class="n">'+f(x.aa)+'</td><td class="n">'+f(x.n-x.aa)+'</td>'+pv.map(i=>'<td class="n">'+(x.pp[i]||'–')+'</td>').join('')+'</tr>').join('')+'</tbody></table>')
+    +caja('Detalle por servicio','<div class="g2">'+tEsp(ord2.slice(0,mit))+tEsp(ord2.slice(mit))+'</div>')
+    +'<div class="g2">'+caja('Zonas comunes','<table class="d"><thead><tr><th>Zona</th><th>Ubicación</th><th class="n">Superficie aprox.</th></tr></thead><tbody>'+D.zonas.map(z=>'<tr><td>'+z[0]+'</td><td>'+z[1].pl.map(pisoN).join(', ')+'</td><td class="n">'+f(z[1].m2)+' m²</td></tr>').join('')+'</tbody></table>')
+    +caja('Estacionamientos de funcionarios','<table class="d"><thead><tr><th>Ubicación</th><th class="n">Plazas</th></tr></thead><tbody><tr><td>Subterráneo 3 · funcionarios HDS</td><td class="n">'+f(EST_CUPO['P-3'].hds)+'</td></tr><tr><td>Subterráneo 2 · funcionarios HDS</td><td class="n">'+f(EST_CUPO['P-2'].hds)+'</td></tr><tr class="t"><td>Total</td><td class="n">'+f(EST_CUPO['P-3'].hds+EST_CUPO['P-2'].hds)+'</td></tr></tbody></table><p class="n1">Según el programa de estacionamientos aprobado (ORD IF-HSG N° 0960). No incluye las plazas de dirección ni las del INGER.</p>')+'</div>'
+    +caja('Notas','<ul><li><b>Fuente.</b> Base de dotación del hospital'+(D.corte?' al '+D.corte:'')+' y asignación de recintos del Atlas del Nuevo Hospital del Salvador. Las cifras cambian a medida que avanza la planificación.</li>'
+      +'<li><b>No se cuentan aquí</b> '+f(D.becados)+' médicos y profesionales en formación (becas) ni '+f(D.externos)+' personas de otras instituciones o empresas, que también usarán el edificio.</li>'
+      +'<li><b>Compras de servicio</b> sin nombre informado tampoco forman parte del total.</li>'
+      +'<li><b>Reemplazos.</b> Quien reemplaza se cuenta junto a la persona titular, por eso el total supera a los cargos del hospital.</li>'
+      +'<li><b>Superficies</b> medidas sobre el plano, aproximadas.</li>'
+      +'<li><b>Resguardo de datos.</b> El informe no contiene nombres, RUT ni situaciones individuales. En la composición del personal, los grupos de menos de '+ID_MIN+' personas se muestran juntos o con un punto (•).</li></ul>')));
+  return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe de dotación NHDS · solo cifras</title><style>'
+    +'@page{size:letter portrait;margin:0}*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;background:#e5e9ef;font:8.2pt/1.35 Helvetica,Arial,sans-serif;color:#222944}'
+    +'section{width:8.5in;height:11in;padding:.42in .5in .34in;background:#fff;margin:0 auto 14px;display:flex;flex-direction:column;overflow:hidden;break-after:page}section:last-child{break-after:auto}'
+    +'header{display:flex;align-items:center;gap:.22in;border-bottom:2px solid #00A1DF;padding-bottom:.1in;margin-bottom:.13in}header img{height:.46in}h1{font-size:16pt;line-height:1.15;margin:0}header p{margin:2px 0 0;color:#536174;font-size:9pt}'
+    +'main{flex:1;min-height:0;display:flex;flex-direction:column;gap:.13in}footer{display:flex;justify-content:space-between;font-size:7pt;color:#536174;border-top:1px solid #d5dde6;padding-top:.06in}'
+    +'h3{font-size:9pt;margin:0 0 4px;color:#222944}.ks{display:grid;grid-template-columns:repeat(4,1fr);gap:.1in}.k{background:#eef7fc;border-radius:6px;padding:.08in .11in}.k b{display:block;font-size:17pt;line-height:1.1}.k small{font-size:10pt;color:#0077a8}.k span{font-size:7.6pt;color:#3f4b63}'
+    +'.g2{display:grid;grid-template-columns:1fr 1fr;gap:.14in .26in}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:.2in}'
+    +'table{width:100%;border-collapse:collapse;font-size:7.6pt}.d{table-layout:auto}.d col{min-width:0}th{text-align:left;font-size:6.9pt;color:#3f4b63;border-bottom:1.2px solid #222944;padding:2px 3px;vertical-align:bottom}td{padding:2.1px 3px;border-bottom:.5px solid #dfe5ec;vertical-align:middle}.n{text-align:right;font-variant-numeric:tabular-nums}'
+    +'tr.s td{border-bottom-color:#c3cdd9}tr.s td:first-child{font-weight:700}tr.u td{color:#536174;font-size:7pt;padding-top:1.2px;padding-bottom:1.2px}tr.u td:first-child{padding-left:12px}tr.t td{font-weight:700;border-top:1.2px solid #222944;border-bottom:0}td small{color:#536174}'
+    +'.av{display:inline-block;width:.28in;height:5px;background:#dfe5ec;border-radius:3px;overflow:hidden;margin-right:4px;vertical-align:middle}.av i{display:block;height:100%;background:#00A1DF}td b{font-weight:700}td:last-child{white-space:nowrap}.an{grid-column:1/-1}tr.k2 td{padding:1.2px 3px;font-size:7pt}'
+    +'.b{display:grid;grid-template-columns:42% 1fr .74in;gap:6px;align-items:center;padding:1.7px 0}.g3 .b{grid-template-columns:40% 1fr .66in}.bl{font-size:7.6pt;line-height:1.15}.bt{height:7px;background:#eef2f6;border-radius:3px;overflow:hidden}.bt i{display:block;height:100%;background:#00A1DF;border-radius:3px}.bn{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.bn small{font-weight:400;color:#536174}'
+    +'.n1{margin:0 0 4px;font-size:7.5pt;color:#3f4b63}ul{margin:0;padding-left:14px}li{margin:2px 0}#ctl{text-align:center;padding:10px}#ctl button{font:700 11pt Helvetica,Arial;padding:8px 16px;border:0;border-radius:8px;background:#222944;color:#fff;cursor:pointer}@media print{#ctl{display:none}body{background:#fff}section{margin:0}}'
+    +'</style></head><body><div id="ctl"><button onclick="window.print()">🖨 Imprimir / Guardar PDF</button></div>'+P.join('')+'</body></html>';
+}
+async function exportInformeDot(soloHtml){
+  if(!dotDB||!dotDB.staff||!dotDB.staff.length){ alert('La base de dotación no está cargada.'); return null; }
+  const w=soloHtml?null:window.open('','_blank'); let logo='';
+  try{ const im=new Image(); im.src='Logos%20HUB-HDS/LOGO-HDS.png'; await im.decode(); const c=document.createElement('canvas'); c.width=700; c.height=Math.round(700*im.naturalHeight/im.naturalWidth); c.getContext('2d').drawImage(im,0,0,c.width,c.height); logo=c.toDataURL('image/png'); }catch(e){}
+  const html=_idHTML(_idDatos(), logo); if(soloHtml) return html;
+  if(w){ w.document.open(); w.document.write(html); w.document.close(); setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} },500); }
+  else guardarArchivo('Informes','Informe_dotacion_solo_cifras_'+new Date().toISOString().slice(0,10)+'.html',html,'text/html');
+  return html;
+}
 // ═══ EXPORTS DE RECINTOS Y DE PUESTOS DE TRABAJO (18-sep-2026) ══════════════
 // Libro XLSX de varias hojas. Cada hoja: {name, rows, colW, hdr (fila de
 // encabezado, 0 por defecto), estilo(r,c,v) opcional}. Las celdas con saltos de
@@ -20157,7 +20610,7 @@ async function runSelfTest(){
   // Testigo: al terminar, NINGUNA preferencia del usuario puede haber cambiado.
   const _PREFS=['cabida_room_labels','cabida_show_dotnames','cabida_box_vis','cabida_plan_kind',
                 'cabida_show_asign','cabida_show_sen','cabida_scenario','cabida_rp_collapsed',
-                'cabida_dock_open','cabida_dotname_side','cabida_bed_alt_view','cabida_cad_structures','cabida_ubic','cabida_jardines','cabida_vanos','cabida_verticales','cabida_relojes','cabida_correo_n','cabida_cn_siembra','cabida_show_tomas','cabida_show_gases','cabida_show_puertas','cabida_fk_cerradas','cabida_estac','cabida_senalnum_siembra','cabida_dg_turno','cabida_show_ccdd','cabida_solo_reemp','cabida_show_pc'];
+                'cabida_dock_open','cabida_dotname_side','cabida_bed_alt_view','cabida_cad_structures','cabida_ubic','cabida_jardines','cabida_verticales','cabida_relojes','cabida_correo_n','cabida_cn_siembra','cabida_show_tomas','cabida_show_gases','cabida_show_puertas','cabida_fk_cerradas','cabida_estac','cabida_senalnum_siembra','cabida_dg_turno','cabida_show_ccdd','cabida_solo_reemp','cabida_show_pc'];
   const _PREV={}; _PREFS.forEach(k=>{ try{ _PREV[k]=localStorage.getItem(k); }catch(e){ _PREV[k]=null; } });
   // r==='omitir' ⇒ la prueba necesita recintos dibujados y este navegador no tiene ninguno (p. ej. un preview con
   // almacenamiento vacío): se informa como ⚪ omitida, ni verde ni roja. Con dibujo, la prueba corre completa.
@@ -21213,6 +21666,15 @@ async function runSelfTest(){
       return opciones && n>0 && n<nSv && cuenta;
     } finally { closeExportDot(); }
   });
+  T('Informe de dotación solo cifras: una página por subdirección, cuadra con el avance y sin nombres, RUT ni grupos chicos a la vista', ()=>{
+    const D=_idDatos(), h=_idHTML(D,''), A=_avArbol(), txt=norm(h.replace(/<style>[\s\S]*?<\/style>/,'').replace(/<[^>]+>/g,' '));
+    const nombres=dotDB.staff.filter(s=>norm(s.nombre).trim().split(/\s+/).length>2).some(s=>txt.includes(norm(s.nombre).trim()));
+    const X=_idTapa([[1,20,30],[10,12,40]]), dos=X.every(r=>{ const k=r.filter(Boolean).length; return k===0||k>1; });
+    const J=_idJunta([['a',50],['b',7],['c',2]],'otros');
+    return D.n===A.tN && D.a===A.tA && D.SD.reduce((x,s)=>x+s.n,0)===D.n && (h.match(/<section>/g)||[]).length===3+D.SD.length
+      && !nombres && !/\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b/.test(txt) && dos && X[0][0] && J.length===2 && J[1][1]===9
+      && D.SD.every(s=>s.filas.every(r=>r.n>=ID_MIN && r.us.every(u=>u.n>=ID_MIN)));
+  });
   T('Avance: compras de servicio cuadradas (nómina SIS · matriz · plano), ⚠ sobre el tope por ley y «Puestos libres» que suma', ()=>{
     const ab=_cdsAbierto;
     try{
@@ -21462,7 +21924,7 @@ async function runSelfTest(){
   });
   T('Estacionamientos: subfiltro HDS / INGER / directivos, asignación con rectángulo y cupos de las PAPS', ()=>{
     const p2=structsOf('P-2').filter(x=>x.kind==='est'), p3=structsOf('P-3').filter(x=>x.kind==='est'); if(!p2.length||!p3.length) return 'omitir';
-    if(!p3.every(x=>x.cat==='amb'||_estGrupo(x,'P-3')==='hds')) return false;
+    if(!p3.every(x=>x.cat==='amb'||EST_SERV.includes(x.cat)||_estGrupo(x,'P-3')==='hds')) return false;
     if(!p2.some(x=>_estGrupo(x,'P-2')==='visita')) return false;
     const it=p2.find(x=>x.zona==='func' && x.cat==='pub'), prev={inst:it.inst, cat:it.cat}, fPrev=new Set(_estFil()), aPrev=S.estAsig;
     let ok=true;
@@ -21471,6 +21933,23 @@ async function runSelfTest(){
       S.estFil=new Set(['inger']); ok=ok && !_estVisible(it) && EST_CUPO['P-2'].dir_hds===12 && EST_CUPO['P-2'].dir_inger===11; }
     finally{ if(prev.inst) it.inst=prev.inst; else delete it.inst; it.cat=prev.cat; S.estFil=fPrev; S.estAsig=aPrev; }
     return ok;
+  });
+  T('Estacionamientos de servicio: funerarias, suministro y policía se colocan desde ➕ Agregar, tienen filtro propio y no se asignan a una institución', ()=>{
+    const snap=JSON.stringify(structuresState), z0=S.zoom, l0=S.level, fil=S.estFil, asg=S.estAsig, def=S.estCatDef, eP=S.estac, ic=S.estInstCol;
+    try{
+      S.level=1; S.estac=true; S.estInstCol=true; S.estFil=new Set(Object.keys(EST_GRP)); structuresState[fl.id]=[];
+      const menu=AGREGAR_MENU.find(g=>g.g==='Estacionamientos').it; if(menu.length!==Object.keys(EST_CAT).length || !menu.every(o=>EST_CAT[o.x.cat] && EST_CAT[o.x.cat].col===o.c)) return false;
+      const e=EST_SERV.every((k,i)=>{ _structKind='est'; _structExtra={cat:k}; const r=viewer.getBoundingClientRect(); didPan=false;
+        _structClickHandler({clientX:r.left+S.ox+(1000+i*900)*S.zoom, clientY:r.top+S.oy+900*S.zoom, stopPropagation(){}, preventDefault(){}});
+        const it=structsOf(fl.id)[i]; return it && it.cat===k && _estGrupo(it,fl.id)===k && Math.abs(it.h*_mPxEst()-EST_CAT[k].h)<0.05; });
+      startStructMode('camino'); const nT=()=>structsOf(fl.id).filter(x=>x.kind==='camino').length, rv=viewer.getBoundingClientRect(), ev=(t,x,y)=>viewer.dispatchEvent(new MouseEvent(t,{bubbles:true,cancelable:true,clientX:rv.left+x,clientY:rv.top+y}));
+      S.zoom=.05; ev('mousedown',5,5); ev('mousemove',90,45); ev('mouseup',90,45); ev('click',90,45); _rectHecho=false; const margen=nT()===1; closeStructMode(); if(!margen) return false;   // clic fuera de la lámina (visor)
+      _structKind=null; _structExtra=null; renderSVG();
+      const col=EST_SERV.every(k=>[...svg.querySelectorAll('.struct-est')].some(x=>x.getAttribute('fill')===EST_CAT[k].col)), chips=/Funerarias/.test(document.getElementById('estLegend').textContent);
+      const it=structsOf(fl.id)[0]; S.estAsig='dir_inger'; _estAsignar([it]); const libre=it.cat==='fun' && !it.inst;
+      S.estFil=new Set(['hds']); const oculta=!_estVisible(it);
+      return e && col && chips && libre && oculta && _estGrupo({kind:'est',cat:'pub'},'P-1')==='visita' && _estGrupo({kind:'est',cat:'pub'},'P-2')==='sinasig';
+    } finally { _structKind=null; _structExtra=null; S.zoom=z0; S.level=l0; S.estFil=fil; S.estAsig=asg; S.estCatDef=def; S.estac=eP; S.estInstCol=ic; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
   });
   T('Entorno urbano: calles con pistas, veredas y semáforos fuera del plano; encuadre ampliado', ()=>{
     const E=window.ENTORNO_HDS; if(!E) return false;
@@ -21483,7 +21962,7 @@ async function runSelfTest(){
     return n>20 && B && B.x<0 && B.y<0 && B.w>IMG_W;
   });
   T('🛣 Entorno P1: predio con reja, blanco bajo el plano, pavimentos sobre el plano, rampas de la PAPS y OSM recortado', ()=>{
-    const EP=window.ENTORNO_P1; if(!EP||!EP.predio||EP.predio.length<20) return false;
+    const EP=window.ENTORNO_P1; if(!EP||!EP.predio||EP.predio.length<12) return false;
     if(!(EP.area_m2>30000 && EP.area_m2<70000) || (EP.rampas||[]).length<20 || !EP.avenida) return false;
     const prev=_entOn, fP=S.floorId, lP=S.level; let ok=false;
     try{ _entOn=true; S.floorId='P1'; S.level=1; renderSVG();
@@ -21498,7 +21977,9 @@ async function runSelfTest(){
   T('Reja base: hoja blanca con margen parejo, plano recortado y línea punteada en los 8 pisos, sin 🛣, calibrada por piso', ()=>{
     const EP=window.ENTORNO_P1; if(!EP||!EP.pisos) return false;
     const ids=['P-3','P-2','P-1','P1','P2','P3','P4','P5'].filter(id=>FLOORS.some(f=>f.id===id));
-    const prev=_entOn, fP=S.floorId, lP=S.level; let ok=ids.length===8;
+    // reja regular: todos los lados a escuadra salvo la diagonal norte
+    const V=EP.predio, sesgo=V.filter((a,i)=>{ const b=V[(i+1)%V.length]; return a[0]!==b[0] && a[1]!==b[1]; }).length;
+    const prev=_entOn, fP=S.floorId, lP=S.level; let ok=ids.length===8 && sesgo===1;
     try{ _entOn=false; S.level=1;
       ids.forEach(id=>{ S.floorId=id; renderSVG();
         const b=document.getElementById('predioBase'), fi=document.getElementById('floorImg'), Q=_predioPts(id), D=FLOOR_DIMS[id];
@@ -21507,7 +21988,7 @@ async function runSelfTest(){
         const rodea=D && Math.min(...xs)<D.w*.1 && Math.max(...xs)>D.w*.9 && Math.min(...ys)<D.h*.1 && Math.max(...ys)>D.h*.9 && Math.min(...xs)>-D.w*.1;
         // hoja: contiene la reja con el mismo margen y el plano se recorta a ella
         const Hh=_predioHoja(id), hoja=!!Hh && Hh.x<Math.min(...xs) && Hh.y<Math.min(...ys) && Hh.x+Hh.w>Math.max(...xs) && Hh.y+Hh.h>Math.max(...ys);
-        ok=ok && !!b && b.style.display!=='none' && b.nextSibling===fi && !!svg.querySelector('polygon.predio-linea') && rodea && hoja && /inset/.test(fi.style.clipPath); }); }
+        ok=ok && !!b && b.style.display!=='none' && b.nextSibling===fi && svg.querySelectorAll('.predio-linea .predio-esq').length===Q.length && rodea && hoja && /inset/.test(fi.style.clipPath); }); }
     finally{ _entOn=prev; S.floorId=fP; S.level=lP; renderSVG(); }
     return ok;
   });
@@ -22103,6 +22584,72 @@ async function runSelfTest(){
       const L=structsOf(fl.id), queda=L.some(x=>x.id==='pu1'&&x.x===1500) && L.some(x=>x.id==='zz') && !L.some(x=>x.id==='s1');
       return dib && enMenu && queda;
     } finally { window.NAV_VERTICALES=NVp; S.level=nivel; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
+  });
+  T('🚶 Trazos: camino, rampas (verde, roja, ambas) y vano con X; quedan sobre ascensores en las 3 vistas, no bloquean clics en consulta e «Importar de Navegación» los conserva sin correrlos', ()=>{
+    const snap=JSON.stringify(structuresState), l0=S.level, a0=S.areaId, r0=S.roomId, ed=S.editMode, sel=S.structSel, vP=S.verticales, z0=S.zoom, NVp=window.NAV_VERTICALES, AJ=JSON.stringify(_vertAjusteStore());
+    try{
+      S.level=1; S.editMode=false; S.structSel=null; S.zoom=0.1; structuresState[fl.id]=[{id:'s1',kind:'stair',x:3000,y:900,w:200,h:300},{id:'pu',kind:'puente',x:1500,y:900,w:700,h:200,bim:'A0616'}];
+      // cada herramienta se dibuja con el mouse, arrastrando de esquina a esquina
+      const dibuja=(k,x,a,b)=>{ startStructMode(k,x); const r=viewer.getBoundingClientRect(), ev=(n,p)=>viewer.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,button:0,clientX:r.left+S.ox+p[0]*S.zoom,clientY:r.top+S.oy+p[1]*S.zoom}));
+        ev('mousedown',a); ev('mousemove',b); const guia=/ × .* m$/.test((svg.querySelector('.rect-guia text')||{}).textContent||''); ev('mouseup',b); ev('click',b); closeStructMode(); _rectHecho=false; return guia; };
+      const cerca=(a,b)=>Math.abs(a-b)<=2+2/S.zoom, ult=()=>structsOf(fl.id)[structsOf(fl.id).length-1];
+      const pt=dibuja('puente',null,[5000,1000],[5900,1300]) && cerca(ult().w,900) && cerca(ult().h,300) && cerca(ult().x,5450);
+      const pz=dibuja('est',{cat:'sum'},[7000,1000],[7300,1800]) && ult().cat==='sum' && cerca(ult().w,300) && cerca(ult().h,800); structuresState[fl.id].splice(-2);
+      dibuja('camino',null,[100,100],[100,900]); const plano=structsOf(fl.id).length===2;   // sin ancho no deja nada
+      dibuja('esc_ext',null,[3000,2000],[3000+124,1500]); const es=ult(); renderSVG(); const ne=svg.querySelector('.struct-trazo[data-id="'+es.id+'"]');   // escalera exterior: sube hacia donde termina el arrastre
+      const escala_ext=es.kind==='esc_ext' && es.points[0].y>es.points[1].y && !!ne.querySelector('.trazo-sube') && ne.querySelector('.trazo-peldanos').getAttribute('d').split('M').length-2===Math.round(_trazoRect(es).a*_mPxEst()/0.3); structuresState[fl.id].pop();
+      dibuja('vano',null,[100,100],[900,700]); dibuja('rampa_p',null,[1500,3000],[100,3150]);
+      dibuja('rampa_v',{sent:'entrada'},[100,4000],[3000,4200]); dibuja('rampa_v',{sent:'salida'},[100,4500],[3000,4700]); dibuja('rampa_v',{sent:'doble'},[100,5000],[3000,5400]);
+      const rp=structsOf(fl.id).find(x=>x.kind==='rampa_p'), sentido=rp.points[0].x>rp.points[1].x && cerca(rp.w,150);   // el eje sigue el arrastre
+      structuresState[fl.id].push({id:'cq',kind:'camino',w:90,points:[{x:100,y:2000},{x:900,y:2000},{x:900,y:2600}]});       // camino quebrado de la versión anterior: se conserva
+      const L=structsOf(fl.id).filter(x=>_esTrazo(x.kind)), van=L.find(x=>x.kind==='vano'), cam=L.find(x=>x.kind==='camino'), dob=L.find(x=>x.sent==='doble');
+      const datos=pt && pz && plano && sentido && L.length===6 && van.points.length===4 && cam.points.length===3 && cerca(dob.w,400);
+      S.verticales=true;
+      const arriba=[1,2,3].every(lv=>{ S.level=lv; if(lv>1&&fl.areas[0]){ S.areaId=fl.areas[0].id; S.roomId=(fl.areas[0].rooms[0]||{}).id; } renderSVG();
+        const h=[...svg.children], c=svg.querySelector('.trazos-layer'), top=svg.querySelector('.structures-top');
+        return !!c && !!top && h.indexOf(c)>h.indexOf(top) && !!c.querySelector('[data-k="puente"]') && h.slice(h.indexOf(c)+1).every(n=>/label|nav-layer|sub/.test(n.getAttribute('class')||'') || n.tagName==='text')
+          && [...c.querySelectorAll('.struct-trazo')].every(n=>n.getAttribute('pointer-events')==='none'); });
+      S.level=1; S.areaId=a0; S.verticales=false; renderSVG();
+      const c=svg.querySelector('.trazos-layer'), siempre=!svg.querySelector('.struct-marker[data-k="stair"]') && !!c.querySelector('[data-k="puente"]') && /A0616/.test(c.textContent);
+      const cols=n=>[...n.querySelectorAll('polyline')].map(x=>x.getAttribute('stroke')), nd=c.querySelector('[data-id="'+dob.id+'"]');
+      const pinta=!!c.querySelector('[data-k="vano"] .trazo-x') && cols(nd).includes('#a9dcb9') && cols(nd).includes('#f4b8b5') && nd.querySelectorAll('.trazo-flecha').length===2 && cols(c.querySelector('[data-k="camino"]')).includes('#d8dce1') && c.querySelector('[data-k="vano"] polygon').getAttribute('fill')==='#ffe27a' && !!c.querySelector('[data-k="vano"] .vano-sol');
+      S.editMode=true; structSelect(cam.id); const tir=svg.querySelectorAll('.trazo-vertice').length===3 && svg.querySelectorAll('.trazo-medio').length===2 && !!document.getElementById('trW');
+      trazoAplicar('w','2'); trazoAplicar('kind','rampa_p'); const pan=Math.abs(cam.w*_mPxEst()-2)<0.02 && cam.kind==='rampa_p'; cam.kind='camino'; structEditClose();
+      structSelect(dob.id); const D=JSON.stringify([dob.points,dob.w]), asas=svg.querySelectorAll('.trazo-rect[data-id="'+dob.id+'"]').length===8, m=_mPxEst(); trazoAplicar('largo','20'); trazoAplicar('ancho','6'); trazoAplicar('giro','30'); const R=_trazoRect(dob);
+      const rect=asas && cerca(R.a,20/m) && cerca(R.b,6/m) && Math.abs(R.u[1]-.5)<.01 && cerca(R.x,1550) && cerca(R.y,5200) && (trazoAplicar('cruzar'), cerca(_trazoRect(dob).a,6/m));
+      const h=svg.querySelector('.trazo-rect[data-id="'+dob.id+'"][data-v="1,0"]'), x0=dob.points[0].x; h.dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:0,clientX:0,clientY:0})); window.dispatchEvent(new MouseEvent('mousemove',{clientX:-20,clientY:35})); window.dispatchEvent(new MouseEvent('mouseup',{})); _stJustDragged=false;
+      const escala=_trazoRect(dob).a>6/m+300 && cerca(dob.points[0].x,x0); [dob.points,dob.w]=JSON.parse(D); structEditClose();
+      // vano: sin elegirlo, arista y vértice con el mouse; ⌥ mueve una esquina sola y ya irregular la arista sigue en paralelo
+      const V0=JSON.stringify(van.points), jala=(q,dx,dy,alt)=>{ svg.querySelector(q).dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:0,clientX:0,clientY:0,altKey:!!alt})); window.dispatchEvent(new MouseEvent('mousemove',{clientX:dx,clientY:dy})); window.dispatchEvent(new MouseEvent('mouseup',{})); _stJustDragged=false; renderSVG(); };
+      const id='[data-id="'+van.id+'"]', v0=JSON.parse(V0); jala('.trazo-arista'+id,7,-20); const ar=cerca(van.points[0].y,v0[0].y-200) && cerca(van.points[2].y,v0[2].y) && cerca(van.points[0].x,v0[0].x);
+      jala('.trazo-rect'+id+'[data-v="1,1"]',30,10); const ve=cerca(van.points[2].x,v0[2].x+300) && cerca(van.points[2].y,v0[2].y+100) && cerca(van.points[3].x,v0[3].x);
+      jala('.trazo-rect'+id+'[data-v="1,1"]',20,20,true); const al=!_trazoRect(van) && cerca(van.points[2].x,v0[2].x+500) && cerca(van.points[1].x,v0[1].x+300), y3=van.points[3].y;
+      const nAr=svg.querySelectorAll('.trazo-arista'+id).length===4; jala('.trazo-arista'+id,0,-10); const vano=ar && ve && al && nAr && cerca(van.points[0].y,v0[0].y-300) && van.points[3].y===y3; van.points=JSON.parse(V0);
+      const vx=van.points[0].x, VA=_vertAjusteStore(); VA[fl.id]={dx:50,dy:0}; window.NAV_VERTICALES={floors:{[fl.id]:[{id:'zz',kind:'stair',x:3005,y:900,w:200,h:300}]}}; importarVerticalesNav(true);
+      const F=structsOf(fl.id), cons=F.filter(x=>_esTrazo(x.kind)).length===6 && F.find(x=>x.id==='pu').x===1500 && F.find(x=>x.id==='zz').x===3055 && F.find(x=>x.id===van.id).points[0].x===vx && !('x' in F.find(x=>x.id===van.id));
+      if(!(datos && arriba && siempre && pinta && tir && pan && cons && rect && escala && vano && escala_ext)) throw new Error(JSON.stringify({vano,ar,ve,al,nAr,escala_ext,rect,escala,pt,pz,plano,sentido,datos,arriba,siempre,pinta,tir,pan,cons}));
+      return true;
+    } finally { const VA=_vertAjusteStore(); Object.keys(VA).forEach(k=>delete VA[k]); Object.assign(VA, JSON.parse(AJ)); window.NAV_VERTICALES=NVp; _structKind=null; _structExtra=null; _structLine=null;
+      S.level=l0; S.areaId=a0; S.roomId=r0; S.editMode=ed; S.structSel=sel; S.verticales=vP; S.zoom=z0; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); renderSVG(); }
+  });
+  T('🚗 Rampas: dos tramos en L se unen sin cruzarse, bajada por la derecha desde Av. Salvador; el quiebre se mueve a escuadra; parche «unir»', ()=>{
+    const snap=JSON.stringify(structuresState), Lp=window.VERTICALES_PARCHES, l0=S.level, ed=S.editMode, sel=S.structSel, z0=S.zoom; let hp=null; try{ hp=localStorage.getItem('cabida_parches_vert'); }catch(e){}
+    try{
+      S.level=1; S.editMode=true; S.structSel=null; S.zoom=0.1;
+      const A={id:'ra',kind:'rampa_v',sent:'doble',w:528,points:[{x:2135,y:11049},{x:-111,y:11049}]}, B={id:'rb',kind:'rampa_v',sent:'doble',w:491,points:[{x:1875,y:11296},{x:1875,y:8203}]}, suelta={id:'rc',kind:'rampa_v',sent:'doble',w:500,points:[{x:9000,y:5000},{x:9000,y:3000}]};
+      structuresState[fl.id]=[A,B,suelta].map(x=>JSON.parse(JSON.stringify(x))); window.VERTICALES_PARCHES=[{id:'pz-une',piso:fl.id,unir:[['ra','rb'],['ra','rc']]}]; _aplicaParchesVerticales(true);
+      const L=structsOf(fl.id), u=L[0], une=L.length===2 && JSON.stringify(u.points)===JSON.stringify([{x:-111,y:11049},{x:1875,y:11049},{x:1875,y:8203}]) && u.w===510;
+      renderSVG(); const pl=[...svg.querySelectorAll('.struct-trazo[data-id="ra"] polyline')], de=c=>pl.find(x=>x.getAttribute('stroke')===c).getAttribute('points').split(' ').map(p=>p.split(',').map(Number)), en=de('#a9dcb9'), sa=de('#f4b8b5');
+      const lados=en[0][1]>sa[0][1] && en[2][0]>sa[2][0] && en[1][0]>sa[1][0] && en[1][1]>sa[1][1];   // bajada al sur y luego al oriente: por fuera en todo el quiebre
+      // dibujar el segundo tramo con el mouse también los une, venga de donde venga el arrastre
+      structuresState[fl.id]=[JSON.parse(JSON.stringify(A))]; _rampaOrienta(structsOf(fl.id)[0]); startStructMode('rampa_v',{sent:'doble'}); const r=viewer.getBoundingClientRect(), ev=(n,x,y)=>viewer.dispatchEvent(new MouseEvent(n,{bubbles:true,cancelable:true,button:0,clientX:r.left+S.ox+x*S.zoom,clientY:r.top+S.oy+y*S.zoom}));
+      ev('mousedown',1630,8200); ev('mousemove',2120,11300); ev('mouseup',2120,11300); ev('click',2120,11300); closeStructMode(); _rectHecho=false; const M=structsOf(fl.id), dib=M.length===1 && M[0].points.length===3 && M[0].points[0].x===-111;
+      const m=M[0], y0=m.points[2].y; structSelect(m.id); [...svg.querySelectorAll('.trazo-vertice')][1].dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:0,clientX:0,clientY:0})); window.dispatchEvent(new MouseEvent('mousemove',{clientX:20,clientY:-10})); window.dispatchEvent(new MouseEvent('mouseup',{})); _stJustDragged=false;
+      const esc=m.points[0].y===m.points[1].y && m.points[1].x===m.points[2].x && m.points[2].y===y0 && m.points[0].x===-111 && m.points[1].y<11049;
+      if(!(une&&lados&&dib&&esc)) throw new Error(JSON.stringify({une,lados,dib,esc,u,M}));
+      return true;
+    } finally { _structKind=null; _structExtra=null; window.VERTICALES_PARCHES=Lp; try{ if(hp===null) localStorage.removeItem('cabida_parches_vert'); else _lsSet('cabida_parches_vert',hp); }catch(e){}
+      S.level=l0; S.editMode=ed; S.structSel=sel; S.zoom=z0; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState, JSON.parse(snap)); structEditRender(); renderSVG(); }
   });
   T('🚶 Circulaciones: solo en vista 2 y del servicio; polígonos con tooltip BIM y m², la leyenda filtra por tipo y se apaga', ()=>{
     const Dp=window.CIRCULACIONES_BIM, on=S.showCirc, off=S.circOff, fid=S.floorId;

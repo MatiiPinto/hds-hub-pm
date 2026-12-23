@@ -32,6 +32,7 @@ const ICO = {
   video: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',
   barras: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 };
+const SUF = window.V2_SUF || 'v2';   // las maquetas v3 se enlazan entre sí
 const V2 = {
   // vistas: [[id, icono, texto]…]; aqui: 1|2|3
   marco({ aqui, vistas, alBuscar, inicio = '0.HUB_v2.html', extra = '', nota = 'Maqueta visual con datos reales. La plataforma actual no cambia.', links }) {
@@ -100,12 +101,12 @@ V2.prestas = (gs, q, { mio, nombre }) => gs.map(g => { const otro = mio === 'eq'
   return `<div class="presta"><button data-p="${g.id}"><b>${esc(g.n)}</b>${CRUCE.est[g.est] ? `<span class="etq av">${CRUCE.est[g.est]}</span>` : ''}</button>
     <small>${g.p.length ? g.p.slice(0, 3).map(p => esc(p[0])).join(' · ') + (g.p.length > 3 ? ` y ${g.p.length - 3} más` : '') : 'No encontré su código en la RE-3535'}</small>
     <small>${m ? g[mio].filter(e => e[1]).concat(g[mio].filter(e => !e[1])).slice(0, 2).map(e => esc(nombre(e[0]))).join(', ') + (m > 2 ? ` y ${m - 2} más` : '') : mio === 'eq' ? 'Sin equipo específico' : 'Sin caja específica'}</small>
-    ${n ? `<a class="enlace" href="${mio === 'eq' ? '1.QuirurBox_v2.html' : '2.EquiBox_v2.html'}?p=${g.id}">${mio === 'eq' ? (n === 1 ? 'Ver su caja' : `Ver sus ${n} cajas`) : (n === 1 ? 'Ver su equipo' : `Ver sus ${n} equipos`)}</a>` : ''}</div>`; }).join('');
+    ${n ? `<a class="enlace" href="${mio === 'eq' ? `1.QuirurBox_${SUF}.html` : `2.EquiBox_${SUF}.html`}?p=${g.id}">${mio === 'eq' ? (n === 1 ? 'Ver su caja' : `Ver sus ${n} cajas`) : (n === 1 ? 'Ver su equipo' : `Ver sus ${n} equipos`)}</a>` : ''}</div>`; }).join('');
 // Sección de la ficha
 V2.fichaPresta = (lista, mio) => `<h4>Prestaciones que permite</h4>` + (lista?.length ? lista.map(([g, rol]) => { const otro = mio === 'eq' ? 'cx' : 'eq', n = g[otro].length;
   return `<div class="pf"><button data-p="${g.id}"><b>${esc(g.n)}</b></button> <span class="etq${rol ? ' pr' : ''}">${rol ? 'Principal' : 'Complementa'}</span>${CRUCE.est[g.est] ? ` <span class="etq av">${CRUCE.est[g.est]}</span>` : ''}
     ${g.p.slice(0, 4).map(p => `<small><i>${esc(p[0])}</i> ${esc(p[1][0] + p[1].slice(1).toLowerCase())}</small>`).join('')}${g.p.length > 4 ? `<small>y ${g.p.length - 4} prestaciones más</small>` : ''}${g.nota ? `<small class="nt">${esc(g.nota)}</small>` : ''}
-    ${n ? `<a class="enlace" href="${mio === 'eq' ? '1.QuirurBox_v2.html' : '2.EquiBox_v2.html'}?p=${g.id}">${mio === 'eq' ? (n === 1 ? 'Su caja en QuirurBox' : `Sus ${n} cajas en QuirurBox`) : (n === 1 ? 'Su equipo en EquiBox' : `Sus ${n} equipos en EquiBox`)}</a>` : ''}</div>`; }).join('') + '<p class="nota">Cruce propuesto con la RE-3535, por validar con el servicio.</p>'
+    ${n ? `<a class="enlace" href="${mio === 'eq' ? `1.QuirurBox_${SUF}.html` : `2.EquiBox_${SUF}.html`}?p=${g.id}">${mio === 'eq' ? (n === 1 ? 'Su caja en QuirurBox' : `Sus ${n} cajas en QuirurBox`) : (n === 1 ? 'Su equipo en EquiBox' : `Sus ${n} equipos en EquiBox`)}</a>` : ''}</div>`; }).join('') + '<p class="nota">Cruce propuesto con la RE-3535, por validar con el servicio.</p>'
   : `<p class="nota" style="margin:0">Sin prestación específica asociada. ${mio === 'eq' ? 'Es de uso transversal o falta cruzarlo.' : 'Es de uso general o falta cruzarla.'}</p>`);
 // Vista «Prestaciones»: toda la cartera cruzada, por área
 V2.vistaPrestas = (el, { mio, nombre }) => { const A = [...new Set(CRUCE.G.map(g => g.a))]; let area = '';
