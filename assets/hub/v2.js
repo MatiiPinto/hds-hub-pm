@@ -27,6 +27,7 @@ const ICO = {
   flujo: '<path d="M4 12h12M12 8l4 4-4 4M20 6v12"/>',
   radio: '<circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 7.8 4.5l-3.9 2.25A4.5 4.5 0 0 0 12 7.5zM19.8 16.5A9 9 0 0 1 12 21v-4.5a4.5 4.5 0 0 0 3.9-2.25zM4.2 16.5a9 9 0 0 1 0-9l3.9 2.25a4.5 4.5 0 0 0 0 4.5z"/>',
   arbol: '<rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="16" width="6" height="5" rx="1"/><rect x="16" y="16" width="6" height="5" rx="1"/><path d="M12 7v5M5 16v-4h14v4"/>',
+  carpeta: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   pantalla: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
   duda: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
   video: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/>',

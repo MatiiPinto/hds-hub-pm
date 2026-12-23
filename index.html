@@ -39,6 +39,10 @@
       <div class="card s12" id="papel"><h3>Revisión en papel, por unidad</h3><div class="recs suelto" id="papelU"></div><p class="nota">Solo la ven Meylin, Catherine y Matías, los mismos que tienen acceso en Drive.</p></div>
     </div>
   </section>
+  <section class="vista" id="v-acc">
+    <div class="cab"><div><h2>Planillas y presentaciones</h2><p>Los archivos están en Drive. Si te pide permiso, entra con tu correo @hsalvador.cl.</p></div></div>
+    <div id="accL"></div>
+  </section>
 </main>
 <div class="ingreso" hidden><form><img src="Logos%20HUB-HDS/0.HUB-HDS.png" alt="HUB HDS"><h1>HUB Puesta en Marcha</h1><p class="err" role="alert"></p>
   <label>Usuario<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Clave<input name="p" type="password" autocomplete="current-password" required></label>
@@ -47,7 +51,7 @@
 <script src="pm_config.js?v=2a7cd129"></script>
 <script>const RAIZ = '';</script>
 <script src="SHARED_DATA/documentos_unidades.js?v=d699eaf5"></script><script src="SHARED_DATA/accesos_pm.js?v=1df5c14a"></script>
-<script src="assets/hub/v2.js?v=23be1d97"></script><script src="assets/hub/hub.js?v=d40d3eb6"></script><script src="assets/hub/documentos.js?v=41207850"></script>
+<script src="assets/hub/v2.js?v=7a210002"></script><script src="assets/hub/hub.js?v=d40d3eb6"></script><script src="assets/hub/documentos.js?v=41207850"></script>
 <script>
 const LG = RAIZ + 'Logos%20HUB-HDS/';
 const PLAT = [
@@ -85,7 +89,8 @@ function abre() {
   $('.ingreso').hidden = true; $('main').hidden = false; $('#yo').textContent = u;
   if (!pm) { $$('[data-pm]').forEach(e => e.remove()); $('#cPpal').className = 'card s12'; }
   const q = $('.buscar input'); q.placeholder = pm ? 'Busca por servicio, sigla o jefatura' : 'Busca una plataforma'; q.setAttribute('aria-label', q.placeholder);
-  V2.marco({ vistas: [['inicio', 'inicio', 'Inicio'], ...(pm ? [['docs', 'docs', 'Fichas y pautas'], ['as', 'sello', 'Autorización Sanitaria']] : [])], inicio: 'index.html',
+  const AC = ACCESOS.de(u);
+  V2.marco({ vistas: [['inicio', 'inicio', 'Inicio'], ...(pm ? [['docs', 'docs', 'Fichas y pautas'], ['as', 'sello', 'Autorización Sanitaria']] : []), ...(AC.length ? [['acc', 'carpeta', 'Planillas y presentaciones']] : [])], inicio: 'index.html',
     links: [['1.QuirurBox.html', 'Qr', 'QuirurBox'], ['2.EquiBox.html', 'Eq', 'EquiBox'], ['AtlasWeb.html', 'At', 'Atlas HDS']].map(l => [RAIZ + l[0], l[1], l[2]]),
     extra: `<button id="idea" aria-label="Sugerencias"><svg ${TRAZO}>${ICO.idea}</svg><span class="tip">Sugerencias</span></button>`, nota: 'Hospital del Salvador · Ingeniería Biomédica Hospitalaria · Puesta en Marcha' });
   $$('.rail>a:not(.logo)').forEach(a => a.classList.add('lk'));
@@ -96,10 +101,11 @@ function abre() {
   $('#todas').innerHTML = [...new Set(P.map(p => p.g).filter(Boolean))].map(g => `<h3 class="gt">${g}</h3><div class="apps">${P.filter(p => p.g === g).map(HUB.tile).join('')}</div>`).join('');
 
   // Planillas y presentaciones: el botón «Planillas» del 🔴. Cada quien ve lo que ya puede abrir en Drive
-  const AC = ACCESOS.de(u), acc = (x, fila) => `<div class="${fila ? 'doc' : 'gd'}"><div class="abre"${fila ? '' : ' style="grid-column:1/-1"'}><b>${esc(x.n)}</b><small class="lug">${esc(x.d)} · ${esc(x.f)}</small></div>
+  const acc = x => `<div class="doc"><div class="abre"><b>${esc(x.n)}</b><small class="lug">${esc(x.d)} · ${esc(x.f)}</small></div>
     <div class="acc"><a class="bt pri" href="${ACCESOS.ver(x)}" target="_blank" rel="noopener" data-acc="${esc(x.n)}">Abrir</a>${ACCESOS.baja(x) ? `<a class="bt" href="${ACCESOS.baja(x)}" target="_blank" rel="noopener" data-acc="${esc(x.n)}">Descargar</a>` : ''}</div></div>`;
-  if (AC.length) { $('#seg').insertAdjacentHTML('beforeend', `<button class="it" id="acc"><span class="ic"><svg ${TRAZO}>${ICO.docs}</svg></span><span class="tx"><b>Planillas y presentaciones</b><small>${AC.length} archivos de acceso rápido</small></span></button>`);
-    $('#acc').onclick = () => V2.ficha(`<div class="pf2"><h2>Planillas y presentaciones</h2><p class="lug">Los archivos están en Drive. Si te pide permiso, entra con tu correo @hsalvador.cl.</p>${[...new Set(AC.map(x => x.g))].map(g => `<h4>${g}</h4>${AC.filter(x => x.g === g).map(x => acc(x)).join('')}`).join('')}</div>`); }
+  if (AC.length) { $('#seg').insertAdjacentHTML('beforeend', `<button class="it" id="acc"><span class="ic"><svg ${TRAZO}>${ICO.docs}</svg></span><span class="tx"><b>Planillas y presentaciones</b><small>${AC.length} ${AC.length === 1 ? 'archivo' : 'archivos'} de acceso rápido</small></span></button>`);
+    $('#acc').onclick = () => V2.ir('acc');
+    $('#accL').innerHTML = [...new Set(AC.map(x => x.g))].map(g => `<h3 class="sub-t">${g}</h3><div class="docs">${AC.filter(x => x.g === g).map(acc).join('')}</div>`).join(''); }
 
   const X = DOCS.U, conP = X.filter(x => x.pq), nr = suma(X, x => x.rec.length), sinP = X.filter(x => !x.pq).map(x => x.nom);
   $('#hero').innerHTML = pm ? `<div><h2>Fichas clínicas y pautas <em>para ver y descargar</em></h2><p>Elige una lista, o escribe arriba el servicio, su sigla o el nombre de la jefatura.</p></div>
@@ -113,7 +119,7 @@ function abre() {
   const pon = HUB.buscador(t => { document.body.classList.toggle('buscando', !!t); if (!t) return;
     const d = pm ? DOCS.busca(t) : { r: [], T: [] }, pl = HUB.buscaPlat(P, t), ac = HUB.buscaPlat(AC, t); ult = d; const n = d.r.filter(x => x.niv < 4 || !d.r.some(y => y.niv < 2)).length, p1 = d.r[0]?.u;
     $('#res').innerHTML = `<p class="pista">${d.otra ? `Mostrando resultados de <b>${esc(d.otra)}</b>. ` : ''}${n ? `<b>${n}</b> ${n === 1 ? 'unidad' : 'unidades'}. Enter abre ${d.pide && p1.pq ? 'las pautas' : 'la ficha'} de <b>${esc(p1.sig || p1.nom)}</b>.` : pl.length || ac.length ? '' : `Nada calza con <b>${esc(t)}</b>. Prueba con la sigla, el servicio o el apellido de la jefatura.`}</p>
-      ${n ? `<div class="docs">${DOCS.resultados(d)}</div>` : ''}${pl.length ? `<h4 class="sep">Plataformas</h4><div class="apps">${pl.map(HUB.tile).join('')}</div>` : ''}${ac.length ? `<h4 class="sep">Planillas y presentaciones</h4><div class="docs">${ac.map(x => acc(x, 1)).join('')}</div>` : ''}`; },
+      ${n ? `<div class="docs">${DOCS.resultados(d)}</div>` : ''}${pl.length ? `<h4 class="sep">Plataformas</h4><div class="apps">${pl.map(HUB.tile).join('')}</div>` : ''}${ac.length ? `<h4 class="sep">Planillas y presentaciones</h4><div class="docs">${ac.map(acc).join('')}</div>` : ''}`; },
     () => $('#res .bt.pri, #res .app'));
   document.addEventListener('click', e => { const c = s => e.target.closest?.(s); let b;
     if (b = c('[data-ej]')) pon(b.dataset.ej); else if (b = c('[data-det]')) DOCS.detalle(+b.dataset.det, papel); else if (b = c('[data-copia]')) HUB.copia(b.dataset.copia);
