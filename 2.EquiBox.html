@@ -2822,6 +2822,10 @@ function applyPublicMode(){
   // El overlay vive DESPUÉS de este script en el DOM → diferir al DOMContentLoaded.
   const _rmExcel=()=>document.querySelectorAll('.excel-actions').forEach(el=>el.remove());
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',_rmExcel); else _rmExcel();
+  // Una pestaña cuyo dato no se publica no se muestra (en local sigue el aviso «Sin datos»)
+  [['mobiliario','MNC_CATALOGO'],['traslados','TRASCOM_2026'],['comodatos','TRASCOM_2026'],['necesidades','NECESIDADES_NO_CONSIDERADAS']]
+    .forEach(([d,v])=>{ if(!window[v]) document.querySelectorAll('.dim-btn[data-dim="'+d+'"]').forEach(el=>el.remove()); });
+  [...document.querySelectorAll('.dim-sep')].reverse().forEach(el=>{ const n=el.nextElementSibling; if(!n||!n.matches('.dim-btn')) el.remove(); });
   if(activeDim==='revision'){ const c=document.querySelector('[data-dim="categoria"]'); if(c) setDim('categoria',c); }
 }
 // ── FILTRO POR URL · compartir el HUB acotado a un servicio/especialidad ─────
