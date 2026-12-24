@@ -29,6 +29,7 @@
   .box .st{font-size:11.5px;color:var(--mut);margin-bottom:12px}
   .lbl{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--blue);margin:14px 0 6px}
   .esc{border-left:4px solid var(--blue)}
+  .esc.vigente{border-left-color:#2E8B57}
   .esc.seremi{border-left-color:var(--amber)}
   .esc.hds{border-left-color:var(--violet)}
   .kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:12.8px;line-height:1.5}
@@ -102,16 +103,17 @@
   <div class="panel" id="p-lam"><div class="grid" id="lams"></div></div>
 
   <div class="panel" id="p-acu">
-    <div class="box"><div class="lbl" style="margin-top:0">Alerta de la Coordinación Técnica</div>
+    <div class="box"><div class="lbl" style="margin-top:0">Puntos de atención</div>
       <div class="alert" id="alerta"></div></div>
-    <div class="box"><div class="lbl" style="margin-top:0">Acuerdos de la reunión</div>
-      <table><thead><tr><th style="width:210px">Responsable</th><th>Acuerdo</th><th style="width:110px">Estado</th></tr></thead>
+    <div class="box"><div class="lbl" style="margin-top:0">Pendientes del acta del 23-12-2026</div>
+      <table><thead><tr><th style="width:210px">Responsable</th><th>Pendiente</th><th style="width:110px">Estado</th></tr></thead>
       <tbody id="acu"></tbody></table></div>
-    <div class="box"><div class="lbl" style="margin-top:0">Asistentes</div><div class="who" id="who"></div></div>
+    <div class="box"><div class="lbl" style="margin-top:0">Asistentes a la reunión de julio</div><div class="who" id="who"></div></div>
     <div class="box"><div class="lbl" style="margin-top:0">Documentos fuente</div>
-      <a class="lnk" id="l-acta" target="_blank">📄 Acta de reunión (.doc)</a>
-      <a class="lnk" id="l-pdf" target="_blank">🖼️ Presentación (.pdf)</a>
-      <a class="lnk" id="l-ppt" target="_blank">📊 Presentación (.pptx)</a>
+      <span id="l-vig"></span>
+      <a class="lnk" id="l-acta" target="_blank">📄 Acta de julio (.doc)</a>
+      <a class="lnk" id="l-pdf" target="_blank">🖼️ Presentación de julio (.pdf)</a>
+      <a class="lnk" id="l-ppt" target="_blank">📊 Presentación de julio (.pptx)</a>
     </div>
   </div>
 
@@ -126,15 +128,15 @@ const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').rep
 const RUTA=F.fuente.ruta;
 
 document.getElementById('sub').innerHTML=
- 'Acta de reunión del <b>'+esc(F.fuente.reunion)+'</b> y presentación de la <b>'+esc(F.fuente.emisor)+
+ 'Vigente: <b>'+esc(F.vigente.acta)+'</b> ('+esc(F.vigente.estado)+'). Antecedente: acta de reunión del <b>'+esc(F.fuente.reunion)+'</b> y presentación de la <b>'+esc(F.fuente.emisor)+
  '</b> sobre el circuito de carros sucios, limpios y estériles entre <b>Pabellones Centrales (Piso 2)</b> y la '+
- '<b>Central de Esterilización (Piso −1)</b> del Nuevo Hospital Del Salvador, a través del núcleo de ascensores <b>NH.03</b>.';
+ '<b>Central de Esterilización (Piso −1)</b> del Nuevo Hospital Del Salvador, a través de los núcleos de ascensores <b>NH.02</b> (sucio) y <b>NH.03</b> (limpio e insumos).';
 
-const K=[['3','Escenarios de flujo en discusión'],
+const K=[[String(F.escenarios.length),'Escenarios de flujo · 1 vigente'],
          [String(F.laminas.length),'Láminas de plano georreferenciadas'],
          [String(F.recintos_lavado.length),'Recintos de la zona de lavado'],
-         [String(F.acuerdos.length),'Acuerdos comprometidos'],
-         ['NH.03','Núcleo de ascensores involucrado']];
+         [String(F.acuerdos.length),'Pendientes abiertos'],
+         ['NH.02 · NH.03','Núcleos de ascensores involucrados']];
 document.getElementById('kpis').innerHTML=K.map(k=>
  '<div class="kpi"><div class="v">'+esc(k[0])+'</div><div class="l">'+esc(k[1])+'</div></div>').join('');
 
@@ -158,7 +160,7 @@ document.getElementById('escs').innerHTML=F.escenarios.map(e=>{
     '<b>Subida · limpio</b><div>'+esc(e.subida)+'</div>'+
     (e.motivo?'<b>Motivo</b><div>'+esc(e.motivo)+'</div>':'')+'</div>'+
     (lam?'<div style="margin-top:10px">'+lam+'</div>':
-         '<div style="margin-top:10px;font-size:11.5px;color:#ffd79a">Sin lámina en la presentación V5 — propuesta aún en definición.</div>')+
+         '<div style="margin-top:10px;font-size:11.5px;color:#ffd79a">'+(e.id==='vigente'?'Trazado en la lámina de flujos P2 y P-1 (pestaña Acuerdos, documentos fuente).':'Sin lámina en la presentación V5: propuesta en definición.')+'</div>')+
     '</div>';}).join('');
 
 document.getElementById('lams').innerHTML=F.laminas.map(l=>
@@ -166,6 +168,7 @@ document.getElementById('lams').innerHTML=F.laminas.map(l=>
  '<div class="cap"><div class="tg">Lámina '+l.n+' · '+esc(l.grupo)+'</div>'+
  '<div class="nm">'+esc(l.titulo)+'</div><div class="ds">'+esc(l.desc)+'</div></div></div>').join('');
 
+document.getElementById('l-vig').innerHTML=F.vigente.docs.map(x=>'<a class="lnk" target="_blank" href="'+encodeURI(x.u)+'">'+esc(x.t)+'</a>').join('');
 document.getElementById('l-acta').href=RUTA+F.fuente.acta;
 document.getElementById('l-ppt').href=RUTA+F.fuente.presentacion;
 document.getElementById('l-pdf').href=RUTA+'260731 - Presentacion Flujos Esterilizacion - Pabellones HDS V5.pdf';
