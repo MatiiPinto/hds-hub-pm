@@ -16,7 +16,7 @@
 // Equipo de Puesta en Marcha (04-11-2026): ve las plataformas de gestión interna. Sin Gabriella
 // Brignardello (dejó la coordinación en oct-2026). Para sumar o quitar a alguien, editar sólo esta lista.
 var PM_EQUIPO = ['mpinto', 'msepulveda', 'lperez', 'mcanales', 'faraya', 'jpacheco', 'csepulveda',
-                 'rvargas', 'mrivera', 'cpoch', 'crivera', 'cpacheco'];
+                 'rvargas', 'mrivera', 'cpoch', 'crivera'];
 window.PM_CONFIG = {
   LOG_URL: 'https://script.google.com/macros/s/AKfycbx-v6nDDB2YLNszxh3qg5eWJcxtKrBTlzKK1f91OQwV1NKAm6zKBQ6J_fBJvL9jrEA_/exec', /*__PM_LOG_URL__*/
   // Armador de Pautas (etapa 2): backend Apps Script propio (ver _setup/Code_pautas.gs)
@@ -66,7 +66,9 @@ window.PM_CONFIG = {
   VENCEN: {
     // (Carolina Rivera pasó a acceso permanente el 08-09-2026, antes vencía el 20-ago)
     // invitado · prueba de la Guía NHDS con el supervisor de guardias: tope duro del acceso
-    'invitado': '2026-11-24T23:59'
+    'invitado': '2026-11-24T23:59',
+    // cpacheco: acceso retirado el 24-12-2026 (la fecha pasada cierra las sesiones abiertas)
+    'cpacheco': '2026-12-23'
   },
   // ── ACCESOS DE PRUEBA ─────────────────────────────────────────────────────
   // SOLO: usuario → únicas plataformas que puede abrir (al entrar va directo a la primera).
@@ -169,8 +171,6 @@ window.PM_CONFIG = {
     'adiazch':    '3b56cc0059218c744b1033697b498288673073094636679b47b9b39329230672',
     // Dan Hebel Silva · Químico Farmacéutico, Farmacia Área Hospitalizados (03-11-2026)
     'dhebel':     '35accc520756671b3756d8f13b9aa47e47738d3916e23d4ffbe83378c796ff42',
-    // Catalina Pacheco · Ing. Biomédica (30-11-2026): clave inicial = primeros 4 dígitos del RUT
-    'cpacheco':   '2a890fef69037aa9141ef042f0122df6c05ecc2da7944654483639b86610cf62',
     // María Elena Sepúlveda · Subdirectora SDADT y Coordinadora Técnica de Puesta en Marcha
     // (27-10-2026). Clave inicial: primeros 4 dígitos del RUT.
     'msepulveda': '10a0b7229c8dfee90e0e92c4a0f6b0c8e3641d70c3af00d431ce854196bf0b27',
