@@ -300,6 +300,7 @@ code,.mono{font-family:var(--font-mono)}
 /* Vista 2: ayuda visual del perímetro del área activa (no interactivo) */
 .circ-layer path{fill:#000;fill-opacity:0;stroke:none}
 .circ-layer path.circ-todo{fill:#d8dce1;fill-opacity:.8;stroke:#b6bcc6;stroke-width:1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.circ-layer.solo-clic .circ-todo{display:none}
 .circ-sel{fill:none;stroke:#d946ef;stroke-width:3;stroke-dasharray:8 5;vector-effect:non-scaling-stroke;pointer-events:none}
 .area-guide{fill:none;stroke:#dc2626;stroke-width:5;stroke-dasharray:20 12;stroke-linejoin:round;stroke-linecap:round;pointer-events:none;opacity:.85}
 .area-box{stroke-width:2}.room-box{stroke-width:1.4}.room-box.sel{stroke-width:2.2}.room-border{stroke-width:1.6;stroke-dasharray:9 4}.add-zone{stroke-width:1;stroke-dasharray:7 3}
@@ -4500,7 +4501,7 @@ function _lineasPisoLayer(){
       +todos.filter(d=>aqui.has(d)).map(d=>'<label title="'+esc(_lpInfo(d))+'" style="cursor:pointer;display:block"><input type="checkbox" '+(S.lpOff[d]?'':'checked')+' onchange="lpFiltro(\''+d.replace(/'/g,"\\'")+'\')"> <span class="lp-sw" style="background:'+C[d]+'"></span>'+esc(_lpNom(d))+'</label>').join('')
       +'<div style="color:var(--text-2);margin-top:3px">Cintas de vinilo · señalética 17-11-2026</div>'; }
 }
-// ── 🚶 Circulaciones por BIM (15-12-2026 · en la VISTA 0 desde el 27-12-2026) ──────────────────
+// ── 🚶 Circulaciones por BIM (15-12-2026 · sin botón desde el 27-12-2026 · desde la vista 2 el 29-12-2026) ──────────────────
 // SHARED_DATA/circulaciones_bim.js (_DEV/build_circulaciones_bim.py): por cada BIM de circulación del catálogo PMA,
 // el área de pasillo que le corresponde, cerrada por muros, puertas y separaciones de los PDF de Coordinación Mobiliario.
 // calidad: ok · compartida (sin separación en el plano: repartida por recorrido) · revisar (atípico) · sin_bim (pista o hall sin código) · sin_plano.
@@ -4524,15 +4525,20 @@ function _circGo(p){ S.circSel=p.bim;      // queda con borde magenta mientras s
 // Una circulación es del servicio si el build la asignó a esa área o su rótulo cae dentro del contorno dibujado.
 function _circDeArea(a,area){ if(!area) return false; if(a.area===area.id) return true;
   return a.x!=null && aShapes(area).some(r=>a.x>=r.x && a.x<=r.x+r.w && a.y>=r.y && a.y<=r.y+r.h); }
-// Lo más bajo de la VISTA 0: gris claro, en las tres vistas y sin botón. El recinto dibujado manda sobre el pasillo.
+// 29-12-2026 (Matías): en vista 1 mandan los límites entre servicios, así que circulaciones y recintos técnicos se ven desde la
+// vista 2. En vista 1 aparecen solo mientras se trabaja con ellos: su lista de Revisión, o un técnico que se coloca o se elige.
+function _verFino(k){ return S.level>1 || (_revOpen && _revCheck===(k==='tec'?'tec_dudas':'circ_rev')) || (k==='tec' && (_structKind==='tec' || !!S.tecSel || (_structSelIt()||{}).kind==='tec')); }
+function _revCapas(){ return [_deaLista(),_verFino('circ'),_verFino('tec')].join(); }      // si cambia al mover Revisión, se redibuja el plano
+// Lo más bajo del plano: gris claro y sin botón, desde la vista 2. El recinto dibujado manda sobre el pasillo.
 function _circLayer(){
-  const s=_circD()&&_sinc(S.floorId); if(!s) return;
+  const ver=_verFino('circ'), s=_circD() && (ver||_sincOn()||S.circSel) && _sinc(S.floorId); if(!s) return;
   if(!s.g){ s.g=el('g',{class:'circ-layer'}); if(s.todo) s.g.appendChild(el('path',{class:'circ-todo',d:s.todo,'fill-rule':'evenodd'}));   // una sola mancha, sin costuras; encima, invisible, cada BIM
     s.circ.forEach(({c,d,ar})=>{ const p=el('path',{d,'data-bim':c.bim||'','fill-rule':'evenodd'}), ti=el('title');
       ti.textContent=[c.bim,c.n||'Circulación',c.c].filter(Boolean).join(' · ')+'\n'+(CIRC_TIPOS[c.tipo]||CIRC_TIPOS.general)+(c.m2!=null?' · '+String(c.m2l??c.m2).replace('.',',')+' m²':'')+(ar?'\nServicio: '+(aName(ar)||c.servicio||''):'');
       p.appendChild(ti); if(ar) p.addEventListener('click',e=>{ if(S.level!==1||S.editMode) return; e.stopPropagation(); goArea(ar,true); });   // el pasillo sigue llevando a su servicio
       s.g.appendChild(p); }); }
-  s.g.setAttribute('pointer-events',S.editMode?'none':'auto'); svg.appendChild(s.g);
+  s.g.setAttribute('pointer-events',S.editMode?'none':'auto'); s.g.classList.toggle('solo-clic',!ver);
+  if(ver||_sincOn()) svg.appendChild(s.g);      // vista 1 con contorno sincero: el pasillo no se pinta, pero sigue abriendo su servicio
   const q=S.circSel && _circRevPend().find(p=>p.fid===S.floorId && p.bim===S.circSel);
   if(q&&(q.poly||[]).length) svg.appendChild(el('path',{class:'circ-sel',d:q.poly.map(P=>'M'+P.map(v=>v.join(' ')).join('L')+'Z').join('')}));
 }
@@ -4642,7 +4648,7 @@ function sincServicios(){
   const mal=_recServPend().filter(p=>p.solo), antes=new Map(); mal.forEach(p=>{ const A=FLOORS.find(f=>f.id===p.fid).areas, de=A.find(z=>z.id===p.de), a=A.find(z=>z.id===p.a); [de,a].forEach(z=>{ if(!antes.has(z)) antes.set(z,z.rooms); }); a.rooms=[...(a.rooms||[]),de.rooms.find(r=>r.id===p.rid)]; de.rooms=de.rooms.filter(r=>r.id!==p.rid); });
   FLOORS.forEach(fl=>{ const s=_sinc(fl.id,true); let x=0,y=0; fl.areas.forEach(a=>{ x+=s.antes[a.id]||0; y+=s.m2[a.id]||0; }); if(x){ L.push('· '+fl.label+': '+f(x)+' → '+f(y)+' m²'); a0+=x; a1+=y; } });
   const n=_sincPend().length; delete nameState.contSinc; antes.forEach((r,z)=>{ z.rooms=r; });
-  if(!confirm('🧩 Contorno sincero de los servicios (vista 1)\n\nCada servicio pasa a ser lo que suman sus recintos, los muros entre ellos y sus salas de espera. Los pasillos quedan en la vista 0 y siguen perteneciendo a su servicio.\n\n'+L.join('\n')+'\nTotal: '+f(a0)+' → '+f(a1)+' m²'
+  if(!confirm('🧩 Contorno sincero de los servicios (vista 1)\n\nCada servicio pasa a ser lo que suman sus recintos, los muros entre ellos y sus salas de espera. Los pasillos se ven desde la vista 2 y siguen perteneciendo a su servicio.\n\n'+L.join('\n')+'\nTotal: '+f(a0)+' → '+f(a1)+' m²'
     +(n?'\n\n'+n+' servicios tienen menos de la mitad de sus recintos dibujados: conservan tu contorno, sin los pasillos, y quedan en Revisión.':'')
     +(mal.length?'\n\n'+mal.length+' recintos de '+[...new Set(mal.map(p=>aName(p.a)))].join(', ')+' estaban guardados en el servicio de al lado y vuelven al suyo.':'')+'\n\nTu contorno anterior no se borra: con este mismo botón se vuelve a él.')) return;
   mal.forEach(_recServMueve); nameState.contSinc=1; sNames(); renderSVG(); renderSidebar(); _agAviso('🧩 Servicios con su contorno sincero · el anterior sigue guardado');
@@ -6157,7 +6163,7 @@ function renderSVG(){
   if(S.level===1) renderL1(fl);
   else if(S.level===2) renderL2();
   else { renderL3(); _stampLayer(); }
-  try{ _circLayer(); }catch(e){ console.warn('circulaciones',e); }      // vista 0, lo más bajo: sobre los servicios y recintos, bajo todo lo demás
+  try{ _circLayer(); }catch(e){ console.warn('circulaciones',e); }      // desde la vista 2, lo más bajo: sobre los recintos, bajo todo lo demás
   if(S.level>1) _puertasLayer();
   if(S.level>1) _propLayer();
   try{ _deaEspLayer(); }catch(e){ console.warn('salas sin DEA',e); }
@@ -6203,11 +6209,11 @@ function renderSVG(){
   try{ _dockSync(); }catch(e){}
 }
 // VISTA 0 (27-12-2026, Matías): lo del edificio que se ve SIEMPRE, sobre las vistas 1, 2 y 3 y sin botón que lo apague.
-// De abajo hacia arriba: circulaciones interiores (_circLayer, en renderSVG) · recintos técnicos · escaleras y ascensores · vanos, caminos, escaleras exteriores, rampas
+// De abajo hacia arriba: circulaciones interiores (_circLayer, en renderSVG) y recintos técnicos, ambos desde la vista 2 (_verFino) · escaleras y ascensores · vanos, caminos, escaleras exteriores, rampas
 // peatonales y vehiculares (TRAZO_ORDEN) · puentes (siempre sobre las rampas) y accesos. Encima solo van el nombre de la unidad y la ruta 🧭.
 // Se MUEVEN los nodos al final del SVG (no se clonan): conservan sus eventos.
 function _capasArriba(){
-  try{ _tecLayer(); }catch(e){ console.warn('recintos técnicos',e); }
+  try{ if(_verFino('tec')) _tecLayer(); }catch(e){ console.warn('recintos técnicos',e); }
   const lay=svg.querySelector('.structures-layer');
   if(lay){
     const v=[...lay.children].filter(g=>g.classList.contains('struct-marker') && /^(asc-|stair$|escalator$)/.test(g.getAttribute('data-k')||''));
@@ -9649,7 +9655,7 @@ const AGREGAR_MENU=[
     {ic:'🚗🚗', lb:'Rampa vehicular · doble (el sentido de cada pista)', c:'#ca8a04', k:'rampa_v', x:{sent:'doble'}},
     {ic:'⤡', lb:'Rampa vehicular · en diagonal (del inicio al término)', c:'#a9dcb9', k:'rampa_v', x:{sent:'entrada', linea:1}},
     {ic:'☒', lb:'Vano (patio · luz natural)', c:'#ffe27a', k:'vano'}]},
-  {g:'Vista 0 · Recintos técnicos', it:[
+  {g:'Desde la vista 2 · Recintos técnicos', it:[
     {ic:'▦', lb:'Shaft', c:'#94a3b8', k:'tec', x:{fam:'shaft'}}, {ic:'⚡', lb:'Eléctrico (cuadros, subestación, UPS)', c:'#facc15', k:'tec', x:{fam:'elec'}},
     {ic:'🖧', lb:'Racks y datos', c:'#c4b5fd', k:'tec', x:{fam:'datos'}}, {ic:'🌀', lb:'Climatización y ventilación', c:'#67e8f9', k:'tec', x:{fam:'clima'}},
     {ic:'💧', lb:'Agua (bombas, aljibes, tratamiento)', c:'#60a5fa', k:'tec', x:{fam:'agua'}}, {ic:'🛢', lb:'Gases clínicos', c:'#4ade80', k:'tec', x:{fam:'gases'}},
@@ -9695,7 +9701,7 @@ function toggleAgregarMenu(){
     m=document.createElement('div'); m.id='agregarMenu'; m.className='dock-pop';
     m.innerHTML=AGREGAR_MENU.map((g,gi)=>'<div class="sm-h">'+g.g+'</div>'+g.it.map((o,ii)=>
       '<button class="struct-opt ag-opt" style="--c:'+o.c+'" onclick="agregarElegir('+gi+','+ii+')">'+o.ic+' <b>'+o.lb+'</b></button>').join('')).join('')
-      +'<div class="sm-note">Elige qué colocar y haz clic en el plano. Lo de la Vista 0 se ve siempre, sobre las vistas 1, 2 y 3. Lo que se importa desde planos sigue en 🧰 → Agregar.</div>';
+      +'<div class="sm-note">Elige qué colocar y haz clic en el plano. Lo de la Vista 0 se ve siempre, sobre las vistas 1, 2 y 3; los pasillos y los recintos técnicos, desde la vista 2. Lo que se importa desde planos sigue en 🧰 → Agregar.</div>';
     document.body.appendChild(m);
   }
   m.style.display='block';
@@ -10492,7 +10498,7 @@ const STRUCT_TYPES = {
   'rampa_p':     {label:'Rampa peatonal',       short:'',    col:'#d8dce1', op:0.8, borde:'#9ca3af', flecha:'#374151', symbol:'♿', kind:'line', trazo:true, ancho:1.5, flechas:true},
   'rampa_v':     {label:'Rampa vehicular',      short:'',    col:'#a9dcb9', op:0.8, symbol:'🚗', kind:'line', trazo:true, ancho:3.5, flechas:true},
   'vano':        {label:'Vano (patio · luz natural)', short:'', col:'#ffe27a', symbol:'☒', kind:'line', trazo:true, area:true},
-  'tec':         {label:'Recinto técnico',      short:'',    col:'#0f172a', symbol:'▨', kind:'line', trazo:true, area:true}      // en su propia capa (_tecLayer), la de más abajo de la vista 0
+  'tec':         {label:'Recinto técnico',      short:'',    col:'#0f172a', symbol:'▨', kind:'line', trazo:true, area:true}      // en su propia capa (_tecLayer), bajo la vista 0 y desde la vista 2
 };
 // Rampa vehicular: verde = entrada, rojo = salida, ambas = doble sentido (entrada por la derecha)
 const ESC_PX=0.32;   // tamaños fijos en px: 1 acá (1 px = 1,6 cm); en el Atlas del hospital actual 1 px son 5 cm
@@ -10679,7 +10685,7 @@ function startStructMode(kind, extra){
   viewer.addEventListener('dblclick', _structDblClickHandler);
   viewer.addEventListener('mousedown', _rectInicia, true);       // captura: arrastrar dibuja en vez de mover el plano
   document.addEventListener('keydown', _structKeyHandler);
-  showStructBanner(kind);
+  showStructBanner(kind); if(kind==='tec' && S.level===1) renderSVG();      // en vista 1 los técnicos se ven solo mientras se colocan
 }
 function closeStructMode(){
   _structKind = null;
@@ -12070,7 +12076,7 @@ function trazoAplicar(campo, val){
 }
 
 // ═══ ▨ RECINTOS TÉCNICOS (24-12-2026) ═════════════════════════════════════════════════════════════════════════════
-// Lo que no es atención clínica (shafts, cuadros eléctricos, racks, clima, agua…) queda tapado en todas las vistas (vista 0) con
+// Lo que no es atención clínica (shafts, cuadros eléctricos, racks, clima, agua…) queda tapado desde la vista 2 (_verFino) con
 // una trama carbón traslúcida y un ícono de color por familia, sin nombre. La base sale de SHARED_DATA/recintos_tecnicos.js
 // (_DEV/build_recintos_tecnicos.py); lo que se dibuja o ajusta a mano es un trazo kind:'tec' {fam, points, mas:[otros
 // anillos], de:k}. nameState.tecQuita[k]=1 oculta uno de la base (se borró o se pasó a editable). Las dudas van a Revisión.
@@ -14723,7 +14729,7 @@ function rpShowTab(tab){
   { const rp=document.getElementById('rightPanel');
     if(rp){ rp.dataset.tab=_rpTab; rp.classList.toggle('rp-solo',herr||rev); }
     document.querySelectorAll('.rp-rail-btn[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===_rpTab)); }
-  const dl=_deaLista(); _revOpen=rev; if(dl!==_deaLista()) renderSVG();
+  const dl=_revCapas(); _revOpen=rev; if(dl!==_revCapas()) renderSVG();
   if(rev) renderBimPending();
   if(av) renderAvance();
   if(per) renderPersonas();
@@ -18335,7 +18341,7 @@ function _revPieDesc(){
   return h;
 }
 let _revElegida=false;   // el usuario eligió una categoría a mano: no se cambia sola
-function revSetCheck(c){ const dl=_deaLista(); _revCheck=c; _revElegida=true; if(dl!==_deaLista()) renderSVG(); renderBimPending(); }
+function revSetCheck(c){ const dl=_revCapas(); _revCheck=c; _revElegida=true; if(dl!==_revCapas()) renderSVG(); renderBimPending(); }
 // ARNÉS DE LA REVISIÓN. Recorre cada categoría con los datos vivos y responde,
 // fila por fila: ¿apunta a un recinto dibujado (o abre un diálogo propio)? ¿tiene
 // al menos una salida (✓, ✕, diálogo o 🚫)? ¿el ✓ la hace desaparecer de verdad?
@@ -23569,12 +23575,14 @@ async function runSelfTest(){
       if(!(pos&&vuelve)) throw new Error(JSON.stringify({pos,vuelve,cx,cy,q})); return true;
     } finally { if(S.floorId!==f0) goFloor(f0,true); if(S.rafId){ cancelAnimationFrame(S.rafId); S.rafId=null; } S.level=l0; S.areaId=a0; S.roomId=r0; S.history=h0; S.editMode=ed; [S.zoom,S.ox,S.oy]=z0; applyT(); renderSVG(); }
   });
-  T('▨ Vista 0 · recintos técnicos: siempre a la vista (1, 2 y 3), sin nombre y bajo ascensores; se dibujan, ajustan, quitan y reponen; las dudas van a Revisión', ()=>{
-    const fl=curFloor(), Dp=window.RECINTOS_TECNICOS, snap=JSON.stringify(structuresState), nq=JSON.stringify(nameState.tecQuita||null), rv={...(nameState.recintosRev||{})}, l0=S.level, a0=S.areaId, ed=S.editMode, vo=S.viewOnly, sel=S.structSel; if(!fl) return 'omitir';
+  T('▨ Recintos técnicos: desde la vista 2 (en la 1, solo al colocarlos, elegirlos o revisarlos), sin nombre y bajo ascensores; se dibujan, ajustan, quitan y reponen; las dudas van a Revisión', ()=>{
+    const fl=curFloor(), Dp=window.RECINTOS_TECNICOS, snap=JSON.stringify(structuresState), nq=JSON.stringify(nameState.tecQuita||null), rv={...(nameState.recintosRev||{})}, l0=S.level, a0=S.areaId, ed=S.editMode, vo=S.viewOnly, sel=S.structSel, ro=_revOpen, rc=_revCheck; if(!fl) return 'omitir';
     try{
       const L=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]], F=fl.id; S.viewOnly=false; S.structSel=null; S.level=1; delete nameState.tecQuita;
       window.RECINTOS_TECNICOS={pisos:{[F]:[{k:'zz1',f:'elec',m2:4,b:['H9001'],p:[L(0,0,300,200)]},{k:'zz2',f:'shaft',m2:9,b:[],p:[L(1000,0,600,600),L(1100,100,400,400)]}]},dudas:{[F]:[{k:'zz3',f:'agua',t:'Sala X',x:5100,y:5100,no:'duda',p:[L(5000,5000,200,200)]},{k:'zz4',t:'Sin forma',x:9,y:9999,no:'duda'}]}};
-      structuresState[F]=[{id:'zst',kind:'stair',x:150,y:100,w:90,h:90}]; S.editMode=false; renderSVG(); const h=()=>[...svg.children], lay=()=>svg.querySelector('.tec-layer');
+      structuresState[F]=[{id:'zst',kind:'stair',x:150,y:100,w:90,h:90}]; S.editMode=false; S.tecSel=null; _revOpen=false; renderSVG(); const h=()=>[...svg.children], lay=()=>svg.querySelector('.tec-layer');
+      const v1=!lay() && !!svg.querySelector('.structures-top'); _revOpen=true; _revCheck='tec_dudas'; renderSVG(); const enRev=!!lay(); _revOpen=false; _revCheck=rc; startStructMode('tec',{fam:'agua'}); const alPoner=!!lay(); closeStructMode(); const limpia=v1&&enRev&&alPoner&&!lay();
+      S.level=2; S.areaId=(fl.areas[0]||{}).id; renderSVG();
       const ico=lay().querySelectorAll('.tec-icono'), pinta=ico.length===2 && ico[0].dataset.fam==='elec' && /#facc15/.test(ico[0].innerHTML) && !lay().querySelector('text') && !lay().querySelector('title') && lay().getAttribute('pointer-events')==='none' && h().indexOf(lay())<h().indexOf(svg.querySelector('.structures-top'));
       const c=_tecCentro(window.RECINTOS_TECNICOS.pisos[F][1].p), hueco=c.r>30 && !(c.x>1100&&c.x<1500&&c.y>100&&c.y<500);   // el ícono no cae en el hueco
       const r0=S.roomId, siempre=[2,3].every(lv=>{ S.level=lv; S.areaId=(fl.areas[0]||{}).id; S.roomId=((fl.areas[0]||{}).rooms||[{}])[0]?.id; renderSVG(); return !!lay() && lay().querySelectorAll('.tec-icono').length===2 && lay().getAttribute('pointer-events')==='none' && h().indexOf(lay())<h().indexOf(svg.querySelector('.structures-top')); }); S.level=1; S.areaId=a0; S.roomId=r0;
@@ -23583,9 +23591,9 @@ async function runSelfTest(){
       tecQuitar('zz2'); const q=_tecBase(F).length===1; tecReponer(); const quita=q && _tecBase(F).length===2;
       startStructMode('tec',{fam:'clima'}); const n=_rectItem({x:3000,y:3000},{x:3300,y:3200}); closeStructMode(); const dib=n.fam==='clima' && n.points.length===4;
       const P=_tecPend().filter(p=>/zz/.test(p.k)); REV_CHECKS.tec_dudas.apply(P[0]); const Q=_tecPend().filter(p=>/zz/.test(p.k)), dudas=P.length===2 && Q.length===1 && !REV_CHECKS.tec_dudas.okIf(Q[0]) && structsOf(F).some(x=>x.de==='zz3'&&x.fam==='agua');
-      if(!(pinta&&hueco&&siempre&&ficha&&ajusta&&vuelve&&quita&&dib&&dudas)) throw new Error(JSON.stringify({pinta,hueco,siempre,ficha,ajusta,vuelve,quita,dib,dudas})); return true;
+      if(!(limpia&&pinta&&hueco&&siempre&&ficha&&ajusta&&vuelve&&quita&&dib&&dudas)) throw new Error(JSON.stringify({limpia,pinta,hueco,siempre,ficha,ajusta,vuelve,quita,dib,dudas})); return true;
     } finally { window.RECINTOS_TECNICOS=Dp; const q=JSON.parse(nq); if(q) nameState.tecQuita=q; else delete nameState.tecQuita; nameState.recintosRev=rv; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState,JSON.parse(snap));
-      _structKind=null; _structExtra=null; S.level=l0; S.areaId=a0; S.editMode=ed; S.viewOnly=vo; S.structSel=sel; S.tecSel=null; const m=document.getElementById('structEdit'); if(m) m.style.display='none'; renderSVG(); }
+      _structKind=null; _structExtra=null; _revOpen=ro; _revCheck=rc; S.level=l0; S.areaId=a0; S.editMode=ed; S.viewOnly=vo; S.structSel=sel; S.tecSel=null; const m=document.getElementById('structEdit'); if(m) m.style.display='none'; renderSVG(); }
   });
   T('🚗 Rampas: dos tramos en L se unen sin cruzarse, bajada por la derecha desde Av. Salvador; el quiebre se mueve a escuadra; parche «unir»', ()=>{
     const snap=JSON.stringify(structuresState), Lp=window.VERTICALES_PARCHES, l0=S.level, ed=S.editMode, sel=S.structSel, z0=S.zoom; let hp=null; try{ hp=localStorage.getItem('hdsact_parches_vert'); }catch(e){}
@@ -23721,20 +23729,22 @@ async function runSelfTest(){
     } finally { window.FLUJOS_PABELLONES=D0; [S.showFluj,S.flujOff,S.flujSel,S.level,S.editMode]=s0; renderSVG(); }
   });
   T('Barra de capas: por defecto caben todos los interruptores, en bloques y sin sueltos', ()=>{ const D=_capasDefault(), v=new Set(D.filas.flat().filter(Boolean)); return _capasIds().every(id=>v.has(id)); });
-  T('🚶 Circulaciones en la vista 0: gris, en las tres vistas y sin botón; el recinto dibujado manda y Revisión marca el BIM pendiente', ()=>{
-    const Dp=window.CIRCULACIONES_BIM, F=curFloor(), fid=F.id, sn=[S.level,S.areaId,S.roomId,S.circSel,S.editMode], sc=nameState.contSinc, m0=_sincM;
+  T('🚶 Circulaciones: gris, desde la vista 2 y sin botón (en la 1, solo al revisarlas); el recinto dibujado manda y Revisión marca el BIM pendiente', ()=>{
+    const Dp=window.CIRCULACIONES_BIM, F=curFloor(), fid=F.id, sn=[S.level,S.areaId,S.roomId,S.circSel,S.editMode], sc=nameState.contSinc, m0=_sincM, ro=_revOpen, rc=_revCheck;
     try{
       F.areas.push({id:'ci_a',name:'CI',rooms:[{id:'ci_r',name:'R'}]}); boxState.areas.ci_a=[{x:0,y:0,w:1000,h:600}]; boxState.rooms.ci_r=[{x:0,y:0,w:400,h:400}]; _sincM={};
       const c=(bim,tipo,x,y,w,h,k)=>({bim,n:'Circulación',tipo,calidad:k||'ok',m2:12.5,area:'ci_a',x:x+5,y:y+5,poly:[[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]]});
       window.CIRCULACIONES_BIM={floors:{[fid]:[c('ZZ1','general',0,410,1000,100),c('ZZ2','general',300,100,300,100),c('ZZ3','espera',600,0,300,300)]}};
-      S.editMode=false; const vistas=[1,2,3].every(lv=>{ S.level=lv; S.areaId='ci_a'; S.roomId='ci_r'; renderSVG(); const g=svg.querySelector('.circ-layer'), h=[...svg.children], v=svg.querySelector('.structures-layer,.tec-layer,.trazos-layer'); return !!g && g.children.length===3 && (!v||h.indexOf(g)<h.indexOf(v)); });
+      S.editMode=false; S.circSel=null; _revOpen=false; S.level=1; delete nameState.contSinc; renderSVG(); const g0=()=>svg.querySelector('.circ-layer'), v1=!g0(); _revOpen=true; _revCheck='circ_rev'; renderSVG(); const enRev=!!g0()&&!g0().matches('.solo-clic'); _revOpen=false; _revCheck=rc;
+      let clic=true; if(!hayEscenarios()){ nameState.contSinc=1; _sincM={}; renderSVG(); clic=!!g0() && getComputedStyle(g0().querySelector('.circ-todo')).display==='none'; delete nameState.contSinc; _sincM={}; } const limpia=v1&&enRev&&clic;
+      const vistas=[2,3].every(lv=>{ S.level=lv; S.areaId='ci_a'; S.roomId='ci_r'; renderSVG(); const g=svg.querySelector('.circ-layer'), h=[...svg.children], v=svg.querySelector('.structures-layer,.tec-layer,.trazos-layer'); return !!g && g.children.length===3 && (!v||h.indexOf(g)<h.indexOf(v)); });
       const P=[...svg.querySelectorAll('.circ-layer path')], tip=/ZZ1 · Circulación[\s\S]*12,5 m²/.test(P[1].textContent), en=(x,y)=>{ const q=svg.createSVGPoint(); q.x=x; q.y=y; return P[0].isPointInFill(q); },
         n=[en(350,200),en(500,200),en(200,460),en(300,403)], corta=P[0].matches('.circ-todo') && n.join()==='false,true,true,false';   // lo que pisa el recinto no se pinta
       const sinBoton=!document.getElementById('btnCirc') && !document.getElementById('circLegend') && !_capasIds().includes('btnCirc');
       window.CIRCULACIONES_BIM.floors[fid][0].calidad='revisar'; const n1=_circRevPend().length===1; S.circSel='ZZ1'; renderSVG(); const marca=!!svg.querySelector('.circ-sel');
       const rv=nameState.recintosRev, g=window.CIRCULACIONES_BIM.floors[fid][0]; g.m2=700; nameState.recintosRev={}; const enorme=_circPiso(fid).length===2; nameState.recintosRev={['circrev|'+fid+'|ZZ1']:1}; const luego=_circPiso(fid).length===3; nameState.recintosRev=rv;
-      if(!(vistas&&tip&&corta&&sinBoton&&n1&&marca&&enorme&&luego)) throw new Error(JSON.stringify({vistas,tip,corta,n,sinBoton,n1,marca,enorme,luego})); return true;
-    } finally { F.areas=F.areas.filter(a=>a.id!=='ci_a'); delete boxState.areas.ci_a; delete boxState.rooms.ci_r; window.CIRCULACIONES_BIM=Dp; [S.level,S.areaId,S.roomId,S.circSel,S.editMode]=sn; if(sc) nameState.contSinc=sc; _sincM=m0; renderSVG(); }
+      if(!(limpia&&vistas&&tip&&corta&&sinBoton&&n1&&marca&&enorme&&luego)) throw new Error(JSON.stringify({limpia,vistas,tip,corta,n,sinBoton,n1,marca,enorme,luego})); return true;
+    } finally { F.areas=F.areas.filter(a=>a.id!=='ci_a'); delete boxState.areas.ci_a; delete boxState.rooms.ci_r; window.CIRCULACIONES_BIM=Dp; [S.level,S.areaId,S.roomId,S.circSel,S.editMode]=sn; _revOpen=ro; _revCheck=rc; if(sc) nameState.contSinc=sc; _sincM=m0; renderSVG(); }
   });
   T('🧩 Contorno sincero: recintos + muros + espera, sin el pasillo; el dibujado queda intacto y manda si faltan recintos; se quita igual', ()=>{
     if(hayEscenarios()) return 'omitir';
