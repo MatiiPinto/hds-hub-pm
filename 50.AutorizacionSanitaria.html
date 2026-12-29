@@ -82,7 +82,7 @@ body.con-nav #app{padding-bottom:calc(150px + var(--safe-b))}
 .req{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:var(--r);padding:12px 12px 12px 14px;margin-bottom:10px}
 .req.C{border-left-color:var(--ok)}.req.NC{border-left-color:var(--no)}.req.NA{border-left-color:var(--na)}
 .req.drag{outline:3px dashed var(--acc)}
-.req .t{font-size:16px;line-height:1.4;margin-bottom:10px}.req .n{color:var(--mute);font-weight:700;margin-right:4px}
+.req .t{font-size:16px;line-height:1.4;margin-bottom:10px}.req .crit{color:var(--no);font-size:15px;margin-top:6px}.req .n{color:var(--mute);font-weight:700;margin-right:4px}
 .est{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
 .est button{min-height:var(--tap);border:2px solid var(--line);background:#fff;border-radius:12px;font-weight:800;font-size:14px}
 .est button.C.on{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -146,14 +146,14 @@ details.tgs{width:100%}details.tgs>summary{list-style:none;cursor:pointer;displa
 <div id="toast" hidden></div>
 <input type="file" id="fFoto" accept="image/*" capture="environment" hidden>
 <input type="file" id="fDoc" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.webp,image/*,application/pdf" hidden>
-<script src="data/as_app/datos.82d8d93f.js"></script>
+<script src="data/as_app/datos.a4f13d59.js"></script>
 <script>
 'use strict';
 /* ═══ Autorización Sanitaria NHDS · app única (SPEC-AS-unaApp.md) ═══════════════════════════════════════════════
    Datos: window.ASD (paquete liviano) · window.ASR (propuesta Catymey, solo referentes, se carga al abrir Asignar).
    Backend: Apps Script v4 (token por código al correo). Mismas claves que la 39: rec|recinto|ámbito · svc|servicio|ámbito.
    Modo demostración: ?demo=1 (backend simulado en este navegador; código 123456). */
-const URLC='https://script.google.com/macros/s/AKfycbzOkdj1TkaZG7BS6NdVDx8hUKLShOqxZTI37YpCPeGRRZPGLqlqECwnhf8MhYeLNxWW-w/exec', REF_SRC='data/as_app/ref.a86e465b.js', VER='bc88cb1b';
+const URLC='https://script.google.com/macros/s/AKfycbzOkdj1TkaZG7BS6NdVDx8hUKLShOqxZTI37YpCPeGRRZPGLqlqECwnhf8MhYeLNxWW-w/exec', REF_SRC='data/as_app/ref.a86e465b.js', VER='ac90b159';
 const DEMO=/[?&]demo=1/.test(location.search);
 const D=window.ASD, Q=new URLSearchParams(location.search);
 const $=id=>document.getElementById(id);
@@ -164,7 +164,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const P=DEMO?'asdemo_':'asapp_';
 
 /* ── índices ──────────────────────────────────────────────────────────── */
-const AMB=D.amb, SVC={}, REC={}, RECS={}, PTO={};
+const AMB=D.amb, crit=(a,r)=>{const c=(AMB[a][5]||{})[r[0]];return c?`<div class="crit"><b>Criterio:</b> ${esc(c)}</div>`:'';}, SVC={}, REC={}, RECS={}, PTO={};
 D.servicios.forEach(s=>SVC[s.n]=s);
 D.recintos.forEach(r=>{REC[r[0]]=r;(RECS[r[3]]=RECS[r[3]]||[]).push(r[0]);});
 D.puntos.forEach(p=>PTO[p.id]=p);
@@ -201,6 +201,8 @@ const svcDeRec=rid=>PTO[rid]?PTO[rid].svc:(REC[rid]?REC[rid][3]:'');
 let SES=LS.get(P+'ses',null);
 if(SES&&SES.expira&&new Date(SES.expira)<new Date())SES=null;
 const esRef=()=>SES&&SES.nivel==='total';
+const LOCAL=/^(|localhost|127\.0\.0\.1)$/.test(location.hostname);
+const vePapel=()=>esRef()&&(DEMO?LOCAL:/^(mpinto|csepulvedar|mcanales)@/i.test(SES.correo||''));   // corte en papel: solo tres correos; quien de verdad lo decide es el servidor (VEN_PAPEL)
 /* Acceso por PALABRAS completas: «PSIQUIATRIA» abre «HOSP PSIQUIATRIA», pero «UCI» no abre «UCIH».
    La nómina puede traer el nombre anterior del área (UHI): se compara por su nombre vigente. */
 const pal=s=>nrm(s).split(/[^A-Z0-9]+/).filter(Boolean), dentro=(x,y)=>x.every(w=>y.includes(w));
@@ -577,7 +579,7 @@ function vPauta(clave){
     if(r[2]!==gPrev&&r[2]>=0)html+=`<div class="grupo">${esc(grupos[r[2]])}</div>`; gPrev=r[2];
     const v=d['r'+r[0]]||'', o=d['obs_r'+r[0]]||'', adj=((d._adj||{})['r'+r[0]])||[];
     html+=`<div class="req ${v}" id="q${r[0]}" data-n="${r[0]}">
-      <div class="t"><span class="n">${esc(nro(r))}.</span>${esc(r[1])}</div>
+      <div class="t"><span class="n">${esc(nro(r))}.</span>${esc(r[1])}${crit(p.amb,r)}</div>
       <div class="est">${['C','NC','NA'].map(k=>`<button class="${k} ${v===k?'on':''}" onclick="marca(${r[0]},'${k}')">${{C:'SÍ',NC:'NO',NA:'NO APLICA'}[k]}</button>`).join('')}</div>
       ${v==='NC'||v==='NA'||o?`<textarea class="obs ${(v==='NC'||v==='NA')&&!o.trim()?'falta':''}" placeholder="${v==='NA'?'¿Por qué no aplica?':'¿Qué falta y dónde? Sé concreto.'}" onchange="obs(${r[0]},this.value)">${esc(o)}</textarea>`:''}
       <div class="adj">${adj.map(x=>chipAdj(x)).join('')}${pendientesHtml('r'+r[0])}
@@ -976,16 +978,107 @@ function vRevision(){
   const xs=[...D.servicios.map(s=>s.n),...NIVS].map(n=>({n,a:avanceSvc(n)})).filter(x=>x.a.n).sort((a,b)=>a.a.p-b.a.p);
   const tot=xs.reduce((t,x)=>t+x.a.n,0),listas=xs.reduce((t,x)=>t+x.a.listas,0);
   titulo('Avance',listas+' de '+tot+' pautas completas');
-  $('app').innerHTML=`${vbTarjeta()}<p class="sub">De menor a mayor avance. Toca un servicio para ver sus recintos.</p>
+  $('app').innerHTML=`${vbTarjeta()}${vePapel()&&AVANCE_SRC?'<button class="btn full" onclick="informeAvance(this)">📄 Informe de avance en PDF</button><p class="sub" style="margin:6px 4px 14px">Atención Ambulatoria: hojas en papel del último corte más lo marcado después en la app.</p>':''}<p class="sub">De menor a mayor avance. Toca un servicio para ver sus recintos.</p>
     ${xs.map(x=>`<button class="item" onclick="ir('#/s/${encodeURIComponent(x.n)}')"><span class="tx"><b>${esc(nomU(x.n))}</b>
       <span class="sub">${x.a.listas} de ${x.a.n} pautas completas${SVC[x.n]&&SVC[x.n].resp.length?' · '+esc(SVC[x.n].resp[0]):''}</span></span>${ring(x.a.p)}</button>`).join('')}`;
+}
+
+/* ── informe de avance en PDF ────────────────────────────────────────────
+   Sale de las hojas en papel del último corte (SHARED_DATA/as_avance_papel.js, lo genera exporta_app.py) más lo que se
+   haya marcado en la app después de ese corte. Mismo criterio del informe 12: No cumple = al menos un No · Cumple = pauta
+   completa sin No · Falta cerrar = lo demás; 84 y 85 no impiden cerrar. El PDF se arma aquí, sin bibliotecas ni red. */
+const AVANCE_SRC='SHARED_DATA/as_avance_papel.js?v=eea9c64c', ANCHOS=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+function PDFdoc(pie){
+  const W=612,H=936,M=34,pag=[]; let y=0;
+  const X={'–':150,'—':151,'…':133,'“':147,'”':148,'’':146,'‘':145,'•':149};
+  const lat=t=>[...String(t)].map(ch=>X[ch]?String.fromCharCode(X[ch]):ch.charCodeAt(0)<256&&ch.length===1?ch:'?').join('');
+  const an=(t,s,b)=>[...lat(t)].reduce((a,ch)=>a+(ANCHOS[b?1:0][ch.charCodeAt(0)-32]||500),0)*s/1000;
+  const put=c=>pag[pag.length-1].push(c);
+  const rect=(x,yy,w,h,c)=>put(`${c} rg ${x.toFixed(1)} ${(H-yy-h).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
+  const text=(x,yy,t,s,b,c)=>put(`BT /F${b?2:1} ${s} Tf ${c||'.13 .16 .27'} rg ${x.toFixed(1)} ${(H-yy).toFixed(1)} Td (${lat(t).replace(/[\\()]/g,'\\$&')}) Tj ET`);
+  const parte=(t,s,b,w)=>String(t==null?'':t).split('\n').flatMap(l=>{const o=[];let a='';l.split(' ').forEach(p=>{
+    while(an(p,s,b)>w){let k=p.length;while(k>1&&an(p.slice(0,k),s,b)>w)k--;if(a){o.push(a);a='';}o.push(p.slice(0,k));p=p.slice(k);}
+    const z=a?a+' '+p:p;if(an(z,s,b)>w){o.push(a);a=p;}else a=z;});o.push(a);return o;});
+  const nueva=()=>{pag.push([]);y=M;}, cabe=h=>{if(y+h>H-44)nueva();};
+  nueva();
+  return {M,ancho:W-2*M,get y(){return y;},set y(v){y=v;},rect,text,an,cabe,nueva,
+    parrafo(t,s,c,b){parte(t,s,b,W-2*M).forEach(l=>{cabe(s*1.35);text(M,y+s,l,s,b,c);y+=s*1.35;});},
+    seccion(t,min){cabe(min||90);y+=12;text(M,y+11,t,11.5,1,'.03 .22 .39');y+=16;rect(M,y,W-2*M,.8,'.78 .82 .88');y+=6;},
+    tabla(cols,cab,filas,s,total,sigue){   // cols: [ancho, centrado] · celda: texto o {t,b,c,f} · sigue: título al pasar de página
+      const dib=(cs,fondo,col,neg)=>{const L=cols.map(([w],i)=>{const o=cs[i]&&cs[i].t!==undefined?cs[i]:{t:cs[i]};return {...o,l:parte(o.t,s,neg||o.b,w-8)};}),h=Math.max(...L.map(o=>o.l.length))*s*1.28+6;
+        return {h,pinta(){let x=M;if(fondo)rect(M,y,W-2*M,h,fondo);L.forEach((o,i)=>{const w=cols[i][0];if(o.f)rect(x,y,w,h,o.f);
+          o.l.forEach((t,k)=>text(cols[i][1]?x+(w-an(t,s,neg||o.b))/2:x+4,y+3+s+k*s*1.28-.6,t,s,neg||o.b,col||o.c));x+=w;});y+=h;rect(M,y-.4,W-2*M,.4,'.86 .89 .93');}};};
+      const hd=()=>dib(cab,'.03 .22 .39','1 1 1',1), f1=filas[0]?dib(filas[0]).h:0; cabe(hd().h+Math.min(f1,300)); hd().pinta();
+      filas.concat(total?[total]:[]).forEach((f,i)=>{const r=dib(f,i===filas.length?'.92 .95 .98':0,0,i===filas.length);if(y+r.h>H-44){nueva();if(sigue){text(M,y+8,sigue+' (continuación)',8.5,1,'.03 .22 .39');y+=14;}hd().pinta();}r.pinta();});},
+    blob(){const n=pag.length;pag.forEach((p,i)=>{const t=`${i+1} de ${n}`;p.push(`BT /F1 7 Tf .4 .45 .55 rg ${M} 24 Td (${lat(pie).replace(/[\\()]/g,'\\$&')}) Tj ET`,`BT /F1 7 Tf .4 .45 .55 rg ${(W-M-an(t,7)).toFixed(1)} 24 Td (${t}) Tj ET`);});
+      const ob=['<</Type/Catalog/Pages 2 0 R/Lang(es-CL)>>',`<</Type/Pages/Count ${n}/Kids[${pag.map((_,i)=>5+2*i+' 0 R').join(' ')}]>>`,...['Helvetica','Helvetica-Bold'].map(f=>`<</Type/Font/Subtype/Type1/BaseFont/${f}/Encoding/WinAnsiEncoding>>`)];
+      pag.forEach((p,i)=>{const c=p.join('\n');ob.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${W} ${H}]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6+2*i} 0 R>>`,`<</Length ${c.length}>>stream\n${c}\nendstream`);});
+      let s='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const of=ob.map((o,i)=>{const k=s.length;s+=`${i+1} 0 obj\n${o}\nendobj\n`;return k;}),x=s.length;
+      s+=`xref\n0 ${ob.length+1}\n0000000000 65535 f \n${of.map(k=>String(k).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${ob.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+      return new Blob([Uint8Array.from(s,ch=>ch.charCodeAt(0))],{type:'application/pdf'});}};
+}
+/* salas del corte con lo marcado después en la app: el registro de la app manda sobre la hoja, requisito por requisito */
+function salasAvance(A){
+  const corte=new Date(A.hora), corto=(n,t)=>n+' '+(A.breve[n]||(t.length>62?t.slice(0,60).trim()+'…':t));
+  return A.salas.map(s=>{
+    if(!s.rid)return s; const q={},tx=[...s.tx]; let toca=0;
+    Object.keys(s.q).forEach(pid=>{q[pid]={...s.q[pid]};((PAU[pid]||[])[7]||[]).forEach(a=>{const e=EST['rec|'+s.rid+'|'+a];
+      if(!e||!e.datos||!e.ts||new Date(e.ts)<=corte)return;
+      AMB[a][4].forEach(r=>{const v=e.datos['r'+r[0]],o=(e.datos['obs_r'+r[0]]||'').trim();if(v){toca=1;q[pid][r[0]]=v;}if(v==='NC'&&o)tx.push('App, req. '+nro(r)+': '+o);});});});
+    if(!toca)return s;
+    const reqs=pid=>((PAU[pid]||[])[7]||[]).flatMap(a=>AMB[a][4]), nos=Object.keys(q).flatMap(pid=>reqs(pid).filter(r=>q[pid][r[0]]==='NC').map(r=>[pid,corto(nro(r),r[1])]));
+    const ab=reqs(s.pr).filter(r=>!q[s.pr][r[0]]&&!A.cond.includes(String(r[0])));
+    return {...s,nos,tx,app:1,est:nos.length?'No cumple':ab.length?'Falta cerrar':'Cumple',det:nos.length||!ab.length?'':'Casillas abiertas: '+ab.map(r=>corto(nro(r),r[1])).join(' · ')};});
+}
+function pdfAvance(A){
+  const S=salasAvance(A), F=S.filter(s=>s.pr==='2.1'||s.pr==='2.2'), O=S.filter(s=>!F.includes(s)), E=['Cumple','No cumple','Falta cerrar'];
+  const cn=(L,f)=>{const x=L.filter(f||(()=>1));return [x.length,...E.map(e=>x.filter(s=>s.est===e).length)];}, z=l=>l.map(v=>v||'·'), num=s=>parseInt(s.n,10)||0;
+  const C=s=>s.pr==='2.1',Q=s=>s.pr==='2.2',T=cn(F),TC=cn(F,C),TQ=cn(F,Q),pis=[...new Set(S.map(s=>s.p))].sort((a,b)=>a-b),us=[...new Map(S.map(s=>[s.u,s.p]))];
+  const ah=new Date(),fh=ah.toLocaleDateString('es-CL')+', '+ah.toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit',hour12:false}),nApp=S.filter(s=>s.app).length;
+  const d=PDFdoc(`Autorización Sanitaria · Avance ${A.edificio} · hojas en papel al ${A.corte} · generado el ${fh}`),w=d.ancho,cr=[1,2,3,4,5,6,7,8,9];
+  d.rect(0,0,612,74,'.03 .22 .39');d.text(d.M,34,`Avance ${A.edificio}`,19,1,'1 1 1');d.text(d.M,54,'Autorización Sanitaria · cumple o no cumple · Nuevo Hospital del Salvador',9.5,0,'.82 .88 .95');d.y=88;
+  [['Consultas y salas de procedimientos',T[0],'.03 .22 .39'],['Cumplen',T[1],'.11 .45 .27'],['No cumplen',T[2],'.65 .16 .12'],['Falta cerrar',T[3],'.6 .4 0']].forEach(([t,n,c],i)=>{const a=(w-18)/4,x=d.M+i*(a+6);
+    d.rect(x,d.y,a,50,'.94 .96 .98');d.text(x+8,d.y+27,n,20,1,c);d.text(x+8,d.y+41,t,i?8.5:7.2,0,'.29 .33 .44');});d.y+=60;
+  const gris='.35 .39 .5';
+  d.parrafo(`Generado el ${fh}. Base: hojas en papel y revisión en terreno, corte ${A.corte}. `+(nApp?`${nApp} ${nApp===1?'sala incluye':'salas incluyen'} marcas hechas en la app después de ese corte.`:'Sin marcas en la app posteriores a ese corte.')+' Revisión interna: no reemplaza la evaluación formal.',8,gris);
+  d.seccion('1 · Edificio');const k5=[[w-4*82,0],...Array(4).fill([82,1])];
+  d.tabla(k5,['Tipo de sala','Total','Cumple','No cumple','Falta cerrar'],[['Consultas (pauta 2.1)',...TC],['Salas de procedimientos (pautas 2.2 y 2.8)',...TQ]],8.5,['Total',...T]);d.y+=5;
+  d.parrafo('Cumple: pauta de la sala completa y sin ningún requisito en No. No cumple: al menos un requisito en No. Falta cerrar: sin hoja, hoja en blanco o casillas abiertas. Los requisitos 84 y 85 rigen solo si en la sala se hace cirugía menor, por lo que no impiden cerrar.',7.5,gris);
+  const cab=['Consultas\ntotal','Consultas\ncumple','Consultas\nno cumple','Consultas\nfalta cerrar','Proced.\ntotal','Proced.\ncumple','Proced.\nno cumple','Proced.\nfalta cerrar'],k8=p=>[...p,...Array(8).fill([(w-p.reduce((t,x)=>t+x[0],0))/8,1])];
+  d.seccion('2 · Por piso');d.tabla(k8([[70,0]]),['Piso',...cab],pis.map(p=>[{t:'Piso '+p,b:1},...z(cn(F,s=>C(s)&&s.p===p)),...z(cn(F,s=>Q(s)&&s.p===p))]),7.2,['Total',...TC,...TQ]);
+  d.seccion('3 · Por servicio');d.tabla(k8([[30,1],[126,0]]),['Piso','Servicio',...cab],us.filter(([u])=>F.some(s=>s.u===u)).map(([u,p])=>[p,{t:u,b:1},...z(cn(F,s=>C(s)&&s.u===u)),...z(cn(F,s=>Q(s)&&s.u===u))]),7.2,['','Total',...TC,...TQ]);
+  const m=new Map();F.forEach(s=>s.nos.forEach(([p,t])=>{const k=p+'|'+t;if(!m.has(k))m.set(k,new Map());const v=m.get(k);v.set(s.u,(v.get(s.u)||0)+1);}));const suma=v=>[...v.values()].reduce((a,b)=>a+b,0);
+  d.seccion('4 · Por qué no cumplen');d.tabla([[36,1],[190,0],[36,1],[w-262,0]],['Pauta','Requisito en No','Salas','Servicios'],[...m].sort((a,b)=>suma(b[1])-suma(a[1])).map(([k,v])=>[k.split('|')[0],k.slice(k.indexOf('|')+1),{t:suma(v),b:1},[...v].sort((a,b)=>b[1]-a[1]).map(([u,n])=>u+' '+n).join(' · ')]),7.5);
+  d.nueva();d.seccion('5 · Salas que no cumplen');
+  us.forEach(([u,p])=>{const L=F.filter(s=>s.u===u&&s.est==='No cumple').sort((a,b)=>num(a)-num(b));if(!L.length)return;d.cabe(80);d.y+=6;d.text(d.M,d.y+9,`${u} · piso ${p}`,9.5,1,'.03 .22 .39');const t=`${L.length} de ${cn(F,s=>s.u===u)[0]}`;d.text(d.M+w-d.an(t,8.5),d.y+9,t,8.5,0,gris);d.y+=14;
+    d.tabla([[66,0],[44,0],[186,0],[w-296,0]],['N° · código','Tipo','Requisitos en No','Complemento: anotado a mano'],L.map(s=>[{t:s.n+'\n'+s.b,b:1},C(s)?'Consulta':'Proced.',s.nos.map(x=>x[1]).join('\n'),s.tx.join(' · ')||'—']),7,0,`${u} · piso ${p}`);});
+  d.nueva();d.seccion('6 · Salas que falta cerrar');const g=new Map();
+  us.forEach(([u,p])=>F.filter(s=>s.u===u&&s.est==='Falta cerrar').sort((a,b)=>num(a)-num(b)).forEach(s=>{const k=[p,u,C(s)?'Consulta':'Proced.',s.det].join('|');if(!g.has(k))g.set(k,[]);g.get(k).push(s.n);}));
+  d.tabla([[28,1],[104,0],[44,0],[32,1],[130,0],[w-338,0]],['Piso','Servicio','Tipo','Salas','N° de la sala','Qué falta'],[...g].map(([k,v])=>{const [p,u,t,...q]=k.split('|');return [p,{t:u,b:1},t,v.length,v.join(' · '),q.join('|')];}),7,['','Total','',T[3],'','']);
+  if(O.length){d.seccion('7 · Otras salas del edificio');const h=new Map();O.forEach(s=>{const k=s.p+'|'+s.u+'|'+s.cl+' (pauta '+s.pr+')';if(!h.has(k))h.set(k,[]);h.get(k).push(s);});
+    d.tabla([[30,1],[120,0],[w-150-4*58,0],...Array(4).fill([58,1])],['Piso','Servicio','Tipo de sala','Total','Cumple','No cumple','Falta cerrar'],[...h].map(([k,v])=>[...k.split('|'),...z(cn(v))]),7.5,['','Total','',...cn(O)]);}
+  return d.blob();
+}
+async function informeAvance(b){
+  b.disabled=true;
+  try{
+    if(LOCAL){if(!window.AS_AVANCE_PAPEL)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=AVANCE_SRC;s.onload=ok;s.onerror=no;document.body.appendChild(s);});}
+    else{   // en la web el corte no está publicado: lo entrega el servidor desde el Drive privado, según el correo de la sesión
+      const r=await apiGet({token:SES.token,papel:1});if(r.error==='sesion')return sesionVencida();if(!r.corte)throw 0;window.AS_AVANCE_PAPEL=r.corte;}
+    await bajarEstados();
+    const A=window.AS_AVANCE_PAPEL,f=new Date(),p=n=>String(n).padStart(2,'0'),nom=`Avance ${A.edificio} · ${p(f.getDate())}-${p(f.getMonth()+1)}-${f.getFullYear()} ${p(f.getHours())}.${p(f.getMinutes())}.pdf`,blob=pdfAvance(A);
+    const file=new File([blob],nom,{type:'application/pdf'});
+    if(matchMedia('(display-mode: standalone)').matches&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}).catch(()=>{});   // en la app instalada del celular no hay carpeta de descargas
+    else{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('Informe descargado');}
+  }catch(e){toast(window.AS_AVANCE_PAPEL?'No se pudo armar el informe':'El informe todavía no está disponible aquí. Avisa a Matías.',4000);}
+  b.disabled=false;
 }
 
 /* ── normas (lectura) ─────────────────────────────────────────────────── */
 function vNormas(arg){
   if(arg&&AMB[arg]){const a=AMB[arg];titulo(nomAmb(arg),normaAmb(arg));let g=-2;
     $('app').innerHTML=a[4].map(r=>{let h='';if(r[2]!==g&&r[2]>=0)h=`<div class="grupo">${esc(a[3][r[2]])}</div>`;g=r[2];
-      return h+`<div class="req"><div class="t" style="margin:0"><span class="n">${esc(nro(r))}.</span>${esc(r[1])}</div></div>`;}).join('');return;}
+      return h+`<div class="req"><div class="t" style="margin:0"><span class="n">${esc(nro(r))}.</span>${esc(r[1])}${crit(arg,r)}</div></div>`;}).join('');return;}
   if(FASES){titulo('Pautas',NPAU+' pautas de evaluación');
     $('app').innerHTML=`<input class="buscar" placeholder="Buscar una pauta o un requisito…" oninput="filtra(this.value,'.item')">
       ${D.pautas.map(p=>`<h3>${esc(p[1])} · ${p[6]} requisitos</h3><p class="sub" style="margin:0 4px 8px">${esc(p[5])}</p>${p[7].map(a=>`<button class="item" data-q="${esc(nrm(p[1]+' '+nomAmb(a)+' '+AMB[a][4].map(r=>r[1]).join(' ')))}" onclick="ir('#/normas/${encodeURIComponent(a)}')">
