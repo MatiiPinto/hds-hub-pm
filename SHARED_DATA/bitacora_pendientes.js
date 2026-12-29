@@ -1,7 +1,7 @@
 // SHARED_DATA/bitacora_pendientes.js — versión publicada en el HUB-PM (saneada por deploy_web_pm.py)
 window.BITACORA = {
  "version": "2026-10-05 · Bitácora y huddle de Puesta en Marcha",
- "generado": "2026-12-17",
+ "generado": "2026-12-28",
  "proposito": "Reunir en un solo lugar los pendientes que hoy viven dispersos en correos, ORD, cartas CS-IF, actas de mesas de trabajo y sesiones de trabajo.",
  "ambitos": [
   "Comunicaciones",
@@ -1325,8 +1325,8 @@ window.BITACORA = {
   },
   {
    "id": "P058",
-   "titulo": "Cronograma de traslado TIC · 25 hitos terminan después del traslado (15-10)",
-   "detalle": "Según el informe detallado del 10-09-2026 (Depto. Proyectos y Desarrollo Hospitalario), 25 hitos terminan después del traslado: 22 de TI (computadores y brechas 7, impresoras 4, central telefónica 3, RIS-PACS 2, control de asistencia 2, tótems 2, firewall, red MINSAL, core, enlace internet), 2 de Transformación Digital y 1 de EMMC. Había además 112 actividades vencidas a esa fecha. El seguimiento oficial se hace ahora en gestionti.hsalvador.cl (enlace de R. Hermosilla, 09-09).",
+   "titulo": "Cronograma de traslado (33 proyectos) · 58,6 % de avance al 22-12-2026 y 5 proyectos críticos",
+   "detalle": "Corte del 22-12-2026 (informe de R. Hermosilla del 23-12): 33 proyectos vigentes, 454 de 735 actividades completadas y 58,6 % de avance promedio; los mismos proyectos iban en 46,6 % el 24-11. Críticos: traslado de EMMC (55 %) e integraciones TrakCare con Gemco (12,5 %), Ingelan (20 %), Pathient (20 %) y Centricity (30 %). Hay 4 pausados fuera del total: relojes de empresas externas, central telefónica, brechas de telefonía y red MINSAL SD-WAN. Sin movimiento desde el 24-11: los 4 de EMMC, tótems, impresoras, periféricos, brecha de computadores e inventario computacional. Cortes anteriores: 29,8 % el 10-09 y 39,8 % el 10-11.",
    "ambito": "TI",
    "origen_tipo": "Correo",
    "origen_ref": "Hilo Gmail 1a0867e89984e9ec · «CRONOGRAMAS DETALLADOS TRASLADO HDS DE TIC, TD, EMMC Y LOGÍSTICA» (R. Hermosilla, 09 y 10-09-2026)",
@@ -6707,8 +6707,8 @@ window.BITACORA = {
   },
   {
    "id": "P363",
-   "titulo": "CORE Laboratorio · recepción conjunta del equipamiento de Tecnigen (211-I226): instalación hasta el 24-11 y nadie designado para firmar las guías",
-   "detalle": "El contrato 1057489-211-I226 se aprobó el 03-11-2026 y fija 21 días corridos para instalar, hasta el 24-11. Tecnigen informó 1 Alinity ci, 1 Alinity cii, 1 Alinity i, 2 Maglumi X3, 2 ChemWell 2910 y 2 plantas de agua (VLAB 200 y VLAB 70), todo a instalar en el NHDS; la sala de osmosis no está habilitada y las plantas quedan provisorias. La Jefatura de Laboratorio pide que Equipos Médicos sea garante de la recepción y la Jefatura de Equipos Médicos respondió que la recepción es conjunta según las bases y que no la han convocado. Cruce con el libro de traslados: los 6 módulos Alinity cuadran con los 3 sistemas; el libro omite la VLAB 70; la línea GLP (5 líneas), 3 vitrinas de 600 L y 2 freezers de 300 L del libro no están en la lista de Tecnigen; el preanalítico Pathfinder del contrato 533-LR25 no debería trasladarse si lo reemplaza la GLP. Es un comodato nuevo, no un traslado. Ficha de trabajo con pauta de recepción en 12.NORMATIVA Y CONTRACTUAL/LICITACION NUEVO HDS/CORE - LABORATORIO/.",
+   "titulo": "CORE Laboratorio · recepción conjunta del equipamiento de Tecnigen (211-I226): puesta en marcha hasta el 07-01 e inicio del convenio el 11-01-2027",
+   "detalle": "Actualización con el cronograma del 22-12-2026: la toma de razón (11-12), la resolución aprobatoria (15-12) y la publicación (16-12) figuran completadas. La recepción, capacitación y puesta en marcha está en ejecución hasta el 07-01-2027 y el convenio parte el 11-01-2027; el modo integrado se estima para marzo de 2027. Falta confirmar si ya se designó a quién firma las guías y si hubo recepción conjunta. Antecedentes: Tecnigen informó 1 Alinity ci, 1 Alinity cii, 1 Alinity i, 2 Maglumi X3, 2 ChemWell 2910 y 2 plantas de agua (VLAB 200 y VLAB 70), todo a instalar en el NHDS; la sala de osmosis no estaba habilitada y las plantas quedaban provisorias. La Jefatura de Laboratorio pidió que Equipos Médicos fuera garante de la recepción y la Jefatura de Equipos Médicos respondió que la recepción es conjunta según las bases y que no la habían convocado. Cruce con el libro de traslados: los 6 módulos Alinity cuadran con los 3 sistemas; el libro omite la VLAB 70; la línea GLP (5 líneas), 3 vitrinas de 600 L y 2 freezers de 300 L del libro no están en la lista de Tecnigen; el preanalítico Pathfinder del contrato 533-LR25 no debería trasladarse si lo reemplaza la GLP. Es un comodato nuevo, no un traslado. Ficha de trabajo con pauta de recepción en 12.NORMATIVA Y CONTRACTUAL/LICITACION NUEVO HDS/CORE - LABORATORIO/.",
    "ambito": "EMMC",
    "origen_tipo": "Correo",
    "origen_ref": "Hilo Gmail 1a1caa99813c15a5 · «Ingreso personal Tecnigen» (Jefatura de Laboratorio Clínico, 11-11-2026)",
@@ -6727,7 +6727,8 @@ window.BITACORA = {
     }
    ],
    "responsable": null,
-   "cerrado": null
+   "cerrado": null,
+   "plazo": "2027-01-07"
   },
   {
    "id": "P364",
@@ -8559,6 +8560,95 @@ window.BITACORA = {
    "detalle": "Minuta 11-12. Distribución confusa: 24 invasivos y ~56 no invasivos [sic?] sin criterio claro por unidad (la AS pide un volumétrico por unidad de UCI); la UCI pide trasladar 5 Hamilton [sic?]. Al llegar, mover con SIC según criterio por unidad; bodegas de equipos con registro fotográfico.",
    "responsable": "UPC · Matías Pinto",
    "frente": "EMMC"
+  },
+  {
+   "id": "P522",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-18",
+   "titulo": "Genética: priorizadora de interconsultas nombrada, pero sin prestaciones en la cartera RE-3535",
+   "detalle": "La RE Exenta 4689 (17-12-2026) nombra a la Dra. Danitza Campos como jefatura y priorizadora de las interconsultas ambulatorias nuevas de Genética. La cartera RE-3535 no trae ninguna prestación de Genética: no hay consulta de especialidad. Según el marco de cartera, toda actividad debe justificarse desde una prestación. Hay que confirmar con la Subdirección Médica si corresponde incorporar la consulta de Genética a la cartera, o si las SIC de Genética se atienden bajo otra prestación.",
+   "responsable": "Matías Pinto",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P523",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-18",
+   "titulo": "Estados de revisión de interconsultas (RE 4689) en TrakCare y en la integración con el NHDS",
+   "detalle": "La RE Exenta 4689 (17-12-2026) fija los estados de revisión de las solicitudes de interconsulta en TrakCare: «Criterio biomédico» y «En evaluación», con 30 días corridos de plazo cada uno, y deja de usar «Revisión por CESFAM» como estado independiente. También fija las prioridades P1 (menos de 60 días), P2 (menos de 120) y P3 (más de 120). Hay que verificar que esos estados y prioridades estén en la homologación HIS-SIC y en la configuración de la referencia del NHDS, para que el proceso no se corte con el traslado. Contraparte: Depto. de Gestión de la Demanda y TI. Antecedente: hilo «[HSG] Homologación de códigos HIS - SIC».",
+   "responsable": "Matías Pinto",
+   "ambito": "TI"
+  },
+  {
+   "id": "P524",
+   "estado": "Abierto",
+   "prioridad": "Baja",
+   "origen": "matii01",
+   "creado": "2026-12-18",
+   "titulo": "Dotación: rol operativo «PRIORIZADOR/A SIC» para los 55 nombrados en la RE 4689",
+   "detalle": "La RE Exenta 4689 (17-12-2026) nombra a 55 priorizadores de interconsultas ambulatorias nuevas en 14 especialidades. Los 55 se cruzaron por RUT contra la matriz y todos están, con el mismo nombre. Falta sumar el rol al catálogo de roles operativos con estado VALIDADO por RUT, y aplicar el overlay en la matriz de dotación. Queda en espera porque otra sesión tiene cambios sin commit en los archivos de dotación. La nómina sin RUT ya está en jefaturas_sdm (bloque priorizacion_sic, commit 7ccf6c6).",
+   "responsable": "Matías Pinto",
+   "ambito": "Dotación"
+  },
+  {
+   "id": "P525",
+   "estado": "Abierto",
+   "prioridad": "Media",
+   "origen": "matii01",
+   "creado": "2026-12-22",
+   "titulo": "Lilith modelo-006: confirmar orden de especialidades y la primera",
+   "detalle": "No hay dataset de producción. Orden propuesto por prestaciones de cirugía mayor (RE-3535): Cirugía 297, Traumatología 166, ORL 102, Urología 78, Oftalmología 47, Trauma Ocular 47, Odontología 33. Primera sugerida: Urología (ya tiene 1703038 en la batería L1).",
+   "responsable": "Matías",
+   "frente": "Lilith"
+  },
+  {
+   "id": "P526",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-24",
+   "titulo": "Flujos de Pabellones · acta corregida y segunda visita para validar los flujos a otros servicios",
+   "detalle": "Acta de R. Hermosilla V.23-12-2026 (visita del 14-12). Falta la versión corregida (carros exclusivos, esclusas, retorno y limpieza) y una visita para validar los flujos a otros servicios y sus ascensores, observación de M. Canales. En los planos, N1 y N2 llegan solo al P2: confirmar qué ascensor se usa para P3 y P4. Responsable propuesto; el acta no lo asigna. Registro: 7.PLATAFORMAS/_DOCS/Flujos_Esterilizacion_Pabellones/2026-12-23_Acta visita flujos.",
+   "responsable": "Rodrigo Hermosilla (propuesto)",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P527",
+   "estado": "Abierto",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-24",
+   "titulo": "Carros de instrumental · estacionamiento, lavado, recepción del sucio y reemplazo de los de 1,80 m entre unidades",
+   "detalle": "Definir dónde se estacionan los carros sucios, el uso del lavado de carros (51.3, H2399) para limpios y sucios y el lugar del carro ya lavado; aclarar recepción y registro del instrumental sucio (50.5.1, H2416; requisito 1049 NTB Atención Cerrada); definir instrumental y ropa de respaldo. Prevención de Riesgos (18-12-2026) recomienda no usar los carros de 1,80 m entre unidades y comprar carros cerrados más bajos; Esterilización informa un simulacro sin problemas de altura. Responsable propuesto; el acta no lo asigna.",
+   "responsable": "Esterilización y Pabellones, con AS (propuesto)",
+   "ambito": "Puesta en Marcha"
+  },
+  {
+   "id": "P528",
+   "estado": "Esperando terceros",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-28",
+   "titulo": "ORD 1551 · respuesta de la Inspección Fiscal y la Concesionaria al traslado de 261 EMMC propios y 1.707 en comodato",
+   "detalle": "El 24-12-2026 el HDS pidió a la Inspección Fiscal, por ORD N° 1551, gestionar con la Sociedad Concesionaria el ingreso e instalación del EMMC priorizado: 73 tipologías propias (261 u.) y 105 en comodato (1.707 u.). Frente al listado V.25NOV26 van 256 de 699 u. propias y los 1.703 comodatos. El ORD no fija plazo. Hitos: (1) confirmar que el ORD y la planilla Excel llegaron a la IF; (2) reunión HDS, IF y CSSO sugerida por R. Hermosilla el 23-12; (3) completar 31 líneas sin código de recinto y 31 comodatos sin ID de contrato; (4) respuesta por equipo. Relacionados: P071, P104, P111, P170, P171. Planilla de seguimiento: 10.EQUIPAMIENTO Y TRASLADOS/4.SEGUIMIENTO/ORD_1551_2026-12-24/. Plazo propuesto para el hito 1.",
+   "plazo": "2026-12-30",
+   "responsable": "Rodrigo Hermosilla · Matías Pinto",
+   "ambito": "EMMC"
+  },
+  {
+   "id": "P529",
+   "estado": "Esperando terceros",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-28",
+   "titulo": "Integraciones TrakCare críticas (Gemco, Ingelan, Pathient y Centricity): plan para acelerarlas antes del traslado",
+   "detalle": "Corte del 22-12-2026: Gemco 12,5 %, Ingelan 20 %, Pathient 20 % y Centricity 30 %, con término probable en el primer trimestre de 2027. Gemco no tiene documento técnico de InterSystems; en Gemco, Ingelan y Pathient no ha partido el desarrollo; en Centricity falta definir el flujo de listas de espera. R. Hermosilla recomendó el 23-12 que Transformación Digital haga un informe con medidas para acelerarlas y una reunión directiva-técnica HDS–CSSO. Afecta a la trazabilidad de Esterilización, los tótems, Anatomía Patológica y el RIS-PACS. Relacionados: P065, P126, P356, P399, P433 y P434.",
+   "responsable": "Transformación Digital HDS · Rodrigo Hermosilla · seguimiento Matías Pinto",
+   "ambito": "TI"
   }
  ],
  "criticos": [
@@ -8609,7 +8699,8 @@ window.BITACORA = {
   "P502",
   "P513",
   "P514",
-  "P517"
+  "P517",
+  "P528"
  ],
  "frentes": {
   "pabellon": [

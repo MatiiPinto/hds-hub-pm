@@ -615,7 +615,7 @@ const guardarCr=()=>localStorage.setItem(KEY_CR,JSON.stringify(SG));
 const clsx=t=>String(t||'').replace(/\s+/g,'-').replace(/í/g,'i');
 const AREA_ICO={TI:'🖥️',TD:'🔌',EMMC:'🩺','Logística':'📦'};
 const AMBITO_DE={TI:'TI',TD:'TI',EMMC:'EMMC','Logística':'Otros'};
-const terminado=f=>f.tipo==='act'?(f.estado==='Completado'||f.estado==='Cancelado'):((f.avance||0)>=1);
+const terminado=f=>f.tipo==='act'?/^(Completado|Cancelado|No aplica)$/.test(f.estado):((f.avance||0)>=1);
 
 // una fila = un hito, una actividad o un paso de integración
 function filasCron(){
@@ -713,7 +713,7 @@ function renderCron(){
 }
 
 const EST_COL={'Completado':'seg-Al-dia','En ejecución':'seg-En-riesgo','En revisión':'seg-En-riesgo',
-               'No iniciado':'seg-Sin-revisar','Bloqueado':'seg-Bloqueado','En riesgo':'seg-Atrasado','Cancelado':'seg-No-aplica'};
+               'No iniciado':'seg-Sin-revisar','Bloqueado':'seg-Bloqueado','En riesgo':'seg-Atrasado','Cancelado':'seg-No-aplica','No aplica':'seg-No-aplica'};
 function filaCron(f){
   const g=SG[f.id]||{}; const est=g.estado||'Sin revisar';
   const fch=f.fecha?f.fecha.split('-').reverse().join('-'):'sin fecha';
