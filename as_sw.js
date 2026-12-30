@@ -1,6 +1,6 @@
 // as_sw.js · GENERADO por _DEV/as_app/build_as_app.py · no editar
-// Controla SOLO 50.AutorizacionSanitaria.html (scope de registro). Versión ac90b159.
-const V = 'asapp-ac90b159';
+// Controla SOLO 50.AutorizacionSanitaria.html (scope de registro). Versión 6b8d6393.
+const V = 'asapp-6b8d6393';
 const PRE = ['50.AutorizacionSanitaria.html', 'data/as_app/datos.a4f13d59.js', 'as_app.webmanifest', 'assets/as_app/icono.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(PRE)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

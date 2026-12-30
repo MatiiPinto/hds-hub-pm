@@ -97,6 +97,9 @@ body.con-nav #app{padding-bottom:calc(150px + var(--safe-b))}
 .chip.pend{border-style:dashed;opacity:.8}
 .soltar{border:2px dashed #b9cde0;border-radius:var(--r);padding:16px;text-align:center;color:var(--mute);background:#fff}
 .soltar.drag{border-color:var(--acc);background:#EEF7FC}
+/* pautas en papel */
+.mano{color:#1B3C8C;font-size:15px}.mano b{color:var(--ink);font-size:14px}.mano p{margin:8px 0 10px}.mano small{display:block;color:var(--mute);font-size:12px}.mano em{color:var(--mute);font-size:13px}
+.pp{display:flex;flex-direction:column;gap:4px;align-items:flex-end;flex:none}
 /* plano */
 .plano{position:relative;overflow:hidden;height:230px;border-radius:12px;background:#eef1f5;border:1px solid var(--line);touch-action:pan-y}
 .plano img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
@@ -153,7 +156,7 @@ details.tgs{width:100%}details.tgs>summary{list-style:none;cursor:pointer;displa
    Datos: window.ASD (paquete liviano) · window.ASR (propuesta Catymey, solo referentes, se carga al abrir Asignar).
    Backend: Apps Script v4 (token por código al correo). Mismas claves que la 39: rec|recinto|ámbito · svc|servicio|ámbito.
    Modo demostración: ?demo=1 (backend simulado en este navegador; código 123456). */
-const URLC='https://script.google.com/macros/s/AKfycbzOkdj1TkaZG7BS6NdVDx8hUKLShOqxZTI37YpCPeGRRZPGLqlqECwnhf8MhYeLNxWW-w/exec', REF_SRC='data/as_app/ref.a86e465b.js', VER='ac90b159';
+const URLC='https://script.google.com/macros/s/AKfycbzOkdj1TkaZG7BS6NdVDx8hUKLShOqxZTI37YpCPeGRRZPGLqlqECwnhf8MhYeLNxWW-w/exec', REF_SRC='data/as_app/ref.a86e465b.js', VER='6b8d6393';
 const DEMO=/[?&]demo=1/.test(location.search);
 const D=window.ASD, Q=new URLSearchParams(location.search);
 const $=id=>document.getElementById(id);
@@ -278,7 +281,7 @@ async function bajarEstados(){
     const r=await apiGet({token:SES.token});
     if(r.ok===false){if(r.error==='sesion')sesionVencida();setSync('err');return;}
     Object.entries(r.estados||{}).forEach(([k,v])=>{
-      if(k.startsWith('__'))return;
+      if(k.startsWith('__')||(k.startsWith('papel|')&&!vePapel()))return;
       if(k.startsWith('svc|')){const p=k.split('|'),c=svcCanon(p[1]);if(c&&c!==p[1]){k='svc|'+c+'|'+p.slice(2).join('|');v={...v,servicio:c};}}
       if(k.startsWith('rec|')){const p=k.split('|'),nid=(D.ridmap||{})[p[1]];if(nid&&nid!==p[1]){k=['rec',nid].concat(p.slice(2)).join('|');v={...v,recinto:nid};}}
       vistas.add(k);
@@ -392,6 +395,7 @@ function render(){
   if(v==='p')return vPauta(arg);
   if(v==='asignar')return vAsignar(arg);
   if(v==='revision')return vRevision();
+  if(v==='papel')return vPapel(arg);
   if(v==='vb')return vVistoBueno(arg);
   if(v==='normas')return vNormas(arg);
   if(v==='expediente')return vExpediente();
@@ -401,7 +405,7 @@ function pintaNav(v){
   const n=$('nav'); if(!esRef()){n.hidden=true;return;}
   n.hidden=false;
   const it=[['','🏥','Servicios'],['asignar','🧩','Asignar'],['revision','📊','Avance'],['normas','📚',FASES?'Pautas':'Normas']];
-  n.innerHTML=it.map(([k,i,t])=>`<button class="${(v||'')===k||((v==='s'||v==='r'||v==='p')&&k==='')||(v==='vb'&&k==='revision')?'on':''}" onclick="ir('#/${k}')"><i>${i}</i>${t}</button>`).join('');
+  n.innerHTML=it.map(([k,i,t])=>`<button class="${(v||'')===k||((v==='s'||v==='r'||v==='p')&&k==='')||((v==='vb'||v==='papel')&&k==='revision')?'on':''}" onclick="ir('#/${k}')"><i>${i}</i>${t}</button>`).join('');
 }
 
 /* ── login por código al correo ──────────────────────────────────────── */
@@ -978,16 +982,110 @@ function vRevision(){
   const xs=[...D.servicios.map(s=>s.n),...NIVS].map(n=>({n,a:avanceSvc(n)})).filter(x=>x.a.n).sort((a,b)=>a.a.p-b.a.p);
   const tot=xs.reduce((t,x)=>t+x.a.n,0),listas=xs.reduce((t,x)=>t+x.a.listas,0);
   titulo('Avance',listas+' de '+tot+' pautas completas');
-  $('app').innerHTML=`${vbTarjeta()}${vePapel()&&AVANCE_SRC?'<button class="btn full" onclick="informeAvance(this)">📄 Informe de avance en PDF</button><p class="sub" style="margin:6px 4px 14px">Atención Ambulatoria: hojas en papel del último corte más lo marcado después en la app.</p>':''}<p class="sub">De menor a mayor avance. Toca un servicio para ver sus recintos.</p>
+  $('app').innerHTML=`${vbTarjeta()}${vePapel()&&AVANCE_SRC?'<button class="btn full" onclick="informeAvance(this)">📄 Informe de avance en PDF</button><p class="sub" style="margin:6px 4px 14px">Atención Ambulatoria: hojas en papel del último corte más lo corregido en la app.</p><button class="btn sec full" style="margin-bottom:14px" onclick="FPAPEL=\'todas\';ir(\'#/papel\')">🔎 Revisar pautas en papel</button>':''}<p class="sub">De menor a mayor avance. Toca un servicio para ver sus recintos.</p>
     ${xs.map(x=>`<button class="item" onclick="ir('#/s/${encodeURIComponent(x.n)}')"><span class="tx"><b>${esc(nomU(x.n))}</b>
       <span class="sub">${x.a.listas} de ${x.a.n} pautas completas${SVC[x.n]&&SVC[x.n].resp.length?' · '+esc(SVC[x.n].resp[0]):''}</span></span>${ring(x.a.p)}</button>`).join('')}`;
 }
 
+/* ── pautas en papel: revisar y corregir (solo tres correos) ─────────────
+   Cada sala del corte con lo marcado y lo anotado en su hoja. Un cambio se guarda por requisito, con la clave
+   papel|código|pauta|N° y datos {v, o, h, b}: marca, observación, página de la hoja y marca que traía. Vale mientras la hoja
+   sea la misma: si se escanea una más nueva, manda el papel nuevo. Las hojas se abren desde el Drive privado. */
+const VPAPEL={C:'Sí',NC:'No',NA:'No aplica',D:'marca dudosa',P:'pendiente'}, KPAPEL={'Cumple':'ok','No cumple':'no','Falta cerrar':'warn'};
+let FPAPEL='todas', CARGA_PAPEL=null;
+async function cargaCorte(){
+  if(!window.AS_AVANCE_PAPEL){
+    if(LOCAL)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=AVANCE_SRC;s.onload=ok;s.onerror=no;document.body.appendChild(s);});
+    else{   // en la web el corte no está publicado: lo entrega el servidor desde el Drive privado, según el correo de la sesión
+      const r=await apiGet({token:SES.token,papel:1});if(r.error==='sesion'){sesionVencida();return null;}if(!r.corte)throw 0;window.AS_AVANCE_PAPEL=r.corte;}
+  }
+  await bajarEstados();return window.AS_AVANCE_PAPEL;
+}
+const clavePapel=(s,p,n)=>['papel',s.b,p,n].join('|'), basePapel=(s,h,n)=>(s.q[h.p]||{})[n]||(h.a||{})[n]||'';
+function cambioPapel(s,h,n){const e=EST[clavePapel(s,h.p,n)];return e&&e.datos&&(e.datos.h||'')===h.h&&(e.datos.v||e.datos.o)?{...e.datos,ts:e.ts,quien:e.usuario}:null;}
+/* por decidir: nota que choca con el criterio, marca dudosa o casilla abierta en una hoja ya empezada, o una marca que cambió en el corte
+   después de corregirla aquí. Se resuelve marcando, aunque sea la misma respuesta. */
+function dudaPapel(A,s,h,n){
+  const c=cambioPapel(s,h,n), b=basePapel(s,h,n);
+  if(c&&c.v)return c.b!==b?'La hoja decía «'+(VPAPEL[c.b]||'sin marcar')+'» cuando se corrigió y ahora dice «'+(VPAPEL[b]||'sin marcar')+'»: confirma la marca.':'';
+  if((h.k||{})[n])return h.k[n];
+  if(b==='D')return 'La marca de la hoja no se lee con seguridad.';
+  return h.p===s.pr&&h.h&&!A.cond.includes(n)&&(!b||b==='P')&&Object.keys(s.q[h.p]||{}).length?(b?'Quedó pendiente en la hoja.':'Quedó sin marcar en la hoja.'):'';
+}
+const reqsPapel=(A,h)=>((A.pautas[h.c]||[])[1]||[]), dudasPapel=(A,s)=>s.hj.reduce((t,h)=>t+reqsPapel(A,h).filter(r=>dudaPapel(A,s,h,r[0])).length,0);
+const pillPapel=s=>`<span class="pill ${KPAPEL[s.est]}">${s.est}</span>`, numPapel=(a,b)=>parseInt(a.n,10)-parseInt(b.n,10)||a.n.localeCompare(b.n);
+const irPapel=x=>ir('#/papel/'+encodeURIComponent(x));
+function itemPapel(A,s,sel){const d=dudasPapel(A,s);return `<button class="item ${sel?'sel':''}" data-q="${esc(nrm([s.n,s.b,s.rc,s.u].join(' ')))}" onclick="irPapel('${s.b}')"><span class="tx"><b>${esc(s.n)} · ${esc(s.rc)}</b>
+  <span class="sub">${s.b} · ${esc(s.nos.length?s.nos.map(x=>x[1]).join(' · '):s.det||s.cl)}</span></span><span class="pp">${pillPapel(s)}${d?`<span class="pill warn">${d} por decidir</span>`:''}</span></button>`;}
+async function vPapel(arg){
+  if(!vePapel())return sinAcceso();
+  const A=window.AS_AVANCE_PAPEL;
+  if(!A||(!A.salas.some(x=>x.b===arg)&&!(Date.now()-vPapel.t<60000))){   // al entrar, y al volver a una lista, baja lo que marcó la otra persona
+    if(!A){titulo('Pautas en papel');$('app').innerHTML='<div class="esq"></div><div class="esq"></div><div class="esq"></div>';}
+    vPapel.t=Date.now();
+    if(!CARGA_PAPEL)CARGA_PAPEL=cargaCorte().catch(()=>0).then(r=>{CARGA_PAPEL=null;return r;});
+    CARGA_PAPEL.then(r=>{if(!RUTA.startsWith('#/papel')||r===null)return;if(r){if(document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.id!=='bPapel')render();}
+      else if(!A)$('app').innerHTML='<div class="vacio">Las pautas en papel todavía no están disponibles aquí. Avisa a Matías.</div>';});
+    if(!A)return;
+  }
+  const S=salasAvance(A), s=S.find(x=>x.b===arg); if(s)return salaPapel(A,S,s);
+  const de=S.filter(x=>!arg||x.u===arg), F={todas:()=>1,duda:x=>dudasPapel(A,x),no:x=>x.est==='No cumple',falta:x=>x.est==='Falta cerrar',si:x=>x.est==='Cumple'}, n=k=>de.filter(F[k]).length;
+  const us=[...new Map(S.map(x=>[x.u,x.p]))], ver=de.filter(F[FPAPEL]), cta=(L,k)=>L.filter(F[k]).length;
+  titulo(arg||'Pautas en papel',A.edificio+' · corte '+A.corte);
+  const pills=L=>[['si','ok','cumplen'],['no','no','no cumplen'],['falta','warn','falta cerrar']].map(([k,c,t])=>cta(L,k)?`<span class="pill ${c}">${cta(L,k)} ${t}</span>`:'').join(' ');
+  const lista=arg||FPAPEL!=='todas';
+  const porServicio=us.filter(([u])=>de.some(x=>x.u===u)).map(([u,p],i,l)=>{const L=ver.filter(x=>x.u===u).sort(numPapel);
+    return lista?(L.length?`<h3>${esc(u)} · piso ${p} · ${L.length} ${L.length===1?'sala':'salas'}</h3>`+L.map(x=>itemPapel(A,x)).join(''):'')
+      :(i&&l[i-1][1]===p?'':`<h3>Piso ${p}</h3>`)+`<button class="item" onclick="irPapel('${esc(u)}')"><span class="tx"><b>${esc(u)}</b><span class="sub" style="white-space:normal">${pills(L)}</span></span><span class="sub">${L.length} ${L.length===1?'sala':'salas'}</span></button>`;}).join('');
+  $('app').innerHTML=`<div class="filtros" style="margin:0 0 12px">${[['todas','Todas'],['duda','Por decidir'],['no','No cumplen'],['falta','Falta cerrar'],['si','Cumplen']].map(([k,t])=>`<button class="${FPAPEL===k?'on':''}" onclick="FPAPEL='${k}';render()">${t} (${n(k)})</button>`).join('')}</div>
+    <input class="buscar" id="bPapel" placeholder="Buscar sala por N°, código o nombre…" oninput="buscaPapel(this.value)">
+    <div id="rPapel" hidden></div><div id="lPapel">${porServicio||'<div class="vacio">Nada en este filtro. 👍</div>'}</div>`;
+}
+function buscaPapel(q){const A=window.AS_AVANCE_PAPEL,k=nrm(q).trim(),r=k?salasAvance(A).filter(s=>nrm([s.n,s.b,s.rc].join(' ')).includes(k)):[];
+  $('lPapel').hidden=!!k;$('rPapel').hidden=!k;$('rPapel').innerHTML=r.slice(0,40).map(s=>itemPapel(A,s)).join('')||'<div class="vacio">Ninguna sala con ese dato.</div>';}
+const manoPapel=t=>esc(t).replace(/\u0001/g,'<em>').replace(/\u0002/g,'</em>');   // en cursiva gris: lo que aclara la transcripción, no está escrito en la hoja
+function salaPapel(A,S,s){
+  const L=S.filter(x=>x.u===s.u).sort(numPapel), i=L.indexOf(s), d=dudasPapel(A,s), ot=(x,t)=>x?`<button class="btn sec" style="flex:1" onclick="irPapel('${x.b}')">${t}</button>`:'<span style="flex:1"></span>';
+  titulo(s.n+' · '+s.rc,s.b+' · piso '+s.p+' · '+s.u);
+  const notas=h=>[...(h.x||[]).map(([w,t])=>[w||'al pie',t]),...(h.r||[]).map(t=>['revisión en terreno',t.replace(/^\[[^\]]*\]\s*/,'')])];
+  const pauta=h=>`<div style="display:flex;align-items:center;gap:8px;margin-top:20px"><h3 style="flex:1;margin:0 4px">Pauta ${h.p} · ${esc(A.pautas[h.c][0])}</h3>
+      ${h.d?`<a class="btn sec" style="text-decoration:none" target="hojaPapel" href="https://drive.google.com/file/d/${esc(h.d)}/view">📄 Ver hoja</a>`:'<span class="pill warn">Sin hoja escaneada</span>'}</div>
+    <div style="height:8px"></div>${reqsPapel(A,h).map(r=>reqPapel(A,s,h,r)).join('')}
+    ${notas(h).length?`<div class="card mano"><b>Otras anotaciones de la hoja, tal cual</b>${notas(h).map(([w,t])=>`<p><small>${esc(w)}</small>${manoPapel(t)}</p>`).join('')}</div>`:''}`;
+  $('app').innerHTML=`<div class="cols"><div class="izq solo-ancho"><h3>${esc(s.u)}</h3>${L.map(x=>itemPapel(A,x,x===s)).join('')}</div><div>
+    <div class="card">${pillPapel(s)} ${d?`<span class="pill warn">${d} por decidir</span>`:''}<p style="margin:8px 0 0">${esc(s.nos.length?'En No: '+s.nos.map(x=>x[1]).join(' · '):s.det||'Pauta completa y sin ningún No.')}</p></div>
+    ${s.hj.map(pauta).join('')}
+    <div style="display:flex;gap:8px;margin-top:16px">${ot(L[i-1],'‹ '+esc((L[i-1]||{}).n))}${ot(L[i+1],esc((L[i+1]||{}).n)+' ›')}</div></div></div>`;
+}
+function reqPapel(A,s,h,[n,t,cr]){
+  const c=cambioPapel(s,h,n), b=basePapel(s,h,n), v=((s.hoy||{})[h.p]||{})[n]||b, otra=v!==b&&!(c&&c.v===v), or=(h.o||{})[n], du=dudaPapel(A,s,h,n), a=`'${s.b}','${h.p}','${n}'`;
+  const papel=or?`En la hoja: ${esc(or[0])} · Revisión del ${esc(or[1])}: ${VPAPEL[b]}`:`En papel: ${h.h?VPAPEL[b]||'sin marcar':'sin hoja'}`;
+  return `<div class="req ${/^(C|NC|NA)$/.test(v)?v:''}" id="q${esc(h.p+'_'+n).replace(/\W/g,'_')}"><div class="t"><span class="n">${esc(n)}.</span>${esc(t)}${cr?`<div class="crit"><b>Criterio:</b> ${esc(cr)}</div>`:''}</div>
+    ${(h.t||{})[n]?`<div class="mano"><p><small>anotado a mano</small>${manoPapel(h.t[n])}</p></div>`:''}
+    ${du?`<p><span class="pill warn">Por decidir</span> <span class="sub">${esc(du)}</span></p>`:''}
+    <div class="est">${['C','NC','NA'].map(k=>`<button class="${k} ${v===k?'on':''}" aria-pressed="${v===k}" onclick="marcaPapel(${a},'${k}')">${{C:'SÍ',NC:'NO',NA:'NO APLICA'}[k]}</button>`).join('')}</div>
+    <div class="adj"><span class="sub" style="flex:1 1 ${c&&c.v?200:110}px">${papel}${c&&c.v?` · <b>${c.v===b?'Confirmado':'Ahora: '+VPAPEL[c.v]}</b> · ${esc(c.quien)} · ${new Date(c.ts).toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}`:''}${otra?` · <b>Cotejo en la app: ${VPAPEL[v]}</b>`:''}</span>
+      ${c&&c.v?`<button class="mini" onclick="marcaPapel(${a},'')">↩ Volver al papel</button>`:''}${c?'':`<button class="mini" onclick="this.closest('.req').querySelector('textarea').hidden=false;this.hidden=true">✎ Observación</button>`}</div>
+    <textarea class="obs" ${c?'':'hidden'} placeholder="Observación (opcional)" onchange="obsPapel(${a},this.value)">${esc(c&&c.o||'')}</textarea></div>`;
+}
+function guardaPapel(b,p,n,f){
+  const s=window.AS_AVANCE_PAPEL.salas.find(x=>x.b===b), h=s.hj.find(x=>x.p===p), c=cambioPapel(s,h,n)||{}, d={v:c.v||'',o:c.o||'',h:h.h,b:c.v?c.b:basePapel(s,h,n)}; f(d,s,h);
+  if(!d.v&&!d.o&&!EST[clavePapel(s,p,n)])return;
+  encolar(clavePapel(s,p,n),'REVISION EN PAPEL',s.b,p,d,d.v?100:0);
+}
+function marcaPapel(b,p,n,v){
+  const id='q'+(p+'_'+n).replace(/\W/g,'_'), y=$(id).getBoundingClientRect().top;
+  guardaPapel(b,p,n,(d,s,h)=>{const base=basePapel(s,h,n), act=((salasAvance({...window.AS_AVANCE_PAPEL,salas:[s]})[0].hoy||{})[p]||{})[n]||base;   // tocar la marca del papel deshace el cambio, salvo que haya que confirmarla
+    d.v=!v?'':v===d.v?(dudaPapel(window.AS_AVANCE_PAPEL,s,h,n)?v:''):v===base&&!(h.k||{})[n]&&(d.v||act===base)?'':v;d.b=base;});
+  render();window.scrollBy(0,$(id).getBoundingClientRect().top-y);
+}
+function obsPapel(b,p,n,t){guardaPapel(b,p,n,d=>{d.o=t.trim();});}
+
 /* ── informe de avance en PDF ────────────────────────────────────────────
    Sale de las hojas en papel del último corte (SHARED_DATA/as_avance_papel.js, lo genera exporta_app.py) más lo que se
-   haya marcado en la app después de ese corte. Mismo criterio del informe 12: No cumple = al menos un No · Cumple = pauta
+   haya corregido en «Revisar pautas en papel» o marcado en la app después de esa hoja. Mismo criterio del informe 12: No cumple = al menos un No · Cumple = pauta
    completa sin No · Falta cerrar = lo demás; 84 y 85 no impiden cerrar. El PDF se arma aquí, sin bibliotecas ni red. */
-const AVANCE_SRC='SHARED_DATA/as_avance_papel.js?v=eea9c64c', ANCHOS=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+const AVANCE_SRC='SHARED_DATA/as_avance_papel.js?v=ce21b064', ANCHOS=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
 function PDFdoc(pie){
   const W=612,H=936,M=34,pag=[]; let y=0;
   const X={'–':150,'—':151,'…':133,'“':147,'”':148,'’':146,'‘':145,'•':149};
@@ -1017,18 +1115,19 @@ function PDFdoc(pie){
       s+=`xref\n0 ${ob.length+1}\n0000000000 65535 f \n${of.map(k=>String(k).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size ${ob.length+1}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
       return new Blob([Uint8Array.from(s,ch=>ch.charCodeAt(0))],{type:'application/pdf'});}};
 }
-/* salas del corte con lo marcado después en la app: el registro de la app manda sobre la hoja, requisito por requisito */
+/* salas del corte con lo cambiado en la app: la revisión de la hoja (papel|) y el cotejo normal (rec|) posterior a esa hoja; manda lo último */
 function salasAvance(A){
-  const corte=new Date(A.hora), corto=(n,t)=>n+' '+(A.breve[n]||(t.length>62?t.slice(0,60).trim()+'…':t));
+  const corto=(p,n,t)=>n+' '+((p==='2.1'||p==='2.2')&&A.breve[n]||(t.length>62?t.slice(0,60).trim()+'…':t));
   return A.salas.map(s=>{
-    if(!s.rid)return s; const q={},tx=[...s.tx]; let toca=0;
-    Object.keys(s.q).forEach(pid=>{q[pid]={...s.q[pid]};((PAU[pid]||[])[7]||[]).forEach(a=>{const e=EST['rec|'+s.rid+'|'+a];
-      if(!e||!e.datos||!e.ts||new Date(e.ts)<=corte)return;
-      AMB[a][4].forEach(r=>{const v=e.datos['r'+r[0]],o=(e.datos['obs_r'+r[0]]||'').trim();if(v){toca=1;q[pid][r[0]]=v;}if(v==='NC'&&o)tx.push('App, req. '+nro(r)+': '+o);});});});
-    if(!toca)return s;
-    const reqs=pid=>((PAU[pid]||[])[7]||[]).flatMap(a=>AMB[a][4]), nos=Object.keys(q).flatMap(pid=>reqs(pid).filter(r=>q[pid][r[0]]==='NC').map(r=>[pid,corto(nro(r),r[1])]));
-    const ab=reqs(s.pr).filter(r=>!q[s.pr][r[0]]&&!A.cond.includes(String(r[0])));
-    return {...s,nos,tx,app:1,est:nos.length?'No cumple':ab.length?'Falta cerrar':'Cumple',det:nos.length||!ab.length?'':'Casillas abiertas: '+ab.map(r=>corto(nro(r),r[1])).join(' · ')};});
+    const q={},tx=[...s.tx]; let app=0;
+    s.hj.forEach(h=>{const m=q[h.p]={...s.q[h.p]},fe={},rs=reqsPapel(A,h),pon=(n,v,o)=>{if(v&&v!==m[n]){app=1;m[n]=v;}if(m[n]==='NC'&&o)tx.push('App, req. '+n+': '+o);};
+      if(s.rid)((PAU[h.p]||[])[7]||[]).forEach(a=>{const e=EST['rec|'+s.rid+'|'+a],t=e&&new Date(e.ts);if(!e||!e.datos||!(t>new Date(A.desde)&&t>new Date(h.f||0)))return;
+        AMB[a][4].forEach(r=>{const n=String(nro(r)),v=e.datos['r'+r[0]];if(v&&rs.some(x=>x[0]===n)){fe[n]=t;pon(n,v,(e.datos['obs_r'+r[0]]||'').trim());}});});
+      rs.forEach(([n])=>{const c=cambioPapel(s,h,n);if(c&&!(fe[n]>new Date(c.ts)))pon(n,c.v,c.o);});});
+    if(!app)return tx.length>s.tx.length?{...s,tx}:s;
+    const nos=s.hj.flatMap(h=>reqsPapel(A,h).filter(([n])=>q[h.p][n]==='NC').map(([n,t])=>[h.p,corto(h.p,n,t)]));
+    const ab=s.hj.filter(h=>h.p===s.pr).flatMap(h=>reqsPapel(A,h)).filter(([n])=>!q[s.pr][n]&&!A.cond.includes(n));
+    return {...s,hoy:q,nos,tx,app,est:nos.length?'No cumple':ab.length?'Falta cerrar':'Cumple',det:nos.length||!ab.length?'':'Casillas abiertas: '+ab.map(([n,t])=>corto(s.pr,n,t)).join(' · ')};});
 }
 function pdfAvance(A){
   const S=salasAvance(A), F=S.filter(s=>s.pr==='2.1'||s.pr==='2.2'), O=S.filter(s=>!F.includes(s)), E=['Cumple','No cumple','Falta cerrar'];
@@ -1062,10 +1161,7 @@ function pdfAvance(A){
 async function informeAvance(b){
   b.disabled=true;
   try{
-    if(LOCAL){if(!window.AS_AVANCE_PAPEL)await new Promise((ok,no)=>{const s=document.createElement('script');s.src=AVANCE_SRC;s.onload=ok;s.onerror=no;document.body.appendChild(s);});}
-    else{   // en la web el corte no está publicado: lo entrega el servidor desde el Drive privado, según el correo de la sesión
-      const r=await apiGet({token:SES.token,papel:1});if(r.error==='sesion')return sesionVencida();if(!r.corte)throw 0;window.AS_AVANCE_PAPEL=r.corte;}
-    await bajarEstados();
+    if(await cargaCorte()===null)return;
     const A=window.AS_AVANCE_PAPEL,f=new Date(),p=n=>String(n).padStart(2,'0'),nom=`Avance ${A.edificio} · ${p(f.getDate())}-${p(f.getMonth()+1)}-${f.getFullYear()} ${p(f.getHours())}.${p(f.getMinutes())}.pdf`,blob=pdfAvance(A);
     const file=new File([blob],nom,{type:'application/pdf'});
     if(matchMedia('(display-mode: standalone)').matches&&navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file]}).catch(()=>{});   // en la app instalada del celular no hay carpeta de descargas
