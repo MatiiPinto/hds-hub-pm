@@ -17,7 +17,12 @@
 // Brignardello (dejó la coordinación en oct-2026). Para sumar o quitar a alguien, editar sólo esta lista.
 var PM_EQUIPO = ['mpinto', 'msepulveda', 'lperez', 'mcanales', 'faraya', 'jpacheco', 'csepulveda',
                  'rvargas', 'mrivera', 'cpoch', 'crivera'];
+// Revisión de Autorización Sanitaria (30-12-2026): los únicos que ven la 57. Entran con su usuario y una clave propia
+// que valida el servidor de AS (Apps Script v5, CLAVES_HUB). Para sumar a alguien: aquí y en ese servidor.
+var AS_REVISION = ['mpinto', 'mcanales', 'csepulveda'];
 window.PM_CONFIG = {
+  AS_REVISION: AS_REVISION,
+  AS_URL: 'https://script.google.com/macros/s/AKfycbzOkdj1TkaZG7BS6NdVDx8hUKLShOqxZTI37YpCPeGRRZPGLqlqECwnhf8MhYeLNxWW-w/exec',
   LOG_URL: 'https://script.google.com/macros/s/AKfycbx-v6nDDB2YLNszxh3qg5eWJcxtKrBTlzKK1f91OQwV1NKAm6zKBQ6J_fBJvL9jrEA_/exec', /*__PM_LOG_URL__*/
   // Armador de Pautas (etapa 2): backend Apps Script propio (ver _setup/Code_pautas.gs)
   PAUTAS_URL: 'https://script.google.com/macros/s/AKfycby-FekqC8Lo1FimauntBJKmloeUrCD5NroP63LbwIdM0LxRVqRwf1JXuHVNqyjlrhsX/exec', /*__PM_PAUTAS_URL__*/
@@ -97,6 +102,7 @@ window.PM_CONFIG = {
     // incluye contrapartes externas (SSMO, AIF). Lo revisan Ivana Milio y Dan Hebel (Farmacia)
     '47.ProcesoQuirurgico.html': ['mpinto', 'imilio', 'dhebel'],
     // Gestión interna de PM: no la ven contrapartes externas (SSMO, AIF) ni otras unidades
+    '57.AutorizacionSanitariaNHDS.html': AS_REVISION,
     '14.Bitacora.html': PM_EQUIPO,
     '52.PresentacionPM.html': PM_EQUIPO
   },
@@ -234,7 +240,7 @@ function pmSoloDestino(u){ var L = ((window.PM_CONFIG || {}).SOLO || {})[u]; ret
 function pmLogout(){
   var s = pmSession();
   if (s) pmLog('logout', 'index');
-  localStorage.removeItem('pm_session');
+  localStorage.removeItem('pm_session'); ['as57_ses', 'as57_est'].forEach(function(k){ localStorage.removeItem(k); });
   location.href = 'index.html';
 }
 

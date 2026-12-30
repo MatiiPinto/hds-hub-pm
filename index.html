@@ -7,7 +7,7 @@
 <title>HUB Puesta en Marcha · HDS</title>
 <!-- Generado por _DEV/deploy_web_pm.py desde _DEV/hub_v2/HUB_PM_v2.html. No editar a mano. -->
 <link rel="icon" href="Logos%20HUB-HDS/favicon-nhds-amarillo-64.png"><link rel="apple-touch-icon" href="Logos%20HUB-HDS/favicon-nhds-amarillo-512.png"><meta name="theme-color" content="#1D2D5B">
-<link rel="stylesheet" href="assets/hub/v2.css?v=362a5e34"><link rel="stylesheet" href="assets/hub/hub.css?v=92e08f31">
+<link rel="stylesheet" href="assets/hub/v2.css?v=362a5e34"><link rel="stylesheet" href="assets/hub/hub.css?v=61c053d3">
 <style>:root{--acento:#f2b705;--acento-t:#8a6200;--luz:rgba(242,183,5,.16);--luz2:rgba(242,183,5,.42)}</style>
 </head>
 <body>
@@ -48,18 +48,17 @@
   <label>Usuario<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>Clave<input name="p" type="password" autocomplete="current-password" required></label>
   <button class="bt pri">Ingresar</button><p>Acceso para el equipo de Puesta en Marcha. Cada ingreso queda registrado con usuario, fecha, hora e IP.</p></form></div>
 
-<script src="pm_config.js?v=b1b7200c"></script>
+<script src="pm_config.js?v=8ae89797"></script>
 <script>const RAIZ = '';</script>
 <script src="SHARED_DATA/documentos_unidades.js?v=038e3c5a"></script><script src="SHARED_DATA/accesos_pm.js?v=1df5c14a"></script>
 <script src="assets/hub/v2.js?v=7a210002"></script><script src="assets/hub/hub.js?v=d40d3eb6"></script><script src="assets/hub/documentos.js?v=41207850"></script>
 <script>
 const LG = RAIZ + 'Logos%20HUB-HDS/';
 const PLAT = [
+  { g: 'Autorización Sanitaria', h: '57.AutorizacionSanitariaNHDS.html', n: 'Autorización Sanitaria', d: 'Hojas aplicadas, cumplimiento e informes', k: 'as pautas seremi cotejo terreno gantt', img: RAIZ + 'assets/hub/autsanitaria.jpg', ic: 'sello' },
   { h: '1.QuirurBox.html', n: 'QuirurBox · Instrumental', d: 'Instrumental quirúrgico del Nuevo HDS', k: 'cajas pinzas quirurgico', img: LG + 'banner-quirurbox.jpg', ic: 'caja' },
   { h: '2.EquiBox.html', n: 'EquiBox · Equipamiento', d: 'Equipamiento médico del Nuevo HDS', k: 'equipos medicos emmc', img: LG + 'banner-equibox.jpg', ic: 'caja' },
   { h: 'AtlasWeb.html', n: 'Atlas HDS · Planos', d: 'Planos y recintos del Nuevo HDS', k: 'cabida mapa 3d', img: LG + '7.AtlasHDS.png', ic: 'mapa' },
-  { g: 'Autorización Sanitaria', h: '50.AutorizacionSanitaria.html', n: 'Cotejo de Autorización Sanitaria', d: 'App única, con enlace por servicio', k: 'as pautas seremi', ic: 'sello' },
-  { g: 'Autorización Sanitaria', h: '39.ASTerreno.html', n: 'AS · avanzado', d: 'Cotejo sobre el plano del Atlas', k: 'autorizacion sanitaria terreno pautas', ic: 'mapa' },
   { g: 'Equipamiento, pabellón y esterilización', h: '4.FarmaBox.html', n: 'FarmaBox', d: 'Paquetes quirúrgicos e insumos', k: 'farmacia medicamentos', ic: 'caja' },
   { g: 'Equipamiento, pabellón y esterilización', h: '47.ProcesoQuirurgico.html', n: 'Proceso Quirúrgico', d: 'Etapas, hitos y pendientes', k: 'pabellon cirugia', ic: 'nodos' },
   { g: 'Equipamiento, pabellón y esterilización', h: '36.FlujosEsterilizacion.html', n: 'Flujos Esterilización', d: 'Recorrido de carros con Pabellones', k: 'sucio limpio esteril', ic: 'flujo' },
@@ -82,7 +81,7 @@ const PLAT = [
   { s: 1, h: '32.MetricasWeb.html', n: 'Interés web público', d: 'Visitas del HUB público', k: 'metricas', ic: 'barras' },
 ];
 // Mismos permisos que ya existen en Drive. La puerta de cada plataforma sigue siendo pm_gate.js
-const VE_PAPEL = ['mpinto', 'mcanales', 'csepulveda'], VE_GANTT = [...VE_PAPEL, 'msepulveda', 'cpoch'];
+const VE_PAPEL = PM_CONFIG.AS_REVISION, VE_GANTT = [...VE_PAPEL, 'msepulveda', 'cpoch'];
 
 function abre() {
   const u = pmSession().u, pm = PM_EQUIPO.includes(u), papel = VE_PAPEL.includes(u), R = PM_CONFIG.RESTRINGIDAS || {}, B = (PM_CONFIG.BLOQUEADAS || {})[u] || [], P = PLAT.filter(p => (!R[p.h] || R[p.h].includes(u)) && !B.includes(p.h));
@@ -94,11 +93,11 @@ function abre() {
     links: [['1.QuirurBox.html', 'Qr', 'QuirurBox'], ['2.EquiBox.html', 'Eq', 'EquiBox'], ['AtlasWeb.html', 'At', 'Atlas HDS']].map(l => [RAIZ + l[0], l[1], l[2]]),
     extra: `<button id="idea" aria-label="Sugerencias"><svg ${TRAZO}>${ICO.idea}</svg><span class="tip">Sugerencias</span></button>`, nota: 'Hospital del Salvador · Ingeniería Biomédica Hospitalaria · Puesta en Marcha' });
   $$('.rail>a:not(.logo)').forEach(a => a.classList.add('lk'));
-  $('#idea').onclick = () => HUB.sugerencias(PM_CONFIG.LOG_URL, 'hub-pm', u); $('#salir').onclick = () => { pmLog('logout', 'index'); localStorage.removeItem('pm_session'); location.reload(); };
+  $('#idea').onclick = () => HUB.sugerencias(PM_CONFIG.LOG_URL, 'hub-pm', u); $('#salir').onclick = () => { pmLog('logout', 'index'); ['pm_session', 'as57_ses', 'as57_est'].forEach(k => localStorage.removeItem(k)); location.reload(); };
 
   const it = p => `<a class="it" href="${RAIZ + p.h}" data-plat="${p.h}"><span class="ic"><svg ${TRAZO}>${ICO[p.ic]}</svg></span><span class="tx"><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span></a>`;
-  $('#seg').innerHTML = P.filter(p => p.s).map(it).join(''); $('#ppal').innerHTML = P.filter(p => p.img).map(HUB.banner).join('');
-  $('#todas').innerHTML = [...new Set(P.map(p => p.g).filter(Boolean))].map(g => `<h3 class="gt">${g}</h3><div class="apps">${P.filter(p => p.g === g).map(HUB.tile).join('')}</div>`).join('');
+  $('#seg').innerHTML = P.filter(p => p.s).map(it).join(''); $('#ppal').className = 'plat-grid ' + (papel ? 'duo' : 'tres'); $('#ppal').innerHTML = P.filter(p => p.img).map(HUB.banner).join('');
+  $('#todas').innerHTML = [...new Set(P.filter(p => !p.img).map(p => p.g).filter(Boolean))].map(g => `<h3 class="gt">${g}</h3><div class="apps">${P.filter(p => p.g === g).map(HUB.tile).join('')}</div>`).join('');
 
   // Planillas y presentaciones: el botón «Planillas» del 🔴. Cada quien ve lo que ya puede abrir en Drive
   const acc = x => `<div class="doc"><div class="abre"><b>${esc(x.n)}</b><small class="lug">${esc(x.d)} · ${esc(x.f)}</small></div>
@@ -154,7 +153,8 @@ function abre() {
   if (papel) $('#papelU').innerHTML = X.filter(x => x.pp).map(x => `<a class="rc" href="${DOCS.dir(x.pp)}" target="_blank" rel="noopener"><b>${esc(x.sig || x.nom)}</b> ${x.lugar}</a>`).join(''); else $('#papel').remove();
 }
 // Ingreso: misma lógica del HUB vigente (clave con hash, accesos con vencimiento, acceso único y ?next=)
-$('.ingreso form').onsubmit = async e => { e.preventDefault(); const f = e.target, u = f.u.value.trim().toLowerCase(), C = PM_CONFIG, ok = C.USERS[u] && C.USERS[u] === await pmHash(u, f.p.value), err = t => $('.ingreso .err').textContent = t;
+$('.ingreso form').onsubmit = async e => { e.preventDefault(); const f = e.target, u = f.u.value.trim().toLowerCase(), C = PM_CONFIG, err = t => $('.ingreso .err').textContent = t; let ok = C.USERS[u] && C.USERS[u] === await pmHash(u, f.p.value);
+  if (!ok && C.AS_REVISION.includes(u)) { err('Revisando…'); try { const r = await (await fetch(C.AS_URL, { method: 'POST', body: JSON.stringify({ accion: 'entrar', u, clave: f.p.value }) })).json(); ok = !!r.token; if (ok) localStorage.setItem('as57_ses', JSON.stringify({ token: r.token, u: r.u, nombre: r.nombre, expira: r.expira })); else if (/Espera/.test(r.error)) return err(r.error); } catch (x) { return err('Sin señal con el servidor. Intenta de nuevo.'); } err(''); }
   if (!ok) { pmLog('login_fallido:' + (/\d{4,}/.test(u) ? '(número oculto)' : u), 'index'); return err('Usuario o clave incorrectos'); }
   if (!pmVigente(u) || pmUsoAgotado(u)) { pmLog('login_vencido', 'index'); return err('Tu acceso era temporal y ya venció. Escríbele a Matías si lo necesitas de nuevo.'); }
   pmSetSession(u); pmLog('login', 'index'); const solo = pmSoloDestino(u); if (solo) return location.href = RAIZ + solo[0];
