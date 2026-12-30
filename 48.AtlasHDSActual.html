@@ -627,9 +627,8 @@ svg.ubic-mode > :not(.ubic-layer):not(.nav-layer){display:none !important}
 .bim-undo:hover{background:var(--accent-600);color:#fff}
 /* jardines (imagen entre el plano y las cajas) y esculturas (marcador + ficha flotante) */
 #jardinImg{position:absolute;pointer-events:none;user-select:none;image-rendering:auto}
-/* predio: blanco hasta la reja BAJO el plano en todos los pisos (z-index −1 en #imgWrap); 🛣 P1: pavimentos SOBRE el plano */
+/* predio: blanco hasta la reja BAJO el plano en todos los pisos (z-index −1 en #imgWrap) */
 #predioBase{position:absolute;z-index:-1;pointer-events:none;overflow:visible}
-#extImg{position:absolute;pointer-events:none;user-select:none;image-rendering:auto}
 .laminaImg{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none;user-select:none;max-width:none}
 #lamFichaBody .lf-opc{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:var(--fs-xs);color:var(--text-2)}
 #lamFichaBody .lf-opc button{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:var(--fs-xs)}
@@ -844,6 +843,9 @@ body.view-only #dkPmCentral,body.view-only #dkPmDelta,body.view-only #backupBadg
 .fk-inst-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
 .fk-inst-chip{border:1px solid #cfdcea;background:#f5f9fd;border-radius:7px;padding:2px 8px;font-size:12px}
 .fk-inst-chip b{font-size:13px}
+.fk-inst-chip.gas{border-color:#8a94a0;font-weight:600;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fk-inst-chip.gas.banda{padding-left:17px}
+.fk-inst-chip.gas i{color:inherit;opacity:.85}
 .fk-inst-chip i{font-style:normal;font-size:10px;color:var(--text-2)}
 .fk-inst-obs{font-size:11px;color:#6b4f00;background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:5px 8px;margin-bottom:6px}
 .fk-inst-fte{font-size:10px;color:var(--text-2);margin-top:4px}
@@ -1259,7 +1261,7 @@ window.addEventListener('DOMContentLoaded',()=>{
       <button class="tb-btn" id="btnDupMueble" onclick="toggleStampMode()" style="display:none" title="Duplicar mobiliario: recorta un trozo del plano (como una captura de pantalla) y lo estampa como copia dentro del recinto, para proponer más puestos con el mismo mueble. La copia se mueve arrastrándola y se elimina con doble clic.">🪑 Duplicar mueble</button>
       <button class="tb-btn" id="btnServPuestos" onclick="openServPuestos()" style="display:none" title="Ver todos los puestos asignados del servicio: en cantidad o con el nombre de cada funcionario">👥 Puestos del servicio</button>
       <button class="tb-btn tog" id="btnBoxVis" onclick="cycleBoxVis()" title="Ver u ocultar las cajas dibujadas y su información (para ver el plano de fondo)">👁 Cajas</button>
-      <button class="tb-btn tog" id="btnJardines" onclick="toggleJardines()" title="Mostrar u ocultar los jardines y las esculturas del piso 1 (lámina de Paisajismo PAI-PL-GEN-X-P-E-081, calibrada contra el plano). Pasa el mouse por una 🗿 para ver su ficha y fechas de traslado.">🌳 Jardines</button>
+      <button class="tb-btn tog" id="btnJardines" onclick="toggleJardines()" title="Mostrar u ocultar todas las áreas verdes y las esculturas del piso 1 (láminas de Paisajismo PAI-002 y PAI-081, calibradas contra el plano). Pasa el mouse por una 🗿 para ver su ficha y su traslado.">🌳 Jardines</button>
       <button class="tb-btn tog" id="btnPlanJun" onclick="togglePlanJun()" title="Planos de circulación jun-2026: zonas de cambio (magenta, con su N°), recintos nuevos aún sin dibujar, accesos y núcleos verticales, calibrados contra el plano del Atlas (no cambia el plano de fondo).">🧭 Planos jun</button>
       <button class="tb-btn tog" id="btnDwgObj" onclick="toggleDwgObj()" title="Objetos de los DWG de coordinación (may-2026): equipamiento clínico, mobiliario, mobiliario adosado, correo neumático y ascensores en su posición (punto de inserción Revit). Referencia: el catálogo EMMC/MNC manda. Se ve dentro de un servicio.">📦 Objetos DWG</button>
       <button class="tb-btn tog" id="btnLaminas" onclick="toggleLaminas()" title="Mostrar u ocultar las láminas de proyecto del piso (Droguería ISP en el P-1), calibradas contra el plano.">📄 Láminas</button>
@@ -4632,7 +4634,7 @@ function _sincPend(){ return _sincOn()?FLOORS.flatMap(fl=>fl.areas.filter(a=>aSh
 // y Comercio 11 en el servicio vecino, porque el suyo aún no tenía recintos (p.solo): esos se devuelven juntos; el resto, uno a uno.
 function _recServPend(){
   const out=[], R=nameState.recintosRev||{}, cr=(A,B)=>A.reduce((t,p)=>t+B.reduce((u,q)=>u+Math.max(0,Math.min(p.x+p.w,q.x+q.w)-Math.max(p.x,q.x))*Math.max(0,Math.min(p.y+p.h,q.y+q.h)-Math.max(p.y,q.y)),0),0);
-  if(!hayEscenarios()) FLOORS.forEach(fl=>fl.areas.forEach(a=>{ const ea=aShapes(a); if(ea.length) (a.rooms||[]).forEach(r=>{ const sh=rShapes(r); if(!sh.length) return;
+  if(!hayEscenarios()) FLOORS.forEach(fl=>fl.areas.forEach(a=>{ const ea=aShapes(a); if(ea.length) (a.rooms||[]).forEach(r=>{ const sh=rShapes(r); if(!sh.length || /^cafeter/i.test(rName(r.id)||'')) return;   // cafetines de las salas de espera: Matías no los considera por ahora (29-12)
     const m=sh.reduce((t,q)=>t+q.w*q.h,0)*.5; if(cr(sh,ea)>=m) return;
     const o=fl.areas.map(z=>[z,z===a?0:cr(sh,aShapes(z))]).sort((p,q)=>q[1]-p[1])[0]; if(!o||o[1]<=m) return; const code='recserv|'+r.id+'|'+o[0].id; if(R[code]) return;
     const b=bounds(sh); out.push({code,fid:fl.id,rid:r.id,de:a.id,a:o[0].id,solo:!(o[0].rooms||[]).some(z=>rShapes(z).length),x:b.x+b.w/2,y:b.y+b.h/2}); }); }));
@@ -4813,7 +4815,7 @@ const applyT = () => { imgWrap.style.transform=`translate(${S.ox}px,${S.oy}px) s
 
 // ═══ JARDINES Y ESCULTURAS (capa del piso 1) ═════════════════════════════════
 // Siembra SHARED_DATA/paisajismo.js (la genera _DEV/build_paisajismo_p1.py desde
-// la lámina PAI-PL-GEN-X-P-E-081, registrada por imagen contra el plano: residuo
+// las láminas PAI-PL-GEN-X-P-E-002 (áreas verdes de todo el predio, desde el 29-12-2026) y 081, registrada por imagen contra el plano: residuo
 // mediano 0,8 px). Los jardines son una imagen transparente ENTRE el plano y las
 // cajas: se ven en el terreno blanco y a través de las áreas de vista 1. Las
 // esculturas son marcadores de tamaño fijo en pantalla; al pasar el mouse
@@ -4840,7 +4842,7 @@ function _escTip(e,ev){
   t.innerHTML='<div class="et-t">🗿 '+esc(e.n)+' · '+esc(e.nombre)+'</div>'
     +(e.desc?'<div class="et-d">'+esc(e.desc)+'</div>':'')
     +(e.ficha?'<div class="et-f">'+esc(e.ficha)+'</div>':'')
-    +(e.traslado?'<div class="et-tr">🚚 <b>Traslado 2026:</b> '+esc(e.traslado)+'</div>':'')
+    +(e.traslado?'<div class="et-tr">'+(e.estado==='ejecutado'?'✅ <b>Traslado ejecutado:</b> ':'🚚 <b>Traslado 2026:</b> ')+esc(e.traslado)+'</div>':'')
     +'<div class="et-src">'+esc(P.fuente||'')+(e.anclada==='basamento'?' · ubicada en su basamento':' · ubicada por la flecha del rótulo')+'</div>';
   t.style.display='block';
   const w=t.offsetWidth||320, h=t.offsetHeight||160;
@@ -4873,7 +4875,7 @@ function _jardinesSync(){
     const b=document.getElementById('btnCorreoN'); if(b) b.classList.toggle('active',S.correoN!==false); }
   const P=_pais(), on=!!P && S.jardines!==false;
   { const b=document.getElementById('btnJardines'); if(b){ b.classList.toggle('active',S.jardines!==false); b.classList.toggle('dis',!P);
-      b.title=P?'Mostrar u ocultar los jardines y las esculturas de este piso (lámina de Paisajismo, calibrada contra el plano). Pasa el mouse por una 🗿 para ver su ficha y fechas de traslado.'
+      b.title=P?'Mostrar u ocultar todas las áreas verdes y las esculturas de este piso (láminas de Paisajismo, calibradas contra el plano). Pasa el mouse por una 🗿 para ver su ficha y su traslado.'
                :'Jardines y esculturas: por ahora sólo hay lámina de paisajismo para el piso 1'; } }
   let im=document.getElementById('jardinImg');
   if(on){
@@ -5355,6 +5357,8 @@ const AREA_TONES = [
 // SERVICIOS CONCESIONADOS: único tono CÁLIDO + borde segmentado. Al ser el
 // único cálido de la paleta se reconocen de un vistazo entre los clínicos.
 const AREA_TONE_CONC = {fill:'rgba(217,119,6,.20)', stroke:'#b45309', dash:'30 14'};
+// PUNTOS DE GUARDIA (porterías, parte de la concesión): el mismo tono cálido acentuado a rojo (Matías, 29-12-2026).
+const AREA_TONE_GUARD = {fill:'rgba(220,38,38,.34)', stroke:'#b91c1c', dash:'30 14'};
 // LOCALES COMERCIALES (parte de la concesión): fucsia con borde segmentado —
 // el segundo tono cálido reservado de la paleta, distinguible de un vistazo
 // tanto de los servicios clínicos (fríos) como del ámbar concesionado.
@@ -5746,7 +5750,7 @@ function openEscImpacto(){
 }
 
 const LOCAL_PAT=/local(es)?\s*comercial|kiosco|quiosco|cajero|banco(?!\s+de\s+sangre)|peluquer|barber|tienda|minimarket|m[aá]quinas?\s*(expendedora|de\s*caf[eé])|fotocopiado|cafeter[ií]a\s*comercial/i;
-const CONC_PAT=/\(\s*sc\s*\)|casino|alimentac|aseo\b|lavander|roper[ií]a|seguridad|vigilanc|estacionam|residuo|\breas\b|cafeter|jard[ií]n infantil|sala cuna|mantenci[oó]n|mantenimiento/i;
+const CONC_PAT=/\(\s*sc\s*\)|casino|alimentac|aseo\b|lavander|roper[ií]a|seguridad|vigilanc|estacionam|residuo|\breas\b|cafeter|jard[ií]n infantil|sala cuna|mantenci[oó]n|mantenimiento|^\s*porter[ií]a/i;
 // Marca de concesionado: override explícito del usuario > heurística por nombre.
 function esConcesionado(areaId){
   const f=(nameState.conc||{})[areaId];
@@ -5754,6 +5758,8 @@ function esConcesionado(areaId){
   // Los locales comerciales son parte de los servicios concesionados.
   return CONC_PAT.test(aName(areaId)||'') || esLocalComercial(areaId);
 }
+// Punto de guardia: el servicio concesionado que se llama «PORTERIA…» (cabina, baño y bodega de los guardias).
+function esPorteria(areaId){ return /^\s*porter[ií]a/i.test(aName(areaId)||'') && esConcesionado(areaId); }
 // Marca de LOCAL COMERCIAL: override explícito > heurística por nombre.
 function esLocalComercial(areaId){
   const f=(nameState.localCom||{})[areaId];
@@ -5775,7 +5781,7 @@ function setConcesionado(areaId,val,nombre){
 let _areaCol=null;
 function areaColorMap(fl){
   if(_areaCol && _areaCol._fl===fl.id) return _areaCol;
-  const its=fl.areas.map(a=>({id:a.id,sh:aShapes(a)})).filter(o=>o.sh.length)
+  const its=fl.areas.filter(a=>!esPorteria(a.id)).map(a=>({id:a.id,sh:aShapes(a)})).filter(o=>o.sh.length)   // las porterías tienen tono propio: no corren los colores vecinos
                     .map(o=>({id:o.id,b:bounds(o.sh)}));
   const GAP=90;
   const cerca=(p,q)=>!(p.b.x+p.b.w+GAP<q.b.x||q.b.x+q.b.w+GAP<p.b.x||
@@ -6190,7 +6196,7 @@ function renderSVG(){
     if(_dmOn){ try{ _dmLayer(); }catch(e){ console.warn('medstation',e); } } else if(lg) lg.style.display='none'; }
   // Accesos, rampas y estacionamientos de superficie (PAPS Estacionamiento + señalética 17-11): todas las vistas
   { const lg=document.getElementById('accLegend');
-    if(_accOn||_entOn){ try{ _accLayer(); }catch(e){ console.warn('accesos',e); } } else if(lg) lg.style.display='none'; }
+    if(_accOn||(_entOn&&_mzTodo(fl.id))){ try{ _accLayer(); }catch(e){ console.warn('accesos',e); } } else if(lg) lg.style.display='none'; }
   try{ _laminasFichaLayer(); }catch(e){ console.warn('ficha de lámina',e); }
   try{ _planJunLayer(); }catch(e){ console.warn('planos jun',e); }
   try{ _dwgObjLayer(); }catch(e){ console.warn('objetos dwg',e); }
@@ -6219,7 +6225,7 @@ function _capasArriba(){
     const v=[...lay.children].filter(g=>g.classList.contains('struct-marker') && /^(asc-|stair$|escalator$)/.test(g.getAttribute('data-k')||''));
     if(v.length){ const top=lay.cloneNode(false); top.setAttribute('class','structures-layer structures-top'); v.forEach(g=>top.appendChild(g)); svg.appendChild(top); if(!lay.children.length) lay.remove(); }
   }
-  _trazosLayer();
+  _trazosLayer(); _accVerLayer();
   { const fm=svg.querySelector('.fluj-marcas'); if(fm) svg.appendChild(fm); }      // número de cada flujo y su ascensor, sobre las cabinas
   if(S.editMode && !_structKind){ const t=_structSelIt(); if(t && t.kind==='tec'){ const g=el('g',{class:'tec-tiradores'}); _trazoTiradores(g,t); svg.appendChild(g); } }
   if(S.level===1) (_areaLabels||[]).forEach(a=>[a.lbl,a.sub,a.sub2].forEach(n=>{ if(n) svg.appendChild(n); }));
@@ -6271,10 +6277,10 @@ function renderL1(fl){
     const sh=aShapes(area), sel=S.selIds.has(area.id), ds=sinc[area.id];
     const cls='area-box'+(sel?' sel':'');
     const conc=esConcesionado(area.id);
-    const loc=esLocalComercial(area.id);
+    const loc=esLocalComercial(area.id), port=esPorteria(area.id);
     const dst=areaDestino(area.id);
     const ajena=hayEscenarios() && areaInst(area.id)!=='hds';
-    const t=(areaSituacion(area.id)==='nueva'&&hayEscenarios()&&!ajena)?{fill:'rgba(192,38,211,.30)',stroke:'#a21caf',dash:'40 14'}:ajena?(_esFuturo()?AREA_TONE_AJENA_FUT:AREA_TONE_AJENA):dst?DESTINOS[dst]:(loc?AREA_TONE_LOCAL:(conc?AREA_TONE_CONC:AREA_TONES[(CM[area.id]!==undefined?CM[area.id]:aIdx)%AREA_TONES.length]));
+    const t=(areaSituacion(area.id)==='nueva'&&hayEscenarios()&&!ajena)?{fill:'rgba(192,38,211,.30)',stroke:'#a21caf',dash:'40 14'}:ajena?(_esFuturo()?AREA_TONE_AJENA_FUT:AREA_TONE_AJENA):dst?DESTINOS[dst]:(loc?AREA_TONE_LOCAL:port?AREA_TONE_GUARD:(conc?AREA_TONE_CONC:AREA_TONES[(CM[area.id]!==undefined?CM[area.id]:aIdx)%AREA_TONES.length]));
     const stl=`fill:${t.fill};stroke:${t.stroke};stroke-width:4`+(t.dash?`;stroke-dasharray:${t.dash}`:'');
     // 2026-05-21 · Comportamiento clic en modo edición:
     //   • Clic simple → abre directamente el modal de info del área
@@ -6347,9 +6353,9 @@ function renderL1(fl){
     // El nombre se arma en updateAreaLabelSizes(): ahí se sabe el tamaño real
     // en pantalla y se decide si cabe en una línea o hay que partirlo en dos.
     const ajenaLbl=hayEscenarios() && areaInst(area.id)!=='hds';
-    const lblTxt=(ajenaLbl?'◈ ':loc?'🛍 ':conc?'🏢 ':'')+aName(area.id);
+    const lblTxt=(ajenaLbl?'◈ ':loc?'🛍 ':port?'🛡 ':conc?'🏢 ':'')+aName(area.id);
     const lbl=el('text',{x:cx,y:cy-fs*.78,'text-anchor':'middle','dominant-baseline':'middle',
-      class:'area-label','font-size':fs,'pointer-events':'none',...(loc?{fill:'#9d174d'}:conc?{fill:'#7c2d12'}:{})});
+      class:'area-label','font-size':fs,'pointer-events':'none',...(loc?{fill:'#9d174d'}:port?{fill:'#991b1b'}:conc?{fill:'#7c2d12'}:{})});
     const sub=txt(cx,cy+fs*.30,ws.total?ws.total+(ws.total===1?' puesto':' puestos'):'',{class:'area-sub','font-size':fs*.55,'pointer-events':'none'});
     let sub2;
     if(ws.total>0){
@@ -6362,6 +6368,7 @@ function renderL1(fl){
     }
     svg.appendChild(lbl); svg.appendChild(sub); svg.appendChild(sub2);
     _areaLabels.push({lbl,sub,sub2,bw:_rl.w,bh:_rl.h,cx,cy:ws.total?cy:cy+fs*.6,name:lblTxt});
+    if(port) _portMarca(area,sh,_areaLabels[_areaLabels.length-1]);
     // (La X de borrado ahora se dibuja por bloque en el loop de shapes, esquina
     //  inf-izquierda y pequeña: multi-bloque borra el bloque; única borra el área.)
   });
@@ -6369,9 +6376,19 @@ function renderL1(fl){
   updateAreaLabelSizes();
 }
 
+// 🛡 Punto de guardia: de lejos el nombre tapaba la portería entera, así que se ve un escudo rojo de tamaño fijo en pantalla
+// sobre su bloque mayor; el nombre aparece al acercarse, cuando ya cabe.
+function _portMarca(area,sh,L){
+  const b=sh.reduce((u,q)=>q.w*q.h>u.w*u.h?q:u), g=el('g',{class:'port-marca','pointer-events':'none'});
+  g.appendChild(el('path',{d:'M0,-12L10,-8V1C10,7 5,11 0,13C-5,11 -10,7 -10,1V-8Z',fill:'#dc2626',stroke:'#fff','stroke-width':1.8,'stroke-linejoin':'round'}));
+  g.appendChild(el('path',{d:'M0,-6.5a2.9,2.9 0 1 1 0,5.8a2.9,2.9 0 1 1 0,-5.8ZM-5.2,5.6C-5.2,2 -3,.6 0,.6S5.2,2 5.2,5.6Z',fill:'#fff'}));
+  svg.appendChild(g); Object.assign(L,{bw:b.w,bh:b.h,cx:b.x+b.w/2,cy:b.y+b.h/2,port:g,vacia:!areaWsStats(area).total}); [L.lbl,L.sub,L.sub2].forEach(s=>s.setAttribute('x',L.cx)); L.lbl.style.fill='#991b1b';
+}
 function updateAreaLabelSizes(){
   if(!_areaLabels.length)return;
-  _areaLabels.forEach(({lbl,sub,sub2,bw,bh,cx,cy,name})=>{
+  _areaLabels.forEach(({lbl,sub,sub2,bw,bh,cx,cy,name,port,vacia})=>{
+    if(port){ const cerca=bw*S.zoom>=150; port.setAttribute('transform',`translate(${cx},${cy}) scale(${(20/25/S.zoom).toFixed(3)})`);
+      port.style.display=cerca?'none':''; lbl.style.display=cerca?'':'none'; [sub,sub2].forEach(s=>{ if(s) s.style.display=cerca&&!vacia?'':'none'; }); if(!cerca) return; }
     // Tamaño legible en pantalla, proporcional al área visible (13-22 px)
     const screenArea = bw * bh * S.zoom * S.zoom;
     const targetPx = Math.max(13, Math.min(22, Math.sqrt(screenArea) / 22));
@@ -8268,17 +8285,15 @@ function _entLayer(fl){
   if(lg){ const sw=(col,l)=>'<span><i class="cp-pt" style="background:'+col+'"></i>'+l+'</span>', f=v=>v.toLocaleString('es-CL'), I=MZ.predios.filter(x=>x.inst&&x.inst!=='hds'), sur=MZ.perimetro.sur;
     lg.innerHTML='<span>🛣 <b>Entorno</b>'+(todo||fl.id==='P1'?'':' <span style="color:#64748b">(referencia del piso 1)</span>')+'</span>'
       +sw('#4b5563','Calle')+sw('#eceff3;box-shadow:0 0 0 1px #94a3b8','Vereda')
-      +(todo?sw('#dbe8f7;box-shadow:0 0 0 1px #9fbbdc','Nuevo HDS e INGER')+'<span title="'+esc(I.map(x=>x.n+': '+f(x.m2)+' m²').join('\n'))+'">▭ HDS actual <b>'+f(sur.hds_m2)+' m²</b></span><span>Con las otras instituciones <b>'+f(sur.m2)+' m²</b> · '+f(sur.per)+' m</span><span style="color:#6d4fa8">↕ Paso peatonal</span>'
-        :fl.id==='P1'?'<span style="color:#64748b" title="'+esc((window.ENTORNO_P1||{}).fuente||'')+'">Pavimentos y patios: lámina PAI-002</span>':'')
+      +(todo?sw('#dbe8f7;box-shadow:0 0 0 1px #9fbbdc','Nuevo HDS e INGER')+'<span title="'+esc(I.map(x=>x.n+': '+f(x.m2)+' m²').join('\n'))+'">▭ HDS actual <b>'+f(sur.hds_m2)+' m²</b></span><span>Con las otras instituciones <b>'+f(sur.m2)+' m²</b> · '+f(sur.per)+' m</span><span style="color:#6d4fa8">↕ Paso peatonal</span>':'')
       +'<span>🚏 Paradero</span><span style="color:#94a3b8;font-size:10.5px" title="Calles, veredas, deslindes y accesos: '+esc(MZ.fuente)+'. Paraderos: © colaboradores de OpenStreetMap.">Planta HDS Manzana · © OpenStreetMap</span>';
     lg.style.display=''; }
 }
 // ═══ 🛣 ENTORNO DEL P1 · predio, reja, pavimentos y rampas (21-12-2026) ══════════════════════════════
 // SHARED_DATA/entorno_p1.js (_DEV/build_entorno_p1.py): la reja sigue el deslinde (azul) y, donde va más afuera, la «línea de
-// cierro oficial» (roja) del plano de circulación P1 de la PAPS; los pavimentos (avenida hospitalaria, patios
-// vehiculares, rampas, escaleras, plazas) son la lámina de Paisajismo PAI-PL-GEN-X-P-E-002 calibrada, recortada al
-// predio y fuera de la huella del edificio. Con 🛣 encendido en el piso 1: blanco del predio BAJO el plano (amplía el
-// límite blanco hasta la reja), pavimentos SOBRE el plano (bajo los jardines, tenues) y el nombre de la avenida. Sólo lectura.
+// cierro oficial» (roja) del plano de circulación P1 de la PAPS. 29-12-2026 (Matías): 🛣 muestra solo las calles; las áreas
+// verdes de la lámina PAI-002 pasaron a 🌳 Jardines, sus pavimentos ya no se dibujan (exterior_P1.webp queda como fuente de
+// _DEV/build_paisajismo_p1.py) y los accesos se encienden con su propio botón (en el Atlas del hospital actual siguen juntos).
 // REJA BASE (21-12-2026): la misma reja en TODOS los pisos, siempre (no depende de 🛣). ENTORNO_P1.pisos trae la afín
 // P1 px → px de cada piso (grilla de ejes; ver PISOS en el builder). Blanco del predio BAJO el plano (amplía el borde
 // blanco de la lámina hasta la reja) y línea punteada gris clara SOBRE el plano, debajo de cajas y recintos.
@@ -8310,9 +8325,8 @@ function _predioLinea(fl){
   svg.appendChild(g);
 }
 function _extSync(){
-  const EP=window.ENTORNO_P1, on=!!(EP && _entOn && S.floorId==='P1');
   const fi=document.getElementById('floorImg'); if(!fi) return;
-  let b=document.getElementById('predioBase'), im=document.getElementById('extImg');
+  let b=document.getElementById('predioBase');
   const Hh=_predioHoja(S.floorId), D=FLOOR_DIMS[S.floorId];
   if(!Hh){ if(b) b.style.display='none'; fi.style.clipPath=''; }
   else { const x=Math.floor(Hh.x), y=Math.floor(Hh.y), w=Math.ceil(Hh.w), h=Math.ceil(Hh.h);
@@ -8321,19 +8335,11 @@ function _extSync(){
     b.setAttribute('viewBox','0 0 '+w+' '+h); b.firstChild.setAttribute('width',w); b.firstChild.setAttribute('height',h);
     b.style.left=x+'px'; b.style.top=y+'px'; b.style.width=w+'px'; b.style.height=h+'px'; b.style.display='';
     fi.style.clipPath=D?('inset('+Math.max(0,y)+'px '+Math.max(0,D.w-x-w)+'px '+Math.max(0,D.h-y-h)+'px '+Math.max(0,x)+'px)'):''; }
-  if(!on){ if(im) im.style.display='none'; return; }
-  const I=EP.img;
-  if(!im){ im=document.createElement('img'); im.id='extImg'; im.style.opacity='.45'; im.alt=''; im.draggable=false; }
-  if(im.previousSibling!==fi) fi.parentNode.insertBefore(im, fi.nextSibling);      // justo sobre el plano…
-  const jim=document.getElementById('jardinImg'); if(jim && im.nextSibling!==jim) fi.parentNode.insertBefore(jim, im.nextSibling);   // …y bajo los jardines
-  const _jt=_planTier||_planBase(); const src=(_jt!=='full')?String(I.src).replace(/(^|\/)(exterior_[^\/]+)$/,'$1'+_jt+'/$2'):I.src;
-  if(im.dataset.src!==src){ im.dataset.src=src; im.src=src; }
-  im.style.left=I.x+'px'; im.style.top=I.y+'px'; im.style.width=I.w+'px'; im.style.height=I.h+'px'; im.style.display='';
 }
 function _entPredioLayer(g, fl, M){   // la reja ya está en la base (_predioLinea); aquí queda solo el nombre de la avenida
   const av=(window.ENTORNO_P1||{}).avenida; if(!av || fl.id!=='P1') return;
   const [a,b]=av.p.map(q=>[(q[0]-M[2])/M[0],(q[1]-M[3])/M[1]]), fs=1.7/MACROMANZANA.mpt; [.3,.7].forEach(f=>{ const x=a[0]+(b[0]-a[0])*f, y=a[1]+(b[1]-a[1])*f;
-    g.appendChild(txt(x,y,'AVENIDA HOSPITALARIA',{'font-size':fs,'font-weight':800,fill:'#fff','letter-spacing':'.08em',opacity:.95})); });
+    g.appendChild(txt(x,y,'AVENIDA HOSPITALARIA',{'font-size':fs,'font-weight':800,fill:'#64748b','letter-spacing':'.08em'})); });
 }
 function exportCarrosParo(){
   const hoy=new Date().toISOString().slice(0,10);
@@ -10797,18 +10803,47 @@ function _accDibuja(it, c){   // ícono del acceso en una caja de c px, centrado
   else { p.appendChild(el('circle',{cx:10,cy:3.6,r:1.9,fill:t.col,stroke:'none'})); p.appendChild(el('path',{d:'M10 7.4 V13.4 H15.2 L17.6 19 H20 M10 10 H14.6 M7.6 11.6 A5 5 0 1 0 14.4 17.6'})); }
   g.appendChild(p); return g;
 }
-// Accesos y plazas del proyecto por confirmar. ✓ los coloca; 🚫 los descarta. No se ofrece lo que ya está dibujado ahí.
+// Lo que traen los planos y falta en el Atlas (accesos, rampas, escaleras, vanos, plazas): ✓ lo coloca; 🚫 lo descarta.
+// Con «id» corrige algo ya dibujado («quita» lo saca), siempre con su ✓. No se ofrece lo que ya está ahí.
+function _accCampos(q){ const C={}, e=q.etq||q.n;
+  if(q.points){ C.kind=q.t; C.points=q.points.map(([x,y])=>({x,y})); if(q.w) C.w=q.w; if(q.sent) C.sent=q.sent; }
+  else if(_esAcc(q.t)){ C.x=q.x; C.y=q.y; if(q.sent) C.sent=q.sent; }
+  if(e) C.etq=e; return C; }
+function _accMismo(s,q,k){   // ¿s ya es lo propuesto? Un ícono o plaza, a menos de 1,5 m; un trazo, si pasa por el centro de lo propuesto
+  if(s.kind!==q.t) return false; if(!q.points) return Math.hypot(s.x-q.x,s.y-q.y)*k<1.5; if(!s.points) return false;
+  const c=_trazoCentro(_accCampos(q)), X=s.points.map(p=>p.x), Y=s.points.map(p=>p.y);
+  if(STRUCT_TYPES[q.t].area) return c.x>Math.min(...X) && c.x<Math.max(...X) && c.y>Math.min(...Y) && c.y<Math.max(...Y);
+  return s.points.slice(1).some((b,i)=>{ const a=s.points[i], dx=b.x-a.x, dy=b.y-a.y, t=Math.max(0,Math.min(1,((c.x-a.x)*dx+(c.y-a.y)*dy)/(dx*dx+dy*dy||1))); return Math.hypot(c.x-a.x-t*dx,c.y-a.y-t*dy)<(s.w||0)/2; }); }
 function _accPend(){
-  const D=window.ACCESOS_PROP, out=[]; if(!D) return out;
-  Object.entries(D.pisos).forEach(([fid,L])=>{ if(!FLOORS.some(f=>f.id===fid)) return; const M=structsOf(fid), k=_mPxEst(fid);
-    L.forEach(q=>{ const code='acc|'+q.k; if((nameState.recintosRev||{})[code] || (q.t && M.some(x=>x.kind===q.t && Math.hypot(x.x-q.x,x.y-q.y)*k<1.5))) return; out.push(Object.assign({fid,code,nombre:q.no},q)); }); });
-  return out;
+  const D=window.ACCESOS_PROP, out=[]; if(!D) return out; const G=D.grupos||[];
+  Object.entries(D.pisos).forEach(([fid,L])=>{ if(!FLOORS.some(f=>f.id===fid)) return; const M=structsOf(fid), k=_mPxEst(fid), rv=nameState.recintosRev||{};
+    const V=M.map(s=>{ const c=L.find(q=>q.id===s.id&&q.points&&!rv['acc|'+q.k]); return c?Object.assign({},s,_accCampos(c)):s; });   // lo dibujado, ya corregido: un trazo que se va a mover no tapa lo que viene en su lugar
+    L.forEach(q=>{ const code='acc|'+q.k, x=q.id&&M.find(s=>s.id===q.id); if((nameState.recintosRev||{})[code]) return;
+      if(x ? !q.quita && Object.entries(_accCampos(q)).every(([c,v])=>JSON.stringify(x[c])===JSON.stringify(v)) : q.quita || q.solo || (q.t && V.some(s=>_accMismo(s,q,k)))) return;
+      out.push(Object.assign({fid,code,nombre:q.no,mio:!!x},q)); }); });
+  return out.sort((a,b)=>G.indexOf(a.g)-G.indexOf(b.g));
 }
+function _accItem(p){ const it=Object.assign({id:p.fid+'-st-'+p.k,kind:p.t,origen:'plano'},_accCampos(p));
+  if(p.t==='est'){ Object.assign(it,{x:p.x,y:p.y,w:p.w,h:p.h,cat:p.cat,plano:1}); if(p.ang) it.ang=p.ang; } else { it.nombre=p.no; if(p.t==='acc_veh') it.ang=p.ang||0; }
+  return it; }
 function _accPropDibuja(p){
-  const it={id:p.fid+'-st-'+p.k, kind:p.t, x:p.x, y:p.y, etq:p.n, origen:'plano'};
-  if(p.t==='est'){ Object.assign(it,{w:p.w,h:p.h,cat:p.cat,plano:1}); if(S.estac===false) toggleEstac(); } else { it.nombre=p.no; if(p.sent){ it.sent=p.sent; it.ang=p.ang||0; } }
-  (structuresState[p.fid]=structuresState[p.fid]||[]).push(it); sStruct(); (nameState.recintosRev=nameState.recintosRev||{})[p.code]=1;
+  const A=structuresState[p.fid]=structuresState[p.fid]||[], x=p.id&&A.find(s=>s.id===p.id);
+  if(p.quita){ if(x) A.splice(A.indexOf(x),1); }
+  else if(x){ if(p.points) ['w','sent','pistas'].forEach(c=>delete x[c]); Object.assign(x,_accCampos(p)); }
+  else { if(p.t==='est' && S.estac===false) toggleEstac(); A.push(_accItem(p)); }
+  sStruct(); (nameState.recintosRev=nameState.recintosRev||{})[p.code]=1;
 }
+let _accVer=null;   // fila elegida en Revisión: se ve en el plano, punteada, antes de aceptarla
+function _accGo(p){ _accVer=p; if(p.t==='est' && S.estac===false) toggleEstac(); if(!p.points && !p.quita) return _pjGo(p.fid,p.x,p.y), renderSVG();
+  if(S.floorId!==p.fid) goFloor(p.fid); const x=p.quita&&structsOf(p.fid).find(s=>s.id===p.id), P=(x||_accCampos(p)).points||[p], w=(p.w||(x||{}).w||0)/2+150, X=P.map(q=>q.x), Y=P.map(q=>q.y), a=Math.min(...X)-w, b=Math.min(...Y)-w;
+  renderSVG(); setTimeout(()=>zoomTo({x:a,y:b,w:Math.max(...X)+w-a,h:Math.max(...Y)+w-b},60),60); }
+function _accVerLayer(){ const p=_accVer; if(!p || !_revOpen || _revCheck!=='acc_prop' || p.fid!==S.floorId || (nameState.recintosRev||{})[p.code]) return;
+  const x=p.id&&structsOf(p.fid).find(s=>s.id===p.id), it=p.quita?x:x&&!p.points?Object.assign({},x,_accCampos(p)):_accItem(p); if(!it || !it.kind) return;
+  const g=el('g',{class:'acc-ver','pointer-events':'none'}), t=STRUCT_TYPES[it.kind], c=p.quita?'#c0605b':'#1D2D5B'; if(!t) return;
+  if(!p.quita) g.appendChild(it.points?_renderTrazo(it):renderStructMarker(it,t));
+  if(it.points){ const L=t.area?it.points:[..._trazoParalela(it.points,it.w/2),..._trazoParalela(it.points,-it.w/2).reverse()];
+    g.appendChild(el('polygon',{class:'acc-ver-b',points:L.map(q=>q.x.toFixed(1)+','+q.y.toFixed(1)).join(' '),fill:p.quita?c:'none','fill-opacity':0.15,stroke:c,'stroke-width':2.5,'stroke-dasharray':'10 6','vector-effect':'non-scaling-stroke','stroke-linejoin':'round'})); }
+  svg.appendChild(g); }
 function deleteStruct(id){
   const arr = structuresState[S.floorId] || [];
   const i = arr.findIndex(s => s.id === id);
@@ -10876,7 +10911,7 @@ function renderStructMarker(it, tdef){
   } else if(tdef.grupo==='est'){
     // plaza a tamaño real: caja translúcida del color de la categoría con su icono
     const c=_estCat(it), tc=it.estTipo?(EST_TIPO_COL[_estCatId(it)]||'#c026d3'):(S.estInstCol!==false?EST_GRP[_estGrupo(it)].col:((S.estZona&&EO_ZONA[it.zona])?EO_ZONA[it.zona][1]:c.col));
-    g.appendChild(el('rect',{class:'struct-est'+(it.estTipo?' struct-est-tipo':''),x:-bw/2,y:-bh/2,width:bw,height:bh,rx:Math.min(10,Math.min(bw,bh)*0.08),fill:tc,'fill-opacity':it.estTipo?0.6:0.42,stroke:tc,'stroke-width':Math.max(2,baseStrokeW*(it.estTipo?1.6:0.8))}));
+    g.appendChild(el('rect',{class:'struct-est'+(it.estTipo?' struct-est-tipo':''),transform:`rotate(${it.ang||0})`,x:-bw/2,y:-bh/2,width:bw,height:bh,rx:Math.min(10,Math.min(bw,bh)*0.08),fill:tc,'fill-opacity':it.estTipo?0.6:0.42,stroke:tc,'stroke-width':Math.max(2,baseStrokeW*(it.estTipo?1.6:0.8))}));
     if(it.estTipo){ const tt=el('text',{x:0,y:-bh/2+Math.min(bw,bh)*0.2,'text-anchor':'middle','dominant-baseline':'central','font-size':Math.min(bw,bh)*0.2,'font-weight':900,fill:'#fff','pointer-events':'none','font-family':'system-ui,-apple-system,sans-serif'}); tt.textContent='TIPO'; g.appendChild(tt); }
     const ap=it.etq&&bw>bh;   // plaza acostada con etiqueta: el ícono sube para no taparla
     const t=el('text',{x:0,y:ap?-bh*0.15:0,'text-anchor':'middle','dominant-baseline':'central','font-size':Math.min(bw,bh)*(ap?0.42:0.55),'font-weight':900,fill:'#fff',stroke:tc,'stroke-width':Math.max(1.5,Math.min(bw,bh)*0.03),'paint-order':'stroke fill','pointer-events':'none','font-family':'system-ui,-apple-system,sans-serif'});
@@ -10950,7 +10985,7 @@ function renderStructMarker(it, tdef){
       g.appendChild(d);
     });
   }
-  if(S.structSel===it.id) g.appendChild(el('rect',{class:'struct-sel',x:-bw/2-10,y:-bh/2-10,width:bw+20,height:bh+20,rx:6,'stroke-width':Math.max(2,R*0.08)}));
+  if(S.structSel===it.id) g.appendChild(el('rect',{class:'struct-sel',transform:`rotate(${it.kind==='est'&&it.ang||0})`,x:-bw/2-10,y:-bh/2-10,width:bw+20,height:bh+20,rx:6,'stroke-width':Math.max(2,R*0.08)}));
   // Tooltip (sin alert: estorba al arrastrar)
   const ttl = el('title');
   const ext = DXF_EXT[S.floorId], dim = FLOOR_DIMS[S.floorId];
@@ -10981,7 +11016,7 @@ function renderStructMarker(it, tdef){
     // (⇧ mantiene la proporción). Tamaño casi constante en pantalla.
     const hs = Math.max(8, Math.min(Math.min(bw,bh)*0.3, 11/Math.max(S.zoom,0.02)));
     // plazas: son cientos y se superponen → tiradores sólo en la seleccionada
-    const tiradores = tdef.grupo!=='est' || S.structSel===it.id;
+    const tiradores = tdef.grupo!=='est' || (S.structSel===it.id && !it.ang);   // en diagonal, la medida va en el panel
     if(tiradores) [[-1,-1,'nwse-resize'],[1,-1,'nesw-resize'],[1,1,'nwse-resize'],[-1,1,'nesw-resize']].forEach(([cx,cy,cur])=>{
       const hz = el('rect',{x:cx*bw/2-hs/2,y:cy*bh/2-hs/2,width:hs,height:hs,rx:hs*0.18,fill:'#fff',stroke:tdef.col,'stroke-width':Math.max(1.5,hs*0.16),class:'struct-resize','data-v':(cy<0?'n':'s')+(cx<0?'w':'e')});
       hz.style.cursor = cur;
@@ -11965,8 +12000,10 @@ function _renderTrazo(it, sinBorde){
     else { linea(P,col,w); if(t.flechas) galon(P,w,t.flecha||fle(it.sent)); }
   }
   const txt=[it.etq,it.bim].filter(Boolean).join(' · ');
-  if(txt){ const c=_trazoCentro(it), fs=t.area?30:Math.max(24*ESC_PX,Math.min(70*ESC_PX,(it.w||90*ESC_PX)*0.5));
-    const x=el('text',{x:c.x,y:c.y,'text-anchor':'middle','dominant-baseline':'central','font-size':fs,'font-weight':800,fill:'#111827',stroke:'#fff','stroke-width':fs*0.2,'paint-order':'stroke fill','pointer-events':'none','font-family':'system-ui,-apple-system,sans-serif'}); x.textContent=txt; g.appendChild(x); }
+  if(txt){ const c=_trazoCentro(it), w=it.w||90*ESC_PX; let fs=t.area?30:Math.max(24*ESC_PX,Math.min(70*ESC_PX,w*0.5)), gira=0;
+    if(t.flechas){ const [a,b]=P.slice(1).map((q,i)=>[P[i],q]).sort((p,q)=>Math.hypot(c.x-p[0].x,c.y-p[0].y)+Math.hypot(c.x-p[1].x,c.y-p[1].y)-Math.hypot(p[1].x-p[0].x,p[1].y-p[0].y)-(Math.hypot(c.x-q[0].x,c.y-q[0].y)+Math.hypot(c.x-q[1].x,c.y-q[1].y)-Math.hypot(q[1].x-q[0].x,q[1].y-q[0].y)))[0];   // rampas: a lo largo del tramo y sin salirse de él
+      gira=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI; if(gira>=90) gira-=180; else if(gira<-90) gira+=180; fs=Math.max(24*ESC_PX,Math.min(Math.max(fs,w*0.26),Math.hypot(b.x-a.x,b.y-a.y)*0.85/(0.56*txt.length))); }
+    const x=el('text',{x:c.x,y:c.y,transform:`rotate(${gira.toFixed(1)} ${c.x} ${c.y})`,'text-anchor':'middle','dominant-baseline':'central','font-size':fs,'font-weight':800,fill:'#111827',stroke:'#fff','stroke-width':fs*0.2,'paint-order':'stroke fill','pointer-events':'none','font-family':'system-ui,-apple-system,sans-serif'}); x.textContent=txt; g.appendChild(x); }
   return g;
 }
 // Capa de más arriba (sólo los nombres de unidad y la ruta 🧭 van encima): vanos, caminos, rampas y, al final, puentes.
@@ -12179,6 +12216,64 @@ function _contPend(){
   return out.sort((a,b)=>a.g<b.g?-1:a.g>b.g?1:0);
 }
 
+// 29-12-2026: en 5 de los 121 contornos corregidos el 24-12 el mobiliario del plano se leyó como muro y el recinto quedó recortado.
+// Se ofrece el contorno que estaba antes (s: solo donde ese también pisaba un shaft). Aparece mientras la forma siga siendo la errada.
+const CONT_MALOS=[['P-1','P-1-M1780882749836-M1782859410443'],['P-1','P-1-M1778991812211-M1782835859416'],['P-1','P-1-M1782851741622-M1782852624697'],
+  ['P1','P1-M1778990282448-M1788353494067'],['P1','P1-M1778989662426-M1782409506256',[[10985,5835,150,91],[11066,5926,69,59]]]];
+function _contMalos(){
+  const D=window.CONTORNOS_PISO, R=nameState.recintosRev||{}, out=[]; if(!D) return out;
+  CONT_MALOS.forEach(([fid,rid,s])=>{ const q=((D.pisos[fid]||{}).cambia||[]).find(x=>x.id===rid), B=boxState.rooms[rid]||[], fl=FLOORS.find(f=>f.id===fid), code='contmal|'+rid; if(!q||!fl||R[code]) return;
+    if(B.length!==q.s.length || !B.every((b,i)=>['x','y','w','h'].every((k,j)=>Math.abs(b[k]-q.s[i][j])<1))) return;      // ya se restauró o Matías lo ajustó después
+    const area=fl.areas.find(a=>(a.rooms||[]).some(z=>z.id===rid)), m=L=>L.reduce((u,z)=>u+z[2]*z[3],0)*_mPx(fid)**2, n=s||q.a; if(area) out.push({fid,rid,code,area,sh:n.map(([x,y,w,h])=>({x,y,w,h})),m0:m(q.s),m1:m(n)}); });
+  return out;
+}
+// ═══ 🛡 DECISIONES DE MATÍAS DEL 29-12-2026 ═══════════════════════════════════
+// Porterías (cabina, baño y bodega de los guardias) = servicio concesionado propio, en rojo; dos recintos cambian de servicio
+// y la esclusa H1891 entra en UCIH. Contornos y BIM leídos en el plano. mueve: recinto dibujado [id,{n nombre,c código,b BIM,t tipo}];
+// suma: el que faltaba dibujar [BIM,código,nombre,tipo,contorno]; a: servicio de destino; n+sh: servicio nuevo; toma: contorno que pasa a «a».
+const _EM='P1-M1778989505248-M', _UA='P1-M1781570252625-M178299', _UH='P1-M1778989890016-M';
+const DEC_2912=[
+  {k:'port_aa', fid:'P1', n:'PORTERIA AA', sh:[[1462,7184,190,268]], mueve:[[_UA+'8777390',{n:'Porteria',c:'71.2.1 / 71.2.3',b:'A1019 / A1021',t:'admin'}],[_UA+'8791705',{b:'A1020'}]],
+    corrige:[[_EM+'1782141709233',{b:'H1825'}],[_EM+'1782141700136',{b:'H1826'}]], d:'toma sus BIM A1019, A1020 y A1021; la de Emergencia los tenía por error y queda con H1825 y H1826'},
+  {k:'port_hosp', fid:'P1', n:'PORTERIA HOSPITALIZADOS', sh:[[12310,7076,309,122]], mueve:[[_UH+'1782355391516',{b:'H0943 / H1170'}],[_UH+'1782355382913',{}]], d:'sale de Atención Usuario Hospitalizado'},
+  {k:'port_psi', fid:'P1', n:'PORTERIA PSIQUIATRIA', sh:[[14388,3611,232,49],[14327,3660,293,158],[14883,3611,160,70],[14883,3681,122,30]], mueve:[[_EM+'1798139572240',{}]],
+    suma:[['H0948','71.2.1','Porteria','admin',[[14388,3611,232,49],[14327,3660,293,76],[14480,3736,140,82]]],['H2513','71.2.3','Material','bodega',[[14883,3611,160,70],[14883,3681,122,30]]]], d:'baño H0949, más la cabina H0948 y la bodega H2513 que faltaban'},
+  {k:'port_inger', fid:'P1', n:'PORTERIA INGER', sh:[[12635,9989,235,323]],
+    suma:[['I0671','71.2.1','Porteria','admin',[[12635,10184,235,128]]],['I0672','71.2.2','Funcionarios','bano',[[12650,9989,68,187]]],['I0673','71.2.3','Material','bodega',[[12738,9989,64,187],[12802,10034,35,142]]]], d:'cabina, baño y bodega que faltaban'},
+  {k:'port_amb', fid:'P1', n:'PORTERIA AMBULANCIAS', sh:[[9148,2182,143,297]],
+    suma:[['C0008 / C0010','71.2.1 / 71.2.3','Porteria','admin',[[9148,2286,143,193]]],['C0009','71.2.2','Funcionarios','bano',[[9194,2190,89,88]]]], d:'cabina exterior del acceso de ambulancias (C0008, C0009 y C0010)'},
+  {k:'port_inf', fid:'P1', n:'PORTERIA INFANTE', sh:[[15355,8695,186,379],[15541,8733,36,303],[15577,8767,36,235]],
+    suma:[['C0005','71.2.1','Porteria','admin',[[15489,8703,48,363],[15537,8737,34,295],[15571,8771,34,227],[15363,8847,126,68]]],['C0003','71.2.2','Funcionarios','bano',[[15363,8924,117,127]]],['C0004','71.2.3','Material','bodega',[[15363,8703,117,134]]]], d:'cabina exterior del acceso por Infante (C0003, C0004 y C0005)'},
+  {k:'port_s1', fid:'P-1', a:'P-1-M1797860047712', suma:[['C0013','71.2.1','Porteria','admin',[[1905,8527,163,225]]],['C0012','71.2.2','Funcionarios','bano',[[2077,8525,111,177]]],['C0014','71.2.3','Material','bodega',[[2077,8702,60,43]]]], d:'cabina, baño y bodega que faltaban (C0012, C0013 y C0014)'},
+  {k:'port_em', fid:'P1', n:'PORTERIA EMERGENCIA', sh:[[8438,3163,324,147]], mueve:[[_EM+'1782141709233',{b:'H1825'}],[_EM+'1782141700136',{b:'H1826'}],[_EM+'1782141693485',{}]], d:'sale de Emergencia'},
+  {k:'h1595', fid:'P1', a:'P1-M1778988204367', mueve:[[_EM+'1798139572245',{n:'Sala Espera',t:'espera'}]], d:'H1595 pasa a UTO como sala de espera'},
+  {k:'h1592', fid:'P1', a:'P1-M1778989505248', mueve:[[_UH+'1798139572244',{}]], d:'H1592 pasa a Emergencia (baño de funcionarios de la estación de trabajo)'},
+  {k:'ucih', fid:'P2', a:'P2-M1778971013985', toma:[12690,7480,146,168], d:'el contorno incluye la esclusa H1891; UTIH le cede esos 2,2 m'}];
+function _dec2912(){
+  const R=nameState.recintosRev||{}; if(hayEscenarios()) return [];
+  return DEC_2912.map(q=>{ const code='dec2912|'+q.k, fl=FLOORS.find(f=>f.id===q.fid); if(!fl||R[code]) return null; const A=fl.areas;
+    if(q.a ? !A.some(a=>a.id===q.a) : A.some(a=>aName(a.id)===q.n)) return null;
+    const mv=(q.mueve||[]).filter(([rid])=>A.some(a=>(a.rooms||[]).some(z=>z.id===rid))); if(!mv.length && !q.suma && !q.toma) return null;
+    const sh=q.sh?q.sh[0]:q.toma||(q.suma&&q.suma[0][4][0]), b=sh?{x:sh[0],y:sh[1],w:sh[2],h:sh[3]}:bounds(boxState.rooms[mv[0][0]]);
+    return {code,fid:q.fid,q,mv,pers:mv.reduce((u,[rid])=>u+((wsState.dots||{})[rid]||[]).filter(d=>d.nombre).length,0),x:b.x+b.w/2,y:b.y+b.h/2}; }).filter(Boolean);
+}
+function _dec2912Aplica(p){
+  const q=p.q, fl=FLOORS.find(f=>f.id===p.fid), o=L=>L.map(([x,y,w,h])=>({x,y,w,h})); let a=fl.areas.find(z=>z.id===q.a);
+  const idN=pre=>{ let t=Date.now(); while(boxState.areas[pre+t]||boxState.rooms[pre+t]) t++; return pre+t; };   // varios en el mismo milisegundo: id propio para cada uno
+  ['areas','rooms','codes','bim','types','recintosRev'].forEach(c=>{ nameState[c]=nameState[c]||{}; }); ['added_areas','added_rooms'].forEach(c=>{ floorsDelta[c]=floorsDelta[c]||{}; });
+  const pone=(rid,c)=>{ if(c.n) nameState.rooms[rid]=c.n; if(c.c) nameState.codes[rid]=c.c; if(c.b) nameState.bim[rid]=c.b; if(c.t) nameState.types[rid]=c.t; };
+  if(!a){ const id=idN(p.fid+'-M'); a={id,name:q.n,total_ws:0,rooms:[],box:o(q.sh)[0]}; fl.areas.push(a); (floorsDelta.added_areas[p.fid]=floorsDelta.added_areas[p.fid]||[]).push({...a,rooms:[]}); boxState.areas[id]=o(q.sh); nameState.areas[id]=q.n; }
+  p.mv.forEach(([rid,c])=>{ const de=fl.areas.find(z=>(z.rooms||[]).some(r=>r.id===rid)); if(de&&de!==a) _recServMueve({fid:p.fid,de:de.id,a:a.id,rid}); pone(rid,c); });
+  (q.corrige||[]).forEach(([rid,c])=>pone(rid,c));
+  (q.suma||[]).forEach(([b,c,n,t,s])=>{ if(fl.areas.some(z=>(z.rooms||[]).some(r=>rBim(r.id)===b))) return; const rid=idN(a.id+'-M'), nr={id:rid,name:n,workstation_count:0,box:o(s)[0],code:c};
+    a.rooms.push(nr); (floorsDelta.added_rooms[a.id]=floorsDelta.added_rooms[a.id]||[]).push(nr); boxState.rooms[rid]=o(s); pone(rid,{n,c,b,t}); });
+  if(q.toma){ const [x,y,w,h]=q.toma, X=x+w, Y=y+h;   // el trozo se descuenta de quien lo tenía y se suma al servicio de destino
+    fl.areas.forEach(z=>{ const B=boxState.areas[z.id]; if(z===a||!B||!B.some(s=>s.x<X&&s.x+s.w>x&&s.y<Y&&s.y+s.h>y)) return;
+      boxState.areas[z.id]=B.flatMap(s=>{ const x0=Math.max(s.x,x), x1=Math.min(s.x+s.w,X), y0=Math.max(s.y,y), y1=Math.min(s.y+s.h,Y); if(x1<=x0||y1<=y0) return [s];
+        return [{x:s.x,y:s.y,w:s.w,h:y0-s.y},{x:s.x,y:y1,w:s.w,h:s.y+s.h-y1},{x:s.x,y:y0,w:x0-s.x,h:y1-y0},{x:x1,y:y0,w:s.x+s.w-x1,h:y1-y0}].filter(c=>c.w>8&&c.h>8); }); });
+    boxState.areas[a.id].push({x,y,w,h}); }
+  nameState.recintosRev[p.code]=1; sDelta(); sBox(); _areaCol=null; renderSidebar();
+}
 // ═══ DRAW ════════════════════════════════════════════════════════════════════
 // Autodetección DXF: cuando dibujas un rectángulo sobre el plano, buscamos en
 // DXF_ROOMS si hay recintos del CAD original que solapen con el rectángulo.
@@ -14226,6 +14321,12 @@ function pmRenombrarRecinto(roomId){
 // ── Instalaciones del recinto: enchufes (PE 01 · ELE-AM-003) y gases clínicos (PE 13 · GCL-AM-003) ──
 // Fuente: SHARED_DATA/instalaciones_recinto.js (build_instalaciones_recinto.py). Por código PMA:
 // los enchufes vienen POR RECINTO; los gases vienen como TOTAL del código y se dividen por los recintos del código.
+// Colores normativos de cada gas: NCh 2196:2014, tablas 2 y 3, con su código RAL, tal como los pide la especificación PE 13 del proyecto
+// (GCL-ET-GEN-001, punto 2.4.7, 20-03-2020): [fondo, banda, letra, cómo lo dice la norma]. La norma no separa el aire dental ni el
+// instrumental del aire, ni el vacío dental del vacío: llevan el mismo color y los distingue la sigla.
+const _GAS_NCH=(()=>{ const B='#f3eee2', N='#1e1e1e', P='#992572', aire=[N,B,B,'negro con banda blanca'], vac=['#f0b400',P,N,'amarillo con banda púrpura'];
+  return {O2:[B,'',N,'blanco'],AM:aire,AD:aire,AI:aire,VAC:vac,VACD:vac,N2O:['#004f7c','','#fff','azul'],CO2:['#a1a1a0','',N,'gris'],EGA:[P,'','#fff','púrpura'],N2:[N,'','#fff','negro']}; })();
+function _gasCol(g){ const c=_GAS_NCH[g]; return c?` style="background:${c[1]?`linear-gradient(90deg,${c[0]} 5px,${c[1]} 5px 11px,${c[0]} 11px)`:c[0]};color:${c[2]}"`:''; }
 const _GAS_TXT={O2:'O₂',AM:'AM',AD:'AD',AI:'AI',VAC:'VAC',VACD:'VAC dental',N2O:'N₂O',CO2:'CO₂',EGA:'EGA',N2:'N₂'};
 function _instalacionesHtml(roomId){ return _instalacionesHtmlCod(rCode(roomId), rCodeParts(roomId), roomAAC(roomId)) + (typeof _ccddHtml==='function'?_ccddHtml(roomId):'') + (typeof _ppHtml==='function'?_ppHtml(roomId):'') + _telIpHtml(roomId) + (typeof _cnHtml==='function'?_cnHtml(roomId):''); }
 // ── Telefonía IP del recinto (por BIM) ────────────────────────────────────
@@ -14337,7 +14438,7 @@ function _instalacionesHtmlCod(code, partes, aac){
           Object.entries(r[k]).map(([g,t])=>{
             const por=t/N, ok=Number.isInteger(por);
             // si no se reparte parejo entre los recintos, se muestra el total del código
-            return `<span class="fk-inst-chip" title="${esc(LG[g]||g)}">${_GAS_TXT[g]||g} <b>${ok?por:t}</b>${N>1?(ok?` <i>(${t} en ${N})</i>`:` <i>para los ${N} recintos</i>`):''}</span>`;
+            return `<span class="fk-inst-chip gas${(_GAS_NCH[g]||[])[1]?' banda':''}"${_gasCol(g)} title="${esc((LG[g]||g)+(_GAS_NCH[g]?' · '+_GAS_NCH[g][3]+' (NCh 2196)':''))}">${_GAS_TXT[g]||g} <b>${ok?por:t}</b>${N>1?(ok?` <i>(${t} en ${N})</i>`:` <i>para los ${N} recintos</i>`):''}</span>`;
           }).join('')+`</div>`;
       });
     });
@@ -14345,7 +14446,7 @@ function _instalacionesHtmlCod(code, partes, aac){
   if(!h) h='<div class="fk-empty">Las memorias de cálculo no traen enchufes ni gases para el código '+esc(code||'(sin código)')+'.</div>';
   const ley=Object.entries(LG).map(([k,t])=>`${_GAS_TXT[k]||k} ${t.toLowerCase()}`).join(' · ');
   h+=`<div class="fk-inst-fte">Fuente: memorias de cálculo PE 01 Eléctrica (ELE-AM-003) y PE 13 Gases clínicos (GCL-AM-003), rev. 20-03-2020. `+
-     `Gases: ${esc(ley)}. Corrientes débiles: ver la sección 📡 siguiente.</div>`;
+     `Gases: ${esc(ley)}. Colores de los gases: NCh 2196:2014. Corrientes débiles: ver la sección 📡 siguiente.</div>`;
   return `<div class="fk-sec"><div class="fk-sec-t">🔌 Instalaciones · enchufes y gases clínicos</div>${h}</div>`;
 }
 // Ficha más corta (30-09-2026): las secciones sin datos para el recinto se quitan
@@ -17845,14 +17946,14 @@ const REV_CHECKS={
     go:p=>_circGo(p), goDestino:()=>true,
     subText:p=>'🚶 '+p.bim+' · '+(p.n||'Circulación')+' · '+p.fid+' · '+String(p.m2).replace('.',',')+' m² · '+(p.motivo||'atípico'),
     done:'No quedan BIM de circulación atípicos por revisar.'},
-  acc_prop:{label:'Accesos en la reja y plazas de P-1: por confirmar',
-    find:_accPend, flat:true, approve:true, okIf:p=>!!p.t, allIf:p=>!!p.seg,
-    okTitle:'Colocar en el plano (queda editable) · 🚫 = no corresponde',
-    allLabel:n=>'✓ Colocar los '+n+' que calzan en dos planos', allMsg:n=>'¿Colocar los '+n+' accesos y plazas?\n\nQuedan editables y se pueden borrar uno a uno.',
-    apply:_accPropDibuja,
-    go:p=>{ if(p.t==='est' && S.estac===false) toggleEstac(); _pjGo(p.fid,p.x,p.y); }, goDestino:()=>true,
-    subText:p=>(p.t==='est'?EST_CAT[p.cat].ic:(STRUCT_TYPES[p.t]||{symbol:'✎'}).symbol)+' '+p.fid+(p.n&&p.t!=='est'?' · acceso '+p.n:'')+' · '+p.m,
-    done:'No quedan accesos ni plazas por confirmar.'},
+  acc_prop:{label:'Rampas, accesos, escaleras, vanos y plazas según los planos',
+    find:_accPend, groupOf:p=>p.g||'Por confirmar', approve:true, okIf:p=>!!(p.t||p.quita), allIf:p=>!!p.seg,
+    okTitle:p=>p.quita?'Sacar del plano lo que está dibujado ahí':p.mio?'Corregir lo que ya está dibujado, como en el plano':'Colocar en el plano (queda editable) · 🚫 = no corresponde',
+    allLabel:n=>'✓ Colocar los '+n+' que el plano respalda',
+    allMsg:n=>{ const c=(document.getElementById('bimList')._pend||[]).filter(p=>p.seg&&p.mio).length; return '¿Colocar los '+n+'?\n\n'+(n-c)+' son nuevos'+(c?' y '+c+' corrigen algo que ya dibujaste (rampas, accesos, flechas de escalera y caminos) para que quede como en el plano':'')+'.\n\nTodo queda editable y se puede borrar uno a uno.'; },
+    apply:_accPropDibuja, go:_accGo, goDestino:()=>true,
+    subText:p=>(p.quita?'✕':p.t==='est'?EST_CAT[p.cat].ic:(STRUCT_TYPES[p.t]||{symbol:'✎'}).symbol)+' '+p.fid+(p.n&&p.t!=='est'?' · acceso '+p.n:'')+(p.mio?' · corrige lo dibujado':'')+' · '+p.m,
+    done:'No queda nada de los planos por confirmar.'},
   rec_serv:{label:'Recintos guardados en otro servicio',
     find:_recServPend, flat:true, approve:true, allIf:p=>p.solo,
     okTitle:'Pasarlo al servicio donde está dibujado (🚫 = está bien donde está)',
@@ -17876,6 +17977,21 @@ const REV_CHECKS={
     go:p=>_pjGo(p.fid,p.x,p.y), goDestino:()=>true,
     subText:p=>'▨ '+((TEC_FAM[p.f]||[])[0]||'sin familia')+' · '+p.fid+((p.b||[]).length?' · '+p.b.join(' '):'')+(p.m2?' · '+String(p.m2).replace('.',',')+' m²':'')+' · '+p.no+(p.p?'':' · dibujarlo en ➕ Agregar'),
     done:'No quedan recintos técnicos por confirmar.'},
+  dec_2912:{label:'Porterías en rojo y recintos que cambian de servicio (29-12)',
+    find:_dec2912, flat:true, approve:true, allIf:p=>!p.pers,
+    okTitle:'Aplicar (🚫 = dejarlo como está)',
+    allLabel:n=>'✓ Aplicar los '+n, allMsg:n=>'¿Aplicar los '+n+' cambios?\n\nLas porterías pasan a ser servicio concesionado, en rojo. No cambian puestos, personas ni números. Se puede deshacer.',
+    apply:_dec2912Aplica, go:p=>_pjGo(p.fid,p.x,p.y), goDestino:()=>true,
+    subText:p=>(p.q.n||esPorteria(p.q.a)?'🛡 ':'📦 ')+p.fid+' · '+(p.q.n||aName(p.q.a))+' · '+p.q.d+(p.pers?' · ⚠ tiene '+p.pers+' personas asignadas: pasan con el recinto':''),
+    done:'Porterías y cambios de servicio aplicados.'},
+  cont_malos:{label:'Contornos: recortados por error el 24-12',
+    find:_contMalos, flat:true, approve:true,
+    okTitle:'Restaurar el contorno completo (🚫 = dejarlo como está)',
+    allLabel:n=>'✓ Restaurar los '+n, allMsg:n=>'¿Restaurar el contorno completo de los '+n+' recintos?\n\nNo cambia puestos, personas, números ni nombres.',
+    apply:p=>{ boxState.rooms[p.rid]=p.sh.map(q=>({...q})); sBox(); },
+    go:p=>{ if(S.floorId!==p.fid) goFloor(p.fid); didPan=false; goArea(p.area.id); didPan=false; goRoom(p.rid); }, goDestino:()=>true,
+    subText:p=>'📐 '+p.fid+' · '+(rBim(p.rid)||'')+' · '+p.m0.toFixed(1).replace('.',',')+' → '+p.m1.toFixed(1).replace('.',',')+' m²',
+    done:'No quedan contornos recortados.'},
   cont_dudas:{label:'Contornos: no calzan con el plano',
     find:_contPend, groupOf:p=>p.g, approve:true,
     okTitle:'Revisado: queda como está (o ya lo corregí a mano)',
@@ -18348,7 +18464,7 @@ function revSetCheck(c){ const dl=_revCapas(); _revCheck=c; _revElegida=true; if
 // ¿su clave es única? Nada se guarda: el ✓ se prueba sobre una copia y se revierte.
 function revAuditar(opts){
   opts=opts||{}; const maxOk=opts.maxOk||400;
-  const snapN=JSON.stringify(nameState), snapW=JSON.stringify(wsState), snapD=JSON.stringify(floorsDelta), snapP=JSON.stringify(propState);
+  const snapN=JSON.stringify(nameState), snapW=JSON.stringify(wsState), snapD=JSON.stringify(floorsDelta), snapP=JSON.stringify(propState), snapS=JSON.stringify(structuresState);
   const snapA=FLOORS.map(f=>f.areas.map(a=>[a,(a.rooms||[]).slice()]));
   const revert=()=>{ const n=JSON.parse(snapN), w=JSON.parse(snapW), d=JSON.parse(snapD);
     Object.keys(nameState).forEach(k=>delete nameState[k]); Object.assign(nameState,n);
@@ -18356,6 +18472,7 @@ function revAuditar(opts){
     Object.keys(floorsDelta).forEach(k=>delete floorsDelta[k]); Object.assign(floorsDelta,d);
     // propuestos (DEA, carros…): el ✓ de «DEA» los confirma y guarda; la auditoría no debe dejarlos así
     if(JSON.stringify(propState)!==snapP){ propState=JSON.parse(snapP); try{ sProp(); }catch(e){} }
+    if(JSON.stringify(structuresState)!==snapS){ Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState,JSON.parse(snapS)); try{ sStruct(); }catch(e){} }   // y lo dibujado (accesos, rampas, plazas)
     FLOORS.forEach((f,i)=>{ f.areas=snapA[i].map(([a,rooms])=>{ a.rooms=rooms.slice(); return a; }); });
     try{ _candCache.clear(); }catch(e){} };
   const res={};
@@ -21556,6 +21673,13 @@ async function runSelfTest(){
     return /Grado médico/.test(h) && /Columnas quirúrgicas/.test(h) && /O₂ <b>3<\/b>/.test(h) && /ELE-AM-003/.test(h)
       && /no traen enchufes ni gases/.test(h2);
   });
+  T('Gases de la ficha: cada uno con su color de la NCh 2196 y la sigla siempre a la vista', ()=>{
+    const I=window.INSTALACIONES_RECINTO; if(!I||!I._meta) return false; const L=Object.keys(I._meta.leyenda_gas||{});
+    I.gas['zq.8']=[{nombre:'ST',mur:Object.fromEntries(L.map(g=>[g,1]))}];
+    try{ const d=document.createElement('div'); d.innerHTML=_instalacionesHtmlCod('zq.8',['zq.8'],'AC'); const C=[...d.querySelectorAll('.fk-inst-chip.gas')];
+      return L.length>=10 && L.every(g=>_GAS_NCH[g]) && C.length===L.length && C.every(c=>c.style.background && c.style.color && /NCh 2196/.test(c.title) && /\S+ 1/.test(c.textContent));
+    } finally { delete I.gas['zq.8']; }
+  });
 
   // Lo que pidió la unidad: el código PMA tiene que encontrar su recinto dibujado
   T('Unidad: el código PMA encuentra el recinto y la ficha lo ofrece', ()=>{
@@ -22529,18 +22653,17 @@ async function runSelfTest(){
     try{
       // la siembra cae dentro del plano y trae las 6 esculturas de la lámina con su ficha
       const D=FLOOR_DIMS.P1;
-      const dentro=P.x>=0 && P.y>=0 && P.x+P.w<=D.w && P.y+P.h<=D.h && P.afin && Math.abs(P.afin[0][0]-P.afin[1][1])<0.01;
-      const seis=(P.esculturas||[]).length===6 && P.esculturas.every(e=>e.nombre && e.traslado && e.x>P.x && e.x<P.x+P.w && e.y>P.y && e.y<P.y+P.h);
+      const H=_predioHoja('P1'), dentro=P.x>=H.x && P.y>=H.y && P.x+P.w<=H.x+H.w && P.y+P.h<=H.y+H.h && P.w>D.w && P.area_m2>5500 && P.afin && Math.abs(P.afin[0][0]-P.afin[1][1])<0.01;   // todo el predio, no solo el centro
+      const seis=(P.esculturas||[]).length===6 && P.esculturas.every(e=>e.nombre && e.traslado && e.estado==='ejecutado' && e.x>P.x && e.x<P.x+P.w && e.y>P.y && e.y<P.y+P.h);
       S.floorId='P1'; S.level=1; S.areaId=null; S.roomId=null; S.jardines=true; renderSVG();
       const im=document.getElementById('jardinImg');
       const img=!!im && im.style.display!=='none' && im.style.left===P.x+'px' && im.style.width===P.w+'px'
-        && im.previousElementSibling && (im.previousElementSibling.id==='floorImg'       // entre el plano y el SVG
-          || (im.previousElementSibling.id==='extImg' && im.previousElementSibling.previousElementSibling.id==='floorImg'));   // (o sobre los pavimentos 🛣)
+        && im.previousElementSibling && im.previousElementSibling.id==='floorImg';       // entre el plano y el SVG
       const mks=[...svg.querySelectorAll('.esc-layer .esc-mk')];
       S.zoom=0.1; _escRescale(); const k1=/scale\(10\)/.test(mks[0].getAttribute('transform'));
       S.zoom=0.5; _escRescale(); const k2=/scale\(2\)/.test(mks[0].getAttribute('transform'));
       mks[0].dispatchEvent(new MouseEvent('mouseenter',{clientX:200,clientY:200}));
-      const tip=document.getElementById('escTip'); const ficha=!!tip && tip.style.display==='block' && /Traslado 2026/.test(tip.innerText) && tip.innerText.includes(P.esculturas[0].nombre);
+      const tip=document.getElementById('escTip'); const ficha=!!tip && tip.style.display==='block' && /Traslado ejecutado/.test(tip.innerText) && tip.innerText.includes(P.esculturas[0].nombre);
       mks[0].dispatchEvent(new MouseEvent('mouseleave')); const cierra=tip.style.display==='none';
       S.jardines=true; toggleJardines();
       const apaga=S.jardines===false && im.style.display==='none' && !svg.querySelector('.esc-layer') && !document.getElementById('btnJardines').classList.contains('active');
@@ -22901,16 +23024,15 @@ async function runSelfTest(){
     finally{ _entOn=prev; S.floorId=fid; S.level=lP; renderSVG(); }
     if(!Object.values(o).every(Boolean)) throw new Error(JSON.stringify(o)); return true;
   });
-  T('🛣 Entorno P1: predio con reja, blanco bajo el plano, pavimentos tenues sobre el plano y OSM recortado', ()=>{ if(!FLOORS.some(f=>f.id==='P1')) return 'omitir';
+  T('🛣 Entorno P1: predio con reja, blanco bajo el plano y solo las calles, sin pavimentos ni áreas verdes', ()=>{ if(!FLOORS.some(f=>f.id==='P1')) return 'omitir';
     const EP=window.ENTORNO_P1; if(!EP||!EP.predio||EP.predio.length<12) return false;
     if(!(EP.area_m2>30000 && EP.area_m2<70000) || (EP.rampas||[]).length<20 || !EP.avenida) return false;
     const prev=_entOn, fP=S.floorId, lP=S.level; let ok=false;
     try{ _entOn=true; S.floorId='P1'; S.level=1; renderSVG();
-      const b=document.getElementById('predioBase'), im=document.getElementById('extImg'), fi=document.getElementById('floorImg');
+      const b=document.getElementById('predioBase'), fi=document.getElementById('floorImg');
       ok=!!b && b.style.display!=='none' && b.nextSibling===fi && getComputedStyle(b).zIndex==='-1'
-        && !!im && im.style.display!=='none' && im.previousSibling===fi
-        && im.style.opacity==='0.45' && !!svg.querySelector('#entMaskPredio');
-      _entOn=false; renderSVG(); ok=ok && b.style.display!=='none' && im.style.display==='none'; }   // el blanco del predio queda: es base
+        && !document.getElementById('extImg') && !/Pavimentos/.test(document.getElementById('entLegend').textContent) && !!svg.querySelector('#entMaskPredio') && (_accOn || document.getElementById('accLegend').style.display==='none');
+      _entOn=false; renderSVG(); ok=ok && b.style.display!=='none'; }   // el blanco del predio queda: es base
     finally{ _entOn=prev; S.floorId=fP; S.level=lP; renderSVG(); }
     return ok;
   });
@@ -23660,6 +23782,13 @@ async function runSelfTest(){
       const [p,q]=[Q[0],Q[Q.length-1]], u=[(p[0]+q[0])/2,(p[1]+q[1])/2], pega=_accPega({x:u[0]+3/m,y:u[1]},fl.id), lejos=_accPega({x:u[0]+20/m,y:u[1]},fl.id), snapOk=Math.abs(pega.x-u[0])<=2 && lejos.x===u[0]+20/m;
       window.ACCESOS_PROP={pisos:{[fl.id]:[{k:'zz1',t:'acc_esc',n:'9',x:pega.x,y:pega.y,no:'A',m:'',seg:1},{k:'zz2',t:'est',cat:'amb',n:'AMBUL-1',x:3000,y:3000,w:314,h:157,no:'B',m:'',seg:1},{k:'zz3',x:1,y:1,no:'C',m:''}]}};
       const C=REV_CHECKS.acc_prop, P=C.find(), tres=P.length===3 && P.filter(C.allIf).length===2 && !C.okIf(P[2]); P.filter(C.allIf).forEach(C.apply); nameState.recintosRev={}; const una=C.find().length===1;
+      // trazos: nuevo una sola vez, corregir lo dibujado (sin tocar lo demás), quitar, sólo etiqueta, plaza en diagonal y vista previa
+      const DP=window.ACCESOS_PROP, A0=structuresState[fl.id].slice(); structuresState[fl.id].push({id:'m1',kind:'rampa_v',points:[{x:100,y:100},{x:100,y:900}],w:200,sent:'doble',pistas:['entrada','entrada'],bim:'B'},{id:'m2',kind:'camino',points:[{x:2000,y:100},{x:3000,y:100}],w:90},{id:'m3',kind:'rampa_v',points:[{x:5000,y:100},{x:5000,y:900}],w:200,sent:'salida'});
+      window.ACCESOS_PROP={grupos:['G1','G2'],pisos:{[fl.id]:[{k:'t1',g:'G2',t:'rampa_v',points:[[7000,100],[7000,900]],w:200,sent:'doble',etq:'Baja',no:'N',m:'',seg:1},{k:'t2',g:'G1',id:'m1',t:'rampa_v',points:[[300,100],[300,700]],w:150,sent:'entrada',etq:'Q',no:'C',m:'',seg:1},{k:'t3',g:'G1',id:'m2',quita:1,no:'X',m:''},{k:'t4',g:'G1',id:'m3',solo:1,t:'rampa_v',x:5000,y:500,etq:'Viene',no:'E',m:''},{k:'t5',g:'G1',id:'nn',solo:1,t:'rampa_v',x:1,y:1,etq:'Z',no:'F',m:''},{k:'t6',g:'G2',t:'est',cat:'amb',ang:-45,x:8000,y:3000,w:300,h:200,no:'D',m:''},{k:'t7',g:'G2',t:'rampa_v',points:[[100,300],[100,700]],w:60,sent:'doble',no:'H',m:''}]}};
+      const P2=C.find(), orden=P2.map(p=>p.k).join()==='t2,t3,t4,t1,t6,t7' && P2.filter(p=>p.mio).length===3, ro=_revOpen, rc=_revCheck; _revOpen=true; _revCheck='acc_prop'; _accVer=P2[0]; renderSVG(); const previa=!!svg.querySelector('.acc-ver .acc-ver-b'); _revOpen=ro; _revCheck=rc; _accVer=null;
+      P2.forEach(C.apply); nameState.recintosRev={}; const f=id=>structsOf(fl.id).find(x=>x.id===id), m1=f('m1'), m3=f('m3'); renderSVG();
+      const trazos=orden && previa && m1.points[0].x===300 && m1.w===150 && m1.sent==='entrada' && !m1.pistas && m1.bim==='B' && !f('m2') && m3.sent==='salida' && m3.points[1].y===900 && m3.etq==='Viene' && f(fl.id+'-st-t1').etq==='Baja' && [...svg.querySelectorAll('.struct-est')].some(n=>n.getAttribute('transform')==='rotate(-45)') && C.find().length===0;
+      window.ACCESOS_PROP=DP; structuresState[fl.id]=A0;
       structuresState[fl.id].push({id:'tp',kind:'est',cat:'amb',x:9000,y:3000,w:213,h:461,estTipo:true},{id:'ot',kind:'est',cat:'amb',x:9900,y:3000,w:100,h:300}); estReplicarTipo('amb',true);
       const L=structsOf(fl.id), z=L.find(x=>x.etq==='AMBUL-1'), plano=z.w===314 && z.h===157 && L.find(x=>x.id==='ot').w===213;
       S.editMode=false; renderSVG(); const ve1=()=>!!svg.querySelector('.trazos-layer [data-k="acc_esc"] .struct-acc'), v1=ve1(); S.level=2; S.areaId=(fl.areas[0]||{}).id; renderSVG(); const siempre=v1&&ve1(); S.level=1;
@@ -23667,8 +23796,8 @@ async function runSelfTest(){
       // vehicular: apunta hacia adentro por cualquier lado de la reja, y su sentido se dibuja y se cambia
       const v=_structSelIt(), fl2=()=>[...svg.querySelectorAll('.trazos-layer [data-k="acc_veh"] .acc-flecha')].map(n=>n.dataset.s).join(), haciaAdentro=Q.every((a,i)=>{ const b=Q[(i+1)%Q.length], t=_accPega({kind:'acc_veh',x:(a[0]+b[0])/2,y:(a[1]+b[1])/2},fl.id), k=1.5/m, z=[t.x+Math.cos(t.ang*Math.PI/180)*k,t.y+Math.sin(t.ang*Math.PI/180)*k]; let den=false; Q.forEach((c,j)=>{ const d=Q[(j+1)%Q.length]; if((c[1]>z[1])!==(d[1]>z[1]) && z[0]<(d[0]-c[0])*(z[1]-c[1])/(d[1]-c[1])+c[0]) den=!den; }); return den; });
       structEditApply('kind','acc_veh'); const doble=fl2()==='entrada,salida'; accEditar('salida'); const sale=fl2()==='salida' && /Sentido/.test(document.getElementById('structEdit').textContent); structEditApply('kind','acc_esc'); const vehicular=haciaAdentro && doble && sale && !('sent' in v) && !('ang' in v);
-      const real=!D || Object.values(D.pisos).flat().filter(x=>x.seg).every(x=>x.t && isFinite(x.x) && isFinite(x.y));
-      const o={menu,snapOk,tres,una,plano,siempre,panel,cambia,vehicular,real}; if(!Object.values(o).every(Boolean)) throw new Error(JSON.stringify(o)); return true;
+      const real=!D || Object.values(D.pisos).flat().every(x=>isFinite(x.x) && isFinite(x.y) && (!x.seg || x.t || x.quita) && (!D.grupos || D.grupos.includes(x.g)) && (!x.points || x.points.length>1));
+      const o={menu,snapOk,tres,una,trazos,plano,siempre,panel,cambia,vehicular,real}; if(!Object.values(o).every(Boolean)) throw new Error(JSON.stringify(o)); return true;
     } finally { window.ACCESOS_PROP=D; if(rv) nameState.recintosRev=rv; else delete nameState.recintosRev; S.level=l0; S.areaId=a0; S.editMode=ed; S.structSel=sel; Object.keys(structuresState).forEach(k=>delete structuresState[k]); Object.assign(structuresState,JSON.parse(snap)); structEditRender(); renderSVG(); }
   });
   T('🛏 MQ: corrige contornos sin tocar camas ni nombres, suma baños y esclusas una sola vez, rótulo con ícono y N° de ficha sin tapar camas', ()=>{
@@ -23693,6 +23822,28 @@ async function runSelfTest(){
       return true;
     } finally { window.MQ_RECINTOS=Dm; window.NUMEROS_FICHAS=Nf; window.confirm=cf; window.alert=al; fl.areas.length=na; const z=JSON.parse(snap); boxState=z.b; nameState=z.n; wsState=z.w; floorsDelta=z.d;
       S.viewOnly=vo; S.level=l0; S.floorId=f0; S.areaId=a0; S.showNumFicha=nf0; renderSVG(); }
+  });
+  T('🛡 Porterías: servicio concesionado en rojo, sin correr los colores vecinos; ✓ mueve, suma y pasa contorno sin perder puestos', ()=>{
+    const fl=FLOORS.find(f=>f.id==='P1'); if(!fl||hayEscenarios()) return 'omitir';
+    const snap=_undoSerialize(), L0=fl.areas, f0=S.floorId, l0=S.level, D0=DEC_2912.slice(), sv=[sBox,sDelta,sNames], X=90000, o=(x,y,w,h)=>({x,y,w,h});
+    try{ sBox=sDelta=sNames=()=>{}; const mk=(id,n,b,rooms)=>{ boxState.areas[id]=b; nameState.areas[id]=n; return {id,name:n,total_ws:0,rooms}; }, r1={id:'pt_r',name:'Cabina'};
+      fl.areas=[mk('pt_a','ZZ UNO',[o(X,0,400,400)],[r1]),mk('pt_b','ZZ DOS',[o(X+400,0,400,400)],[])]; boxState.rooms.pt_r=[o(X+10,10,100,100)]; wsState.dots.pt_r=[{id:'d',nombre:'Ficticio'}]; nameState.recintosRev={};
+      const c0=JSON.stringify(areaColorMap(fl)); _areaCol=null;
+      DEC_2912.splice(0,99,{k:'t1',fid:'P1',n:'PORTERIA ZZ',sh:[[X,0,120,120]],mueve:[['pt_r',{b:'Z9001'}]],suma:[['Z9002','71.2.2','Baño','bano',[[X+60,60,40,40]]]],d:''},{k:'t2',fid:'P1',a:'pt_b',toma:[X+300,100,100,50],d:''},{k:'t3',fid:'P1',n:'PORTERIA YY',sh:[[X,200,50,50]],suma:[['Z9003','71.2.1','Porteria','admin',[[X,200,25,50]]],['Z9004','71.2.2','Baño','bano',[[X+25,200,25,50]]]],d:''});
+      const P=_dec2912(), pers=P[0].pers===1 && !P[1].pers && !REV_CHECKS.dec_2912.allIf(P[0]); P.forEach(_dec2912Aplica);
+      const pa=fl.areas.find(a=>aName(a.id)==='PORTERIA ZZ'), mueve=!!pa && pa.rooms.length===2 && !fl.areas[0].rooms.length && rBim('pt_r')==='Z9001' && wsState.dots.pt_r.length===1;
+      const m=id=>boxState.areas[id].reduce((u,b)=>u+b.w*b.h,0), contorno=m('pt_a')===155000 && m('pt_b')===165000, aparte=new Set(fl.areas.flatMap(a=>[a.id,...a.rooms.map(r=>r.id)])).size===8, guard=esConcesionado(pa.id)&&esPorteria(pa.id)&&!esPorteria('pt_a');
+      _areaCol=null; const colores=JSON.stringify(areaColorMap(fl))===c0, una=!_dec2912().length;
+      if(!(pers&&mueve&&contorno&&aparte&&guard&&colores&&una)) throw new Error(JSON.stringify({pers,mueve,contorno,aparte,guard,colores,una})); return true;
+    } finally { DEC_2912.splice(0,99,...D0); [sBox,sDelta,sNames]=sv; fl.areas=L0; const z=JSON.parse(snap); boxState=z.b; nameState=z.n; wsState=z.w; floorsDelta=z.d; _areaCol=null; S.floorId=f0; S.level=l0; renderSVG(); }
+  });
+  T('📐 Contornos recortados el 24-12: Revisión ofrece el completo, ✓ lo restaura una vez y respeta lo que se haya ajustado', ()=>{
+    const D=window.CONTORNOS_PISO, fl=FLOORS.find(f=>f.id==='P1'); if(!D||!fl||hayEscenarios()) return 'omitir';
+    const rid=CONT_MALOS[4][1], a={id:'cm_a',name:'CM',rooms:[]}, q=D.pisos.P1.cambia.find(x=>x.id===rid), b0=boxState.rooms[rid], rv=nameState.recintosRev, sb=sBox, mio={id:rid,name:'Lavachatas'}, L0=fl.areas; if(!q) return false;
+    try{ sBox=()=>{}; nameState.recintosRev={}; a.rooms=[mio]; fl.areas=[a]; const o=L=>L.map(([x,y,w,h])=>({x,y,w,h})), mira=()=>REV_CHECKS.cont_malos.find().filter(p=>p.rid===rid);
+      boxState.rooms[rid]=o(q.s); const p=mira(), hay=p.length===1 && p[0].m1>p[0].m0*1.5; REV_CHECKS.cont_malos.apply(p[0]); const queda=JSON.stringify(boxState.rooms[rid])===JSON.stringify(p[0].sh) && !mira().length;
+      boxState.rooms[rid]=[{x:10990,y:5840,w:140,h:80}]; const respeta=!mira().length; if(!(hay&&queda&&respeta)) throw new Error(JSON.stringify({hay,queda,respeta})); return true;
+    } finally { sBox=sb; nameState.recintosRev=rv; if(b0) boxState.rooms[rid]=b0; else delete boxState.rooms[rid]; fl.areas=L0; }
   });
   T('📐 Contornos por piso: corrige solo lo que sigue como se analizó, agrega por BIM una sola vez y respeta lo ajustado', ()=>{
     const Dc=window.CONTORNOS_PISO, cf=window.confirm, al=window.alert, snap=_undoSerialize(), fl=FLOORS.find(f=>f.id==='P2'); if(!fl) return 'omitir';

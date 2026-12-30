@@ -1,7 +1,7 @@
 // SHARED_DATA/bitacora_pendientes.js — versión publicada en el HUB-PM (saneada por deploy_web_pm.py)
 window.BITACORA = {
  "version": "2026-10-05 · Bitácora y huddle de Puesta en Marcha",
- "generado": "2026-12-28",
+ "generado": "2026-12-30",
  "proposito": "Reunir en un solo lugar los pendientes que hoy viven dispersos en correos, ORD, cartas CS-IF, actas de mesas de trabajo y sesiones de trabajo.",
  "ambitos": [
   "Comunicaciones",
@@ -7023,12 +7023,12 @@ window.BITACORA = {
   },
   {
    "id": "P390",
-   "estado": "Abierto",
+   "estado": "Cerrado",
    "prioridad": "Alta",
    "origen": "matii01",
    "creado": "2026-11-17",
    "titulo": "Pabellón de angiografía · carta de Cirugía Vascular al director por los déficits (respuesta a 7–10 días; si no, SEREMI y MINSAL)",
-   "detalle": "Reunión con Cirugía Vascular 17-11-2026 [00:14:26]–[00:16:01]: la jefatura de Vascular redacta y firma «personalmente», junto al equipo, una carta al director del hospital. La carta detalla los déficits del pabellón de angiografía del NHDS (mesa que no soporta una reanimación ni permite procedimientos de extremidad superior, faldones de protección radiológica que no anclan, lámpara limitada, software de neuro, columna de cirugía en la esquina, topes de peso y altura). Dice que no se puede empezar a trabajar hasta que estén resueltos y pide respuesta en 7 a 10 días; si no la hay, se escala a la SEREMI y al MINSAL. La firma era el mismo 17-11, después de la reunión clínica. Plazo de la respuesta: ~2026-11-27. Minuta: Minutas/minutas/2026-11-17_angio-desastre-martes-17.md",
+   "detalle": "Reunión con Cirugía Vascular 17-11-2026 [00:14:26]–[00:16:01]: la jefatura de Vascular redacta y firma «personalmente», junto al equipo, una carta al director del hospital. La carta detalla los déficits del pabellón de angiografía del NHDS (mesa que no soporta una reanimación ni permite procedimientos de extremidad superior, faldones de protección radiológica que no anclan, lámpara limitada, software de neuro, columna de cirugía en la esquina, topes de peso y altura). Dice que no se puede empezar a trabajar hasta que estén resueltos y pide respuesta en 7 a 10 días; si no la hay, se escala a la SEREMI y al MINSAL. La firma era el mismo 17-11, después de la reunión clínica. Plazo de la respuesta: ~2026-11-27. Minuta: Minutas/minutas/2026-11-17_angio-desastre-martes-17.md. RESPONDIDA 29-12-2026: la carta RE99111-89 ingresó al SSMO el 23-11-2026 y el SSMO contestó con el ORD N° 2429 del 29-12-2026 y un informe de su Unidad de Equipamiento. La respuesta no resuelve los déficits: el cambio de mesa sigue en P530 y los demás puntos en P391.",
    "plazo": "2026-11-27",
    "responsable": "Jefatura de Cirugía Vascular",
    "ambito": "EMMC"
@@ -7040,7 +7040,7 @@ window.BITACORA = {
    "origen": "matii01",
    "creado": "2026-11-17",
    "titulo": "Pabellón de angiografía · informe técnico actualizado para el Servicio (mesa, faldones, lámpara, software, columnas, topes) y no recepción mientras no se corrija",
-   "detalle": "Reunión con Cirugía Vascular 17-11-2026: el Servicio pidió reenviar el informe con más información. Equipo: angiógrafo Siemens Artis Zee código 80023, Sala Angiógrafo General y Vascular Periférico C.4.30.3 (no el 80007, que es el ecógrafo Doppler; Hemodinamia C.4.30.2 tiene el 80001 con la misma configuración). Observaciones del equipo: la mesa no soporta una reanimación, no permite procedimientos de extremidad superior y no deja anclar los faldones de protección radiológica; la lámpara tiene altura limitada; trae el software de neuro sin los paquetes vascular y cardio (que sí estaban en la oferta); la columna de cirugía quedó en la esquina; faltan los topes de peso y altura. Posición: no recepción mientras no se corrija. AVANCE 17-11: (1) borrador del informe técnico de 9 páginas en Informes_Servicios/SERVICIOS/BORRADOR_Informe_Angiografia_Vascular_2026-11-17.pdf, con recuadros ámbar pendientes (lámpara, columna y cables, tope de estatura, licencias instaladas, observaciones de Ramírez y Duarte); (2) borrador de ORD a la Inspección Fiscal en ORD_BORRADORES/ORD_2026-11-17_observaciones-angiografo-80023-vascular_2251.docx, que pide cambio de mesa, licencias, ficha técnica y revisión de Hemodinamia. Falta confirmar el firmante y el cargo de la IF. Relacionado: P390 (carta de Vascular) y P308. Minuta: Minutas/minutas/2026-11-17_angio-desastre-martes-17.md",
+   "detalle": "Reunión con Cirugía Vascular 17-11-2026: el Servicio pidió reenviar el informe con más información. Equipo: angiógrafo Siemens Artis Zee código 80023, Sala Angiógrafo General y Vascular Periférico C.4.30.3 (no el 80007, que es el ecógrafo Doppler; Hemodinamia C.4.30.2 tiene el 80001 con la misma configuración). Observaciones del equipo: la mesa no soporta una reanimación, no permite procedimientos de extremidad superior y no deja anclar los faldones de protección radiológica; la lámpara tiene altura limitada; trae el software de neuro sin los paquetes vascular y cardio (que sí estaban en la oferta); la columna de cirugía quedó en la esquina; faltan los topes de peso y altura. Posición: no recepción mientras no se corrija. AVANCE 17-11: (1) borrador del informe técnico de 9 páginas en Informes_Servicios/SERVICIOS/BORRADOR_Informe_Angiografia_Vascular_2026-11-17.pdf, con recuadros ámbar pendientes (lámpara, columna y cables, tope de estatura, licencias instaladas, observaciones de Ramírez y Duarte); (2) borrador de ORD a la Inspección Fiscal en ORD_BORRADORES/ORD_2026-11-17_observaciones-angiografo-80023-vascular_2251.docx, que pide cambio de mesa, licencias, ficha técnica y revisión de Hemodinamia. Falta confirmar el firmante y el cargo de la IF. RESPUESTA DEL SSMO (ORD N° 2429, 29-12-2026), por punto: mesa, se tramita con oficio y cotización (P530); software, la oferta adjudicada declara syngo QVA y otras herramientas; vigas expuestas, las evalúa la SEREMI en la AS y corrige la Concesionaria si observa; columnas, ubicación validada con clínicos (ORD IF-HSG 0777 del 07-07-2025); lámparas, no se pueden mover (ORD IF-HSG 1010 del 29-08-2025), se complementan con la lámpara rodable 40028; protección radiológica por angiógrafo: 4 lentes, 2 kits de guantes, 7 sets y 3 colgadores en perchero rodable. PENDIENTE: verificar en terreno, antes de la recepción, que syngo QVA, CTO Guidance y 3D Stenosis Measurement (ítems 18, 13 y 14 de la oferta CPQ-274150) estén habilitadas en ambos equipos. Relacionado: P390 (carta de Vascular), P308 y P530. Minuta: Minutas/minutas/2026-11-17_angio-desastre-martes-17.md",
    "responsable": "Matías Pinto",
    "ambito": "EMMC"
   },
@@ -7693,12 +7693,12 @@ window.BITACORA = {
   },
   {
    "id": "P445",
-   "estado": "Abierto",
+   "estado": "En curso",
    "prioridad": "Alta",
    "origen": "matii01",
    "creado": "2026-11-30",
    "titulo": "MINSAL APP · averiguar qué visto bueno exige (negó la mesa de angiografía y el software del resonador)",
-   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:03:20]–[00:04:13]: el Depto. de Asociación Público-Privada del MINSAL negó dos solicitudes del HDS (mesa de angiografía y software del resonador) y está en reorganización. María Elena averiguará qué visto bueno pide y quién lo da. Relacionado con el angiógrafo 80023 (P390, P391). Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md",
+   "detalle": "Reunión de la Unidad de Coordinación Técnica, 30-11-2026 [00:03:20]–[00:04:13]: el Depto. de Asociación Público-Privada del MINSAL negó dos solicitudes del HDS (mesa de angiografía y software del resonador) y está en reorganización. María Elena averiguará qué visto bueno pide y quién lo da. Relacionado con el angiógrafo 80023 (P390, P391). Minuta: Minutas/minutas/2026-11-30_se-cambia-el-nombre-de-la-unidad-unidad-de-coordinacion-tecn.md. ACLARADO 29-12-2026 para la mesa (ORD SSMO N° 2429): el Oficio CP N° 15292 del 25-07-2026 de la Subsecretaría de Redes Asistenciales no la rechazó en definitiva; pidió reingresar la solicitud una vez iniciada la explotación, con cotización actualizada que incluya todos los servicios. El trámite sigue en P530. Queda pendiente el visto bueno del software del resonador.",
    "responsable": "María Elena Sepúlveda",
    "ambito": "EMMC"
   },
@@ -8649,6 +8649,18 @@ window.BITACORA = {
    "detalle": "Corte del 22-12-2026: Gemco 12,5 %, Ingelan 20 %, Pathient 20 % y Centricity 30 %, con término probable en el primer trimestre de 2027. Gemco no tiene documento técnico de InterSystems; en Gemco, Ingelan y Pathient no ha partido el desarrollo; en Centricity falta definir el flujo de listas de espera. R. Hermosilla recomendó el 23-12 que Transformación Digital haga un informe con medidas para acelerarlas y una reunión directiva-técnica HDS–CSSO. Afecta a la trazabilidad de Esterilización, los tótems, Anatomía Patológica y el RIS-PACS. Relacionados: P065, P126, P356, P399, P433 y P434.",
    "responsable": "Transformación Digital HDS · Rodrigo Hermosilla · seguimiento Matías Pinto",
    "ambito": "TI"
+  },
+  {
+   "id": "P530",
+   "estado": "Esperando terceros",
+   "prioridad": "Alta",
+   "origen": "matii01",
+   "creado": "2026-12-29",
+   "titulo": "Pabellón de angiografía · cotización Siemens de la mesa con tablero largo y oficio del HDS al SSMO para reingresar la solicitud",
+   "detalle": "Origen: correos de Rodrigo Hermosilla del 28 y 29-12-2026 y ORD SSMO N° 2429 del 29-12-2026. Para tramitar el reemplazo de 1 mesa, el HDS debe enviar al SSMO un oficio con cotización actualizada que incluya la totalidad de los servicios y prestaciones (exigencia del Oficio CP N° 15292 del 25-07-2026, Subsecretaría de Redes Asistenciales). Rodrigo pide una precotización para la reunión de la semana del 04-01-2027, donde propone presentarla al CTAR. Mesa solicitada: Siemens OR table con Long tabletop (316,6 cm de largo total, tablero de 263,7 cm, voladizo libre de 259,1 cm), recomendada por Siemens el 02-03-2026 y validada por Cirugía Vascular; Fábrica ya evaluó la factibilidad y la cotización quedó en preparación, sin registro de recepción. Por resolver con Siemens: el tablero largo baja el peso máximo del paciente de 200 a 160 kg, carga para reanimación, características quirúrgicas de las EETT que cumple y efecto en la garantía. El cambio de 2 mesas es un requerimiento distinto: exige solicitud formal del Director con fundamento clínico y las prestaciones afectadas. AVANCE 30-12: correo a Siemens (A. García, con copia a P. Cuthbert, S. Di Gennaro, R. Hermosilla y C. Sepúlveda) programado para el 30-12-2026 a las 07:12, en el hilo de la solicitud del 21-01-2026. Considera los dos angiógrafos (80001 y 80023): pide el valor por 1 mesa y, como alternativa, por 2; precotización al lunes 04-01-2027, fecha para la cotización formal, respuesta a los puntos técnicos y el software en una cotización separada. SIGUIENTE: si el 04-01 no hay respuesta, insistir por teléfono; con la cotización completa, preparar el oficio del HDS al SSMO. Relacionado: P390, P391, P445.",
+   "plazo": "2027-01-04",
+   "responsable": "Matías Pinto (cotización) · Rodrigo Hermosilla (presentación)",
+   "ambito": "EMMC"
   }
  ],
  "criticos": [
@@ -8700,7 +8712,8 @@ window.BITACORA = {
   "P513",
   "P514",
   "P517",
-  "P528"
+  "P528",
+  "P530"
  ],
  "frentes": {
   "pabellon": [
